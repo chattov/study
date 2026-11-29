@@ -262,6 +262,10 @@ main{min-width:0}
   nav.toc a{font-size:15px;padding:8px 10px}
   }
 @media (prefers-reduced-motion:reduce){nav.toc{transition:none}.prog i{transition:none}}
+
+/* 표 보정: 줄바꿈 셀, 기호 표 첫 열, 구성식 간격 유지 */
+td[data-label="구성"]{white-space:pre-wrap}
+.ct table.c2:not(.long) th:first-child{white-space:nowrap;min-width:3.4em}
 </style>
 </head>
 <body id="top">
@@ -306,11 +310,11 @@ main{min-width:0}
 <p class="tt"><strong>강의 구성(15주)</strong></p>
 <div class="tw"><table class="c3">
 <thead><tr><th>구분</th><th>주차</th><th>주제</th></tr></thead><tbody>
-<tr><td data-label="구분">개요(1~4주)</td><td data-label="주차">1주</td><td data-label="주제">사회복지와 조사의 만남</td></tr>
+<tr><td data-label="구분">개요<br>(1~4주)</td><td data-label="주차">1주</td><td data-label="주제">사회복지와 조사의 만남</td></tr>
 <tr><td data-label="구분"></td><td data-label="주차">2주</td><td data-label="주제">조사론의 기초지식</td></tr>
 <tr><td data-label="구분"></td><td data-label="주차">3주</td><td data-label="주제">증거기반 실천</td></tr>
 <tr><td data-label="구분"></td><td data-label="주차">4주</td><td data-label="주제">사회복지조사의 윤리성과 정치성</td></tr>
-<tr><td data-label="구분">조사 과정(5주~)</td><td data-label="주차">5주</td><td data-label="주제">사회복지조사의 과정과 연구문제</td></tr>
+<tr><td data-label="구분">조사 과정<br>(5주~)</td><td data-label="주차">5주</td><td data-label="주제">사회복지조사의 과정과 연구문제</td></tr>
 <tr><td data-label="구분"></td><td data-label="주차">6주</td><td data-label="주제">조사설계 및 조사계획서 작성(교재에서는 15강이나 강의에서는 조사의 첫 단계에서 먼저 다룸)</td></tr>
 <tr><td data-label="구분"></td><td data-label="주차">7주</td><td data-label="주제">개념화와 측정</td></tr>
 <tr><td data-label="구분"></td><td data-label="주차">8주</td><td data-label="주제">척도개발</td></tr>
@@ -331,8 +335,8 @@ main{min-width:0}
 <p class="tt"><strong>사회적 위험의 구분</strong></p>
 <div class="tw"><table class="c3">
 <thead><tr><th>구분</th><th>내용</th><th>예시</th></tr></thead><tbody>
-<tr><td data-label="구분">전통적사회적 위험</td><td data-label="내용">베버리지의 5대 사회악</td><td data-label="예시">결핍, 질병, 무지, 불결, 나태</td></tr>
-<tr><td data-label="구분">새로이 등장한사회적 위험</td><td data-label="내용">변화한 사회에서 새롭게 나타난 위험</td><td data-label="예시">돌봄 공백, 1인 가구 고립, 기후재난, 디지털 소외, 불안정 노동자 등</td></tr>
+<tr><td data-label="구분">전통적<br>사회적 위험</td><td data-label="내용">베버리지의 5대 사회악</td><td data-label="예시">결핍, 질병, 무지, 불결, 나태</td></tr>
+<tr><td data-label="구분">새로이 등장한<br>사회적 위험</td><td data-label="내용">변화한 사회에서 새롭게 나타난 위험</td><td data-label="예시">돌봄 공백, 1인 가구 고립, 기후재난, 디지털 소외, 불안정 노동자 등</td></tr>
 </tbody></table></div>
 <p class="sh"><strong>사회복지는 과학이자 예술임</strong></p>
 <ul>
@@ -426,7 +430,7 @@ main{min-width:0}
 <p class="tt"><strong>사회복지조사의 세 가지 전제</strong></p>
 <div class="tw"><table class="c3 long">
 <thead><tr><th>전제</th><th>핵심 내용</th><th>강조점</th></tr></thead><tbody>
-<tr><td data-label="전제">관점과 조사</td><td data-label="핵심 내용">사회복지조사는 개인 또는 그 시대의 사회적 관점과 깊이 연관됨. 조사자의 이념과 패러다임에 따라 결과가 달라질 수 있음(다수파·소수파 보고서가 대표 사례)</td><td data-label="강조점">①관점을 명확히 가져야 함(선별적/보편적 복지 등)②사회과학 탐구에 대한 개방성이 필요함(빈곤관도 시대에 따라 변화함)</td></tr>
+<tr><td data-label="전제">관점과 조사</td><td data-label="핵심 내용">사회복지조사는 개인 또는 그 시대의 사회적 관점과 깊이 연관됨. 조사자의 이념과 패러다임에 따라 결과가 달라질 수 있음(다수파·소수파 보고서가 대표 사례)</td><td data-label="강조점">①관점을 명확히 가져야 함(선별적/보편적 복지 등)<br>②사회과학 탐구에 대한 개방성이 필요함(빈곤관도 시대에 따라 변화함)</td></tr>
 <tr><td data-label="전제">이론과 조사</td><td data-label="핵심 내용">이념과 패러다임은 '이론'을 통해 정당화되고 객관적으로 설명됨. 이론은 일관된 체계이나 이론마다 사회현상에 대한 설명과 예측이 다름</td><td data-label="강조점">어떤 관점으로 조사할지 정하고, 그 관점에 맞는 이론을 공부하여 선택해야 함(중립적인 조사는 없음)</td></tr>
 <tr><td data-label="전제"><span class="mk mw" title="연습문제 4번에 출제된 부분">📘</span>질문과 조사</td><td data-label="핵심 내용">의미 있는 조사는 '좋은 질문'과 '비판적 태도'에서 시작함. 어떤 질문을 하느냐에 따라 답이 달라짐</td><td data-label="강조점">좋은 질문을 던지는 연습이 학습의 핵심임(비판적 태도는 비난이 아니라 '왜 효과가 없는가'를 묻는 것)</td></tr>
 </tbody></table></div>
@@ -437,10 +441,10 @@ main{min-width:0}
 <p class="tt"><strong>질문 비교 예시</strong></p>
 <div class="tw"><table class="c3">
 <thead><tr><th>구분</th><th>질문</th><th>드러나는 답/관점</th></tr></thead><tbody>
-<tr><td data-label="구분">장애 조사(질문 A)</td><td data-label="질문">다리가 불편해서 버스를 이용하는 데 불편함이 있습니까?</td><td data-label="드러나는 답/관점">'휠체어를 타니 불편하다'는 답이 나오며 개인의 문제로 분류됨</td></tr>
-<tr><td data-label="구분">장애 조사(질문 B)</td><td data-label="질문">부적절하게 설계된 버스가 이용에 어려움을 줍니까?</td><td data-label="드러나는 답/관점">버스를 저상버스로 바꾸면 이용에 어려움이 없다는 답이 나오며 사회구조의 문제로 드러남</td></tr>
-<tr><td data-label="구분">연구문제 예시(약한 질문)</td><td data-label="질문">과음이 다음 날 업무에 미치는 영향은 무엇인가?</td><td data-label="드러나는 답/관점">당연한 답이 예상되어 공동체를 변화시키는 함의가 약함</td></tr>
-<tr><td data-label="구분">연구문제 예시(좋은 질문)</td><td data-label="질문">국가의 경제규모는 커졌는데 왜 많은 시민은 자신의 삶이 더 나아졌다고 느끼지 못하는가?</td><td data-label="드러나는 답/관점">사회적 문제의식에서 출발하여 의미 있는 대안을 제시할 수 있음</td></tr>
+<tr><td data-label="구분">장애 조사<br>(질문 A)</td><td data-label="질문">다리가 불편해서 버스를 이용하는 데 불편함이 있습니까?</td><td data-label="드러나는 답/관점">'휠체어를 타니 불편하다'는 답이 나오며 개인의 문제로 분류됨</td></tr>
+<tr><td data-label="구분">장애 조사<br>(질문 B)</td><td data-label="질문">부적절하게 설계된 버스가 이용에 어려움을 줍니까?</td><td data-label="드러나는 답/관점">버스를 저상버스로 바꾸면 이용에 어려움이 없다는 답이 나오며 사회구조의 문제로 드러남</td></tr>
+<tr><td data-label="구분">연구문제 예시<br>(약한 질문)</td><td data-label="질문">과음이 다음 날 업무에 미치는 영향은 무엇인가?</td><td data-label="드러나는 답/관점">당연한 답이 예상되어 공동체를 변화시키는 함의가 약함</td></tr>
+<tr><td data-label="구분">연구문제 예시<br>(좋은 질문)</td><td data-label="질문">국가의 경제규모는 커졌는데 왜 많은 시민은 자신의 삶이 더 나아졌다고 느끼지 못하는가?</td><td data-label="드러나는 답/관점">사회적 문제의식에서 출발하여 의미 있는 대안을 제시할 수 있음</td></tr>
 </tbody></table></div>
 <p class="sh"><strong>1강 정리</strong></p>
 <ul>
@@ -486,7 +490,7 @@ main{min-width:0}
 <thead><tr><th>구분</th><th>실증주의</th><th>해석주의</th><th>비판주의</th></tr></thead><tbody>
 <tr><td data-label="구분"><span class="mk mw" title="연습문제 8번에 출제된 부분">📘</span>핵심 질문</td><td data-label="실증주의">원인과 결과는 무엇인가?</td><td data-label="해석주의">당사자는 어떻게 경험하고 해석하는가?</td><td data-label="비판주의">어떤 권력과 구조가 작동하는가?</td></tr>
 <tr><td data-label="구분">연구의 초점</td><td data-label="실증주의">측정, 설명, 예측</td><td data-label="해석주의">의미, 경험, 맥락</td><td data-label="비판주의">불평등, 억압, 변화</td></tr>
-<tr><td data-label="구분">예시(1인 가구 노인 증가)</td><td data-label="실증주의">1인 가구 노인이 얼마나 되는지, 지역별·성별·소득별 차이는 어떠한지 측정하고 설명함</td><td data-label="해석주의">혼자 사는 노인을 인터뷰하여 경험과 의미를 해석함(외롭다는 사람도, 자유롭다는 사람도 있음)</td><td data-label="비판주의">왜 1인 노인 가구가 늘어나는지 사회구조·권력·계급 문제(노인을 생산성 낮은 존재로 보는 시각 등)를 비판적으로 드러냄</td></tr>
+<tr><td data-label="구분">예시<br>(1인 가구 노인 증가)</td><td data-label="실증주의">1인 가구 노인이 얼마나 되는지, 지역별·성별·소득별 차이는 어떠한지 측정하고 설명함</td><td data-label="해석주의">혼자 사는 노인을 인터뷰하여 경험과 의미를 해석함(외롭다는 사람도, 자유롭다는 사람도 있음)</td><td data-label="비판주의">왜 1인 노인 가구가 늘어나는지 사회구조·권력·계급 문제(노인을 생산성 낮은 존재로 보는 시각 등)를 비판적으로 드러냄</td></tr>
 </tbody></table></div>
 <h3>2. 과학적 지식</h3>
 <p class="sh"><strong>과학적 방법과 과학적 지식</strong></p>
@@ -515,7 +519,7 @@ main{min-width:0}
 <tr><td data-label="번호">1</td><td data-label="오류">부정확한 관찰</td><td data-label="의미">인간의 감각기관만으로는 정확한 관찰이 어려움</td><td data-label="예시">'딱 보니 저 사람은 취업이 안 될 것 같다'는 식의 직관적 결론</td></tr>
 <tr><td data-label="번호">2</td><td data-label="오류">과도한 일반화</td><td data-label="의미">소수 대상의 관찰 결과를 다수에 확대 적용함</td><td data-label="예시">기초수급자 일부를 조사한 결과로 모든 수급자가 노동 의지가 없다고 결론 내림</td></tr>
 <tr><td data-label="번호"><span class="mk mw" title="연습문제 9번에 출제된 부분">📘</span>3</td><td data-label="오류">선별적 관찰</td><td data-label="의미">특수한 사례나 상황만을 부각하여 관찰함</td><td data-label="예시">외국인 노동자의 복지 남용에 관심 있는 연구자가 그런 사례만 계속 찾음</td></tr>
-<tr><td data-label="번호">4</td><td data-label="오류">사후 가설화(종결 후 가설화)</td><td data-label="의미">사례를 종결할 당시의 관찰을 결론으로 받아들이고 끝냄</td><td data-label="예시">자활 프로그램 효과가 낮게 나오자 사전·사후 조사 없이 '참여자의 노동 의지가 낮아서'라고 단정함</td></tr>
+<tr><td data-label="번호">4</td><td data-label="오류">사후 가설화<br>(종결 후 가설화)</td><td data-label="의미">사례를 종결할 당시의 관찰을 결론으로 받아들이고 끝냄</td><td data-label="예시">자활 프로그램 효과가 낮게 나오자 사전·사후 조사 없이 '참여자의 노동 의지가 낮아서'라고 단정함</td></tr>
 <tr><td data-label="번호">5</td><td data-label="오류">비논리적 추론</td><td data-label="의미">논리적이지 않은 추론을 함(아래 세부 유형 참고)</td><td data-label="예시">도박사의 오류, 대인 논증, 허수아비 논증, 시류 편승</td></tr>
 <tr><td data-label="번호">6</td><td data-label="오류">이해 과정의 자아 개입</td><td data-label="의미">관찰자의 자아 특성(편견, 선입견)이 현상 이해에 영향을 미침</td><td data-label="예시">'저 사람은 원래 게으르다'는 선입견 때문에 그 부분만 보게 됨</td></tr>
 <tr><td data-label="번호">7</td><td data-label="오류">성급한 종결</td><td data-label="의미">현상에 대한 답을 이미 갖고 있어서 관찰을 섣불리 종결함</td><td data-label="예시">성적이 낮은 이유를 알아보지 않고 '공부를 안 해서'로 끝냄(부모의 병환, 아르바이트 등 다른 이유 가능)</td></tr>
@@ -635,12 +639,12 @@ main{min-width:0}
 <p class="tt"><strong>증거기반실천의 6단계</strong></p>
 <div class="tw"><table class="c3 long">
 <thead><tr><th>단계</th><th>내용</th><th>1인 가구 노인 예시</th></tr></thead><tbody>
-<tr><td data-label="단계">1단계실천 질문 만들기(CIAO 고려)</td><td data-label="내용">실천 질문을 CIAO를 고려하여 만듦. 좋은 질문은 더 좋은 공동체를 위한 질문이어야 함</td><td data-label="1인 가구 노인 예시">C: 지역사회 거주 65세 이상 1인 가구 노인I: 모든 1인 가구 노인 대상 정기적 안부 확인, 사회관계망 형성, 방문형 돌봄서비스A: 소득·질병 위험점수 기준 고위험 노인만 선별하여 집중 관리O: 사회적 고립 감소, 서비스 사각지대 해소, 위기 조기 발견, 지역사회 관계망 강화</td></tr>
-<tr><td data-label="단계">2단계증거 찾기</td><td data-label="내용">질문과 관련된 증거를 찾음. 전문가 논의, 기존 연구 검토 등이 해당함</td><td data-label="1인 가구 노인 예시">학술연구정보서비스(RISS), 구글 스칼라, DBpia, AI, 방송대 도서관 등으로 주제어를 검색함</td></tr>
-<tr><td data-label="단계"><span class="mk mw" title="연습문제 15번에 출제된 부분">📘</span>3단계비판적 검토</td><td data-label="내용">발견한 증거와 관련 연구를 그대로 쓰지 않고 비판적으로 검토함</td><td data-label="1인 가구 노인 예시">연구가 고립을 개인의 심리 문제로만 측정했는지, 서비스에 접근하지 못한 노인도 대상에 포함되었는지, 효과의 기준이 무엇인지, 단기간 효과만 확인한 것은 아닌지 점검함</td></tr>
-<tr><td data-label="단계">4단계가장 적절한 개입 결정</td><td data-label="내용">어떤 실천개입이 최선의 증거를 갖는지 판단하여 결정함</td><td data-label="1인 가구 노인 예시">고위험군 집중 관리는 비용 효율적일 수 있으나 나머지 노인 방치, 위험군 기준 문제, 구조를 바꾸지 않는 문제 등이 있으므로 모두에게 기본 서비스를 제공하되 필요가 큰 사람에게 더 많이 제공(보편주의와 욕구에 따른 차등지원 결합)</td></tr>
-<tr><td data-label="단계">5단계적용하기</td><td data-label="내용">실천개입 결정 후 적용에 앞서 개입에 대한 훈련이 필요함</td><td data-label="1인 가구 노인 예시">관련 교과목 이수, 개입방법 실천 관련 문헌자료 확보, 자문과 슈퍼비전, 지지집단 모색 등</td></tr>
-<tr><td data-label="단계">6단계평가 및 피드백</td><td data-label="내용">목표 달성 정도를 측정하고 평가함</td><td data-label="1인 가구 노인 예시">개인·기관·지역사회·제도 수준에서 평가함</td></tr>
+<tr><td data-label="단계">1단계<br>실천 질문 만들기<br>(CIAO 고려)</td><td data-label="내용">실천 질문을 CIAO를 고려하여 만듦. 좋은 질문은 더 좋은 공동체를 위한 질문이어야 함</td><td data-label="1인 가구 노인 예시">C: 지역사회 거주 65세 이상 1인 가구 노인<br>I: 모든 1인 가구 노인 대상 정기적 안부 확인, 사회관계망 형성, 방문형 돌봄서비스<br>A: 소득·질병 위험점수 기준 고위험 노인만 선별하여 집중 관리<br>O: 사회적 고립 감소, 서비스 사각지대 해소, 위기 조기 발견, 지역사회 관계망 강화</td></tr>
+<tr><td data-label="단계">2단계<br>증거 찾기</td><td data-label="내용">질문과 관련된 증거를 찾음. 전문가 논의, 기존 연구 검토 등이 해당함</td><td data-label="1인 가구 노인 예시">학술연구정보서비스(RISS), 구글 스칼라, DBpia, AI, 방송대 도서관 등으로 주제어를 검색함</td></tr>
+<tr><td data-label="단계"><span class="mk mw" title="연습문제 15번에 출제된 부분">📘</span>3단계<br>비판적 검토</td><td data-label="내용">발견한 증거와 관련 연구를 그대로 쓰지 않고 비판적으로 검토함</td><td data-label="1인 가구 노인 예시">연구가 고립을 개인의 심리 문제로만 측정했는지, 서비스에 접근하지 못한 노인도 대상에 포함되었는지, 효과의 기준이 무엇인지, 단기간 효과만 확인한 것은 아닌지 점검함</td></tr>
+<tr><td data-label="단계">4단계<br>가장 적절한 개입 결정</td><td data-label="내용">어떤 실천개입이 최선의 증거를 갖는지 판단하여 결정함</td><td data-label="1인 가구 노인 예시">고위험군 집중 관리는 비용 효율적일 수 있으나 나머지 노인 방치, 위험군 기준 문제, 구조를 바꾸지 않는 문제 등이 있으므로 모두에게 기본 서비스를 제공하되 필요가 큰 사람에게 더 많이 제공(보편주의와 욕구에 따른 차등지원 결합)</td></tr>
+<tr><td data-label="단계">5단계<br>적용하기</td><td data-label="내용">실천개입 결정 후 적용에 앞서 개입에 대한 훈련이 필요함</td><td data-label="1인 가구 노인 예시">관련 교과목 이수, 개입방법 실천 관련 문헌자료 확보, 자문과 슈퍼비전, 지지집단 모색 등</td></tr>
+<tr><td data-label="단계">6단계<br>평가 및 피드백</td><td data-label="내용">목표 달성 정도를 측정하고 평가함</td><td data-label="1인 가구 노인 예시">개인·기관·지역사회·제도 수준에서 평가함</td></tr>
 </tbody></table></div>
 <p class="sh"><strong>2단계 증거 찾기의 접근방식(뮬렌)</strong></p>
 <ul>
@@ -690,10 +694,10 @@ main{min-width:0}
 <p class="tt"><strong>윤리적 쟁점이 된 4가지 사례</strong></p>
 <div class="tw"><table class="c3 long">
 <thead><tr><th>사례</th><th>내용</th><th>윤리적 질문</th></tr></thead><tbody>
-<tr><td data-label="사례">사례 1고객을 가장한 평가조사</td><td data-label="내용">공공기관이 지사 직원의 친절도, 업무 숙지 등을 평가하기 위해 고객인 척 방문하거나 전화함(암행 조사). 미리 알리면 직원은 평소와 달리 친절해지므로 숨기고 진행함</td><td data-label="윤리적 질문">고객을 가장하여 평가·조사하는 방법은 윤리적인가?</td></tr>
-<tr><td data-label="사례">사례 2연구자의 불법체류자 도움</td><td data-label="내용">추방될 외국인 근로자의 경험을 연구하려던 연구자가 그들과 함께 생활하며 도움을 주다가 경찰에 체포됨</td><td data-label="윤리적 질문">불법체류자를 도운 것은 위법일 수 있으나 비윤리적인가? 이렇게 하지 않으면 연구가 가능한가?</td></tr>
-<tr><td data-label="사례">사례 3복지연구가 800명 텍사스 주민의 복지 수혜를 보류하다</td><td data-label="내용">텍사스 복지국이 기초수급 제외자에게 4개월간 주던 의료·육아 지원을 1년으로 늘리는 정책을 평가하려고 수급자의 90%는 실험집단, 10%는 통제집단에 배정함. 통제집단 800명은 2년간 혜택을 받지 못함</td><td data-label="윤리적 질문">누군가는 이득을 보고 누군가는 피해를 보는 연구가 윤리적인가?</td></tr>
-<tr><td data-label="사례">사례 4기초생활보장 수급자 조사</td><td data-label="내용">담당 사회복지사가 수급자에게 '우리 기관에서 하는 조사이니 참여해 주세요'라고 권유하고, 연구자는 '참여 여부는 자유'라고 설명함</td><td data-label="윤리적 질문">수급자 입장에서 이 조사는 '자발적 참여'라고 할 수 있는가?</td></tr>
+<tr><td data-label="사례">사례 1<br>고객을 가장한 평가조사</td><td data-label="내용">공공기관이 지사 직원의 친절도, 업무 숙지 등을 평가하기 위해 고객인 척 방문하거나 전화함(암행 조사). 미리 알리면 직원은 평소와 달리 친절해지므로 숨기고 진행함</td><td data-label="윤리적 질문">고객을 가장하여 평가·조사하는 방법은 윤리적인가?</td></tr>
+<tr><td data-label="사례">사례 2<br>연구자의 불법체류자 도움</td><td data-label="내용">추방될 외국인 근로자의 경험을 연구하려던 연구자가 그들과 함께 생활하며 도움을 주다가 경찰에 체포됨</td><td data-label="윤리적 질문">불법체류자를 도운 것은 위법일 수 있으나 비윤리적인가? 이렇게 하지 않으면 연구가 가능한가?</td></tr>
+<tr><td data-label="사례">사례 3<br>복지연구가 800명 텍사스 주민의 복지 수혜를 보류하다</td><td data-label="내용">텍사스 복지국이 기초수급 제외자에게 4개월간 주던 의료·육아 지원을 1년으로 늘리는 정책을 평가하려고 수급자의 90%는 실험집단, 10%는 통제집단에 배정함. 통제집단 800명은 2년간 혜택을 받지 못함</td><td data-label="윤리적 질문">누군가는 이득을 보고 누군가는 피해를 보는 연구가 윤리적인가?</td></tr>
+<tr><td data-label="사례">사례 4<br>기초생활보장 수급자 조사</td><td data-label="내용">담당 사회복지사가 수급자에게 '우리 기관에서 하는 조사이니 참여해 주세요'라고 권유하고, 연구자는 '참여 여부는 자유'라고 설명함</td><td data-label="윤리적 질문">수급자 입장에서 이 조사는 '자발적 참여'라고 할 수 있는가?</td></tr>
 </tbody></table></div>
 <ul>
 <li><strong>유의</strong> — 정답이 있다기보다 이런 쟁점이 조사 과정에서 일어날 수밖에 없음을 알고 미리 방지하거나 최소화할 방법을 고민하는 것이 핵심임.</li>
@@ -706,9 +710,9 @@ main{min-width:0}
 <p class="tt"><strong>벨몬트 보고서의 3가지 원칙</strong></p>
 <div class="tw"><table class="c2">
 <thead><tr><th>원칙</th><th>내용</th></tr></thead><tbody>
-<tr><td data-label="원칙">인간 존중의 원칙(principles of respect for persons)</td><td data-label="내용">사람을 자율적인 존재로 여겨야 함</td></tr>
-<tr><td data-label="원칙">선행의 원칙(principles of beneficence)</td><td data-label="내용">위험을 최소화하고 이득을 극대화해야 함</td></tr>
-<tr><td data-label="원칙"><span class="mk mw" title="연습문제 20번에 출제된 부분">📘</span>정의의 원칙(principles of justice)</td><td data-label="내용">연구의 이득과 피해를 고르게 분배해야 함(텍사스 사례처럼 누군가만 이득이나 피해를 봐서는 안 됨)</td></tr>
+<tr><td data-label="원칙">인간 존중의 원칙<br>(principles of respect for persons)</td><td data-label="내용">사람을 자율적인 존재로 여겨야 함</td></tr>
+<tr><td data-label="원칙">선행의 원칙<br>(principles of beneficence)</td><td data-label="내용">위험을 최소화하고 이득을 극대화해야 함</td></tr>
+<tr><td data-label="원칙"><span class="mk mw" title="연습문제 20번에 출제된 부분">📘</span>정의의 원칙<br>(principles of justice)</td><td data-label="내용">연구의 이득과 피해를 고르게 분배해야 함(텍사스 사례처럼 누군가만 이득이나 피해를 봐서는 안 됨)</td></tr>
 </tbody></table></div>
 <p class="sh"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><strong>윤리적 쟁점 7가지</strong></p>
 <p class="tt"><strong>사회복지조사의 윤리적 쟁점</strong></p>
@@ -716,9 +720,9 @@ main{min-width:0}
 <thead><tr><th>번호</th><th>쟁점</th><th>내용</th></tr></thead><tbody>
 <tr><td data-label="번호">1</td><td data-label="쟁점">연구참여자의 시간과 에너지</td><td data-label="내용">자료수집은 참여자의 시간과 에너지를 빼앗는 것이며 '참여자 및 사회 이익 위함'이라는 명분이 있어도 마찬가지임. 조사자는 참여자의 시간과 에너지, 개인정보 보호 등 원칙을 준수해야 하고 보상(답례)을 하는 것이 일반적임</td></tr>
 <tr><td data-label="번호">2</td><td data-label="쟁점">자발적 참여</td><td data-label="내용">참여자의 자발적 동의가 필요하나, 자발적 신청만 받으면 참여율이 낮아지고 참여자가 특정 성향에 치우쳐 모집단 대표성이 부족해져 연구의 일반화 가능성이 낮아질 우려가 있음(상충하는 쟁점)</td></tr>
-<tr><td data-label="번호">3</td><td data-label="쟁점">연구문제 은폐(연구목적을 숨기는 것이 허용될까)</td><td data-label="내용">연구목적을 알리면 참여자가 이를 의식해 응답하는 '반응성'이 생기므로(예: 장애인 편견 조사임을 알면 편견이 없는 것처럼 응답함) 숨기고 진행하는 연구가 있으나, 목적을 숨기는 것이 윤리적인지가 쟁점임</td></tr>
+<tr><td data-label="번호">3</td><td data-label="쟁점">연구문제 은폐<br>(연구목적을 숨기는 것이 허용될까)</td><td data-label="내용">연구목적을 알리면 참여자가 이를 의식해 응답하는 '반응성'이 생기므로(예: 장애인 편견 조사임을 알면 편견이 없는 것처럼 응답함) 숨기고 진행하는 연구가 있으나, 목적을 숨기는 것이 윤리적인지가 쟁점임</td></tr>
 <tr><td data-label="번호">4</td><td data-label="쟁점">연구참여자에 대한 위해 방지</td><td data-label="내용">자료수집은 참여자의 기억에 의존하는 경우가 많아(특히 질적 연구) 과거의 고통을 끄집어내면서 불가피하게 고통이 발생할 수 있음. 이때 연구자가 어떻게 대응할지가 쟁점임</td></tr>
-<tr><td data-label="번호"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="연습문제 21번에 출제된 부분">📘</span>5</td><td data-label="쟁점">익명성과 비밀보장</td><td data-label="내용">익명성: 참여자의 신원을 밝히지 않고 응답하도록 하는 것(예: 설문에 이름을 쓰지 않음)비밀보장: 연구자가 참여자 정보를 알고 있지만 공개하지 않고 지키는 것(예: 사례조사에서 이름 대신 A, C 등으로 표기함)</td></tr>
+<tr><td data-label="번호"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="연습문제 21번에 출제된 부분">📘</span>5</td><td data-label="쟁점">익명성과 비밀보장</td><td data-label="내용">익명성: 참여자의 신원을 밝히지 않고 응답하도록 하는 것(예: 설문에 이름을 쓰지 않음)<br>비밀보장: 연구자가 참여자 정보를 알고 있지만 공개하지 않고 지키는 것(예: 사례조사에서 이름 대신 A, C 등으로 표기함)</td></tr>
 <tr><td data-label="번호">6</td><td data-label="쟁점">연구자의 신분 숨기기</td><td data-label="내용">연구자임을 숨기는 것이 자연스러운 관찰에 도움이 되는 상황이 있으나(반응성 때문), 일종의 속임수이므로 윤리적 문제가 됨</td></tr>
 <tr><td data-label="번호">7</td><td data-label="쟁점">분석과 보고</td><td data-label="내용">조사연구는 사회적 의미와 결과를 가진 공적 행위이므로 결과의 분석·발표 과정에서도 윤리 문제가 생김. 계획대로 되지 않거나 의도치 않은 결과가 나왔을 때 변수를 조작하고 싶은 유혹이 대표적임</td></tr>
 </tbody></table></div>
@@ -872,7 +876,7 @@ main{min-width:0}
 <div class="tw"><table class="c3">
 <thead><tr><th>구분</th><th>기초 사회과학</th><th>응용 사회과학(사회복지)</th></tr></thead><tbody>
 <tr><td data-label="구분">성격</td><td data-label="기초 사회과학">현상의 본질을 물음</td><td data-label="응용 사회과학(사회복지)">구체적인 실천방안과 정책, 문제 해결을 지향함</td></tr>
-<tr><td data-label="구분">예시</td><td data-label="기초 사회과학">노년기의 사회적 고립은 어떻게 형성되는가?노인이 경험하는 '좋은 돌봄'이란 무엇인가?</td><td data-label="응용 사회과학(사회복지)">노인맞춤돌봄서비스가 사회적 고립 감소에 효과가 있는가?노인복지관의 어떤 프로그램이 사회적 관계망 확대에 가장 효과적인가?</td></tr>
+<tr><td data-label="구분">예시</td><td data-label="기초 사회과학">노년기의 사회적 고립은 어떻게 형성되는가?<br>노인이 경험하는 '좋은 돌봄'이란 무엇인가?</td><td data-label="응용 사회과학(사회복지)">노인맞춤돌봄서비스가 사회적 고립 감소에 효과가 있는가?<br>노인복지관의 어떤 프로그램이 사회적 관계망 확대에 가장 효과적인가?</td></tr>
 </tbody></table></div>
 <ul>
 <li>(2) 질문이나 착상: 막연한 '의문'이 구체적인 '질문'이 되어야 하며, 질문은 ①기존 지식의 한계, ②추가 지식 축적의 필요성·후속연구, ③사회복지실천 현장의 경험, ④개인적 경험에서 생김(개인적 경험은 깊은 이해가 장점이나 객관성을 잃을 우려가 있음).</li>
@@ -979,7 +983,7 @@ main{min-width:0}
 <thead><tr><th><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>구분</th><th>무작위 할당</th><th>통제집단 또는 다중측정</th><th>세부 유형</th></tr></thead><tbody>
 <tr><td data-label="구분">순수실험설계</td><td data-label="무작위 할당">사용</td><td data-label="통제집단 또는 다중측정">있음</td><td data-label="세부 유형">통제집단 사전-사후검사 설계, 통제집단 사후검사 설계, 솔로몬 4집단 설계</td></tr>
 <tr><td data-label="구분">유사실험설계</td><td data-label="무작위 할당">미사용</td><td data-label="통제집단 또는 다중측정">있음</td><td data-label="세부 유형">비동일 통제집단 설계, 시계열 설계</td></tr>
-<tr><td data-label="구분">전실험설계(비실험설계)</td><td data-label="무작위 할당">미사용</td><td data-label="통제집단 또는 다중측정">없음</td><td data-label="세부 유형">단일집단 사전-사후검사 설계, 단일집단 사후검사 설계</td></tr>
+<tr><td data-label="구분">전실험설계<br>(비실험설계)</td><td data-label="무작위 할당">미사용</td><td data-label="통제집단 또는 다중측정">없음</td><td data-label="세부 유형">단일집단 사전-사후검사 설계, 단일집단 사후검사 설계</td></tr>
 </tbody></table></div>
 <p class="tt"><strong>실험설계에서 사용되는 기호</strong></p>
 <div class="tw"><table class="c2">
@@ -995,9 +999,9 @@ main{min-width:0}
 <p class="tt"><strong>순수실험설계의 세부 유형</strong></p>
 <div class="tw"><table class="c3 long">
 <thead><tr><th>유형</th><th>구성</th><th>특징</th></tr></thead><tbody>
-<tr><td data-label="유형">1) 통제집단 사전-사후검사 설계</td><td data-label="구성">R Q1 X Q2 (실험집단)R Q3     Q4 (통제집단)</td><td data-label="특징">가장 대표적이고 전형적인 실험설계 유형임. 두 집단의 사전·사후 차이를 비교하여 개입 효과를 확인함</td></tr>
-<tr><td data-label="유형">2) 통제집단 사후검사 설계</td><td data-label="구성">R X Q1 (실험집단)R   Q2 (통제집단)</td><td data-label="특징">사전검사를 하지 않아 사전검사 실시로 인한 '검사효과'를 방지함</td></tr>
-<tr><td data-label="유형">3) 솔로몬 4집단 설계</td><td data-label="구성">R Q1 X Q2R Q3   Q4R   X Q5R     Q6</td><td data-label="특징">앞의 두 설계를 섞은 것으로 4개 집단을 사용함. 개입 효과인지 사전검사 효과인지까지 구별할 수 있으나 비용과 시간이 많이 들어 현실적으로 어려움</td></tr>
+<tr><td data-label="유형">1) 통제집단 사전-사후검사 설계</td><td data-label="구성">R Q1 X Q2 (실험집단)<br>R Q3     Q4 (통제집단)</td><td data-label="특징">가장 대표적이고 전형적인 실험설계 유형임. 두 집단의 사전·사후 차이를 비교하여 개입 효과를 확인함</td></tr>
+<tr><td data-label="유형">2) 통제집단 사후검사 설계</td><td data-label="구성">R X Q1 (실험집단)<br>R   Q2 (통제집단)</td><td data-label="특징">사전검사를 하지 않아 사전검사 실시로 인한 '검사효과'를 방지함</td></tr>
+<tr><td data-label="유형">3) 솔로몬 4집단 설계</td><td data-label="구성">R Q1 X Q2<br>R Q3   Q4<br>R   X Q5<br>R     Q6</td><td data-label="특징">앞의 두 설계를 섞은 것으로 4개 집단을 사용함. 개입 효과인지 사전검사 효과인지까지 구별할 수 있으나 비용과 시간이 많이 들어 현실적으로 어려움</td></tr>
 </tbody></table></div>
 <ul>
 <li><strong>유의</strong> — 어떤 설계가 정답이라는 것은 없으며 연구자가 연구문제에 맞게 선택하고 한계는 연구 결과에 밝히면 됨.</li>
@@ -1006,7 +1010,7 @@ main{min-width:0}
 <p class="tt"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>유사실험설계의 세부 유형</strong></p>
 <div class="tw"><table class="c3 long">
 <thead><tr><th>유형</th><th>구성</th><th>특징</th></tr></thead><tbody>
-<tr><td data-label="유형"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="연습문제 34번에 출제된 부분">📘</span>1) 비동일 통제집단 설계(비동일 통제집단 사전사후 조사)</td><td data-label="구성">Q1 X Q2Q3   Q4</td><td data-label="특징">사회복지실천현장에서 가장 많이 활용하는 조사설계임. 예: A복지관과 B복지관 이용자는 무작위로 나눌 수 없으므로 A복지관에만 프로그램(X)을 개입하고 차이를 비교함</td></tr>
+<tr><td data-label="유형"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="연습문제 34번에 출제된 부분">📘</span>1) 비동일 통제집단 설계<br>(비동일 통제집단 사전사후 조사)</td><td data-label="구성">Q1 X Q2<br>Q3   Q4</td><td data-label="특징">사회복지실천현장에서 가장 많이 활용하는 조사설계임. 예: A복지관과 B복지관 이용자는 무작위로 나눌 수 없으므로 A복지관에만 프로그램(X)을 개입하고 차이를 비교함</td></tr>
 <tr><td data-label="유형"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span>2) 시계열 설계</td><td data-label="구성">Q1 Q2 Q3 Q4 X Q5 Q6 Q7 Q8</td><td data-label="특징">하나의 집단을 개입 전후 여러 번 반복 측정함. 예: 저상버스 확대 전후 장애인의 월별 외출 빈도를 측정하여(3, 4, 3, 5회 → 7, 8, 7, 9회) 확대가 이동을 증가시켰는지 확인함</td></tr>
 </tbody></table></div>
 <p class="sh"><strong>3. 전실험설계(비실험설계): 무작위 할당과 통제집단을 모두 사용하지 않음</strong></p>
