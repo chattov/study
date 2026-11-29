@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<script>document.documentElement.setAttribute("data-theme","light")</script>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="keep-scroll.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사회복지조사론 강의노트</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap">
+<style>
+/* 레이아웃: 공부방과 같은 색·글꼴. 위에 얇은 도구 막대, 넓은 화면에선 왼쪽에 강의 목차, 오른쪽에 강의별 카드 */
+:root{
+  --bg:#e6dfcf; --card:#f8f3e6; --ink:#2f2a23; --sub:#6b6457; --line:#dcd2bd; --soft:#f0e9d8;
+  --accent:#2a5bd7; --accent-soft:#e8e0ca; --note:#1f7a55; --note-soft:#e4f4ec;
+  --m6:#b4471c; --m6-soft:#fcebe3; --m5:#7a4fc2; --m5-soft:#efe8fb; --th:#efe6d1;
+  --f-ui:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --f-head:"Noto Serif KR","Batang",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111418; --card:#1a1f25; --ink:#e6e9ed; --sub:#9ba5b1; --line:#2c343d; --soft:#20262d;
+  --accent:#86a8f5; --accent-soft:#1f2a40; --note:#6fd3a4; --note-soft:#16302a;
+  --m6:#f0a07c; --m6-soft:#3a2219; --m5:#c3a6f5; --m5-soft:#2a2140; --th:#212833; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111418; --card:#1a1f25; --ink:#e6e9ed; --sub:#9ba5b1; --line:#2c343d; --soft:#20262d;
+  --accent:#86a8f5; --accent-soft:#1f2a40; --note:#6fd3a4; --note-soft:#16302a;
+  --m6:#f0a07c; --m6-soft:#3a2219; --m5:#c3a6f5; --m5-soft:#2a2140; --th:#212833; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* 도구 막대 */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--card)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--card);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-block:8px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar .home{font-size:13px;font-weight:700;text-decoration:none;color:var(--accent);white-space:nowrap}
+.bar .ttl{font-family:var(--f-head);font-weight:900;font-size:16px;white-space:nowrap}
+.bar select{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 8px;max-width:min(260px,60vw)}
+.sp{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.btn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"]{background:var(--m6-soft);border-color:var(--m6);color:var(--m6)}
+
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;padding-block:22px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav.toc{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto}
+nav.toc h2{font-size:12px;letter-spacing:.12em;color:var(--sub);margin:0 0 8px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav.toc a{display:flex;gap:8px;align-items:baseline;text-decoration:none;padding:5px 8px;border-radius:8px;font-size:13.5px;line-height:1.4}
+nav.toc a b{flex:none;min-width:1.6em;color:var(--accent);font-variant-numeric:tabular-nums}
+nav.toc a:hover,nav.toc a.on{background:var(--accent-soft)}
+
+.intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.intro h1{font-family:var(--f-head);font-weight:900;font-size:28px;margin:0 0 4px;text-wrap:balance}
+.intro p{margin:4px 0;color:var(--sub);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+
+.lec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 22px 18px;margin-bottom:18px;scroll-margin-top:70px;min-width:0}
+.lh{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding:14px 0 8px;margin-bottom:6px}
+.lh .no{font-weight:900;color:var(--accent);font-size:15px;white-space:nowrap}
+.lh h2{margin:0;font-family:var(--f-head);font-weight:900;font-size:22px;text-wrap:balance}
+.ct > blockquote{margin:4px 0 12px;padding:0;color:var(--sub);font-size:13.5px;border:0}
+.ct > blockquote p{margin:0}
+.ct h3{font-size:17px;margin:22px 0 8px;padding-left:10px;border-left:4px solid var(--accent);line-height:1.4}
+.ct p{margin:8px 0}
+.ct ul,.ct ol{margin:6px 0;padding-left:1.3em}
+.ct li{margin:3px 0}
+.ct strong{font-weight:700}
+.ct em{font-style:normal;background:linear-gradient(transparent 62%,var(--accent-soft) 62%)}
+.tw{overflow-x:auto;margin:10px 0 12px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--th);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.mk{display:inline-block;font-size:14px;line-height:1;margin-right:3px;vertical-align:-1px;cursor:help}
+.totop{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--sub);text-decoration:none}
+.totop:hover{color:var(--accent)}
+footer{font-size:12.5px;color:var(--sub);margin-top:8px}
+
+/* 출제 표시만 강조 */
+body.focus .ct p:not(:has(.mk)), body.focus .ct li:not(:has(.mk)),
+body.focus .ct .tw:not(:has(.mk)), body.focus .ct tr:not(:has(.mk)), body.focus .ct > blockquote{opacity:.28}
+body.focus .ct h3:has(.mk) ~ .tw, body.focus .ct h3:has(.mk) + p, body.focus .ct h3:has(.mk) + ul, body.focus .ct h3:has(.mk) + ol{opacity:1}
+body.focus .ct p:has(.mk) + .tw, body.focus .ct p:has(.mk) + ul, body.focus .ct p:has(.mk) + ol{opacity:1}
+body.focus .ct p:has(.mk) + .tw tr, body.focus .ct p:has(.mk) + ul li, body.focus .ct p:has(.mk) + ol li{opacity:1}
+
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr}
+  nav.toc{display:none}
+  .lec{padding:4px 14px 14px}
+  .intro{padding:16px}
+  .intro h1{font-size:23px}
+  .lh h2{font-size:19px}
+  table{font-size:13.5px}
+  th{white-space:normal}
+}
+
+.ct p.sh{font-size:15.5px;margin:22px 0 6px;padding:4px 10px;background:var(--accent-soft);border-radius:6px;line-height:1.5}
+.ct h3 + p.sh{margin-top:10px}
+.ct h3{font-size:18px;margin-top:30px}
+.ct p.tt{margin:16px 0 6px;color:var(--accent)}
+.ct li.sub{list-style:circle;margin-left:18px}
+main{min-width:0}
+.ct{overflow-wrap:anywhere}
+
+/* 표: 남색 머리행, 첫 열 강조, 세로 구분선, 줄무늬 */
+:root{--thd:#e2d4b2;--thd-ink:#2f2a23;--c1:#efe6d1;--zebra:rgba(120,100,60,.06);--cell:#fffdf7}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--thd:#2c3542;--thd-ink:#e6e9ed;--c1:#222a35;--zebra:rgba(255,255,255,.035);--cell:#1d2229}}
+:root[data-theme="dark"]{--thd:#2c3542;--thd-ink:#e6e9ed;--c1:#222a35;--zebra:rgba(255,255,255,.035);--cell:#1d2229}
+.ct .tw{border:1px solid var(--line);border-radius:8px;background:var(--cell);-webkit-overflow-scrolling:touch}
+.ct table{font-size:14px;line-height:1.55}
+.ct th,.ct td{padding:8px 11px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.ct th:last-child,.ct td:last-child{border-right:0}
+.ct thead th{background:var(--thd);color:var(--thd-ink);text-align:center;font-weight:700;border-bottom:1px solid var(--line)}
+.ct tbody tr:nth-child(even) td{background:var(--zebra)}
+.ct tbody td:first-child{background:var(--c1);font-weight:700;white-space:nowrap;width:1%}
+.ct p.tt{margin:20px 0 6px}
+@media (max-width:640px){
+  .ct table{font-size:13.5px}
+  .ct th,.ct td{padding:7px 9px;min-width:7.5em}
+  .ct tbody td:first-child{white-space:normal;min-width:5.5em}
+}
+
+/* 글 많은 표: 행마다 카드 — 첫 칸은 머리띠, 나머지는 열 이름을 붙여 나란히(좁은 화면은 위아래) */
+.ct .tw:has(table.long){overflow:visible;border:0;background:none;border-radius:0}
+.ct table.long, .ct table.long tbody{display:block;width:100%}
+.ct table.long thead{display:none}
+.ct table.long tr{display:grid;grid-template-columns:var(--gt,repeat(var(--cols,2),minmax(0,1fr)));margin:0 0 12px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--cell)}
+.ct table.long.c2{--cols:1}.ct table.long.c3{--cols:2}.ct table.long.c4{--cols:3}
+.ct table.long td{display:block;border:0;border-right:1px solid var(--line);padding:10px 14px;line-height:1.75;font-size:14.5px;background:none!important;white-space:normal;width:auto}
+.ct table.long td:last-child{border-right:0}
+.ct table.long td:first-child{grid-column:1/-1;background:var(--thd)!important;color:var(--thd-ink);font-weight:700;padding:7px 14px;border-right:0;line-height:1.5}
+.ct table.long td:first-child .mk{filter:none}
+.ct table.long:not(.c2) tbody tr:first-child td:not(:first-child)::before{content:attr(data-label);display:block;font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:3px;letter-spacing:.01em}
+@media (max-width:640px){
+  .ct table.long tr{grid-template-columns:1fr}
+  .ct table.long td{border-right:0;border-top:1px solid var(--line);min-width:0}
+  .ct table.long td:first-child{border-top:0}
+}
+
+/* 가로 스크롤 없음 */
+.ct .tw{overflow:visible}
+.ct th,.ct td{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.ct table.c5 tbody td:first-child,.ct table.c6 tbody td:first-child{min-width:6.5em}
+.ct table.c5 tbody td:first-child,.ct table.c6 tbody td:first-child{white-space:normal;width:auto}
+.ct table.c5,.ct table.c6{font-size:13px}
+@media (max-width:640px){
+  .ct .tw{border:0;background:none;border-radius:0}
+  .ct .tw table, .ct .tw tbody{display:block;width:100%}
+  .ct .tw thead{display:none}
+  .ct .tw tr{display:block;margin:0 0 10px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--cell)}
+  .ct .tw td{display:block;border:0;border-top:1px solid var(--line);padding:8px 12px;background:none!important;min-width:0;width:auto;white-space:normal}
+  .ct .tw td:first-child{border-top:0;background:var(--thd)!important;color:var(--thd-ink);font-weight:700;padding:7px 12px}
+  .ct .tw tbody tr:first-child td:not(:first-child)::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:2px}
+  .ct .tw table.c2 td:not(:first-child)::before{content:none}
+}
+
+/* 색 정리: 머리행은 옅은 청회색, 첫 열은 더 옅은 청회색, 본문은 흰색. 비교표는 열(세로) 단위로 구분 */
+:root{--thd2:#cfd9e8;--tbd:#c9d3e1;--thd:#dbe3ef;--thd-ink:#1f3864;--c1:#eef2f8;--cell:#fffefb;--colt:#f3f6fa;--zebra:transparent}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--thd2:#313d50;--tbd:#2c343d;--thd:#2a3546;--thd-ink:#dfe7f5;--c1:#222a35;--cell:#1d2229;--colt:#232a33;--zebra:transparent}}
+:root[data-theme="dark"]{--thd2:#313d50;--tbd:#2c343d;--thd:#2a3546;--thd-ink:#dfe7f5;--c1:#222a35;--cell:#1d2229;--colt:#232a33;--zebra:transparent}
+.ct .tw{border-color:var(--tbd)}
+.ct tbody tr:nth-child(even) td{background:none}
+.ct tbody td:first-child{background:var(--c1);color:var(--thd-ink)}
+.ct table.c3 tbody td:nth-child(3),.ct table.c4 tbody td:nth-child(3),.ct table.c5 tbody td:nth-child(3),.ct table.c5 tbody td:nth-child(5),.ct table.c6 tbody td:nth-child(3),.ct table.c6 tbody td:nth-child(5){background:var(--colt)}
+.ct table.c3 thead th:nth-child(3),.ct table.c4 thead th:nth-child(3),.ct table.c5 thead th:nth-child(3),.ct table.c5 thead th:nth-child(5),.ct table.c6 thead th:nth-child(3),.ct table.c6 thead th:nth-child(5){background:var(--thd2)}
+.ct table.long tr{border-color:var(--tbd)}
+.ct table.long td:nth-child(3){background:var(--colt)!important}
+.ct table.long td:first-child{color:var(--thd-ink)}
+@media (max-width:640px){ .ct .tw td:nth-child(3){background:none!important} .ct .tw tr{border-color:var(--tbd)} }
+
+/* 최종 표 디자인: 제목줄은 진회색 바탕+흰 글씨(B안), 비교 열은 하나 건너 옅게(C안), 나머지는 흰 바탕+가는 가로줄 */
+:root{--tb-head:#4a5568;--tb-head-ink:#ffffff;--tb-bg:#fffdf8;--tb-line:#e4dccb;--tb-col:#f3efe6;--tb-ink:#2f2a23}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--tb-head:#3a4352;--tb-head-ink:#eef1f5;--tb-bg:#1d2229;--tb-line:#2f3741;--tb-col:#232a32;--tb-ink:#e6e9ed}}
+:root[data-theme="dark"]{--tb-head:#3a4352;--tb-head-ink:#eef1f5;--tb-bg:#1d2229;--tb-line:#2f3741;--tb-col:#232a32;--tb-ink:#e6e9ed}
+.ct .tw{border:0!important;border-radius:6px;overflow:hidden;background:var(--tb-bg)!important}
+.ct .tw:has(table.long){background:none!important;border-radius:0;overflow:visible}
+.ct th,.ct td{border-right:0!important;border-bottom:1px solid var(--tb-line)!important;background:none!important;color:var(--tb-ink)}
+.ct thead th{background:var(--tb-head)!important;color:var(--tb-head-ink)!important;text-align:left!important;border-bottom:0!important}
+.ct tbody td:first-child{background:none!important;color:var(--tb-ink)!important;font-weight:700}
+.ct table.c3 tbody td:nth-child(3),.ct table.c4 tbody td:nth-child(3),.ct table.c5 tbody td:nth-child(3),.ct table.c5 tbody td:nth-child(5),.ct table.c6 tbody td:nth-child(3),.ct table.c6 tbody td:nth-child(5){background:var(--tb-col)!important}
+.ct table.long tr{background:var(--tb-bg)!important;border:1px solid var(--tb-line)!important;border-radius:6px}
+.ct table.long td{border-bottom:0!important;border-right:0!important}
+.ct table.long td:first-child{background:var(--tb-head)!important;color:var(--tb-head-ink)!important}
+.ct table.long td:nth-child(3){background:var(--tb-col)!important}
+@media (max-width:640px){
+  .ct .tw{background:none!important;border-radius:0;overflow:visible}
+  .ct .tw tr{background:var(--tb-bg)!important;border:1px solid var(--tb-line)!important;border-radius:6px}
+  .ct .tw td{border-bottom:0!important;border-top:1px solid var(--tb-line)!important;background:none!important}
+  .ct .tw td:first-child{border-top:0!important;background:var(--tb-head)!important;color:var(--tb-head-ink)!important}
+  .ct .tw table tbody td{width:auto!important;white-space:normal!important}
+  .ct .tw table tbody td:not(:first-child){background:none!important}
+}
+
+/* 카드 뉴스: 사정·목표를 별도 카드로 */
+.cn{display:grid;gap:14px;margin:10px 0 14px}
+.cn-card{background:var(--tb-bg);border:1px solid var(--tb-line);border-radius:10px;overflow:hidden}
+.cn-top{background:var(--tb-head);color:var(--tb-head-ink);padding:10px 16px}
+.cn-tag{font-size:18px;font-weight:800;letter-spacing:.08em}
+.cn-cols,.cn-row{display:grid;grid-template-columns:1fr 1fr}
+.cn-h{padding:8px 16px;font-size:12.5px;font-weight:700;color:var(--accent);border-bottom:1px solid var(--tb-line)}
+.cn-h:nth-child(2),.cn-row>div:nth-child(2){background:var(--tb-col)}
+.cn-row>div{padding:9px 16px;line-height:1.65;font-size:14.5px;border-bottom:1px solid var(--tb-line);word-break:keep-all;overflow-wrap:anywhere}
+.cn-row:last-child>div{border-bottom:0}
+.cn-lead>div{font-weight:700;font-size:15.5px}
+.cn-end>div{font-weight:700;color:var(--accent);border-top:2px solid var(--tb-line)}
+@media (max-width:640px){
+  .cn-cols{display:none}
+  .cn-row{grid-template-columns:1fr}
+  .cn-row>div:nth-child(2){border-bottom:2px solid var(--tb-line)}
+  .cn-row>div::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:2px}
+  .cn-end>div{border-top:0}
+}
+
+/* 세로 구분 순서: 첫 번째 내용 열부터 옅은 색(2·4·6번째 열) */
+.ct table.c3 tbody td:nth-child(3),.ct table.c4 tbody td:nth-child(3),.ct table.c5 tbody td:nth-child(3),.ct table.c5 tbody td:nth-child(5),.ct table.c6 tbody td:nth-child(3),.ct table.c6 tbody td:nth-child(5){background:none!important}
+.ct table.c3 tbody td:nth-child(2),.ct table.c4 tbody td:nth-child(2),.ct table.c4 tbody td:nth-child(4),.ct table.c5 tbody td:nth-child(2),.ct table.c5 tbody td:nth-child(4),.ct table.c6 tbody td:nth-child(2),.ct table.c6 tbody td:nth-child(4),.ct table.c6 tbody td:nth-child(6){background:var(--tb-col)!important}
+.ct table.long td:nth-child(3){background:none!important}
+.ct table.long.c3 td:nth-child(2),.ct table.long.c4 td:nth-child(2),.ct table.long.c4 td:nth-child(4){background:var(--tb-col)!important}
+.cn-h:nth-child(2),.cn-row>div:nth-child(2){background:none}
+.cn-h:nth-child(1),.cn-row>div:nth-child(1){background:var(--tb-col)}
+@media (max-width:640px){
+  .ct .tw table tbody td:not(:first-child){background:none!important}
+  .cn-row>div:nth-child(1){background:none}
+}
+
+/* 강의 끝 핵심 정리 제목 바: 녹색 바탕 + 흰 글씨 */
+:root{--sum-bg:#2f7a57}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sum-bg:#2d6a4f}}
+:root[data-theme="dark"]{--sum-bg:#2d6a4f}
+.ct p.sh.sum{background:var(--sum-bg);color:#fff;border-left:0;margin-top:28px}
+.ct p.sh.sum strong{color:#fff}
+
+/* 현재 위치 줄·진행 막대 (모든 화면) */
+.where{display:none;max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.where b{color:var(--accent);font-weight:800}
+.prog{height:3px;background:var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s linear}
+.tocbtn{display:none}
+.scrim{display:none}
+/* 세로 태블릿·휴대폰: 본문은 넓게, 목차는 꺼내 보기 */
+@media (max-width:860px){
+  .where{display:block}
+  .tocbtn{display:inline-flex}
+  nav.toc{display:block;position:fixed;top:0;bottom:0;left:0;z-index:40;width:min(320px,82vw);max-height:none;
+    background:var(--card);border-right:1px solid var(--line);padding:calc(16px + env(safe-area-inset-top,0px)) 12px 24px;
+    transform:translateX(-105%);transition:transform .2s ease;box-shadow:0 0 30px rgba(0,0,0,.18)}
+  body.tocopen nav.toc{transform:none}
+  html body nav.toc{top:0;bottom:auto;height:100vh;height:100dvh;max-height:none;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .scrim{position:fixed;inset:0;z-index:39;background:rgba(0,0,0,.28)}
+  body.tocopen .scrim{display:block}
+  nav.toc a{font-size:15px;padding:8px 10px}
+  }
+@media (prefers-reduced-motion:reduce){nav.toc{transition:none}.prog i{transition:none}}
+
+/* 표 보정: 줄바꿈 셀, 기호 표 첫 열, 구성식 간격 유지 */
+td[data-label="구성"]{white-space:pre-wrap}
+.ct table.c2:not(.long) th:first-child{white-space:nowrap;min-width:3.4em}
+
+/* 실험설계 기호식 도식 (슬라이드의 초록 표 재현) */
+.nt{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:2px 0}
+.nr{display:flex;align-items:center;gap:0;line-height:1.9}
+.nc{display:inline-block;width:2.5em;text-align:center;font-weight:800;color:#0f8f78;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nc:empty::after{content:"\00a0"}
+.nl{display:inline-block;width:1.8em;text-align:center;font-weight:700;color:#d33}
+.nrt{margin-left:.7em;font-size:12px;color:var(--sub);white-space:nowrap}
+.nn{font-size:12px;color:var(--sub);margin-top:2px}
+:root[data-theme="dark"] .nc{color:#4fd1b5}
+.nt{max-width:100%;box-sizing:border-box;overflow-x:auto}
+.nt[style*="--n:9"] .nc{width:1.9em}
+
+/* 2열 표(용어-설명)는 카드로 쪼개지 않고 표 그대로 — 색은 최종 표 디자인(진회색 제목줄·흰 바탕·가는 줄)과 동일 */
+.ct .tw table.c2.flat{display:table;width:100%}
+.ct .tw table.c2.flat thead{display:table-header-group}
+.ct .tw table.c2.flat tbody{display:table-row-group}
+.ct .tw table.c2.flat tr{display:table-row;margin:0;border:0!important;border-radius:0;background:none!important;overflow:visible}
+.ct .tw table.c2.flat th,.ct .tw table.c2.flat td{display:table-cell;padding:8px 12px;vertical-align:top;line-height:1.65;font-size:14.5px;text-align:left}
+.ct .tw table.c2.flat td{border-top:1px solid var(--tb-line)!important;border-bottom:0!important;background:none!important;color:var(--tb-ink)!important}
+.ct .tw table.c2.flat thead th{border-top:0!important}
+.ct .tw table.c2.flat td:first-child{width:var(--fw,28%);min-width:0;font-weight:700;background:var(--tb-col)!important;color:var(--tb-ink)!important}
+.ct .tw table.c2.flat td:not(:first-child)::before{content:none}
+@media (max-width:640px){.ct .tw:has(table.c2.flat){background:var(--tb-bg)!important;border-radius:6px;overflow:hidden}}
+/* 흐름도·기호식 도식 색을 표 색에 맞춤 */
+.nt{background:var(--tb-col);border-color:var(--tb-line)}
+.nc{color:var(--accent)}
+:root[data-theme="dark"] .nc{color:var(--accent)}
+</style>
+</head>
+<body id="top">
+<div class="bar">
+  <div class="bar-in">
+    <a class="home" href="./">← 공부방</a>
+    <button class="btn tocbtn" id="tocBtn" aria-controls="toc" aria-expanded="false">목차</button>
+    <span class="ttl">사회복지조사론 강의노트</span>
+    <label for="jump" style="position:absolute;left:-9999px">강의 바로가기</label>
+    <select id="jump"><option value="">강의 바로가기</option><option value="l1">1강 · 사회복지와 조사의 만남</option><option value="l2">2강 · 조사론의 기초지식</option><option value="l3">3강 · 증거기반실천</option><option value="l4">4강 · 사회복지조사의 윤리성과 정치성</option><option value="l5">5강 · 사회복지조사의 과정과 연구문제</option><option value="l6">6강 · 조사설계</option><option value="l7">7강 · 개념화와 측정</option><option value="l8">8강 · 척도와 측정도구 개발</option><option value="l9">9강 · 표본추출</option><option value="l10">10강 · 자료수집</option><option value="l11">11강 · 자료분석</option><option value="l12">12강 · 욕구조사</option><option value="l13">13강 · 질적 연구방법</option><option value="l14">14강 · 질적 연구방법의 실제</option></select>
+    <div class="sp">
+      <button class="btn" id="focusBtn" aria-pressed="false" title="출제 표시가 있는 부분만 진하게">출제 부분만 보기</button>
+      <button class="btn" id="fsDown" title="글자 작게" aria-label="글자 작게">가−</button>
+      <button class="btn" id="fsUp" title="글자 크게" aria-label="글자 크게">가+</button>
+      <button class="btn" id="themeBtn">다크</button>
+    </div>
+  </div>
+  <div class="where" aria-live="polite"><span id="whereTxt"></span></div>
+  <div class="prog" aria-hidden="true"><i id="progI"></i></div>
+</div>
+<div class="scrim" id="scrim"></div>
+<div class="wrap">
+  <nav class="toc" id="toc" aria-label="강의 목차"><h2>목차</h2><ol><li><a href="#l1"><b>1</b><span>사회복지와 조사의 만남</span></a></li><li><a href="#l2"><b>2</b><span>조사론의 기초지식</span></a></li><li><a href="#l3"><b>3</b><span>증거기반실천</span></a></li><li><a href="#l4"><b>4</b><span>사회복지조사의 윤리성과 정치성</span></a></li><li><a href="#l5"><b>5</b><span>사회복지조사의 과정과 연구문제</span></a></li><li><a href="#l6"><b>6</b><span>조사설계</span></a></li><li><a href="#l7"><b>7</b><span>개념화와 측정</span></a></li><li><a href="#l8"><b>8</b><span>척도와 측정도구 개발</span></a></li><li><a href="#l9"><b>9</b><span>표본추출</span></a></li><li><a href="#l10"><b>10</b><span>자료수집</span></a></li><li><a href="#l11"><b>11</b><span>자료분석</span></a></li><li><a href="#l12"><b>12</b><span>욕구조사</span></a></li><li><a href="#l13"><b>13</b><span>질적 연구방법</span></a></li><li><a href="#l14"><b>14</b><span>질적 연구방법의 실제</span></a></li></ol></nav>
+  <main>
+<section class="intro">
+<h1>사회복지조사론 강의노트 1~14강 · 핵심 정리</h1>
+<p>원본 강의노트의 전체 목차와 세부 목차 56개를 유지하고, 반복 설명을 줄여 학습 흐름·핵심 정의·비교 기준·절차·사례를 중심으로 정리했습니다.</p>
+<div class="legend">
+<span><span class="mk">5️⃣</span>2025 기말시험 후기 표시</span>
+<span><span class="mk">4️⃣</span>2024 기말시험 후기 표시</span>
+<span><span class="mk">📘</span>연습문제 출제 표시</span>
+<span><mark class="hl hl-y" style="cursor:default;white-space:nowrap;flex:none;align-self:flex-start">형광펜</mark> 본문을 드래그해 색을 선택할 수 있습니다.</span>
+</div></section>
+<section class="lec" id="l1"><header class="lh"><span class="no">1강</span><h2>사회복지와 조사의 만남</h2></header><div class="ct"><h3>1. 오리엔테이션: 사회복지에서 왜 조사를 배우는가</h3>
+<p class="sh"><strong>과목의 핵심 질문</strong></p>
+<ul><li>통계·확률이나 연역·귀납의 암기만을 위한 과목이 아니라, <strong>사회복지에서 왜 조사가 필요한가</strong>를 이해하는 과목입니다.</li><li>조사는 사회문제를 막연한 인상으로 판단하지 않고, 근거를 모아 문제의 규모·원인·당사자의 경험·개입 효과를 확인하는 과정입니다.</li><li>강의는 1~4주 개요, 5주 이후 조사과정, 15주 보고서 작성·활용으로 이어집니다.</li></ul>
+<div class="tw"><table class="c2"><thead><tr><th>구분</th><th>주요 주제</th></tr></thead><tbody><tr><td>개요(1~4주)</td><td>사회복지와 조사 · 조사론 기초 · 증거기반실천 · 윤리성과 정치성</td></tr><tr><td>조사 과정(5~14주)</td><td>연구문제·설계 · 개념화·측정 · 척도 · 표본추출 · 자료수집·분석 · 욕구조사 · 질적 연구</td></tr><tr><td>마무리(15주)</td><td>조사보고서 작성과 조사 활용</td></tr></tbody></table></div>
+<h3>2. 사회복지조사와 실천지혜</h3>
+<p class="sh"><strong>사회적 위험과 사회복지</strong></p>
+<ul><li>사회복지는 사회적 위험에 대한 공적 대응이자 전문적 개입입니다. 조사는 위험이 누구에게, 얼마나, 왜 발생하는지 확인하는 출발점입니다.</li><li><span class="mk mw" title="연습문제 출제">📘</span>전통적 위험은 베버리지의 5대 사회악인 <strong>결핍·질병·무지·불결·나태</strong>이며, 현대에는 돌봄 공백, 1인 가구 고립, 기후재난, 디지털 소외, 불안정 노동 등이 더해졌습니다.</li><li>사회복지는 과학이자 예술입니다. 개입의 효과를 체계적으로 확인하는 과학성과, 시민의 존엄·권리·공동체를 지향하는 직관과 감성이 함께 필요합니다.</li><li>사회복지조사는 현장을 탐색하고 문제를 분석해 실천의 기초자료를 제공하며, 조사와 평가를 통해 실천지혜를 축적하게 합니다.</li></ul>
+<div class="tw"><table class="c2"><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>전통적 위험</td><td>결핍·질병·무지·불결·나태</td></tr><tr><td>새로운 위험</td><td>돌봄 공백·고립·기후재난·디지털 소외·불안정 노동</td></tr></tbody></table></div>
+<h3>3. 사회복지조사와 새로운 상상</h3>
+<p class="sh"><strong>조사는 정책의 시작부터 평가까지 이어집니다.</strong></p>
+<ul><li>시작 단계: 노인 고독사 증가를 발견하면 규모, 지역·계층별 차이, 가구형태, 원인, 국내외 사례를 조사해 정책을 설계합니다.</li><li>진행·종결 단계: 서비스 이용 과정과 효과를 확인하고 만족도·정책평가로 성과와 한계를 점검합니다.</li><li>정책 수립을 위한 조사는 문제 원인·쟁점 파악, 선행연구와 해외사례에서 정책지혜 확보, 정책의 정당성 설명에 활용됩니다.</li></ul>
+<p class="tt"><strong>부스와 라운트리의 빈곤조사</strong></p>
+<div class="tw"><table class="c3"><thead><tr><th>구분</th><th>찰스 부스</th><th>시봄 라운트리</th></tr></thead><tbody><tr><td>조사 지역</td><td>런던</td><td>요크시</td></tr><tr><td>핵심 결과</td><td>런던 인구 약 30.7%가 빈곤층</td><td>요크시 빈곤율 27.84%</td></tr><tr><td>설명</td><td>저임금·불규칙 소득 등 구조적 원인</td><td>실업으로 인한 소득 중단 등 구조적 원인</td></tr><tr><td>기여</td><td>빈곤지도와 계급 구분으로 빈곤의 사회적 원인을 드러냄</td><td>빈곤선 개념을 구체화</td></tr></tbody></table></div>
+<p>이들의 조사는 빈곤을 개인의 도덕성만으로 설명하던 관점에 객관적 자료로 도전했습니다. <strong>숫자만으로 삶을 알 수 없고 개별 사례만으로 사회 전체를 설명할 수 없으므로, 통계와 구체적 경험을 함께 보아야 합니다.</strong></p>
+<p class="tt"><strong><span class="mk m4" title="2024 기말시험 후기">4️⃣</span>부스·라운트리와 다수파·소수파 보고서</strong></p>
+<div class="tw"><table class="c3"><thead><tr><th>구분</th><th>다수파 보고서</th><th>소수파 보고서</th></tr></thead><tbody><tr><td>빈곤 원인</td><td>빈민의 나태·무책임, 개인 책임</td><td>불합리한 사회질서와 구조의 결과</td></tr><tr><td>해결 방향</td><td>개인에게 책임을 묻는 신빈민법</td><td>공공지출과 국가 책임 강화</td></tr><tr><td>배경</td><td>전통적 빈곤관</td><td>페이비언주의자·시드니 웹·비어트리스 웹</td></tr></tbody></table></div>
+<ul><li><span class="mk mw" title="연습문제 출제">📘</span>부스 조사에서 A~D 계급을 합한 빈곤층은 30.7%였습니다. 저임금과 불안정한 소득이 빈곤의 구조적 원인임을 보여줍니다.</li><li>비어트리스 웹과 시드니 웹은 소수파 보고서의 주역이며, 베버리지는 웹과 교류하며 보편적 복지 논의를 발전시켰습니다.</li><li>웹의 사회조사관은 가난한 사람을 평가하는 것이 아니라 사람을 가난하게 만드는 사회조건을 밝히는 일입니다.</li></ul>
+<h3>4. 사회복지조사의 필요성과 전제</h3>
+<p class="sh"><strong>조사의 필요성과 세 가지 전제</strong></p>
+<ul><li>사회과학의 목적은 현상을 설명하고 원인을 분석하며, 앞으로의 상황을 예측하는 것입니다. 사회복지조사는 위험의 규모·원인·제도적 문제를 밝히고 객관적 실천방안을 마련합니다.</li><li>조사는 기존 연구를 읽고 해석하는 능력을 키우며, 막연한 현상을 검증 가능한 질문으로 바꿉니다.</li></ul>
+<div class="tw"><table class="c2"><thead><tr><th>전제</th><th>핵심 내용</th></tr></thead><tbody><tr><td>관점과 조사</td><td>조사자의 시대적 관점·이념에 따라 문제 정의와 결과 해석이 달라질 수 있음. 관점을 명확히 하되 다른 관점에도 열려 있어야 함</td></tr><tr><td>이론과 조사</td><td>관점은 이론을 통해 설명됩니다. 어떤 이론을 선택하는지에 따라 현상의 설명과 예측이 달라짐</td></tr><tr><td>질문과 조사</td><td>의미 있는 조사는 좋은 질문과 비판적 태도에서 출발함. 비판은 비난이 아니라 왜 효과가 없고 누구에게 불리한지 묻는 것</td></tr></tbody></table></div>
+<p class="tt"><strong>질문에 따라 드러나는 관점</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>질문 방식</th><th>드러나는 관점</th></tr></thead><tbody><tr><td>다리가 불편해 버스를 이용하기 어렵습니까?</td><td>개인의 신체적 특성에 초점을 둠</td></tr><tr><td>부적절하게 설계된 버스가 이용을 어렵게 합니까?</td><td>저상버스 등 환경·사회구조의 책임을 드러냄</td></tr><tr><td>왜 일을 하지 않는가?</td><td>빈곤을 개인의 태도 문제로 볼 수 있음</td></tr><tr><td>왜 일해도 빈곤에서 벗어나기 어려운가?</td><td>저임금·노동시장·복지제도의 구조를 질문함</td></tr></tbody></table></div>
+<p>조사의 결과를 객관적 수치로만 받아들이지 말고, 질문이 누구의 관점과 이해를 반영하는지 살펴야 합니다. 이것이 더 나은 공동체를 상상하는 사회복지조사의 역할입니다.</p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l2"><header class="lh"><span class="no">2강</span><h2>조사론의 기초지식</h2></header><div class="ct"><h3>1. 인식론과 지식</h3>
+<p class="sh"><strong>인식론: 무엇을 지식이라고 할 수 있는가</strong></p>
+<ul><li>인식론은 지식의 본질·가능성·근거·정당성을 탐구합니다. 핵심 질문은 지식이 무엇인지, 무엇을 알 수 있는지, 알고 있음을 어떻게 확인하는지입니다.</li><li>모든 믿음이 지식은 아닙니다. '청년은 복지에 의존한다' 같은 통념은 경험적 근거와 검증을 거쳐야 합니다. 조사는 모르는 것을 알아가고, 안다고 믿던 것을 확인하는 과정입니다.</li></ul>
+<div class="tw"><table class="c3"><thead><tr><th>지식 유형</th><th>의미</th><th>예</th></tr></thead><tbody><tr><td>합의적 지식</td><td>사회·문화적으로 합의해 받아들이는 지식</td><td>흡연은 건강에 해롭다</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>경험적 지식</td><td>직접 경험한 사실에 근거한 지식</td><td>복지관에서 만난 몇 명의 노인이 스마트폰을 잘 사용한다고 전체 노인에게 일반화할 수는 없음</td></tr></tbody></table></div>
+<p>인식론은 인식 주체(아는 사람), 대상(알고자 하는 사람·사회·제도), 내용(구체적으로 아는 것)의 관계로 구성됩니다. 이 관계가 체계화된 틀이 패러다임입니다.</p>
+<p class="tt"><strong><span class="mk m5" title="2025 기말시험 후기">5️⃣</span><span class="mk m4" title="2024 기말시험 후기">4️⃣</span>인식론적 접근방법</strong></p>
+<div class="tw"><table class="c4"><thead><tr><th>접근</th><th>핵심 질문</th><th>연구 초점</th><th>예: 1인 가구 노인</th></tr></thead><tbody><tr><td>실증주의</td><td>원인과 결과는 무엇인가?</td><td>측정·설명·예측</td><td>규모·지역·성별·소득별 차이</td></tr><tr><td>해석주의</td><td>당사자는 어떻게 경험하고 해석하는가?</td><td>의미·경험·맥락</td><td>혼자 사는 생활이 외로움인지 자유인지 인터뷰</td></tr><tr><td>비판주의</td><td>어떤 권력과 구조가 작동하는가?</td><td>불평등·억압·사회변화</td><td>노인 고립을 낳는 제도·계급·사회구조 분석</td></tr></tbody></table></div>
+<h3>2. 과학적 지식</h3>
+<p class="sh"><strong>과학적 방법과 과학적 지식</strong></p>
+<ul><li>과학적 방법은 믿음을 근거 있는 지식으로 정당화하는 절차입니다. 과학적 지식은 현재 근거에서 가장 타당한 설명이며 새로운 증거가 나오면 수정될 수 있습니다.</li><li>쿤의 패러다임 논의처럼 과학적 사실의 발견·해석은 시대의 학문적 틀과 영향을 주고받습니다. 따라서 지식은 고정불변하지 않습니다.</li></ul>
+<p class="tt"><strong><span class="mk m5" title="2025 기말시험 후기">5️⃣</span>과학적 방법의 특징</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>특징</th><th>핵심</th></tr></thead><tbody><tr><td>논리성</td><td>논리적 근거로 설명</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>객관성</td><td>연구자의 주관적 판단을 최소화</td></tr><tr><td>재현 가능성</td><td>같은 절차를 반복해 유사한 결과 확인</td></tr><tr><td>경험적 검증</td><td>관찰·자료로 검증 가능</td></tr><tr><td>상호주관성</td><td>다른 연구자도 방법과 결과를 납득하고 검토 가능</td></tr><tr><td>수정 가능성</td><td>오류가 드러나면 수정</td></tr></tbody></table></div>
+<p class="sh"><strong>일상적 지식 습득의 8가지 오류</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>오류</th><th>의미와 예</th></tr></thead><tbody><tr><td>부정확한 관찰</td><td>감각·직관만으로 판단</td></tr><tr><td>과도한 일반화</td><td>소수 사례를 전체에 확대</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>선별적 관찰</td><td>자신의 믿음에 맞는 사례만 찾음</td></tr><tr><td>사후 가설화</td><td>결과가 나온 뒤 이유를 끼워 맞춤</td></tr><tr><td>비논리적 추론</td><td>도박사의 오류, 대인 논증, 허수아비 논증, 시류 편승</td></tr><tr><td>자아 개입</td><td>편견과 선입견으로 관찰</td></tr><tr><td>성급한 종결</td><td>충분히 살피지 않고 결론</td></tr><tr><td>사이비과학</td><td>검증 근거가 없는 주장을 믿음</td></tr></tbody></table></div>
+<div class="tw"><table class="c2"><thead><tr><th>비논리적 추론</th><th>의미</th></tr></thead><tbody><tr><td>도박사의 오류</td><td>앞선 결과가 다음 결과를 결정한다고 착각</td></tr><tr><td>대인 논증</td><td>주장이 아니라 주장자의 속성을 공격</td></tr><tr><td>허수아비 논증</td><td>상대 주장을 왜곡해 반박</td></tr><tr><td>시류 편승</td><td>유행·여론을 근거로 믿음</td></tr></tbody></table></div>
+<p>전통·신비·상식·권위·직관·대중매체도 지식 습득의 통로이지만, 출처가 권위 있거나 익숙하다는 이유만으로 사실로 단정하지 말고 검토해야 합니다.</p>
+<p>사회과학은 인간행위와 사회현상을 다루므로 관점과 맥락의 영향을 받습니다. 자연과학과 달리 같은 현상도 설명 틀에 따라 다르게 해석될 수 있습니다.</p>
+<h3>3. 연역적 방법과 귀납적 방법</h3>
+<p class="sh"><strong>연역과 귀납의 차이</strong></p>
+<div class="tw"><table class="c3"><thead><tr><th>구분</th><th>연역적 방법</th><th>귀납적 방법</th></tr></thead><tbody><tr><td>출발점</td><td>일반 이론·대전제</td><td>구체적 관찰·사례</td></tr><tr><td>흐름</td><td>이론 → 가설 → 측정 → 자료수집 → 가설검증</td><td>사례 관찰 → 공통점·패턴 발견 → 개념·잠정 이론</td></tr><tr><td>예</td><td>모든 사람은 죽는다 / 소크라테스는 사람이다 → 소크라테스는 죽는다</td><td>소크라테스·플라톤·아리스토텔레스가 죽었다 → 모든 사람은 죽는다</td></tr><tr><td>한계</td><td>기존 이론에 갇히거나 가설과 다른 관찰을 놓칠 수 있음</td><td>몇 사례를 어디까지 일반화할지 불명확</td></tr></tbody></table></div>
+<p>연역은 기존 이론을 검증하고 귀납은 새로운 이론을 발견합니다. 과학은 이 둘을 반복하며 발전합니다. 양적 연구는 연역적 설명과 일반화에, 질적 연구는 귀납적 탐색과 맥락 이해에 자주 연결되지만 항상 일대일로 대응하는 것은 아닙니다.</p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l3"><header class="lh"><span class="no">3강</span><h2>증거기반실천</h2></header><div class="ct"><h3>1. 증거기반실천의 개요</h3>
+<p class="sh"><strong>증거기반실천(EBP, evidence-based practice)</strong></p>
+<ul><li><span class="mk mw" title="연습문제 출제">📘</span>실천가가 이용 가능한 최선의 연구 증거를 검토해 실천 결정을 내리는 과정입니다. 감·관습만 따르지 않고 과학적 근거를 활용해 개입을 선택합니다.</li><li>생명을 다루는 의학에서 먼저 발전했고 교육·심리·사회복지로 확산되었습니다. 사회복지에서는 임상실천과 정책 영역 모두에 적용됩니다.</li><li>목적은 선택한 개입과 전략이 실제로 도움이 되는지 확인하고, 실천지혜를 체계적으로 축적하는 것입니다.</li></ul>
+<h3>2. 사회복지와 증거기반실천</h3>
+<p class="sh"><strong>실천지혜와 증거기반실천</strong></p>
+<ul><li>사회복지사는 개입 결과를 평가하고 개선하며 실천지혜를 축적합니다. 메리 리치몬드의 『사회진단』(1917)은 증거를 바탕으로 실천을 고민한 초기 사례로 언급됩니다.</li><li>헐 하우스는 사회문제 조사, 연구결과 교육, 적용방법 논의, 정책 활동을 연결한 인보관 사례입니다.</li></ul>
+<p class="tt"><strong>증거기반실천의 세 요소(Rubin &amp; Babbie)</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>요소</th><th>설명</th></tr></thead><tbody><tr><td>실천가의 전문성</td><td>사회복지사의 지식·경험·판단</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>최선의 연구 증거</td><td>선행연구와 평가 결과 등 확인 가능한 근거</td></tr><tr><td>클라이언트의 특성</td><td>도움을 필요로 하는 시민의 상황·선호·욕구</td></tr></tbody></table></div>
+<p>세 요소가 만나는 지점에서 더 적절한 실천 결정을 내립니다. 전문가의 말이나 경험만으로 결정하는 것보다 관련 연구를 찾고 비판적으로 검토하는 편이 EBP에 가깝습니다.</p>
+<div class="tw"><table class="c2"><thead><tr><th>사례</th><th>결정 근거</th></tr></thead><tbody><tr><td>A: 예술치료를 권유받고 슈퍼바이저의 허락과 개인 경험으로 프로그램 실시</td><td>권위·관습·경험에 주로 의존</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>B: 전문가 자문과 학술논문을 검토해 집단상담 선택</td><td>연구 증거와 전문적 자문을 비교·활용</td></tr></tbody></table></div>
+<h3>3. 증거기반실천의 과정(Rubin & Babbie, 2008)</h3>
+<p class="sh"><strong>증거기반실천의 6단계</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>단계</th><th>내용·1인 가구 노인 예시</th></tr></thead><tbody><tr><td>1. 실천 질문</td><td>CIAO를 고려: 대상(C), 개입(I), 대안(A), 결과(O). 예: 정기 안부 확인·관계망 지원이 고립 감소에 도움이 되는가?</td></tr><tr><td>2. 증거 찾기</td><td>RISS, 구글 스칼라, DBpia, 방송대 도서관 등에서 기존 연구와 전문가 자료 검색</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>3. 비판적 검토</td><td>측정이 적절한지, 사각지대가 제외되지 않았는지, 단기효과만 보았는지 검토</td></tr><tr><td>4. 개입 결정</td><td>근거의 질, 대상의 특성, 비용과 형평성을 함께 고려해 최선의 방법 선택</td></tr><tr><td>5. 적용</td><td>관련 지식과 훈련, 자문·슈퍼비전을 거쳐 현장에 적용</td></tr><tr><td>6. 평가·피드백</td><td>개인·기관·지역사회·제도 수준에서 목표 달성과 부작용 확인</td></tr></tbody></table></div>
+<p class="sh"><strong>증거 찾기와 평가 방법</strong></p>
+<ul><li>상향식 접근은 질문과 관련된 가능한 모든 출처를 폭넓게 찾는 방법으로 시간이 많이 듭니다.</li><li><span class="mk mw" title="연습문제 출제">📘</span>하향식 접근은 기존 증거기반 연구나 메타분석을 활용합니다. 메타분석은 같은 주제의 연구들을 모아 방법·결과·한계를 종합합니다.</li><li>평가는 고립감 감소(개인), 프로그램 참여(기관), 기관 간 연계와 지역 편차(지역사회), 고립을 낳는 제도 개선(제도)까지 다층적으로 봅니다.</li></ul>
+<h3>4. 증거기반실천의 쟁점과 논의</h3>
+<p class="sh"><strong>쟁점과 비판</strong></p>
+<ul><li><span class="mk m4" title="2024 기말시험 후기">4️⃣</span>다른 기관·대상에도 결과가 적용되는가, 확보한 증거가 충분한가, 매뉴얼이 현장 전문가의 직관과 전문성을 제한하지 않는가가 주요 쟁점입니다.</li><li>EBP가 모든 문제의 정답이라는 뜻은 아닙니다. 핵심은 증거가 부족한 현실을 개선하고, 연구근거·전문성·당사자의 상황을 함께 고려하는 것입니다.</li><li><span class="mk mw" title="연습문제 출제">📘</span>슈퍼바이저 지시나 '늘 이렇게 해 왔다'는 관행을 맹목적으로 따르지 말고, 근거를 찾고 검토하는 비판적 사고와 용기가 필요합니다.</li></ul>
+<p>증거기반은 실천가의 전문성을 대체하는 것이 아니라 더 나은 판단을 돕는 도구입니다. 연구 결과의 적용 한계와 현장의 맥락을 함께 판단해야 합니다.</p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l4"><header class="lh"><span class="no">4강</span><h2>사회복지조사의 윤리성과 정치성</h2></header><div class="ct"><h3>1. 사회복지조사의 윤리적 쟁점</h3>
+<p class="sh"><strong>연구윤리가 필요한 이유</strong></p>
+<ul><li>연구자가 기대한 결과를 얻지 못하면 변수나 자료를 조작하고 싶은 유혹이 생길 수 있습니다.</li><li>사람을 대상으로 하므로 사생활 침해, 심리적 고통, 낙인, 개인정보 유출을 예방해야 합니다.</li></ul>
+<p class="tt"><strong>연구윤리의 역사적 근거</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>기준</th><th>핵심</th></tr></thead><tbody><tr><td><span class="mk m4" title="2024 기말시험 후기">4️⃣</span><span class="mk mw" title="연습문제 출제">📘</span>뉘른베르크 강령</td><td>전후 인체실험의 문제를 계기로 제정. 자발적 동의는 절대 필수이며 연구보다 사람이 우선</td></tr><tr><td>벨몬트 보고서</td><td>매독 연구 등 비윤리적 인간대상 연구가 알려진 뒤 정립</td></tr><tr><td>인간 존중</td><td>참여자의 자율성과 자기결정권 존중</td></tr><tr><td>선행</td><td>위험 최소화·이익 극대화</td></tr><tr><td>정의</td><td>연구의 이득과 피해를 공정하게 분배</td></tr></tbody></table></div>
+<p class="sh"><strong>사회복지조사의 윤리적 쟁점 7가지</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>쟁점</th><th>요점</th></tr></thead><tbody><tr><td>시간과 에너지</td><td>참여자의 시간·수고를 정당하게 고려하고 필요한 보상 제공</td></tr><tr><td>자발적 참여</td><td>동의를 확보하되 강압·권력관계에 의한 참여를 경계</td></tr><tr><td>연구문제 은폐</td><td>목적을 알리면 반응성이 생길 수 있지만 은폐는 기만의 문제를 낳음</td></tr><tr><td>위해 방지</td><td>고통스러운 기억을 다룰 때 중단·상담 등 보호조치</td></tr><tr><td><span class="mk m4" title="2024 기말시험 후기">4️⃣</span><span class="mk mw" title="연습문제 출제">📘</span>익명성과 비밀보장</td><td>익명성은 신원을 수집하지 않는 것, 비밀보장은 알고 있는 정보를 외부에 공개하지 않는 것</td></tr><tr><td>연구자 신분 숨기기</td><td>자연스러운 관찰을 위해 신분을 감추는 것은 속임수의 문제를 가짐</td></tr><tr><td>분석과 보고</td><td>자료 조작·선택적 보고·표절 없이 결과와 한계를 정직하게 발표</td></tr></tbody></table></div>
+<p>AI 활용도 연구윤리의 일부입니다. 검색·정리 도구로 쓸 수 있지만 결과를 무비판적으로 수용하거나 작성 책임을 넘겨서는 안 됩니다. 데이터의 편향과 차별 가능성도 점검해야 합니다.</p>
+<h3>2. 윤리적 쟁점 해결방안</h3>
+<p class="sh"><strong>윤리적 딜레마 해결</strong></p>
+<ul><li>리머와 메티슨의 윤리적 의사결정 모델처럼 문제 확인 → 관련 가치 확인 → 대안 탐색 → 권리와 피해를 고려한 선택의 절차를 활용합니다.</li><li><span class="mk mw" title="연습문제 출제">📘</span>아동학대 경험 청소년 면접이라면 질문을 줄이고, 언제든 중단할 수 있게 하며, 상담 지원·전문가 동행을 준비하는 등 피해를 줄이는 대안을 마련합니다.</li><li>사회복지사 윤리강령은 자발적·고지된 동의, 비밀보장, 신체적·정신적 위험으로부터의 보호를 요구합니다.</li></ul>
+<p class="tt"><strong>IRB(기관생명윤리위원회)</strong></p>
+<p>인간대상 연구계획을 독립적·전문적으로 심사해 연구 전 과정의 윤리성을 점검하는 기구입니다. 연구목적·방법·기간, 개인정보 항목, 대상자 선정 근거, 위험과 이익, 보상, 자료 보관·폐기 등을 검토합니다. 보완 요구가 있으면 수정 후 재심의를 받습니다.</p>
+<div class="tw"><table class="c2"><thead><tr><th>계획서 영역</th><th>주요 내용</th></tr></thead><tbody><tr><td>연구 개요</td><td>배경·목적·연구자·실시기관·지원기관</td></tr><tr><td>자료와 방법</td><td>기간·수집 개인정보·대상 선정·연구방법·분석·보관·폐기</td></tr><tr><td>참여자 보호</td><td>위험과 이익·보상·동의</td></tr><tr><td>기타</td><td>참고문헌</td></tr></tbody></table></div>
+<h3>3. 조사연구의 정치성</h3>
+<p class="sh"><strong>조사연구의 정치성</strong></p>
+<ul><li>같은 빈곤도 '왜 일을 하지 않는가'와 '왜 일해도 빈곤한가'라는 질문에 따라 다른 결과와 정책 방향을 낳습니다. 문제를 규정하는 순간 관점이 개입합니다.</li><li>조사연구는 연구 질문·이론·정책 선택에서 가치지향성을 가집니다. 정치의 삼각형(철학·세력·정책)처럼 특정 집단의 이해와 이념이 반영될 수 있습니다.</li><li>정치적 민감성은 결과를 그대로 객관적 사실로 받아들이지 않고, 누구에게 이익이 되고 누가 배제되는지 살피는 태도입니다.</li></ul>
+<p class="tt"><strong>윤리성과 정치성의 차이</strong></p>
+<div class="tw"><table class="c3"><thead><tr><th>구분</th><th>윤리성</th><th>정치성</th></tr></thead><tbody><tr><td><span class="mk mw" title="연습문제 출제">📘</span>핵심 질문</td><td>연구를 어떻게 해야 옳은가?</td><td>누구의 관점에서 문제를 보는가?</td></tr><tr><td>초점</td><td>절차·참여자 보호·정직성</td><td>관점·권력·이해관계·배제</td></tr><tr><td>예</td><td>개인정보를 보호했는가?</td><td>빈곤을 개인 문제로 보는가, 구조 문제로 보는가?</td></tr><tr><td>판단</td><td>기준과 원칙을 비교적 명확히 제시 가능</td><td>관점과 맥락에 따라 논쟁이 이어질 수 있음</td></tr></tbody></table></div>
+<p><span class="mk m5" title="2025 기말시험 후기">5️⃣</span>사회복지조사는 과학적 절차를 지키는 동시에 연구자의 관점과 정치적 함의를 성찰해야 합니다.</p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l5"><header class="lh"><span class="no">5강</span><h2>사회복지조사의 과정과 연구문제</h2></header><div class="ct"><h3>1. 사회복지조사의 과정</h3>
+<p class="sh"><strong>사회복지조사의 5단계</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>단계</th><th>핵심 질문</th></tr></thead><tbody><tr><td><span class="mk mw" title="연습문제 출제">📘</span>1. 연구문제 설정</td><td>왜 궁금한가? 무엇을 물을 것인가? 가설은 무엇인가?</td></tr><tr><td>2. 조사설계</td><td>어떻게 알아볼 것인가?</td></tr><tr><td>3. 자료수집</td><td>누구에게 무엇을 어떤 방법으로 수집할 것인가?</td></tr><tr><td>4. 자료분석</td><td>자료가 예상과 질문에 무엇을 답하는가?</td></tr><tr><td>5. 보고서 작성</td><td>결과·의미·한계·제언을 어떻게 전달할 것인가?</td></tr></tbody></table></div>
+<p>가설은 연구문제를 검증 가능한 예측으로 바꾼 것입니다. 연구가설이 지지되면 '가설을 지지한다', 그렇지 않으면 '기각한다'고 표현합니다.</p>
+<p class="tt"><strong><span class="mk m4" title="2024 기말시험 후기">4️⃣</span>연구목적의 유형</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>목적</th><th>질문·예</th></tr></thead><tbody><tr><td>기술</td><td>현재 상태는 어떠한가? 지역 독거노인의 고립 수준</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>탐색</td><td>무슨 일이 일어나고 있는가? 외로움을 경험하는 상황</td></tr><tr><td>설명</td><td>왜 그런가? 사회활동과 고립의 관계</td></tr><tr><td>평가</td><td>개입이 효과가 있었는가? 프로그램 전후 고립감</td></tr><tr><td>척도개발</td><td>어떻게 측정할 것인가? 고립 측정도구 개발</td></tr></tbody></table></div>
+<p>조사설계는 횡단/종단, 양적/질적/복합, 실험/비실험 등으로 나눕니다. 1차 자료는 연구자가 설문·면접·관찰로 직접 수집하고, 2차 자료는 기존 통계·패널·선행연구를 활용합니다. 양적 자료는 통계로, 질적 자료는 녹취·전사 자료의 의미 분석으로 다룹니다.</p>
+<p>보고서는 보통 서론 → 이론적 배경 → 연구방법 → 연구결과 → 결론 및 논의 순서이며, 결론에서 정책·실천 제언, 연구의 한계와 후속연구를 제시합니다.</p>
+<h3>2. 연구문제 형성</h3>
+<p class="sh"><strong>좋은 연구문제의 조건</strong></p>
+<ul><li>독창성이 있어야 하며 기존 연구에서 빠진 부분·한계·후속 질문을 찾아야 합니다.</li><li>질문은 실천현장, 선행지식의 한계, 추가 지식의 필요, 개인적 경험에서 시작할 수 있습니다. 개인 경험은 깊이를 주지만 편견과 주관성에 주의해야 합니다.</li><li><span class="mk mw" title="연습문제 출제">📘</span>문헌고찰은 기존 지식 확인, 새 아이디어 발견, 실행 가능성 평가, 새 연구의 학문적 위치 파악을 위해 필요합니다. 검색처는 방송대 도서관, RISS, KISS, DBpia, 구글 스칼라, 국회도서관 등입니다.</li></ul>
+<p class="tt"><strong>연구문제 구체화 예시</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>질문</th><th>평가</th></tr></thead><tbody><tr><td>노인 문제는 심각한가?</td><td>범위가 넓고 문제의 초점이 불명확</td></tr><tr><td>독거노인은 외로운가?</td><td>대상이 구체적이지만 외로움의 정의·측정이 모호</td></tr><tr><td>관계망은 독거노인의 고립에 어떤 영향을 주는가?</td><td>변수 간 관계가 드러남</td></tr><tr><td>개인 특성보다 지역 관계망·서비스 접근성이 고립을 더 잘 설명하는가?</td><td>구조적 설명을 포함한 구체적 질문</td></tr></tbody></table></div>
+<p>기초 사회과학은 현상의 본질을 묻고, 응용 사회과학(사회복지)은 구체적 실천·정책과 문제 해결을 지향합니다. 연구문제는 의문문으로, 변수와 관계가 명확하고 단순·명료하며 경험적으로 검증 가능해야 합니다.</p>
+<p class="tt"><strong>적절성 판단 기준</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>기준</th><th>점검 내용</th></tr></thead><tbody><tr><td>범위</td><td>대상·지역·기간이 감당 가능한가?</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>현실적 여건</td><td>시간·인원·예산·접근성·분석 역량이 확보되는가?</td></tr><tr><td>검증 가능성</td><td>자료로 확인할 수 있는가?</td></tr><tr><td>효용성</td><td>실천·정책에 의미 있는 시사점을 주는가?</td></tr></tbody></table></div>
+<h3>3. 가설 설정</h3>
+<p class="sh"><strong>가설(hypothesis)</strong></p>
+<p>두 개 이상의 변수 사이 관계를 예측해 검증 가능한 형태로 서술한 것입니다. 예: 사회활동 참여가 많을수록 노인의 우울 수준은 낮을 것이다.</p>
+<ul><li>변수 사이 관계와 방향을 분명히 서술해야 합니다. '관계가 있을 것이다'보다 '참여가 많을수록 생활만족도가 높을 것이다'가 구체적입니다.</li><li>변수는 측정 가능해야 합니다. 예를 들어 사회활동 참여 횟수, 검증된 생활만족도 척도 점수 등을 활용합니다.</li><li>하나의 이론적 명제를 여러 가설로 나누어 검증할 수 있습니다. 친구 만남, 사회단체 참여, 가족 접촉이 많을수록 생활만족도가 높다는 식입니다.</li></ul>
+<p class="tt"><strong><span class="mk mw" title="연습문제 출제">📘</span>대립가설과 영가설</strong></p>
+<div class="tw"><table class="c3"><thead><tr><th>구분</th><th>의미</th><th>예</th></tr></thead><tbody><tr><td>대립가설(연구가설)</td><td>연구자가 지지하려는 변수 간 관계</td><td>사회활동 참여가 많을수록 우울이 낮다</td></tr><tr><td>영가설(귀무가설)</td><td>관계나 차이가 없다고 가정</td><td>사회활동 참여와 우울은 관계가 없다</td></tr></tbody></table></div>
+<p>통계분석으로 영가설을 기각할 근거가 있는지 확인합니다. 영가설을 기각하면 연구가설을 지지하는 근거를 얻을 수 있지만, 결과만으로 인과관계가 자동 입증되는 것은 아닙니다.</p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l6"><header class="lh"><span class="no">6강</span><h2>조사설계</h2></header><div class="ct"><h3>1. 인과관계와 내적타당도</h3>
+<p class="sh"><strong>인과관계와 조사설계</strong></p>
+<p>정책 시행 뒤 결과가 좋아졌다는 사실만으로 정책 때문에 좋아졌다고 결론낼 수 없습니다. 원인변수(X, 독립변수)가 결과변수(Y, 종속변수)에 영향을 주었는지 검토하는 계획이 조사설계입니다.</p>
+<p class="tt"><strong>인과관계 성립 요건</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>요건</th><th>의미</th></tr></thead><tbody><tr><td>공변성</td><td>X가 변할 때 Y도 함께 변해야 함</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>시간적 우선성</td><td>원인 X가 결과 Y보다 먼저 발생</td></tr><tr><td>외부 설명 통제</td><td>날씨·경제상황 등 다른 설명을 제거하거나 고려</td></tr></tbody></table></div>
+<p class="sh"><strong>내적타당도와 저해요인 7가지</strong></p>
+<p>내적타당도는 종속변수의 변화가 독립변수 때문에 발생했다고 얼마나 확신할 수 있는지를 뜻합니다.</p>
+<div class="tw"><table class="c2"><thead><tr><th>저해요인</th><th>확인할 질문</th></tr></thead><tbody><tr><td>우연한 사건</td><td>조사 중 외부 사건이 영향을 주었나?</td></tr><tr><td>성숙</td><td>시간이 흐르며 자연스럽게 변했나?</td></tr><tr><td>상실</td><td>대상자가 중간에 탈락했나?</td></tr><tr><td>선정편향</td><td>처음부터 두 집단이 달랐나?</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>검사효과</td><td>사전검사 경험이 사후 응답에 영향을 주었나?</td></tr><tr><td><span class="mk m5" title="2025 기말시험 후기">5️⃣</span>도구화</td><td>측정자·측정도구·방법이 달라졌나?</td></tr><tr><td>통계적 회귀</td><td>처음 극단적 값이 평균 쪽으로 이동했나?</td></tr></tbody></table></div>
+<h3>2. 집단수준 조사설계: 실험설계</h3>
+<p class="sh"><strong>실험설계의 구분 원리</strong></p>
+<p>실험설계는 개입(X)을 실시하고 전후 변화를 비교해 효과를 확인합니다. 무작위 할당 여부를 먼저 보고, 무작위 할당이 없다면 통제집단·반복측정 여부를 확인합니다.</p>
+<div class="tw"><table class="c4"><thead><tr><th>유형</th><th>무작위 할당</th><th>통제집단·반복측정</th><th>예</th></tr></thead><tbody><tr><td><span class="mk m5" title="2025 기말시험 후기">5️⃣</span><span class="mk m4" title="2024 기말시험 후기">4️⃣</span>순수실험설계</td><td>있음</td><td>있음</td><td>통제집단 사전-사후, 통제집단 사후, 솔로몬 4집단</td></tr><tr><td>유사실험설계</td><td>없음</td><td>있음</td><td>비동일 통제집단, 시계열</td></tr><tr><td>전실험설계</td><td>없음</td><td>없음</td><td>단일집단 사전-사후, 단일집단 사후</td></tr></tbody></table></div>
+<p>기호: X=개입, R=무작위 할당, Q=측정. 통제집단은 개입하지 않고 비교 기준으로 사용합니다.</p>
+<p class="sh"><strong>세 유형의 특징과 한계</strong></p>
+<ul><li>순수실험설계: 무작위 할당과 통제집단을 활용해 인과관계를 확인하기에 가장 이상적입니다. 솔로몬 4집단 설계는 사전검사 효과까지 구별하지만 비용·시간이 많이 듭니다.</li><li><span class="mk mw" title="연습문제 출제">📘</span>유사실험설계: 현장에서 무작위 배정이 어려울 때 사용합니다. 비동일 통제집단 설계는 서로 다른 기관·집단을 비교하며, 시계열 설계는 한 집단을 개입 전후 여러 차례 측정합니다.</li><li>전실험설계: 통제집단이나 무작위 배정이 없어 효과가 보여도 인과관계를 강하게 주장하기 어렵습니다. 현실적 제약과 한계를 함께 밝혀야 합니다.</li></ul>
+<h3>3. 단일사례 조사설계</h3>
+<p class="sh"><strong>단일사례 조사설계와 집단 실험설계 비교</strong></p>
+<div class="tw"><table class="c3"><thead><tr><th>구분</th><th>단일사례</th><th>집단 실험</th></tr></thead><tbody><tr><td>분석단위</td><td>개인·단일사례(N=1)</td><td>집단(N=다수)</td></tr><tr><td>목적</td><td>개별 클라이언트 개입 효과 평가</td><td>집단·프로그램의 인과관계 평가</td></tr><tr><td>측정</td><td>반복측정</td><td>주로 사전·사후 측정</td></tr></tbody></table></div>
+<p class="tt"><strong>단일사례 조사설계의 과정과 유형</strong></p>
+<ul><li>문제 규명 → 표적행동·변수 선정 → 목표 구체화 → 설계 결정 → 반복 측정·개입 → 효과 평가. 표적행동은 관찰 가능한 형태로 정합니다(예: 주당 지각 횟수).</li><li>AB: 기초선 A 뒤 개입 B를 실시하는 가장 기본적인 설계.</li><li><span class="mk mw" title="연습문제 출제">📘</span>ABAB: 개입을 중단했다가 다시 적용해 효과를 비교합니다. 중단이 참여자에게 피해를 줄 수 있어 윤리적 검토가 필요합니다.</li><li>ABCD: 서로 다른 개입을 단계적으로 적용해 비교합니다.</li><li><span class="mk m4" title="2024 기말시험 후기">4️⃣</span>다중기초선: 여러 대상·행동·상황에 개입 시점을 달리해 반복적으로 효과를 확인합니다.</li></ul>
+<p>결과분석은 그래프를 보는 시각적 분석, 평균·경향선을 보는 통계적 분석, 임상적 의미를 보는 실용적 분석으로 나눌 수 있습니다.</p>
+<h3>4. 외적타당도</h3>
+<p class="sh"><strong>외적타당도</strong></p>
+<p><span class="mk m5" title="2025 기말시험 후기">5️⃣</span>외적타당도는 연구결과를 다른 대상·기관·상황에 일반화할 수 있는 정도입니다. 내적타당도가 '정말 개입 때문에 변했나?'라면 외적타당도는 '다른 사람에게도 효과가 있나?'입니다.</p>
+<div class="tw"><table class="c2"><thead><tr><th>저해 요인</th><th>내용</th></tr></thead><tbody><tr><td>대표성 없는 표본</td><td>특정 복지관 이용자만 조사해 전체 노인으로 일반화하기 어려움</td></tr><tr><td>반응적 세팅</td><td>관찰받는 특별한 상황에서만 행동이 달라질 수 있음</td></tr><tr><td>검사반응성</td><td>사전검사로 목적을 눈치채 일상과 다른 응답을 할 수 있음</td></tr><tr><td>다중개입 간섭</td><td>여러 개입이 동시에 이뤄져 어떤 개입이 효과를 냈는지 불분명</td></tr></tbody></table></div>
+<p><span class="mk mw" title="연습문제 출제">📘</span>외적타당도를 높이려면 다른 기관·지역·연령대에서 반복 연구하고, 다른 연구자도 유사한 결과를 얻는지 확인합니다. 설계 선택 시 내적·외적타당도, 윤리성, 현실적 여건을 함께 고려합니다.</p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l7"><header class="lh"><span class="no">7강</span><h2>개념화와 측정</h2></header><div class="ct"><h3>1. 개념화와 조작화</h3>
+<p class="sh"><strong>개념화와 조작화</strong></p>
+<p>사회복지조사 대상인 고립·외로움·우울·복지태도는 눈에 보이지 않는 추상적 개념이므로, 정의하고 측정 가능한 형태로 바꾸어야 합니다.</p>
+<div class="tw"><table class="c3"><thead><tr><th>용어</th><th>의미</th><th>예: 우울</th></tr></thead><tbody><tr><td>개념</td><td>연구하려는 현상을 추상적으로 나타낸 것</td><td>우울</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>개념화</td><td>개념의 의미와 범위를 명확히 정의</td><td>지속적 무기력감과 흥미 상실을 보이는 정서 상태</td></tr><tr><td>조작화</td><td>개념을 실제 측정 가능한 지표로 변환</td><td>CES-D 등 검증된 척도 점수</td></tr><tr><td>변수</td><td>연구에서 관찰·측정하는 값</td><td>우울 점수·연령·소득</td></tr></tbody></table></div>
+<p>정의는 문헌고찰로 기존 학자의 개념을 확인한 뒤 연구 목적에 맞게 제시합니다. 측정할 때는 검증된 척도나 구체적인 문항을 선택합니다. 사회적 고립이라면 가족 연락 횟수, 친구·이웃 만남, 모임 참여, 외로움 점수 등으로 조작화할 수 있습니다.</p>
+<p>상대적 빈곤율은 전체 인구 중 균등화 처분가능소득이 중위소득 50% 이하인 인구의 비율입니다. 추상적 빈곤 개념을 중위소득과 빈곤선으로 측정 가능한 형태로 바꾼 사례입니다.</p>
+<h3>2. 측정과 측정오류</h3>
+<p class="sh"><strong>측정과 측정오류</strong></p>
+<p>측정은 이론적 개념이나 사람의 특성·태도를 일정한 규칙에 따라 숫자·범주로 표현하는 과정입니다. 측정오류는 측정하려는 개념을 정확히 반영하지 못하는 오류입니다.</p>
+<div class="tw"><table class="c3"><thead><tr><th>구분</th><th>체계적 오류</th><th>무작위 오류</th></tr></thead><tbody><tr><td>특성</td><td>일정한 방향·패턴으로 치우침</td><td>일정한 패턴 없이 흩어짐</td></tr><tr><td>주요 원인</td><td>유도성 질문, 사회적 바람직성, 순응적 응답</td><td>지루한 절차, 어려운 문항, 피로·기분·환경</td></tr><tr><td>주요 영향</td><td>타당도 저하</td><td>신뢰도 저하</td></tr></tbody></table></div>
+<ul><li>유도성 질문: 연구자가 원하는 답으로 질문을 구성합니다.</li><li>사회적 바람직성: 차별 여부를 묻는 질문에 실제 생각과 달리 바람직한 답을 합니다.</li><li>순응적 반응양식: 문항 내용과 관계없이 같은 번호를 반복해서 선택합니다.</li><li>무작위 오류는 긴 설문, 어려운 문항, 피곤한 상태에서 대충 응답할 때 생깁니다.</li></ul>
+<p>측정결과가 일관적인지는 신뢰도, 측정하려는 것을 정확히 재는지는 타당도로 확인합니다.</p>
+<h3>3. 신뢰도와 타당도</h3>
+<p class="sh"><strong>신뢰도(reliability)</strong></p>
+<p>동일한 대상을 같은 도구로 반복 측정할 때 결과가 얼마나 일관되는지를 뜻합니다.</p>
+<div class="tw"><table class="c2"><thead><tr><th>유형</th><th>방법</th></tr></thead><tbody><tr><td><span class="mk m5" title="2025 기말시험 후기">5️⃣</span><span class="mk mw" title="연습문제 출제">📘</span>검사-재검사</td><td>같은 대상을 시점을 달리해 동일 도구로 측정</td></tr><tr><td>유사양식</td><td>유사한 두 도구로 측정해 결과 비교</td></tr><tr><td>관찰자간</td><td>여러 관찰자가 동일한 내용을 평가해 결과 비교</td></tr><tr><td>내적 일관성</td><td>척도 내 문항 간 일관성 분석. 크론바흐 알파(α) 사용</td></tr></tbody></table></div>
+<p><span class="mk m4" title="2024 기말시험 후기">4️⃣</span>크론바흐 알파는 보통 .70 이상이면 수용 가능한 신뢰도로 보고, .90 정도면 높은 수준으로 해석합니다(분야·도구에 따라 기준 차이).</p>
+<p class="sh"><strong>신뢰도를 높이는 방법</strong></p>
+<ul><li>모호한 문항을 고치고, 필요하면 적절한 수의 측정항목을 확보합니다.</li><li>측정자의 절차와 태도를 일관되게 유지합니다.</li><li>응답자가 잘 모르거나 관심 없는 내용은 측정하지 않도록 합니다.</li><li>유사 문항을 적절히 배치하고, 선행연구에서 검증된 표준화 도구를 활용합니다.</li></ul>
+<p class="sh"><strong>타당도(validity)</strong></p>
+<p>측정도구가 측정하고자 하는 개념을 정확히 측정하는 정도입니다. 신뢰도는 일관성, 타당도는 정확성입니다.</p>
+<div class="tw"><table class="c2"><thead><tr><th>유형</th><th>핵심 확인 방법</th></tr></thead><tbody><tr><td>액면타당도</td><td>겉으로 보기에 해당 개념을 측정하는 것처럼 보이는가</td></tr><tr><td>내용타당도</td><td>개념의 중요한 내용을 충실히 포함했는가(전문가 검토)</td></tr><tr><td>기준타당도</td><td>기존의 신뢰할 수 있는 기준과 비교했는가</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>구성타당도</td><td>이론적 개념들과의 관계를 검토하며 요인분석 등을 활용</td></tr></tbody></table></div>
+<p class="tt"><strong>기준타당도의 두 종류와 신뢰도·타당도 관계</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>항목</th><th>의미</th></tr></thead><tbody><tr><td>동시타당도</td><td>새 도구와 기존 기준 도구를 같은 시점·대상에 적용해 상관을 확인</td></tr><tr><td>예측타당도</td><td>현재 측정값이 미래 상태를 얼마나 잘 예측하는지 확인</td></tr><tr><td>신뢰도 높음·타당도 낮음</td><td>같은 값이 반복되지만 항상 5kg 더 나오는 고장 난 체중계처럼 정확하지 않을 수 있음</td></tr><tr><td>신뢰도 높음·타당도 높음</td><td>일관되고 정확하게 측정</td></tr></tbody></table></div>
+<p>신뢰도가 높다고 타당도가 보장되지는 않습니다. 다만 타당한 측정도구라면 어느 정도 일관성도 확보되어야 합니다.</p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l8"><header class="lh"><span class="no">8강</span><h2>척도와 측정도구 개발</h2></header><div class="ct"><h3>1. 측정수준 이해</h3>
+<p class="sh"><strong>지수와 척도</strong></p>
+<div class="tw"><table class="c3"><thead><tr><th>구분</th><th>의미</th><th>예</th></tr></thead><tbody><tr><td>지수(index)</td><td>여러 지표를 결합해 하나의 값으로 표현</td><td>소비자물가지수·성불평등지수</td></tr><tr><td>척도(scale)</td><td>추상적 개념·태도를 여러 문항으로 측정</td><td>우울·삶의 만족도·복지태도 척도</td></tr></tbody></table></div>
+<p>척도는 단일차원성이 중요합니다. 하나의 척도 안의 문항은 가급적 하나의 개념을 측정해야 합니다.</p>
+<p class="tt"><strong><span class="mk m5" title="2025 기말시험 후기">5️⃣</span>측정수준 4가지</strong></p>
+<div class="tw"><table class="c3"><thead><tr><th>수준</th><th>특성·가능한 연산</th><th>예</th></tr></thead><tbody><tr><td>명목</td><td>범주 구분만 가능(=)</td><td>성별·계절·결혼 여부</td></tr><tr><td>서열</td><td>명목 + 순서(=, <, >). 간격은 알 수 없음</td><td>학력·자격등급</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>등간</td><td>서열 + 동일한 간격(+, - 가능). 절대영점 없음</td><td>온도·지능지수</td></tr><tr><td>비율</td><td>등간 + 절대영점(×, ÷ 가능)</td><td>소득·자녀 수·경력</td></tr></tbody></table></div>
+<p>숫자 코딩은 명목수준에서 단순한 기호일 수 있습니다. 남자=1, 여자=2라고 해서 여자가 두 배라는 뜻은 아닙니다. 등간수준의 4도는 2도의 두 배가 아니지만, 비율수준의 자녀 4명은 2명의 두 배입니다.</p>
+<p>측정수준은 측정값의 성격, 척도는 그 값을 얻기 위한 도구이므로 구분해야 합니다.</p>
+<h3>2. 척도 유형</h3>
+<p class="sh"><strong>척도의 유형</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>척도</th><th>의미·예</th></tr></thead><tbody><tr><td>명목척도</td><td>대상을 범주로 분류. 선택지는 포괄적이어야 하고(포괄성), 서로 중복되지 않아야 함(상호배타성). 예: 주거형태</td></tr><tr><td><span class="mk m4" title="2024 기말시험 후기">4️⃣</span>리커트 척도</td><td>여러 문항에 '전혀 그렇지 않다~매우 그렇다' 등 4~5점으로 응답하고 점수를 합산해 태도를 측정. 사회조사에서 가장 널리 사용</td></tr><tr><td>거트만 척도</td><td>약한 수준에서 강한 수준으로 항목을 배열. 강한 수준을 수용한 사람은 약한 수준도 수용할 것이라는 누적성을 전제</td></tr><tr><td><span class="mk m5" title="2025 기말시험 후기">5️⃣</span><span class="mk m4" title="2024 기말시험 후기">4️⃣</span>의미분화척도</td><td>상반되는 형용사를 양끝에 배치하고 1~7 등으로 의미·태도를 평가</td></tr></tbody></table></div>
+<p>척도에 정답은 없으며 연구 목적에 맞게 선택합니다. 거트만 척도는 응답의 누적성과 일관성이 핵심이고, 리커트 척도는 문항 합산 점수로 태도 수준을 파악합니다.</p>
+<h3>3. 척도 개발 과정</h3>
+<p class="sh"><strong>척도 개발의 6단계</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>단계</th><th>실행 내용</th></tr></thead><tbody><tr><td>1</td><td>측정할 개념 정의</td></tr><tr><td>2</td><td>문헌고찰을 통해 하위영역 구성</td></tr><tr><td>3</td><td>문항 개발</td></tr><tr><td>4</td><td>전문가 검토·예비조사·최종 문항 구성</td></tr><tr><td>5</td><td>본 조사 실시</td></tr><tr><td>6</td><td>신뢰도(크론바흐 알파)·타당도(요인분석 등) 검증</td></tr></tbody></table></div>
+<p class="sh"><strong>좋은 문항의 기준</strong></p>
+<ul><li>상호배타성·포괄성: 응답항목이 서로 중복되지 않고 빠진 경우가 없어야 합니다.</li><li>간결성·객관성: 짧고 중립적으로 쓰고 유도질문을 피합니다.</li><li>응답 용이성·구체성: 쉬운 표현을 쓰고 모호한 표현과 이중질문을 피합니다.</li></ul>
+<p class="tt"><strong>문항 오류 사례</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>잘못된 문항</th><th>문제·수정 방향</th></tr></thead><tbody><tr><td>사회복지사는 친절하고 전문적입니까?</td><td>이중질문이므로 친절과 전문성을 따로 질문</td></tr><tr><td>과도한 복지지출을 줄여야 합니까?</td><td>'과도한'은 유도 표현이므로 중립적으로 질문</td></tr><tr><td>복지관을 자주 이용합니까?</td><td>'자주' 대신 기간·횟수로 구체화</td></tr></tbody></table></div>
+<p>문항은 개방형(자유 서술)과 폐쇄형(선택형·양자택일·평정형)으로 나눌 수 있습니다. 시작은 쉽고 흥미로운 질문으로 하고, 일반 질문에서 구체 질문으로 이어지는 깔때기 방식이 좋습니다. 기본·연구 관련 정보 후 분류정보, 신원정보 순으로 배치하며 이름 등 신원정보는 가능한 뒤에 둡니다.</p>
+<p>예비조사로 문항 이해도, 선택지, 응답시간을 확인합니다. 교수 개발 나눔척도 사례는 개념 정립, 예비문항, 전문가 자문·내용타당도, 32명 예비조사, 수정·확정 과정을 거쳤으며 개발에 약 1년이 소요되었습니다.</p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l9"><header class="lh"><span class="no">9강</span><h2>표본추출</h2></header><div class="ct"><h3>1. 표본조사 개요</h3>
+<p class="sh"><strong>표본조사 개요</strong></p>
+<p>전수조사는 모집단 전체를 조사하지만 시간·비용 등의 이유로 표본조사를 자주 사용합니다. 표본조사는 모집단을 대표하는 일부를 뽑아 전체 특성을 추정하는 방법입니다. 중요한 것은 단순히 인원수가 아니라 <strong>어떤 대상을 뽑았는가</strong>입니다.</p>
+<div class="tw"><table class="c2"><thead><tr><th>용어</th><th>의미</th></tr></thead><tbody><tr><td>모집단</td><td>관심을 갖고 조사하려는 전체 대상</td></tr><tr><td>표본</td><td>실제 조사에 선택된 일부 대상</td></tr><tr><td>표집/표본추출</td><td>모집단에서 표본을 선정하는 과정</td></tr><tr><td>표집틀</td><td>표본을 선정할 때 사용하는 대상 목록</td></tr><tr><td>통계치</td><td>표본 자료에서 산출한 값</td></tr><tr><td>모수</td><td>알고자 하는 모집단의 특성값</td></tr><tr><td>표집오차</td><td>표본 통계치와 모집단 모수의 차이</td></tr><tr><td>비표집오차</td><td>자료수집·입력·측정 과정에서 발생하는 오류</td></tr></tbody></table></div>
+<p>흐름은 모집단 → 표집 → 표본 → 통계치 → 모수 추정입니다. 표본크기가 클수록, 확률표집을 할수록, 모집단이 동질적일수록 표집오차가 작아질 수 있습니다. 단, 표본이 커져도 비표집오차가 자동으로 줄어드는 것은 아닙니다.</p>
+<p class="tt"><strong><span class="mk m4" title="2024 기말시험 후기">4️⃣</span>표본추출 과정</strong></p>
+<p>모집단 확정 → 표집틀 선정 → 표집방법 결정(확률/비확률) → 표본크기 결정 → 표본추출 순서입니다.</p>
+<h3>2. 확률 표본추출</h3>
+<p class="sh"><strong>확률 표본추출</strong></p>
+<p>모집단의 각 구성원이 표본으로 선택될 확률을 알 수 있도록 확률적 절차로 추출합니다.</p>
+<div class="tw"><table class="c3"><thead><tr><th>방법</th><th>정의·장점</th><th>주의점</th></tr></thead><tbody><tr><td>단순무작위</td><td>일련번호를 부여하고 추첨·난수로 선정. 가장 기본적</td><td>모집단이 크면 전체 명부와 번호 부여가 어려움</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>체계적</td><td>무작위 시작점에서 일정 간격(k)마다 선정. 예: 3, 8, 13, 18</td><td>목록에 주기성이 있으면 특정 대상만 뽑힐 수 있음</td></tr><tr><td>층화</td><td>모집단을 특성별 층으로 나누고 모든 층에서 추출. 대표성 향상</td><td>모집단에 대한 사전정보와 층 구분 기준 필요</td></tr><tr><td>집락(군집)</td><td>여러 집락 중 일부를 먼저 무작위 선정한 뒤 그 안에서 추출. 전국 조사에서 비용 절감</td><td>선택된 집락만 대표되며 집락 간 동질·집락 내 이질이 바람직</td></tr></tbody></table></div>
+<p class="tt"><strong>층화 표집의 두 방식과 층화·집락 비교</strong></p>
+<div class="tw"><table class="c3"><thead><tr><th>구분</th><th>비례층화</th><th>비비례층화</th></tr></thead><tbody><tr><td>방법</td><td>모집단의 각 층 비율대로 추출</td><td>소규모 층도 충분히 포함되도록 비율을 달리 추출</td></tr><tr><td>목적</td><td>모집단 구성비 반영</td><td>하위집단 비교에 필요한 사례 확보</td></tr></tbody></table></div>
+<div class="tw"><table class="c3"><thead><tr><th>구분</th><th>층화 표집</th><th>집락 표집</th></tr></thead><tbody><tr><td>추출</td><td>모든 층에서 표본 추출</td><td>선택된 집락만 표본으로 구성</td></tr><tr><td>집단 특성</td><td>층 내부 동질·층 간 이질</td><td>집락 간 동질·집락 내 이질</td></tr><tr><td>목적</td><td>대표성 향상</td><td>비용·접근성 개선</td></tr></tbody></table></div>
+<p>예: 각 학년에서 학생을 뽑으면 층화, 여러 학교를 먼저 뽑고 해당 학교 학생을 조사하면 집락 표집입니다.</p>
+<h3>3. 비확률 표본추출</h3>
+<p class="sh"><strong>비확률 표본추출</strong></p>
+<p>표집틀이 없거나 대상이 드러나기 어려운 경우(홈리스·성폭력 피해자 등)에 사용합니다. 신속하고 현장 접근에 유용하지만 대표성과 일반화가 제한되고 연구자 편견이 개입될 수 있습니다.</p>
+<div class="tw"><table class="c3"><thead><tr><th>방법</th><th>정의·예</th><th>한계</th></tr></thead><tbody><tr><td><span class="mk m4" title="2024 기말시험 후기">4️⃣</span>편의표집</td><td>접근하기 쉬운 대상 선정. 특정 장소에서 만난 주민에게 질문</td><td>대표성 낮음·일반화 어려움</td></tr><tr><td><span class="mk m5" title="2025 기말시험 후기">5️⃣</span>의도적(유의)표집</td><td>연구자가 사전지식으로 적합한 대상 선정. 핵심 정보제공자 면접</td><td>연구자 판단에 좌우</td></tr><tr><td>할당표집</td><td>집단별 인원수를 미리 정하고 비무작위로 채움(남성 60명·여성 40명)</td><td>모집단 구성비 예측이 필요하고 선정 편향 가능</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>눈덩이표집</td><td>소수 참여자에게 다음 참여자를 소개받음. 홈리스·접근 어려운 집단 연구</td><td>모집단 규모·대표성 확인이 어려움</td></tr></tbody></table></div>
+<p><span class="mk m5" title="2025 기말시험 후기">5️⃣</span>연구 목적과 현실 여건에 맞는 표집방법을 선택하고, 비확률 표집의 일반화 한계는 연구보고서에 밝혀야 합니다.</p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l10"><header class="lh"><span class="no">10강</span><h2>자료수집</h2></header><div class="ct"><h3>1. 9강 퀴즈 정답 확인</h3>
+<p class="sh"><strong>9강 퀴즈 정답</strong></p>
+<div class="tw"><table class="c3"><thead><tr><th>사례</th><th>정답</th><th>이유</th></tr></thead><tbody><tr><td>명단에서 추첨으로 500명</td><td>단순무작위</td><td>추첨</td></tr><tr><td>장애 유형별 100명씩 무작위</td><td>층화</td><td>하위집단별 추출</td></tr><tr><td>남성 60명·여성 40명 방문순 모집</td><td>할당</td><td>집단별 인원 사전 지정</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>홈리스가 다른 참여자 소개</td><td>눈덩이</td><td>소개를 통해 표본 확대</td></tr><tr><td>복지관 20곳을 먼저 추출</td><td>집락</td><td>기관을 먼저 선정</td></tr></tbody></table></div>
+<h3>2. 10강의 위치와 자료수집의 의미</h3>
+<p>자료수집은 연구목적에 맞춰 직접 질문·관찰하거나 기존 자료를 활용해 정보를 모으는 단계입니다. 설문·면접·관찰·2차 자료 등 방법의 차이와 장단점을 알아야 합니다.</p>
+<div class="tw"><table class="c2"><thead><tr><th>방법</th><th>노인의 사회적 고립 예</th></tr></thead><tbody><tr><td>설문</td><td>지난주 가족·친구를 몇 번 만났는가?</td></tr><tr><td>면접</td><td>혼자 생활하며 외롭다고 느끼는 순간은 언제인가?</td></tr><tr><td>관찰</td><td>경로당에서 관계를 맺는 방식 관찰</td></tr><tr><td>2차 자료</td><td>노인실태조사·패널자료에서 관계 문항 분석</td></tr></tbody></table></div>
+<h3>3. 설문조사</h3>
+<p class="sh"><strong>설문조사</strong></p>
+<p>체계적으로 구성한 설문지를 활용하는 사회조사에서 가장 흔한 자료수집 방법입니다. 유형별 특징은 다음과 같습니다.</p>
+<div class="tw"><table class="c3"><thead><tr><th>유형</th><th>장점</th><th>단점</th></tr></thead><tbody><tr><td><span class="mk mw" title="연습문제 출제">📘</span>우편</td><td>비대면·익명성·실시가 간편</td><td>응답률 낮고 응답 환경 통제 어려움</td></tr><tr><td>전화</td><td>신속하고 질문 설명 가능</td><td>응답시간 제약·전화 거부</td></tr><tr><td>대면</td><td>응답률 높고 추가 설명·정보 확보</td><td>시간·비용·조사자 영향·안전 문제</td></tr><tr><td>전자/온라인</td><td>빠르고 저렴하며 입력·분석 편리</td><td>연락처 확보 필요·미응답·스팸 처리</td></tr></tbody></table></div>
+<p>개인연구는 회수율이 낮을 수 있습니다. 설문 작성은 필요한 정보 확인 → 조사 유형 선택 → 문항 작성·배치 → 예비조사 → 수정·완성 순서입니다. 목적, 자발성, 비밀보장, 응답시간, 접근성 안내를 명확히 합니다.</p>
+<h3>4. 면접조사</h3>
+<p>면접조사는 면접자와 응답자의 상호작용으로 깊이 있는 자료를 얻습니다. 언어뿐 아니라 표정·행동 등 비언어적 표현을 파악하고, 응답이 부족하면 추가 질문을 할 수 있습니다.</p>
+<div class="tw"><table class="c2"><thead><tr><th>장점</th><th>단점</th></tr></thead><tbody><tr><td>심층적·복합적 경험 파악, 미흡한 답변 보완, 상황에 따른 유연한 진행</td><td>시간·비용 많이 듦, 익명성 부족, 면접자 태도·관계가 응답에 영향</td></tr></tbody></table></div>
+<p class="tt"><strong><span class="mk m5" title="2025 기말시험 후기">5️⃣</span>면접 유형</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>유형</th><th>특징</th></tr></thead><tbody><tr><td>표준화</td><td>질문 내용·순서가 사전에 정해짐</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>반표준화</td><td>핵심 질문은 정하고 응답에 따라 추가 질문</td></tr><tr><td>비표준화</td><td>정해진 질문 없이 상황에 맞춰 유연하게 진행</td></tr></tbody></table></div>
+<p>유도질문('시설생활은 힘드셨죠?') 대신 중립적 질문('시설에서 생활할 때 어떠셨나요?')을 사용합니다. 프로빙(probing)은 '조금 더 설명해 주시겠어요?'처럼 추가 응답을 이끄는 기술입니다.</p>
+<h3>5. 관찰조사</h3>
+<p>관찰조사는 구체적 목적에 따라 시각·청각 등 감각으로 행동과 환경을 관찰하는 방법입니다. 언어표현이 어려운 대상에게도 유용하지만 시간·비용, 익명성, 관찰자 편견, 외부상황 통제에 한계가 있습니다.</p>
+<div class="tw"><table class="c3"><thead><tr><th>기준</th><th>유형</th><th>특징</th></tr></thead><tbody><tr><td>관찰 항목</td><td>구조화</td><td>미리 정한 항목 중심. 비교가 쉽지만 예상 밖 행동을 놓칠 수 있음</td></tr><tr><td>관찰 항목</td><td>비구조화</td><td>열린 관찰로 새로운 현상 발견 가능. 해석의 주관성 주의</td></tr><tr><td>참여 여부</td><td>참여관찰</td><td>집단에 들어가 함께 활동하며 관찰. 연구자 신분 공개 등 윤리 고려</td></tr><tr><td>참여 여부</td><td>비참여관찰</td><td>제3자 위치에서 집단 밖에서 관찰</td></tr></tbody></table></div>
+<p>예: 장애인 접근성을 보려면 경사로·엘리베이터, 안내표지, 접수 과정의 수어 등 의사소통 지원을 직접 살핍니다.</p>
+<h3>6. 2차적 자료 수집</h3>
+<p>2차 자료 수집은 연구자가 새로 자료를 만들지 않고 이미 생성된 통계·문헌·기록을 재분석하는 비관여적 조사입니다. 연구자 관찰 자체가 행동을 바꾸는 호손효과(호손공장 연구)를 줄이는 데도 활용됩니다.</p>
+<div class="tw"><table class="c2"><thead><tr><th>유형</th><th>내용·예</th></tr></thead><tbody><tr><td>문헌연구</td><td>책·논문·기존 조사자료를 분석</td></tr><tr><td><span class="mk m4" title="2024 기말시험 후기">4️⃣</span>내용분석</td><td>신문기사·문서의 표현 빈도(양적) 또는 묘사·의미(질적)를 분석</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>2차 자료분석</td><td>한국복지패널·장애인고용패널 등 기존 자료를 연구주제에 맞게 분석. 동일 대상을 반복 조사한 패널은 종단분석 가능</td></tr></tbody></table></div>
+<h3>7. 자료수집 방법의 선택과 연구윤리</h3>
+<p>자료수집 방법은 연구목적과 시간·비용·접근성 등 현실 여건을 함께 고려해 선택합니다.</p>
+<ul><li>자발적 참여와 충분한 설명·동의를 보장합니다.</li><li>개인정보·익명성·비밀보장을 지키고 참여자의 존엄과 권리를 보호합니다.</li><li>조사 접근성을 확보합니다. 쉬운 문장, 읽기 좋은 글씨, 수어·점자·독서확대기 등 필요한 지원을 제공합니다.</li><li>윤리적 보호가 확보되지 않았다면 조사와 결과 발표를 강행해서는 안 됩니다.</li></ul></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l11"><header class="lh"><span class="no">11강</span><h2>자료분석</h2></header><div class="ct"><h3>1. 11강의 위치와 자료분석의 개요</h3>
+<p>10강에서 수집한 자료를 11강에서 분석합니다. 자료분석은 수집자료를 체계적으로 정리·분석하여 처음의 연구질문에 답할 정보로 바꾸는 과정입니다.</p>
+<p>통계는 현상을 한눈에 파악하도록 일정한 체계에 따라 숫자로 나타낸 것입니다. SPSS가 널리 쓰이며 SAS·Stata 등도 활용됩니다. 프로그램은 계산을 돕지만 기법을 선택하고 결과를 해석하는 일은 연구자의 몫입니다.</p>
+<h3>2. 자료분석의 과정</h3>
+<p class="sh"><strong>자료분석 절차</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>단계</th><th>내용</th></tr></thead><tbody><tr><td>자료 정리·편집</td><td>누락·오류 확인, 제외·결측치 처리 결정</td></tr><tr><td><span class="mk m5" title="2025 기말시험 후기">5️⃣</span>코딩</td><td>응답을 일정한 규칙으로 숫자·기호화</td></tr><tr><td>컴퓨터 입력</td><td>SPSS 등 통계 프로그램에 입력</td></tr><tr><td><span class="mk m5" title="2025 기말시험 후기">5️⃣</span>데이터 클리닝</td><td>빈도분석 등으로 범위 밖 값·입력 실수 점검</td></tr><tr><td><span class="mk m4" title="2024 기말시험 후기">4️⃣</span>통계기법 실행</td><td>연구 목적에 맞는 기법 선택</td></tr><tr><td>결과 해석</td><td>산출물을 해석해 필요한 정보 구성</td></tr></tbody></table></div>
+<p>예: 1~5점 만족도에 7점이 입력되면 원본 설문지를 확인합니다. 한 문항만 비어 있으면 그 문항의 결측치로 처리할 수 있지만, 여러 문항이 비어 있으면 설문 전체를 제외할지 판단합니다. 코딩값은 약속이므로 숫자 자체에 의미를 부여하지 말고 규칙을 정확히 기록합니다.</p>
+<p class="tt"><strong>분석 목적에 따른 통계기법</strong></p>
+<div class="tw"><table class="c3"><thead><tr><th>목적</th><th>기법</th><th>예</th></tr></thead><tbody><tr><td>현황 파악</td><td>기술통계·빈도분석</td><td>평균 만족도, 성별·응답 분포</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>집단 간 차이</td><td>교차분석·카이제곱·t검정·분산분석</td><td>성별·장애유형별 서비스 이용·만족도 차이</td></tr><tr><td><span class="mk m5" title="2025 기말시험 후기">5️⃣</span>변수 간 관계</td><td>상관분석·회귀분석</td><td>이용횟수와 만족도의 관계, 소득·연령의 영향</td></tr></tbody></table></div>
+<p>상관분석은 변수 사이 관계를, 회귀분석은 다른 변수들을 고려해 특정 변수가 결과에 미치는 영향을 살핍니다.</p>
+<h3>3. 자료분석의 실제 - 대담(박영민 박사)</h3>
+<p class="sh"><strong>대담 핵심: 연구 실제에서 주의할 점</strong></p>
+<ul><li>설문 보기의 범위가 겹치면 응답자가 선택할 수 없으므로 예비조사로 오류를 발견해야 합니다. 2차 자료를 쓸 때는 필요한 변수가 실제 포함되어 있는지 초기에 확인합니다.</li><li>연구목적에 따라 자료수집·분석법을 먼저 정하고, 사용할 수 있는 2차 자료가 있는지 확인합니다. 적합한 자료가 없으면 직접 설문 등 1차 자료를 수집합니다.</li><li>2026 유급병가 실태조사 사례에서는 노동자 908명의 설문을 SPSS로 분석해 정규직·노조 가입자가 아픈 날 쉴 가능성이 높고 비정규직·비조합원은 아파도 출근하는 경향을 확인했습니다.</li><li>2020 외국인 근로자 실태조사 원자료 사례에서는 이주 간병·가사 노동자의 평균임금이 다른 직종보다 낮은 것을 분석했습니다.</li><li>예상과 다른 결과가 나와도 가설을 억지로 맞추지 않습니다. 청년의 복지태도에서 복지 확대에는 찬성하지만 증세에는 반대하는 유형처럼 새로운 발견이 연구를 풍부하게 합니다.</li><li>통계적 유의성과 현장 중요성이 늘 일치하지는 않습니다. 표본의 대표성·오차·현장 맥락을 살피고 통계 결과를 실천의 근거로 신중히 활용합니다.</li></ul>
+<p>자료처리와 코딩, 데이터 클리닝, 통계기법 선택, 결과 해석을 구분해 이해하는 것이 중요합니다.</p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l12"><header class="lh"><span class="no">12강</span><h2>욕구조사</h2></header><div class="ct"><h3>1. 12강의 위치와 구성</h3>
+<p>욕구조사는 사회복지현장에서 서비스·프로그램의 우선순위를 결정하기 위해 중요합니다. 지역주민과 당사자의 생활문제, 필요 지원, 현재 상태와 바람직한 상태 사이의 차이를 파악합니다.</p>
+<h3>2. 욕구조사 개요</h3>
+<p><span class="mk mw" title="연습문제 출제">📘</span>욕구조사(needs assessment)는 무슨 문제가 있는지, 누가 더 필요로 하는지, 무엇부터 해야 하는지 파악하는 조사입니다. '원하는 것(want)'과 '필요(needs)'는 같을 수도 있지만 다를 수 있습니다.</p>
+<p class="tt"><strong>욕구의 4가지 유형</strong></p>
+<div class="tw"><table class="c3"><thead><tr><th>유형</th><th>의미</th><th>80세 독거노인 사례</th></tr></thead><tbody><tr><td>규범적 욕구</td><td>전문가가 필요하다고 판단</td><td>건강·낙상 위험으로 방문건강관리 필요</td></tr><tr><td>인식된 욕구</td><td>당사자가 스스로 느끼는 필요</td><td>외로움·관계 부족을 느낌</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>표출적 욕구</td><td>인식한 욕구가 서비스 신청·이용 행동으로 나타남</td><td>복지관 프로그램·도시락 서비스를 신청</td></tr><tr><td>비교욕구</td><td>다른 지역·집단과 비교해 생기는 필요</td><td>옆 동네의 이동지원 서비스가 우리 지역에도 있기를 바람</td></tr></tbody></table></div>
+<p>서비스를 신청하지 않았다고 욕구가 없는 것은 아닙니다. 고독사 위험이 높아도 정보·이동·심리·접근성 문제로 신청하지 못하는 사람이 있을 수 있습니다. 실무자는 드러나지 않은 욕구와 사각지대를 찾아야 합니다.</p>
+<h3>3. 욕구조사 과정과 내용</h3>
+<p class="sh"><strong>욕구조사 과정</strong></p>
+<p><span class="mk m5" title="2025 기말시험 후기">5️⃣</span><span class="mk m4" title="2024 기말시험 후기">4️⃣</span>목적 수립 → 기존 정보 탐색 → 실행계획 수립 → 자료수집·분석 → 우선순위 결정 → 정책·프로그램 반영 → 사후평가의 순환 과정입니다.</p>
+<p class="tt"><strong>욕구조사의 주요 내용 5가지</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>내용</th><th>조사 항목</th></tr></thead><tbody><tr><td>인구학적 특성</td><td>인구·성별·연령·가구구성·소득</td></tr><tr><td>문제</td><td>고용·건강·주거·돌봄·교육</td></tr><tr><td>서비스</td><td>기존 서비스 종류·접근성·이용률·만족도</td></tr><tr><td>결핍</td><td>미충족 욕구·사각지대·새롭게 필요한 지원</td></tr><tr><td>지역사회 자원</td><td>기관·인력·예산·주민조직·네트워크</td></tr></tbody></table></div>
+<h3>4. 욕구조사 자료수집 방법</h3>
+<p class="sh"><strong>자료수집 방법</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>방법</th><th>특징과 한계</th></tr></thead><tbody><tr><td>기존 자료</td><td>인구통계·정부 보고서·기관 자료 등 2차 자료 분석</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>주요정보제공자</td><td>현장 전문가·여론 주도층 의견을 청취. 대표성·주관성 한계</td></tr><tr><td>당사자·당사자 조직</td><td>당사자 단체와 직접 대화. 욕구 파악에 중요한 경로</td></tr><tr><td>공청회·지역사회 포럼</td><td>다양한 주민 의견을 듣지만 참석자 편중 가능</td></tr><tr><td>초점집단면접(FGI)</td><td>보통 6~8명 토론으로 공통 욕구 탐색. 진행자 역량과 소수 의견의 대표성 주의</td></tr><tr><td>델파이 기법</td><td>전문가 패널에 반복 설문을 보내 의견을 수렴·합의</td></tr><tr><td>명목집단기법</td><td>각자 문제 제안 → 공유 → 개별 순위 부여 → 평균으로 우선순위 결정</td></tr><tr><td>설문조사</td><td>많은 주민의 의견을 구조화해 파악. 회수율과 조사 접근성 고려</td></tr></tbody></table></div>
+<p>수렴적 분석은 다양한 정보원·분석 관점으로 욕구를 확인하는 것입니다. 다중접근방법은 설문, FGI, 공청회, 2차 통계, 전문가 기법 등을 함께 활용해 한 방법의 한계를 보완합니다. 개인의 결핍뿐 아니라 환경·제도·지역사회 구조의 부족도 조사해야 합니다.</p>
+<h3>5. 대담: 울산 중부노인복지관 김민희 관장</h3>
+<p class="sh"><strong>현장 대담의 주요 시사점</strong></p>
+<ul><li>울산 중부노인복지관은 이용자 욕구·만족도 설문, 어르신과의 직접 대화, 운영위원회 이용자 대표, 지역 네트워크를 함께 활용했습니다.</li><li>원하는 서비스와 기관이 판단한 필요가 다를 때 예산·공간·안전·형평성을 고려해 우선순위를 정하고, 대체 서비스나 외부 자원을 찾습니다.</li><li>건강·돌봄, 통합돌봄, 사회서비스형 노인일자리, AI·디지털 교육, 교통 접근성, 연령대별 프로그램 등 지역 변화에 따른 욕구가 나타났습니다.</li><li><span class="mk mw" title="연습문제 출제">📘</span>우선순위는 생명·안전과 긴급성, 기대 효과, 외부 자원 확보 가능성 등을 고려하고, 선택 이유와 조사 결과를 게시판·SNS·홈페이지로 투명하게 공유합니다.</li><li>자율이용실 이용시간을 둘러싼 갈등에서는 QR 설문으로 의견을 확인하고 이용자와 함께 규칙을 개정했습니다. 당사자가 의견 반영을 체감한 것이 중요한 성과였습니다.</li><li>좋은 욕구조사는 표면적 요구 뒤의 필요를 발견하고, 조사과정 자체를 대화·신뢰·공동 의사결정의 과정으로 만듭니다. 사회복지사는 해결사가 아니라 당사자의 동반자여야 합니다.</li></ul></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l13"><header class="lh"><span class="no">13강</span><h2>질적 연구방법</h2></header><div class="ct"><h3>1. 13강의 위치와 질적 연구의 의미</h3>
+<p>13~14강은 질적 연구방법을 다룹니다. 양적 연구가 '얼마나 되는가·무엇과 관계가 있는가'를 묻는다면, 질적 연구는 '어떻게 경험하는가·어떤 의미인가·어떤 과정인가'를 질문합니다.</p>
+<div class="tw"><table class="c2"><thead><tr><th>양적 연구 질문</th><th>질적 연구 질문</th></tr></thead><tbody><tr><td>독거노인의 고립 수준은 어느 정도인가?</td><td>혼자 산다는 경험은 어떤 의미인가?</td></tr><tr><td>고립과 우울은 관계가 있는가?</td><td>고립되어 가는 과정에서 어떤 경험을 하는가?</td></tr></tbody></table></div>
+<h3>2. 질적 연구방법의 개요</h3>
+<p class="sh"><strong>질적 연구의 발전과 특징</strong></p>
+<p>문화인류학의 민속지학에서 출발해 사회학, 교육·간호·심리·사회복지 등으로 확산되었습니다.</p>
+<ul><li><span class="mk mw" title="연습문제 출제">📘</span>연구자 자신이 중요한 연구도구입니다. 인터뷰와 관찰을 수행하므로 자신의 관점이 해석에 미치는 영향을 성찰해야 합니다.</li><li>통계적 대표성보다 연구주제에 적합하고 풍부한 경험을 가진 참여자를 선정합니다(소수, 대개 10명 이하인 경우가 많음).</li><li>자료에서 의미와 패턴을 발견하는 귀납적·해석적 접근을 사용합니다. 녹취·전사한 자료를 반복해 읽고 코딩합니다.</li></ul>
+<div class="tw"><table class="c3"><thead><tr><th>구분</th><th>질적 연구</th><th>양적 연구</th></tr></thead><tbody><tr><td>목적</td><td>경험·의미·맥락 이해</td><td>측정·설명·관계·일반화</td></tr><tr><td>표본</td><td>소수·목적에 맞는 참여자</td><td>대표성 있는 비교적 큰 표본</td></tr><tr><td>자료</td><td>열린 질문·면접·관찰</td><td>구조화 설문·수치</td></tr><tr><td>분석</td><td>코딩·범주·주제 해석</td><td>기술·추리통계</td></tr><tr><td>일반화</td><td>맥락 이해가 중요, 일반화 한계</td><td>표집을 통해 제한적으로 일반화 가능</td></tr></tbody></table></div>
+<h3>3. 질적 연구방법이 필요한 경우</h3>
+<p class="sh"><strong>질적 연구가 필요한 경우</strong></p>
+<ul><li><span class="mk m4" title="2024 기말시험 후기">4️⃣</span>잘 알려지지 않은 주제를 탐색할 때(예: 발달장애 형제를 돌보는 가족의 경험)</li><li>홈리스·범죄집단·중독 등 민감하거나 정서적 깊이가 있는 주제를 다룰 때</li><li>살아 있는 경험과 삶의 의미를 이해할 때</li><li>프로그램·정책·기관의 내부 경험과 작동 방식을 평가할 때</li><li>양적 조사에서 평균 만족도 4.1처럼 수치만으로 알 수 없는 이유와 경험을 보완할 때</li></ul>
+<p>양적·질적 연구의 우열은 없으며 연구 질문에 따라 선택합니다. 두 방법을 함께 쓰는 혼합연구는 폭넓고 풍부한 결과를 얻는 데 도움이 됩니다.</p>
+<h3>4. 질적 연구의 주요 유형(다섯 가지)</h3>
+<p class="tt"><strong>질적 연구의 다섯 유형</strong></p>
+<div class="tw"><table class="c3"><thead><tr><th>유형</th><th>핵심 질문</th><th>주요 목적</th></tr></thead><tbody><tr><td>사례연구</td><td>이 사례에서 무슨 일이 일어나고 어떤 의미인가?</td><td>경계가 있는 개인·집단·조직·프로그램을 깊이 이해</td></tr><tr><td><span class="mk m5" title="2025 기말시험 후기">5️⃣</span>근거이론</td><td>현상은 어떤 과정을 거쳐 발생하는가?</td><td>현장자료에서 범주와 관계를 찾아 이론 생성</td></tr><tr><td>현상학</td><td>이 경험의 본질·의미는 무엇인가?</td><td>여러 사람이 경험한 현상의 공통 의미 탐색</td></tr><tr><td>내러티브</td><td>한 사람의 삶은 어떤 이야기로 이어지는가?</td><td>생애사·구술사 등 시간 흐름에 따른 개인 경험</td></tr><tr><td>문화기술지</td><td>이 집단은 어떤 문화와 규칙을 공유하는가?</td><td>집단에 참여·관찰하며 문화적 패턴 기술</td></tr></tbody></table></div>
+<p>사례연구는 사례의 경계를 명확히 해야 합니다. 근거이론은 자료에서 더 이상 새로운 내용이 나오지 않는 포화까지 표집하고 코딩합니다. 현상학은 연구자의 선입견을 괄호 치고(판단중지·에포케) 참여자의 경험에 집중합니다. 내러티브는 한 사람의 시간적 이야기, 문화기술지는 집단의 규칙·관계·문화를 살핍니다.</p>
+<h3>5. 연구 질문에 따른 유형 선택(사례: 홈리스)</h3>
+<p class="sh"><strong>같은 홈리스 주제라도 질문에 따라 연구방법이 달라집니다.</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>연구 질문</th><th>적합한 유형</th></tr></thead><tbody><tr><td>지역 홈리스 야학의 운영과 의미는?</td><td>사례연구</td></tr><tr><td>홈리스 당사자가 활동가가 되는 과정은?</td><td>근거이론</td></tr><tr><td>거리생활 경험은 당사자에게 어떤 의미인가?</td><td>현상학</td></tr><tr><td>한 당사자의 거리생활·시민활동은 어떻게 이어졌나?</td><td>내러티브</td></tr><tr><td>거리 홈리스 공동체의 관계·규칙·문화는?</td><td>문화기술지</td></tr></tbody></table></div>
+<p>방법은 질문에 맞아야 하며, 연구자가 실제로 수행할 수 있는 방법인지 이론·지도·선행논문을 통해 준비해야 합니다.</p>
+<h3>6. 13강 정리</h3>
+<p>질적 연구는 경험·과정·의미를 이해하는 연구입니다. 연구자가 도구이고, 소수의 적합한 참여자를 선정하며, 귀납적·해석적으로 자료를 분석합니다. 다섯 유형은 사례연구·근거이론·현상학·내러티브·문화기술지이며, 질문에 따라 선택합니다.</p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l14"><header class="lh"><span class="no">14강</span><h2>질적 연구방법의 실제</h2></header><div class="ct"><h3>1. 14강의 위치와 구성</h3>
+<p>13강에서 질적 연구의 의미와 유형을 살펴보았다면 14강은 연구가 실제로 진행되는 과정을 다룹니다. 사회적 고립 청년을 예로 들면 양적 연구는 규모·분포를, 질적 연구는 개인의 고립 경험과 과정을 탐색합니다.</p>
+<h3>2. 질적 연구의 과정</h3>
+<p class="tt"><strong>질적 연구의 6단계</strong></p>
+<div class="tw"><table class="c2"><thead><tr><th>단계</th><th>핵심 질문·실행</th></tr></thead><tbody><tr><td>1. 연구문제 형성</td><td>무엇을 알고 싶은가? 예: 고립 청년의 경험과 의미</td></tr><tr><td>2. 연구설계</td><td>어떤 질적 유형·자료수집·분석방법을 쓸 것인가?</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>3. 표집</td><td>누구의 경험을 들을 것인가? 목적에 맞는 참여자 선정</td></tr><tr><td>4. 자료수집</td><td>심층면접·관찰·기록을 통해 경험과 맥락 수집</td></tr><tr><td>5. 자료분류·코드화</td><td>원자료에서 코드·범주·잠정적 주제 구성</td></tr><tr><td>6. 분석·설명</td><td>경험의 의미와 차이, 이론·정책적 시사점 해석</td></tr></tbody></table></div>
+<p>연구설계 때 참여자 선정 방식, 자료수집·분석, 연구윤리를 함께 계획합니다. 표집은 보통 10명 이내인 경우가 많지만 정답 인원은 없으며, 숫자보다 연구목적에 적합한 이유와 경험의 다양성이 중요합니다.</p>
+<p>자료수집은 열린 질문으로 진행합니다. '하루를 어떻게 보내십니까?'에 대한 응답에서 출발해 언제부터, 어떤 일이 있었는지, 당사자에게 어떤 의미인지 추가 질문을 이어갑니다.</p>
+<h3>3. 질적 연구의 고려사항</h3>
+<p class="sh"><strong>자료분류와 코드화</strong></p>
+<p><span class="mk m4" title="2024 기말시험 후기">4️⃣</span>원자료 → 코드 부여 → 범주 또는 잠정적 주제 구성의 순서입니다. 예: '취업 실패 후 친구를 피하고 자신감이 줄었다'는 발언에서 '반복된 취업실패·타인과 비교·관계 회피' 코드를 만들고, '취업 실패 이후 심화되는 사회적 위축' 범주로 묶을 수 있습니다.</p>
+<p>같은 발언도 연구자에 따라 코드와 범주가 달라질 수 있습니다. 자료에 근거한 해석, 선행연구, 전문가 지도와 반복 검토가 필요합니다.</p>
+<p class="sh"><strong>연구의 엄격성</strong></p>
+<p>연구결과를 얼마나 믿을 수 있는가, 분석과 주장이 자료에 의해 충분히 뒷받침되는가를 뜻합니다.</p>
+<div class="tw"><table class="c2"><thead><tr><th>방법</th><th>내용</th></tr></thead><tbody><tr><td>다원화</td><td>여러 이론·자료·방법을 활용해 한 관점의 편향을 줄임</td></tr><tr><td>전문가 점검</td><td>질적 연구 경험이 있는 전문가에게 코드·해석·주제의 타당성을 검토받음</td></tr><tr><td><span class="mk mw" title="연습문제 출제">📘</span>참여자 재확인</td><td>분석한 의미를 참여자에게 확인해 연구자의 해석이 적절한지 검토</td></tr></tbody></table></div>
+<p class="sh"><strong>윤리와 연구자 자기 성찰</strong></p>
+<ul><li>연구목적·절차를 충분히 설명하고 자발적 동의와 철회권, 개인정보·비밀보장, 물리적·심리적 안전을 지킵니다.</li><li>참여자가 고통스러운 기억을 이야기하다 울거나 멈추면 면접을 중단하고, 계속하지 않아도 된다고 안내하며 필요하면 지원을 연결합니다.</li><li>연구자는 완전히 중립적이라고 가정하기보다 자신의 관점·감정·질문 방식이 참여자와 자료해석에 미치는 영향을 지속적으로 성찰합니다.</li></ul>
+<h3>4. 질적 연구 사례: 박내현 활동가 대담</h3>
+<p class="sh"><strong>홈리스 활동의 의미를 재구성한 연구 사례</strong></p>
+<p>박내현 활동가는 홈리스행동에서 인권지킴이로 활동하며, 임금노동 바깥에서 이루어지는 의미 있는 활동의 가치를 탐색하는 석사논문을 수행했습니다.</p>
+<ul><li>연구주제는 청소년 노동인권 교육 경험과 홈리스 활동 현장에서 생긴 질문에서 출발했습니다. 돈을 받는 노동만이 아니라 공동체 활동과 권리의 의미를 살펴보았습니다.</li><li>참여자는 홈리스 당사자이면서 활동가인 사람들로, 기존 활동가의 조언·추천을 받고 나이·성별·장애·홈리스가 된 계기 등을 고려해 선정했습니다.</li><li>홈리스가 된 과정과 자활근로의 영향뿐 아니라 활동을 통해 달라진 점, 활동의 의미, 삶의 변화를 질문했습니다.</li><li>선행연구가 부족하고 참여자가 자신의 활동을 '일'로 인식하지 않는 경우가 있어 면접이 어려웠습니다. 연구자가 참여자를 대상화하지 않는지 지속적으로 성찰했습니다.</li><li>처음 10명을 계획해 8명까지 면접했지만 연락이 끊기는 등 현실적 사정으로 논문에는 6명의 경험을 담았습니다. 참여자별 최소 2회, 회당 2~3시간 면접했고 전체 연구는 약 1~1.5년이 걸렸습니다.</li><li>전사 과정에서 질문 당시의 감정과 태도를 돌아보고, 참여자를 위축시키거나 불편하게 한 질문은 재구성해 추가 면접했습니다. 연구자는 능력주의 관점을 자신도 내면화했음을 발견하고, 사회구조가 선택의 가능성을 제한하는 방식을 성찰했습니다.</li></ul>
+<p>질적 연구는 참여자의 경험을 이해하는 동시에 연구자 자신의 관점과 실천을 돌아보게 합니다. 작은 질문이 더 큰 사회적 질문으로 확장될 수 있다는 점이 사례의 핵심입니다.</p>
+<h3>5. 14강 정리와 다음 시간 안내</h3>
+<p>14강의 핵심은 질적 연구의 흐름(연구문제 → 설계 → 표집 → 자료수집 → 코드화 → 분석·설명), 엄격성 확보(다원화·전문가 점검·참여자 재확인), 윤리적 보호와 연구자의 자기 성찰입니다. 홈리스 활동 연구 사례는 조사과정의 어려움과 참여자 존중, 연구자의 성장이라는 의미를 보여줍니다.</p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<footer>원본: 사회복지조사론 강의노트 · 1~14강 전체 목차와 세부 목차 유지, 핵심 개념·표·사례 중심으로 압축 정리</footer>
+  </main>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const sget = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+const sset = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} };
+function go(id){
+  const el = document.getElementById(id); if(!el) return;
+  const y = el.getBoundingClientRect().top + window.scrollY - $('.bar').getBoundingClientRect().bottom - 8;
+  window.scrollTo({top: Math.max(0,y), behavior:'instant'});
+}
+$('#jump').onchange = e => { if(e.target.value) go(e.target.value); e.target.value=''; };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if(!a) return;
+  const id = a.getAttribute('href').slice(1);
+  if(id === 'top'){ e.preventDefault(); window.scrollTo({top:0}); return; }
+  if(document.getElementById(id)){ e.preventDefault(); go(id); }
+});
+/* 목차 현재 위치 */
+const links = [...document.querySelectorAll('nav.toc a')];
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if(en.isIntersecting){ links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#'+en.target.id)); }
+}), {rootMargin:'-80px 0px -70% 0px'});
+/* 강 강조는 아래 '현재 위치' 코드가 맡음 */
+
+/* ── 현재 위치 줄 · 진행 막대 · 목차 서랍 ── */
+{
+const lecs=[...document.querySelectorAll('section.lec')];
+const bar=document.querySelector('.bar'), wt=document.getElementById('whereTxt'), pi=document.getElementById('progI');
+window.__barY=()=>bar.getBoundingClientRect().bottom+32;
+let last='';
+function where(){
+  const y=window.__barY();
+  let sec=null; for(const s of lecs){ if(s.getBoundingClientRect().top<=y) sec=s; else break; }
+  let h=null; if(sec){ for(const x of sec.querySelectorAll('.ct h3')){ if(x.getBoundingClientRect().top<=y) h=x; else break; } }
+  const max=document.documentElement.scrollHeight-innerHeight;
+  pi.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';
+  const key=(sec?sec.id:'')+'|'+(h?h.id:''); if(key===last) return; last=key;
+  wt.textContent='';
+  if(sec){
+    const b=document.createElement('b'); b.textContent=sec.querySelector('.lh .no').textContent; wt.appendChild(b);
+    const t=h?h.textContent:sec.querySelector('.lh h2').textContent;
+    wt.appendChild(document.createTextNode(' '+t.replace(/[0-9]\uFE0F?\u20E3/g,'').replace(/\s+/g,' ').trim()));
+  } else wt.textContent='처음 · 목차 버튼으로 강을 고르세요';
+  document.querySelectorAll('nav.toc > ol > li > a').forEach(x=>x.classList.toggle('on',!!sec && x.getAttribute('href')==='#'+sec.id));
+}
+let tk=false; addEventListener('scroll',()=>{ if(!tk){ tk=true; requestAnimationFrame(()=>{ tk=false; where(); }); } },{passive:true});
+addEventListener('resize',where); where(); setTimeout(where,600);
+const nav=document.getElementById('toc'), tb=document.getElementById('tocBtn');
+function openToc(on){
+  document.body.classList.toggle('tocopen',on); tb.setAttribute('aria-expanded',String(on));
+  if(on){ const c=nav.querySelector('ul.sub a.on')||nav.querySelector(':scope > ol > li > a.on');
+    if(c){ const r=c.getBoundingClientRect(), nr=nav.getBoundingClientRect(); nav.scrollTop+=r.top-nr.top-nr.height/3; } }
+}
+tb.onclick=()=>openToc(!document.body.classList.contains('tocopen'));
+document.getElementById('scrim').onclick=()=>openToc(false);
+nav.addEventListener('click',e=>{ if(e.target.closest('a')) openToc(false); });
+addEventListener('keydown',e=>{ if(e.key==='Escape') openToc(false); });
+}
+/* 출제 부분만 */
+const FK='research-note-focus';
+function setFocus(on){ document.body.classList.toggle('focus', on); $('#focusBtn').setAttribute('aria-pressed', String(on)); sset(FK, on?'1':'0'); }
+$('#focusBtn').onclick = () => setFocus(!document.body.classList.contains('focus'));
+setFocus(sget(FK) === '1');
+/* 글자 크기 */
+const ZK='cm-note-fs', ZL=[13,14,15,16.5,18,20]; let zi = ZL.indexOf(parseFloat(sget(ZK))); if(zi<0) zi=2;
+function setFs(){ document.body.style.fontSize = ZL[zi]+'px'; $('#fsDown').disabled = zi===0; $('#fsUp').disabled = zi===ZL.length-1; sset(ZK, String(ZL[zi])); }
+$('#fsDown').onclick = () => { if(zi>0){ zi--; setFs(); } };
+$('#fsUp').onclick = () => { if(zi<ZL.length-1){ zi++; setFs(); } };
+setFs();
+/* 테마 */
+const TK='cm-note-theme';
+const cur = () => document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const paint = () => { $('#themeBtn').textContent = cur()==='dark' ? '라이트' : '다크'; };
+(() => { const t = sget(TK); if(t) document.documentElement.setAttribute('data-theme', t); paint(); })();
+$('#themeBtn').onclick = () => { const n = cur()==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme', n); sset(TK, n); paint(); };
+</script>
+<!-- 형광펜: 글을 드래그(휴대폰은 길게 눌러 선택)하면 색 버튼이 뜸. 이 기기 브라우저에 저장 + (선택) 깃허브 Gist로 기기 간 연동 -->
+<style>
+mark.hl{color:inherit;border-radius:2px;padding:0 1px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.hl-y{background:#fde68a}
+mark.hl-g{background:#bbf7d0}
+mark.hl-p{background:#fbcfe8}
+mark.hl-b{background:#bfdbfe}
+mark.hl-o{background:#fed7aa}
+mark.hl-r{background:#fecaca}
+mark.hl-v{background:#ddd6fe}
+mark.hl-t{background:#99f6e4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) mark.hl-y{background:#6b5a14}:root:not([data-theme="light"]) mark.hl-g{background:#1f5135}:root:not([data-theme="light"]) mark.hl-p{background:#6a2a4c}:root:not([data-theme="light"]) mark.hl-b{background:#23416e}:root:not([data-theme="light"]) mark.hl-o{background:#7a4416}:root:not([data-theme="light"]) mark.hl-r{background:#7a2626}:root:not([data-theme="light"]) mark.hl-v{background:#43306f}:root:not([data-theme="light"]) mark.hl-t{background:#155e57}}
+:root[data-theme="dark"] mark.hl-y{background:#6b5a14}:root[data-theme="dark"] mark.hl-g{background:#1f5135}:root[data-theme="dark"] mark.hl-p{background:#6a2a4c}:root[data-theme="dark"] mark.hl-b{background:#23416e}:root[data-theme="dark"] mark.hl-o{background:#7a4416}:root[data-theme="dark"] mark.hl-r{background:#7a2626}:root[data-theme="dark"] mark.hl-v{background:#43306f}:root[data-theme="dark"] mark.hl-t{background:#155e57}
+.hlbar{position:fixed;z-index:60;display:flex;flex-wrap:wrap;max-width:calc(100vw - 20px);align-items:center;gap:6px;padding:6px 8px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.hlbar[hidden]{display:none}
+.hlbar button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.12);padding:0;cursor:pointer}
+.hlbar button.y{background:#fde68a}.hlbar button.g{background:#bbf7d0}.hlbar button.p{background:#fbcfe8}.hlbar button.b{background:#bfdbfe}.hlbar button.o{background:#fed7aa}.hlbar button.r{background:#fecaca}.hlbar button.v{background:#ddd6fe}.hlbar button.t{background:#99f6e4}
+.hlbar button.x{width:auto;height:30px;border-radius:8px;padding:0 10px;background:var(--soft);color:var(--ink);font:inherit;font-size:13px;border:1px solid var(--line)}
+@media (max-width:640px){.hlbar{left:50%!important;transform:translateX(-50%);top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))}.hlbar button{width:34px;height:34px}.hlbar button.x{height:36px}}
+.hlsync{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;line-height:1.6}
+.hlsync summary{cursor:pointer;font-weight:700}
+.hlsync .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hlsync input{flex:1 1 220px;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+.hlsync .st{color:var(--sub);margin-top:6px}
+.hlsync .st.ok{color:var(--note)}.hlsync .st.err{color:var(--m6)}
+.hlsync [hidden]{display:none!important}
+.hltools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+</style>
+<div class="hlbar" id="hlbar" hidden role="toolbar" aria-label="형광펜">
+  <button class="y" data-c="y" title="노랑" aria-label="노랑 형광펜"></button>
+  <button class="g" data-c="g" title="연두" aria-label="연두 형광펜"></button>
+  <button class="p" data-c="p" title="분홍" aria-label="분홍 형광펜"></button>
+  <button class="b" data-c="b" title="하늘" aria-label="하늘 형광펜"></button>
+  <button class="o" data-c="o" title="주황" aria-label="주황 형광펜"></button>
+  <button class="r" data-c="r" title="빨강" aria-label="빨강 형광펜"></button>
+  <button class="v" data-c="v" title="보라" aria-label="보라 형광펜"></button>
+  <button class="t" data-c="t" title="민트" aria-label="민트 형광펜"></button>
+  <button class="x" id="hlDel" hidden>지우기</button>
+</div>
+<script>
+(function(){
+const PAGE='사회복지조사론_강의노트';
+const KEY='rm-note-hl-v1', TOK='study-gist-token', GID='study-gist-id', GDESC='study 공부방 형광펜 (자동 저장)';
+const FILE=PAGE+'.json';
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+// H: [{id,lec,s,e,c,t,u(수정시각),d(지움 표시)}]
+let H=[];try{H=JSON.parse(ls.get(KEY)||'[]')||[]}catch(e){H=[]}
+H.forEach(h=>{if(!h.u)h.u=1;});
+const live=()=>H.filter(h=>!h.d);
+const bar=document.getElementById('hlbar'), del=document.getElementById('hlDel');
+let curRange=null, curId=null;
+const box=sec=>sec.querySelector('.ct');
+function texts(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('svg')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const a=[];let n;while(n=w.nextNode())a.push(n);return a;}
+function offsetOf(root,node,off){let s=0;for(const t of texts(root)){if(t===node)return s+off;s+=t.length;}const r=document.createRange();r.setStart(root,0);r.setEnd(node,off);return r.toString().length;}
+function wrap(root,start,end,c,id){
+  let pos=0;
+  for(const t of texts(root)){
+    const a=pos,b=pos+t.length;pos=b;
+    if(b<=start||a>=end)continue;
+    let node=t;const s=Math.max(start,a)-a,e=Math.min(end,b)-a;
+    if(!node.data.slice(s,e).trim())continue;
+    if(e<node.length)node.splitText(e);
+    if(s>0)node=node.splitText(s);
+    const m=document.createElement('mark');m.className='hl hl-'+c;m.dataset.id=id;
+    node.parentNode.insertBefore(m,node);m.appendChild(node);
+  }
+}
+function unwrap(id){document.querySelectorAll('mark.hl[data-id="'+id+'"]').forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize();});}
+function render(){
+  document.querySelectorAll('.ct mark.hl').forEach(m=>unwrap(m.dataset.id));
+  live().forEach(h=>{const sec=document.getElementById(h.lec);if(!sec)return;const root=box(sec);
+    const txt=texts(root).map(t=>t.data).join('');
+    let s=h.s,e=h.e;
+    if(txt.slice(s,e)!==h.t){let best=-1,i=txt.indexOf(h.t);while(i>=0){if(best<0||Math.abs(i-h.s)<Math.abs(best-h.s))best=i;i=txt.indexOf(h.t,i+1);}if(best<0||!h.t)return;s=best;e=best+h.t.length;}
+    wrap(root,s,e,h.c,h.id);});
+  paint();
+}
+function commit(){ls.set(KEY,JSON.stringify(H));paint();queuePush();}
+function hide(){bar.hidden=true;curRange=null;curId=null;del.hidden=true;}
+function place(rect){
+  bar.hidden=false;
+  const w=bar.offsetWidth,h=bar.offsetHeight;
+  let x=rect.left+rect.width/2-w/2, y=rect.top-h-8;
+  if(y<70)y=rect.bottom+8;
+  x=Math.max(8,Math.min(x,innerWidth-w-8));
+  y=Math.max(64,Math.min(y,innerHeight-h-8));
+  bar.style.left=x+'px';bar.style.top=y+'px';
+}
+function check(){
+  const sel=getSelection();
+  if(!sel||sel.isCollapsed||!sel.rangeCount){ return; }
+  const r=sel.getRangeAt(0);
+  const el=r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement;
+  const sec=el.closest('section.lec');
+  if(!sec||!box(sec).contains(r.startContainer)||!box(sec).contains(r.endContainer)){hide();return;}
+  if(!r.toString().trim()){hide();return;}
+  curRange=r;curId=null;del.hidden=true;place(r.getBoundingClientRect());
+}
+let tm;
+document.addEventListener('selectionchange',()=>{clearTimeout(tm);tm=setTimeout(check,250);});
+document.addEventListener('mouseup',()=>setTimeout(check,10));
+document.addEventListener('click',e=>{
+  if(bar.contains(e.target))return;
+  const m=e.target.closest('mark.hl');
+  const sel=getSelection();
+  if(m&&(!sel||sel.isCollapsed)){curId=m.dataset.id;curRange=null;del.hidden=false;place(m.getClientRects()[0]||m.getBoundingClientRect());return;}
+  if(!sel||sel.isCollapsed)hide();
+});
+bar.addEventListener('mousedown',e=>e.preventDefault());
+bar.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const now=Date.now();
+  if(b===del){if(curId){unwrap(curId);const h=H.find(h=>h.id===curId);if(h){h.d=1;h.u=now;}commit();}hide();return;}
+  const c=b.dataset.c;
+  if(curId){
+    document.querySelectorAll('mark.hl[data-id="'+curId+'"]').forEach(m=>m.className='hl hl-'+c);
+    const h=H.find(h=>h.id===curId);if(h){h.c=c;h.u=now;}commit();hide();return;}
+  if(!curRange)return;
+  const r=curRange;const sec=(r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement).closest('section.lec');const root=box(sec);
+  let s=offsetOf(root,r.startContainer,r.startOffset), e2=offsetOf(root,r.endContainer,r.endOffset);
+  if(e2<=s){hide();return;}
+  const txt=texts(root).map(t=>t.data).join('');
+  live().filter(h=>h.lec===sec.id&&h.s<e2&&h.e>s).forEach(h=>{unwrap(h.id);h.d=1;h.u=now;});
+  const id=now.toString(36)+Math.random().toString(36).slice(2,6);
+  wrap(root,s,e2,c,id);
+  H.push({id,lec:sec.id,s,e:e2,c,t:txt.slice(s,e2),u:now});commit();
+  getSelection().removeAllRanges();hide();
+});
+addEventListener('scroll',()=>{if(!bar.hidden&&innerWidth>640)hide();},{passive:true});
+
+/* ---- 소개 칸: 모두 지우기 + 기기 간 연동 ---- */
+const intro=document.querySelector('section.intro');
+const tools=document.createElement('div');tools.className='hltools';
+const cb=document.createElement('button');cb.className='btn';cb.title='형광펜을 모두 지움(연동 중이면 다른 기기에서도 지워짐)';
+tools.appendChild(cb);
+const sync=document.createElement('details');sync.className='hlsync';
+sync.innerHTML='<summary>형광펜 PC·휴대폰 연동</summary>'+
+ '<div class="st" id="hlSt"></div>'+
+ '<div id="hlSetup"><div>깃허브에서 만든 <b>Gist 전용 토큰</b>을 붙여넣고 연결을 누르세요. 토큰은 이 기기 브라우저에만 보관됩니다.</div>'+
+ '<div class="row"><input id="hlTok" type="password" autocomplete="off" placeholder="ghp_ 로 시작하는 토큰"><button class="btn" id="hlConn">연결</button></div></div>'+
+ '<div class="row" id="hlOn" hidden><button class="btn" id="hlNow">지금 맞추기</button><button class="btn" id="hlOff">이 기기 연결 끊기</button></div>';
+intro.appendChild(tools);intro.appendChild(sync);
+const $=s=>sync.querySelector(s);
+let armed=false;
+function paint(){if(armed)return;const n=live().length;cb.textContent='형광펜 '+n+'개 지우기';cb.style.display=n?'':'none';}
+cb.onclick=()=>{if(!armed){armed=true;cb.textContent='한 번 더 누르면 모두 지움';setTimeout(()=>{armed=false;paint();},3000);return;}
+  const now=Date.now();live().forEach(h=>{unwrap(h.id);h.d=1;h.u=now;});armed=false;commit();};
+
+function status(msg,cls){const st=$('#hlSt');st.textContent=msg;st.className='st'+(cls?' '+cls:'');}
+function ui(){const on=!!ls.get(TOK);$('#hlSetup').hidden=on;$('#hlOn').hidden=!on;if(!on)status('연결 안 됨 — 형광펜은 이 기기에만 저장됩니다.');}
+const API='https://api.github.com';
+async function gh(path,opt={}){
+  const r=await fetch(API+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+ls.get(TOK),'X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+  if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e;}
+  return r.status===204?null:r.json();
+}
+function merge(remote){
+  const m=new Map();[...remote,...H].forEach(h=>{const o=m.get(h.id);if(!o||(h.u||0)>=(o.u||0))m.set(h.id,h);});
+  const month=30*864e5, now=Date.now();
+  H=[...m.values()].filter(h=>!(h.d&&now-h.u>month)); // 지운 표시는 30일 뒤 정리
+}
+async function findGist(){
+  let id=ls.get(GID);
+  if(id){try{return await gh('/gists/'+id);}catch(e){if(e.status!==404)throw e;}}
+  for(let page=1;page<=10;page++){
+    const list=await gh('/gists?per_page=100&page='+page);
+    const g=list.find(g=>g.description===GDESC);
+    if(g){ls.set(GID,g.id);return await gh('/gists/'+g.id);}
+    if(list.length<100)break;
+  }
+  const g=await gh('/gists',{method:'POST',body:JSON.stringify({description:GDESC,public:false,files:{[FILE]:{content:'[]'}}})});
+  ls.set(GID,g.id);return g;
+}
+async function readRemote(g){
+  const f=g.files&&g.files[FILE];if(!f)return [];
+  let txt=f.content;
+  if(f.truncated){txt=await (await fetch(f.raw_url)).text();}
+  try{return JSON.parse(txt)||[]}catch(e){return []}
+}
+let busy=false, again=false;
+async function syncNow(){
+  if(!ls.get(TOK))return;
+  if(busy){again=true;return;}busy=true;
+  try{
+    status('맞추는 중…');
+    const g=await findGist();
+    merge(await readRemote(g));
+    ls.set(KEY,JSON.stringify(H));render();
+    await gh('/gists/'+g.id,{method:'PATCH',body:JSON.stringify({files:{[FILE]:{content:JSON.stringify(H)}}})});
+    const d=new Date();status('연동됨 · '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')+' 저장','ok');
+  }catch(e){
+    if(e.status===401||e.status===403)status('토큰이 맞지 않거나 Gist 권한이 없습니다. 토큰을 확인해 주세요.','err');
+    else status('연동하지 못했습니다(인터넷 연결 확인). 형광펜은 이 기기에는 저장되어 있습니다.','err');
+  }finally{busy=false;if(again){again=false;syncNow();}}
+}
+let pt;function queuePush(){if(!ls.get(TOK))return;clearTimeout(pt);pt=setTimeout(syncNow,1500);}
+$('#hlConn').onclick=async()=>{const v=$('#hlTok').value.trim();if(!v){status('토큰을 붙여넣어 주세요.','err');return;}
+  ls.set(TOK,v);$('#hlTok').value='';ls.del(GID);ui();await syncNow();if(/토큰이 맞지/.test($('#hlSt').textContent)){ls.del(TOK);ui();status('토큰이 맞지 않거나 Gist 권한이 없습니다. 토큰을 확인해 주세요.','err');}};
+$('#hlNow').onclick=()=>syncNow();
+$('#hlOff').onclick=()=>{ls.del(TOK);ls.del(GID);ui();};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow();});
+render();ui();syncNow();
+})();
+</script>
+
+<!-- 목차 하위: 강의명 아래 소제목(h3)까지 보이고, 강의별로 접고 펼 수 있음 -->
+<style>
+nav.toc li.tl{position:relative}
+nav.toc li.tl>.tg{position:absolute;left:-4px;top:4px;width:20px;height:22px;border:0;background:none;color:var(--sub);cursor:pointer;font-size:11px;line-height:22px;padding:0;border-radius:4px;transition:transform .15s}
+nav.toc li.tl>.tg:hover{background:var(--accent-soft);color:var(--accent)}
+nav.toc li.tl.open>.tg{transform:rotate(90deg)}
+nav.toc li.tl>a{margin-left:14px}
+nav.toc ul.sub{list-style:none;margin:2px 0 6px 36px;padding:0 0 0 8px;border-left:1px solid var(--line);display:none}
+nav.toc li.tl.open>ul.sub{display:block}
+nav.toc ul.sub a{display:block;padding:3px 8px;font-size:12.5px;line-height:1.4;color:var(--sub);margin:0}
+nav.toc ul.sub a:hover{color:var(--ink)}
+nav.toc ul.sub a.on{color:var(--accent);background:var(--accent-soft);font-weight:700}
+nav.toc .tocall{float:right;border:0;background:none;color:var(--accent);font:inherit;font-size:11.5px;letter-spacing:0;cursor:pointer;padding:0 2px}
+</style>
+<script>
+(function(){
+const nav=document.querySelector('nav.toc');if(!nav)return;
+const SK='toc-open-'+location.pathname.split('/').pop();
+const get=()=>{try{return JSON.parse(localStorage.getItem(SK)||'null')}catch(e){return null}};
+const put=v=>{try{localStorage.setItem(SK,JSON.stringify(v))}catch(e){}};
+let open=new Set(get()||[]);
+const subLinks=[];
+nav.querySelectorAll(':scope > ol > li').forEach(li=>{
+  const a=li.querySelector('a');if(!a)return;const id=a.getAttribute('href').slice(1);
+  const sec=document.getElementById(id);if(!sec)return;
+  const hs=[...sec.querySelectorAll('.ct h3')];if(!hs.length)return;
+  li.classList.add('tl');
+  const ul=document.createElement('ul');ul.className='sub';
+  hs.forEach((h,i)=>{if(!h.id)h.id=id+'-h'+(i+1);
+    const t=h.textContent.replace(/[0-9]️?⃣|📘|📙|📕|📗|📝/g,'').replace(/\s+/g,' ').trim();
+    const sa=document.createElement('a');sa.href='#'+h.id;sa.textContent=t;sa.title=t;
+    const sli=document.createElement('li');sli.appendChild(sa);ul.appendChild(sli);subLinks.push([sa,h]);});
+  li.appendChild(ul);
+  const b=document.createElement('button');b.className='tg';b.type='button';b.textContent='▶';b.setAttribute('aria-label',a.textContent.trim()+' 소제목 펼치기/접기');
+  li.insertBefore(b,a);
+  const set=(on)=>{li.classList.toggle('open',on);b.setAttribute('aria-expanded',String(on));};
+  set(open.has(id));
+  b.onclick=()=>{const on=!li.classList.contains('open');set(on);on?open.add(id):open.delete(id);if(autoLi===li)autoLi=null;put([...open]);paintAll();};
+  li._set=set;li._id=id;
+});
+const h2=nav.querySelector('h2');
+const all=document.createElement('button');all.className='tocall';all.type='button';
+const tls=[...nav.querySelectorAll('li.tl')];
+function paintAll(){all.textContent=tls.every(li=>li.classList.contains('open'))?'모두 접기':'모두 펼치기';}
+all.onclick=()=>{const on=!tls.every(li=>li.classList.contains('open'));tls.forEach(li=>{li._set(on);on?open.add(li._id):open.delete(li._id);});put([...open]);paintAll();};
+if(h2)h2.appendChild(all);paintAll();
+// 현재 보고 있는 소제목 표시 + 그 강의는 자동으로 펼침
+let last=null,autoLi=null;
+function mark(){
+  // 지금 보고 있는 강의(섹션)를 먼저 정하고, 그 강의 안에서만 소제목을 찾음
+  let sec=null;document.querySelectorAll('section.lec').forEach(s=>{if(s.getBoundingClientRect().top<(window.__barY?window.__barY():140))sec=s;});
+  let cur=null;
+  if(sec)for(const [a,h] of subLinks){if(!sec.contains(h))continue;if(h.getBoundingClientRect().top<(window.__barY?window.__barY():140))cur=a;else break;}
+  const key=(sec?sec.id:'')+'|'+(cur?cur.getAttribute('href'):'');
+  if(key===last)return;last=key;
+  subLinks.forEach(([a])=>a.classList.toggle('on',a===cur));
+  const li=sec?nav.querySelector('li.tl > a[href="#'+sec.id+'"]')?.parentElement:null;
+  // 스크롤로 자동으로 펼친 강의는 지나가면 다시 접음(직접 펼친 강의는 그대로 둠)
+  if(autoLi&&autoLi!==li&&!open.has(autoLi._id)){autoLi._set(false);autoLi=null;paintAll();}
+  if(li&&!li.classList.contains('open')){li._set(true);autoLi=li;paintAll();}
+  const tgt=cur||(li&&li.querySelector('a'));
+  if(tgt){const r=tgt.getBoundingClientRect(),nr=nav.getBoundingClientRect();
+    if(r.top<nr.top||r.bottom>nr.bottom)nav.scrollTop+=r.top-nr.top-nr.height/3;}
+}
+let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;mark();});}},{passive:true});
+setTimeout(mark,300);
+})();
+</script>
+
+<!-- 문제지 → 강의노트 바로가기: 주소 끝 #n=강id~출제표시~글조각 을 찾아 이동하고 잠깐 강조 -->
+<style>
+.dl-flash{animation:dlflash 2.6s ease-out 1;border-radius:6px}
+@keyframes dlflash{0%,35%{background:#ffe58a;box-shadow:0 0 0 4px #ffe58a}100%{background:transparent;box-shadow:0 0 0 4px transparent}}
+:root[data-theme="dark"] .dl-flash{animation-name:dlflashd}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dl-flash{animation-name:dlflashd}}
+@keyframes dlflashd{0%,35%{background:#5c4d12;box-shadow:0 0 0 4px #5c4d12}100%{background:transparent;box-shadow:0 0 0 4px transparent}}
+.ct table.c3 tbody td:first-child,.ct table.c4 tbody td:first-child{white-space:normal;width:auto;min-width:5.5em}
+</style>
+<script>
+(function(){
+const norm=s=>s.replace(/[0-9]️?⃣|📘|📝|📙/g,'').replace(/[\s​]+/g,'');
+function find(){
+  const h=decodeURIComponent(location.hash||'');
+  const m=h.match(/^#n=([^~]+)~([01])~(.+)$/);if(!m)return;
+  const sec=document.getElementById(m[1]);if(!sec)return;
+  const want=norm(m[3]);
+  const els=[...sec.querySelectorAll('.ct h3, .ct p, .ct li, .ct tr, .ct .cn-row')];
+  let hit=els.filter(e=>norm(e.textContent).includes(want));
+  if(m[2]==='1'){const mk=hit.filter(e=>e.querySelector('.mk'));if(mk.length)hit=mk;}
+  const el=hit[0]||sec;
+  const bar=document.querySelector('.bar');const off=(bar?bar.getBoundingClientRect().bottom:60)+24;
+  const go=()=>scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-off),behavior:'instant'});
+  go();setTimeout(go,350);setTimeout(go,900);
+  if(el!==sec){el.classList.remove('dl-flash');void el.offsetWidth;el.classList.add('dl-flash');}
+}
+addEventListener('hashchange',find);
+if(document.readyState==='complete')find();else addEventListener('load',find);
+})();
+</script>
+
+</body>
+</html>
