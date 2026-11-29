@@ -266,6 +266,17 @@ main{min-width:0}
 /* 첫 열 반복 항목 셀 합치기: 넓은 화면에서만 합치고, 휴대폰 카드 보기에서는 항목마다 다시 보여 줌 */
 @media (min-width:641px){.ct td.dup{display:none}.ct td.grp{vertical-align:middle}}
 @media (max-width:640px){.ct td.grp{}}
+
+/* 2열 표(용어-설명)는 카드로 쪼개지 않고 표 그대로 */
+.ct .tw table.c2.flat{display:table;width:100%}
+.ct .tw table.c2.flat thead{display:table-header-group}
+.ct .tw table.c2.flat tbody{display:table-row-group}
+.ct .tw table.c2.flat tr{display:table-row;margin:0;border:0;border-radius:0;background:none;overflow:visible}
+.ct .tw table.c2.flat th,.ct .tw table.c2.flat td{display:table-cell;padding:8px 12px;border:0;border-top:1px solid var(--line);vertical-align:top;line-height:1.65;font-size:14.5px;text-align:left;background-clip:padding-box}
+.ct .tw table.c2.flat thead th{border-top:0}
+.ct .tw table.c2.flat td:first-child{width:28%;min-width:5.5em;font-weight:700;background:var(--c1)!important;color:var(--ink)!important;border-right:1px solid var(--line)}
+.ct .tw table.c2.flat td:not(:first-child)::before{content:none}
+.ct .tw{border:1px solid var(--line);border-radius:8px;overflow:hidden}
 </style>
 </head>
 <body id="top">
@@ -316,7 +327,7 @@ main{min-width:0}
 <li><strong>정책집행론·정책평가론</strong> — 정책이 집행되어 정책결과를 낳고, 이를 평가하는 과정을 다룸.</li>
 </ul>
 <p class="tt"><strong>사회복지정책 과정과 사회복지 전문가의 역할(길버트와 테렐, 2002)</strong></p>
-<div class="tw"><table class="c2">
+<div class="tw"><table class="c2 flat">
 <thead><tr><th>정책 과정의 단계</th><th>사회복지 전문가의 역할</th></tr></thead><tbody>
 <tr><td data-label="정책 과정의 단계">1. 문제의 발견</td><td data-label="사회복지 전문가의 역할">사회 현실과 서비스 간의 갭(gap) 발견</td></tr>
 <tr><td data-label="정책 과정의 단계">2. 문제에 대한 분석</td><td data-label="사회복지 전문가의 역할">사회조사를 통한 문제의 성격 파악</td></tr>
@@ -735,7 +746,7 @@ main{min-width:0}
 <li><strong>관념적 이용(conceptual use)</strong> — 계몽적 목적의 평가결과 사용으로, 관련자의 인식을 계도하는 차원임. 당장 현장에 반영하지는 않지만 언젠가 챙겨야 할 중요한 문제라는 인식을 넓힘.</li>
 </ul>
 <p class="tt"><strong>평가결과 활용의 결정요인</strong></p>
-<div class="tw"><table class="c2">
+<div class="tw"><table class="c2 flat">
 <thead><tr><th>결정요인</th><th>내용</th></tr></thead><tbody>
 <tr><td data-label="결정요인">신뢰성</td><td data-label="내용">평가자 선입견의 배제, 타당성의 조건</td></tr>
 <tr><td data-label="결정요인">적실성(relevance)</td><td data-label="내용">복지 욕구의 충족, 적시성(timeliness), 정책변화를 위한 실현 가능한 방법의 제시</td></tr>
@@ -759,7 +770,7 @@ main{min-width:0}
 </ul>
 <p class="sh"><strong>사회복지정책 재원의 유형</strong></p>
 <p class="tt"><strong>사회복지정책 재원의 유형</strong></p>
-<div class="tw"><table class="c2">
+<div class="tw"><table class="c2 flat">
 <thead><tr><th>구분</th><th>재원의 종류</th></tr></thead><tbody>
 <tr><td data-label="구분">공공부문 재원</td><td data-label="재원의 종류">정부 일반예산, 사회보장성 조세(사회보험료), 조세지출</td></tr>
 <tr><td data-label="구분">민간부문 재원</td><td data-label="재원의 종류">사용자 부담, 자발적 기여, 기업복지, 비공식부문 복지 재원</td></tr>
@@ -1144,7 +1155,7 @@ main{min-width:0}
 <li><strong>현실</strong> — 현실적으로 정책 결정 및 집행 과정에의 시민 참여는 명목적 수준에 그치고 있으며, 실질적으로는 사회복지정책 내용에 큰 영향력을 행사하지 못함.</li>
 </ul>
 <p class="tt"><strong>정책과정 참여의 형태</strong></p>
-<div class="tw"><table class="c2">
+<div class="tw"><table class="c2 flat">
 <thead><tr><th>구분</th><th>내용</th></tr></thead><tbody>
 <tr><td data-label="구분">소극적 방법</td><td data-label="내용">여론 조사, 공청회 등</td></tr>
 <tr><td data-label="구분">적극적 방법</td><td data-label="내용">특정 프로그램의 형성·집행에서 결정권을 행사</td></tr>
@@ -2040,7 +2051,7 @@ main{min-width:0}
 <li><strong>의미</strong> — 단체마다 철학과 방향성에는 차이가 있을 수 있으나, 스스로 세력화하고 연대하여 목소리를 내는 과정이 중요함.</li>
 </ul>
 <p class="tt"><strong>사회복지운동의 다양한 형태와 예시</strong></p>
-<div class="tw"><table class="c2">
+<div class="tw"><table class="c2 flat">
 <thead><tr><th>구분</th><th>예시</th></tr></thead><tbody>
 <tr><td data-label="구분">시민운동</td><td data-label="예시">참여연대 등 시민단체의 입법 활동(국민기초생활보장법 제정 등)</td></tr>
 <tr><td data-label="구분">세대운동</td><td data-label="예시">청년유니온, 민달팽이유니온, 노년유니온, 선배시민협회</td></tr>
