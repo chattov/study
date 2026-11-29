@@ -135,7 +135,7 @@ main{min-width:0}
 .ct .tw:has(table.long){overflow:visible;border:0;background:none;border-radius:0}
 .ct table.long, .ct table.long tbody{display:block;width:100%}
 .ct table.long thead{display:none}
-.ct table.long tr{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));margin:0 0 12px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--cell)}
+.ct table.long tr{display:grid;grid-template-columns:var(--gt,repeat(var(--cols,2),minmax(0,1fr)));margin:0 0 12px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--cell)}
 .ct table.long.c2{--cols:1}.ct table.long.c3{--cols:2}.ct table.long.c4{--cols:3}
 .ct table.long td{display:block;border:0;border-right:1px solid var(--line);padding:10px 14px;line-height:1.75;font-size:14.5px;background:none!important;white-space:normal;width:auto}
 .ct table.long td:last-child{border-right:0}
