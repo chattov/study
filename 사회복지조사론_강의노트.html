@@ -2435,7 +2435,7 @@ const live=()=>H.filter(h=>!h.d);
 const bar=document.getElementById('hlbar'), del=document.getElementById('hlDel');
 let curRange=null, curId=null;
 const box=sec=>sec.querySelector('.ct');
-function texts(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const a=[];let n;while(n=w.nextNode())a.push(n);return a;}
+function texts(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('svg')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const a=[];let n;while(n=w.nextNode())a.push(n);return a;}
 function offsetOf(root,node,off){let s=0;for(const t of texts(root)){if(t===node)return s+off;s+=t.length;}const r=document.createRange();r.setStart(root,0);r.setEnd(node,off);return r.toString().length;}
 function wrap(root,start,end,c,id){
   let pos=0;
