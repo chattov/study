@@ -266,6 +266,16 @@ main{min-width:0}
 /* 표 보정: 줄바꿈 셀, 기호 표 첫 열, 구성식 간격 유지 */
 td[data-label="구성"]{white-space:pre-wrap}
 .ct table.c2:not(.long) th:first-child{white-space:nowrap;min-width:3.4em}
+
+/* 실험설계 기호식 도식 (슬라이드의 초록 표 재현) */
+.nt{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:2px 0}
+.nr{display:flex;align-items:center;gap:0;line-height:1.9}
+.nc{display:inline-block;width:2.5em;text-align:center;font-weight:800;color:#0f8f78;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nc:empty::after{content:"\00a0"}
+.nl{display:inline-block;width:1.8em;text-align:center;font-weight:700;color:#d33}
+.nrt{margin-left:.7em;font-size:12px;color:var(--sub);white-space:nowrap}
+.nn{font-size:12px;color:var(--sub);margin-top:2px}
+:root[data-theme="dark"] .nc{color:#4fd1b5}
 </style>
 </head>
 <body id="top">
@@ -999,9 +1009,9 @@ td[data-label="구성"]{white-space:pre-wrap}
 <p class="tt"><strong>순수실험설계의 세부 유형</strong></p>
 <div class="tw"><table class="c3 long">
 <thead><tr><th>유형</th><th>구성</th><th>특징</th></tr></thead><tbody>
-<tr><td data-label="유형">1) 통제집단 사전-사후검사 설계</td><td data-label="구성">R Q1 X Q2 (실험집단)<br>R Q3     Q4 (통제집단)</td><td data-label="특징">가장 대표적이고 전형적인 실험설계 유형임. 두 집단의 사전·사후 차이를 비교하여 개입 효과를 확인함</td></tr>
-<tr><td data-label="유형">2) 통제집단 사후검사 설계</td><td data-label="구성">R X Q1 (실험집단)<br>R   Q2 (통제집단)</td><td data-label="특징">사전검사를 하지 않아 사전검사 실시로 인한 '검사효과'를 방지함</td></tr>
-<tr><td data-label="유형">3) 솔로몬 4집단 설계</td><td data-label="구성">R Q1 X Q2<br>R Q3   Q4<br>R   X Q5<br>R     Q6</td><td data-label="특징">앞의 두 설계를 섞은 것으로 4개 집단을 사용함. 개입 효과인지 사전검사 효과인지까지 구별할 수 있으나 비용과 시간이 많이 들어 현실적으로 어려움</td></tr>
+<tr><td data-label="유형">1) 통제집단 사전-사후검사 설계</td><td data-label="구성"><div class="nt" style="--n:4"><div class="nr"><span class="nc">R</span><span class="nc">Q1</span><span class="nc">X</span><span class="nc">Q2</span><span class="nrt">실험집단</span></div><div class="nr"><span class="nc">R</span><span class="nc">Q3</span><span class="nc"></span><span class="nc">Q4</span><span class="nrt">통제집단</span></div></div></td><td data-label="특징">가장 대표적이고 전형적인 실험설계 유형임. 두 집단의 사전·사후 차이를 비교하여 개입 효과를 확인함</td></tr>
+<tr><td data-label="유형">2) 통제집단 사후검사 설계</td><td data-label="구성"><div class="nt" style="--n:3"><div class="nr"><span class="nc">R</span><span class="nc">X</span><span class="nc">Q1</span><span class="nrt">실험집단</span></div><div class="nr"><span class="nc">R</span><span class="nc"></span><span class="nc">Q2</span><span class="nrt">통제집단</span></div></div></td><td data-label="특징">사전검사를 하지 않아 사전검사 실시로 인한 '검사효과'를 방지함</td></tr>
+<tr><td data-label="유형">3) 솔로몬 4집단 설계</td><td data-label="구성"><div class="nt" style="--n:4"><div class="nr"><span class="nl">①</span><span class="nc">R</span><span class="nc">Q1</span><span class="nc">X</span><span class="nc">Q2</span></div><div class="nr"><span class="nl">②</span><span class="nc">R</span><span class="nc">Q3</span><span class="nc"></span><span class="nc">Q4</span></div><div class="nr"><span class="nl">③</span><span class="nc">R</span><span class="nc"></span><span class="nc">X</span><span class="nc">Q5</span></div><div class="nr"><span class="nl">④</span><span class="nc">R</span><span class="nc"></span><span class="nc"></span><span class="nc">Q6</span></div></div></td><td data-label="특징">앞의 두 설계를 섞은 것으로 4개 집단을 사용함. 개입 효과인지 사전검사 효과인지까지 구별할 수 있으나 비용과 시간이 많이 들어 현실적으로 어려움</td></tr>
 </tbody></table></div>
 <ul>
 <li><strong>유의</strong> — 어떤 설계가 정답이라는 것은 없으며 연구자가 연구문제에 맞게 선택하고 한계는 연구 결과에 밝히면 됨.</li>
@@ -1010,8 +1020,8 @@ td[data-label="구성"]{white-space:pre-wrap}
 <p class="tt"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>유사실험설계의 세부 유형</strong></p>
 <div class="tw"><table class="c3 long">
 <thead><tr><th>유형</th><th>구성</th><th>특징</th></tr></thead><tbody>
-<tr><td data-label="유형"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="연습문제 34번에 출제된 부분">📘</span>1) 비동일 통제집단 설계<br>(비동일 통제집단 사전사후 조사)</td><td data-label="구성">Q1 X Q2<br>Q3   Q4</td><td data-label="특징">사회복지실천현장에서 가장 많이 활용하는 조사설계임. 예: A복지관과 B복지관 이용자는 무작위로 나눌 수 없으므로 A복지관에만 프로그램(X)을 개입하고 차이를 비교함</td></tr>
-<tr><td data-label="유형"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span>2) 시계열 설계</td><td data-label="구성">Q1 Q2 Q3 Q4 X Q5 Q6 Q7 Q8</td><td data-label="특징">하나의 집단을 개입 전후 여러 번 반복 측정함. 예: 저상버스 확대 전후 장애인의 월별 외출 빈도를 측정하여(3, 4, 3, 5회 → 7, 8, 7, 9회) 확대가 이동을 증가시켰는지 확인함</td></tr>
+<tr><td data-label="유형"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="연습문제 34번에 출제된 부분">📘</span>1) 비동일 통제집단 설계<br>(비동일 통제집단 사전사후 조사)</td><td data-label="구성"><div class="nt" style="--n:3"><div class="nr"><span class="nc">Q1</span><span class="nc">X</span><span class="nc">Q2</span><span class="nrt">실험집단</span></div><div class="nr"><span class="nc">Q3</span><span class="nc"></span><span class="nc">Q4</span><span class="nrt">비교집단</span></div></div></td><td data-label="특징">사회복지실천현장에서 가장 많이 활용하는 조사설계임. 예: A복지관과 B복지관 이용자는 무작위로 나눌 수 없으므로 A복지관에만 프로그램(X)을 개입하고 차이를 비교함</td></tr>
+<tr><td data-label="유형"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span>2) 시계열 설계</td><td data-label="구성"><div class="nt" style="--n:9"><div class="nr"><span class="nc">Q1</span><span class="nc">Q2</span><span class="nc">Q3</span><span class="nc">Q4</span><span class="nc">X</span><span class="nc">Q5</span><span class="nc">Q6</span><span class="nc">Q7</span><span class="nc">Q8</span></div></div></td><td data-label="특징">하나의 집단을 개입 전후 여러 번 반복 측정함. 예: 저상버스 확대 전후 장애인의 월별 외출 빈도를 측정하여(3, 4, 3, 5회 → 7, 8, 7, 9회) 확대가 이동을 증가시켰는지 확인함</td></tr>
 </tbody></table></div>
 <p class="sh"><strong>3. 전실험설계(비실험설계): 무작위 할당과 통제집단을 모두 사용하지 않음</strong></p>
 <ul>
@@ -1020,8 +1030,8 @@ td[data-label="구성"]{white-space:pre-wrap}
 <p class="tt"><strong>전실험설계의 세부 유형</strong></p>
 <div class="tw"><table class="c3 long">
 <thead><tr><th>유형</th><th>구성</th><th>특징</th></tr></thead><tbody>
-<tr><td data-label="유형">1) 단일집단 사전-사후검사 설계</td><td data-label="구성">Q1 X Q2 (한 집단)</td><td data-label="특징">통제집단이 없는 단일집단이며 개입 전후를 비교함. 예: 선배시민 교육 프로그램 참여자를 3개월 교육 전후로 동일한 설문지로 조사함(연구 기간이 짧고 현실적 제약이 있어 선택하고 한계를 함께 제시함)</td></tr>
-<tr><td data-label="유형">2) 단일집단 사후검사 설계</td><td data-label="구성">X Q (한 집단)</td><td data-label="특징">사전검사도 없이 개입 후 조사만 함. 예: 조사론을 수강한 학생의 조사에 대한 인식·태도를 10점 만점에 8점으로 측정해도 높고 낮음을 판단할 기준이 없어 수강이 태도를 변화시켰다고 말하기 어려움</td></tr>
+<tr><td data-label="유형">1) 단일집단 사전-사후검사 설계</td><td data-label="구성"><div class="nt" style="--n:3"><div class="nr"><span class="nc">Q1</span><span class="nc">X</span><span class="nc">Q2</span></div></div><div class="nn">한 집단</div></td><td data-label="특징">통제집단이 없는 단일집단이며 개입 전후를 비교함. 예: 선배시민 교육 프로그램 참여자를 3개월 교육 전후로 동일한 설문지로 조사함(연구 기간이 짧고 현실적 제약이 있어 선택하고 한계를 함께 제시함)</td></tr>
+<tr><td data-label="유형">2) 단일집단 사후검사 설계</td><td data-label="구성"><div class="nt" style="--n:2"><div class="nr"><span class="nc">X</span><span class="nc">Q</span></div></div><div class="nn">한 집단</div></td><td data-label="특징">사전검사도 없이 개입 후 조사만 함. 예: 조사론을 수강한 학생의 조사에 대한 인식·태도를 10점 만점에 8점으로 측정해도 높고 낮음을 판단할 기준이 없어 수강이 태도를 변화시켰다고 말하기 어려움</td></tr>
 </tbody></table></div>
 <h3>3. 단일사례 조사설계</h3>
 <p class="sh"><strong>단일사례 조사설계와 실험조사설계 비교</strong></p>
