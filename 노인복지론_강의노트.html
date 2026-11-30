@@ -278,6 +278,11 @@ main{min-width:0}
 .nt{background:var(--tb-col);border-color:var(--tb-line)}
 .nc{color:var(--accent)}
 :root[data-theme="dark"] .nc{color:var(--accent)}
+/* 왼쪽 열 셀 합친 표(mg): 열 번호(k1~)로 색·굵기 지정 */
+.ct .tw table.mg.mg tbody td{background:none!important;font-weight:400;white-space:normal;width:auto}
+.ct .tw table.mg.mg tbody td.k1{font-weight:700;vertical-align:middle}
+.ct .tw table.mg.mg tbody td.k2,.ct .tw table.mg.mg tbody td.k4,.ct .tw table.mg.mg tbody td.k6{background:var(--tb-col)!important}
+@media (max-width:640px){.ct .tw table.mg.mg tbody td{background:none!important;color:var(--tb-ink)!important}.ct .tw table.mg.mg tbody td.k1{background:var(--tb-head)!important;color:var(--tb-head-ink)!important}.ct .tw table.mg.mg tbody td:first-child:not(.k1){font-weight:400;padding:8px 12px}.ct .tw table.mg.mg tbody td:first-child:not(.k1)::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:2px}.ct .tw table.mg tr[data-g]::before{content:attr(data-g);display:block;background:var(--tb-head);color:var(--tb-head-ink);font-weight:700;padding:7px 12px}}
 </style>
 </head>
 <body id="top">
@@ -1270,13 +1275,13 @@ main{min-width:0}
 </tbody></table></div>
 <p class="sh"><strong>노후소득보장 프로그램의 종류</strong></p>
 <p class="tt"><strong>직접 보장과 간접 보장</strong></p>
-<div class="tw"><table class="c3"><colgroup><col style="width:8%"><col style="width:32%"><col style="width:60%"></colgroup>
+<div class="tw"><table class="mg c3"><colgroup><col style="width:16%"><col style="width:27%"><col style="width:57%"></colgroup>
 <thead><tr><th>구분</th><th>종류</th><th>내용</th></tr></thead><tbody>
-<tr><td data-label="구분"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="워크북 문제(2026) 36번에 출제된 부분">📘</span>직접 보장</td><td data-label="종류">사회수당(demogrant)</td><td data-label="내용">일정 연령이 되면 자산과 관계없이 수당을 지급함. 한국에는 노인 대상 사회수당이 없으며 아동수당이 예시임.</td></tr>
-<tr><td data-label="구분">직접 보장</td><td data-label="종류">사회보험</td><td data-label="내용">기여한 만큼 공적 보험 체계에서 보장함. 예: 국민연금.</td></tr>
-<tr><td data-label="구분">직접 보장</td><td data-label="종류">공공부조</td><td data-label="내용">자산조사를 거쳐 지급함.</td></tr>
-<tr><td data-label="구분">직접 보장</td><td data-label="종류">개인보장</td><td data-label="내용">사적연금.</td></tr>
-<tr><td data-label="구분">간접 보장</td><td data-label="종류">고용증진, 세제감면, 할인제도</td><td data-label="내용">직접 급여가 아니라 일자리, 세금 혜택, 요금 할인 등으로 소득을 보완함.</td></tr>
+<tr><td data-label="구분" rowspan="4" class="rs k1"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="워크북 문제(2026) 36번에 출제된 부분">📘</span>직접 보장</td><td class="k2" data-label="종류">사회수당(demogrant)</td><td class="k3" data-label="내용">일정 연령이 되면 자산과 관계없이 수당을 지급함. 한국에는 노인 대상 사회수당이 없으며 아동수당이 예시임.</td></tr>
+<tr data-g="직접 보장"><td class="k2" data-label="종류">사회보험</td><td class="k3" data-label="내용">기여한 만큼 공적 보험 체계에서 보장함. 예: 국민연금.</td></tr>
+<tr data-g="직접 보장"><td class="k2" data-label="종류">공공부조</td><td class="k3" data-label="내용">자산조사를 거쳐 지급함.</td></tr>
+<tr data-g="직접 보장"><td class="k2" data-label="종류">개인보장</td><td class="k3" data-label="내용">사적연금.</td></tr>
+<tr><td class="k1" data-label="구분">간접 보장</td><td class="k2" data-label="종류">고용증진, 세제감면, 할인제도</td><td class="k3" data-label="내용">직접 급여가 아니라 일자리, 세금 혜택, 요금 할인 등으로 소득을 보완함.</td></tr>
 </tbody></table></div>
 <p class="sh"><strong>국민기초생활보장제도(공공부조)</strong></p>
 <ul>
@@ -1444,24 +1449,24 @@ main{min-width:0}
 <li><strong>정치적 배경</strong> — 1960년대 정권이 정당성을 얻기 위해 의료보험과 공무원연금 등을 도입한 측면이 있음.</li>
 </ul>
 <p class="tt"><strong>국민건강보험의 연혁</strong></p>
-<div class="tw"><table class="c3">
+<div class="tw"><table class="mg c3">
 <thead><tr><th>시기</th><th>연도</th><th>주요 내용</th></tr></thead><tbody>
-<tr><td data-label="시기">도입기(1960~1970년대)</td><td data-label="연도">1963</td><td data-label="주요 내용">의료보험법 제정(시범사업 수준)</td></tr>
-<tr><td data-label="시기">도입기(1960~1970년대)</td><td data-label="연도">1977</td><td data-label="주요 내용">500인 이상 사업장에서 최초 시행</td></tr>
-<tr><td data-label="시기">도입기(1960~1970년대)</td><td data-label="연도">1979</td><td data-label="주요 내용">공무원·사립학교 교직원, 300인 이상 사업장으로 확대</td></tr>
-<tr><td data-label="시기">확대기(1980년대)</td><td data-label="연도">1981</td><td data-label="주요 내용">100인 이상 사업장 확대, 지역의료보험 시범 실시</td></tr>
-<tr><td data-label="시기">확대기(1980년대)</td><td data-label="연도">1988</td><td data-label="주요 내용">농어촌 지역 확대, 5인 이상 사업장 적용</td></tr>
-<tr><td data-label="시기">확대기(1980년대)</td><td data-label="연도">1989</td><td data-label="주요 내용">도시지역 도입으로 전 국민 의료보험 완성</td></tr>
-<tr><td data-label="시기">통합기(1990년대 후반~2000년대 초반)</td><td data-label="연도">1997</td><td data-label="주요 내용">국민의료보험법 제정</td></tr>
-<tr><td data-label="시기">통합기(1990년대 후반~2000년대 초반)</td><td data-label="연도">1998</td><td data-label="주요 내용">지역·공무원·교직원 보험 통합, 국민의료보험관리공단 출범</td></tr>
-<tr><td data-label="시기">통합기(1990년대 후반~2000년대 초반)</td><td data-label="연도">1999</td><td data-label="주요 내용">국민건강보험법 제정</td></tr>
-<tr><td data-label="시기">통합기(1990년대 후반~2000년대 초반)</td><td data-label="연도">2000</td><td data-label="주요 내용">직장·지역 보험 통합, 국민건강보험공단 출범</td></tr>
-<tr><td data-label="시기">통합기(1990년대 후반~2000년대 초반)</td><td data-label="연도">2003</td><td data-label="주요 내용">직장·지역 보험 재정 통합</td></tr>
-<tr><td data-label="시기">내용변화기(2010년대 이후)</td><td data-label="연도">2011</td><td data-label="주요 내용">4대 사회보험료 징수 통합</td></tr>
-<tr><td data-label="시기">내용변화기(2010년대 이후)</td><td data-label="연도">2012</td><td data-label="주요 내용">포괄수가제 의무 적용</td></tr>
-<tr><td data-label="시기">내용변화기(2010년대 이후)</td><td data-label="연도">2013</td><td data-label="주요 내용">재난적 의료비 지원제도 시행</td></tr>
-<tr><td data-label="시기">내용변화기(2010년대 이후)</td><td data-label="연도">2015</td><td data-label="주요 내용">간호·간병 통합서비스 적용</td></tr>
-<tr><td data-label="시기">내용변화기(2010년대 이후)</td><td data-label="연도">2019</td><td data-label="주요 내용">외국인 지역가입자 의무가입</td></tr>
+<tr><td data-label="시기" rowspan="3" class="rs k1">도입기(1960~1970년대)</td><td class="k2" data-label="연도">1963</td><td class="k3" data-label="주요 내용">의료보험법 제정(시범사업 수준)</td></tr>
+<tr data-g="도입기(1960~1970년대)"><td class="k2" data-label="연도">1977</td><td class="k3" data-label="주요 내용">500인 이상 사업장에서 최초 시행</td></tr>
+<tr data-g="도입기(1960~1970년대)"><td class="k2" data-label="연도">1979</td><td class="k3" data-label="주요 내용">공무원·사립학교 교직원, 300인 이상 사업장으로 확대</td></tr>
+<tr><td data-label="시기" rowspan="3" class="rs k1">확대기(1980년대)</td><td class="k2" data-label="연도">1981</td><td class="k3" data-label="주요 내용">100인 이상 사업장 확대, 지역의료보험 시범 실시</td></tr>
+<tr data-g="확대기(1980년대)"><td class="k2" data-label="연도">1988</td><td class="k3" data-label="주요 내용">농어촌 지역 확대, 5인 이상 사업장 적용</td></tr>
+<tr data-g="확대기(1980년대)"><td class="k2" data-label="연도">1989</td><td class="k3" data-label="주요 내용">도시지역 도입으로 전 국민 의료보험 완성</td></tr>
+<tr><td data-label="시기" rowspan="5" class="rs k1">통합기(1990년대 후반~2000년대 초반)</td><td class="k2" data-label="연도">1997</td><td class="k3" data-label="주요 내용">국민의료보험법 제정</td></tr>
+<tr data-g="통합기(1990년대 후반~2000년대 초반)"><td class="k2" data-label="연도">1998</td><td class="k3" data-label="주요 내용">지역·공무원·교직원 보험 통합, 국민의료보험관리공단 출범</td></tr>
+<tr data-g="통합기(1990년대 후반~2000년대 초반)"><td class="k2" data-label="연도">1999</td><td class="k3" data-label="주요 내용">국민건강보험법 제정</td></tr>
+<tr data-g="통합기(1990년대 후반~2000년대 초반)"><td class="k2" data-label="연도">2000</td><td class="k3" data-label="주요 내용">직장·지역 보험 통합, 국민건강보험공단 출범</td></tr>
+<tr data-g="통합기(1990년대 후반~2000년대 초반)"><td class="k2" data-label="연도">2003</td><td class="k3" data-label="주요 내용">직장·지역 보험 재정 통합</td></tr>
+<tr><td data-label="시기" rowspan="5" class="rs k1">내용변화기(2010년대 이후)</td><td class="k2" data-label="연도">2011</td><td class="k3" data-label="주요 내용">4대 사회보험료 징수 통합</td></tr>
+<tr data-g="내용변화기(2010년대 이후)"><td class="k2" data-label="연도">2012</td><td class="k3" data-label="주요 내용">포괄수가제 의무 적용</td></tr>
+<tr data-g="내용변화기(2010년대 이후)"><td class="k2" data-label="연도">2013</td><td class="k3" data-label="주요 내용">재난적 의료비 지원제도 시행</td></tr>
+<tr data-g="내용변화기(2010년대 이후)"><td class="k2" data-label="연도">2015</td><td class="k3" data-label="주요 내용">간호·간병 통합서비스 적용</td></tr>
+<tr data-g="내용변화기(2010년대 이후)"><td class="k2" data-label="연도">2019</td><td class="k3" data-label="주요 내용">외국인 지역가입자 의무가입</td></tr>
 </tbody></table></div>
 <p class="sh"><strong>가입자와 보험료</strong></p>
 <ul>
@@ -1471,14 +1476,14 @@ main{min-width:0}
 </ul>
 <p class="sh"><strong>건강보험의 급여</strong></p>
 <p class="tt"><strong>건강보험 급여의 종류</strong></p>
-<div class="tw"><table class="c3">
+<div class="tw"><table class="mg c3">
 <thead><tr><th>급여형태</th><th>급여종류</th><th>수급권자</th></tr></thead><tbody>
-<tr><td data-label="급여형태">현물급여</td><td data-label="급여종류">요양급여</td><td data-label="수급권자">가입자 및 피부양자</td></tr>
-<tr><td data-label="급여형태"><span class="mk mf" title="강의 연습문제(형성평가) 31번에 출제된 부분">📙</span>현물급여</td><td data-label="급여종류">건강검진</td><td data-label="수급권자">가입자 및 피부양자</td></tr>
-<tr><td data-label="급여형태">현금급여</td><td data-label="급여종류">요양비</td><td data-label="수급권자">가입자 및 피부양자</td></tr>
-<tr><td data-label="급여형태">현금급여</td><td data-label="급여종류">장애인보장구 급여비</td><td data-label="수급권자">가입자 및 피부양자 중 장애인복지법에 따라 등록한 장애인</td></tr>
-<tr><td data-label="급여형태">현금급여</td><td data-label="급여종류">본인부담액 상한제</td><td data-label="수급권자">가입자 및 피부양자</td></tr>
-<tr><td data-label="급여형태">현금급여</td><td data-label="급여종류">임신·출산 진료비</td><td data-label="수급권자">가입자 및 피부양자 중 임산부</td></tr>
+<tr><td data-label="급여형태" rowspan="2" class="rs k1"><span class="mk mf" title="강의 연습문제(형성평가) 31번에 출제된 부분">📙</span>현물급여</td><td class="k2" data-label="급여종류">요양급여</td><td class="k3" data-label="수급권자">가입자 및 피부양자</td></tr>
+<tr data-g="현물급여"><td class="k2" data-label="급여종류">건강검진</td><td class="k3" data-label="수급권자">가입자 및 피부양자</td></tr>
+<tr><td data-label="급여형태" rowspan="4" class="rs k1">현금급여</td><td class="k2" data-label="급여종류">요양비</td><td class="k3" data-label="수급권자">가입자 및 피부양자</td></tr>
+<tr data-g="현금급여"><td class="k2" data-label="급여종류">장애인보장구 급여비</td><td class="k3" data-label="수급권자">가입자 및 피부양자 중 장애인복지법에 따라 등록한 장애인</td></tr>
+<tr data-g="현금급여"><td class="k2" data-label="급여종류">본인부담액 상한제</td><td class="k3" data-label="수급권자">가입자 및 피부양자</td></tr>
+<tr data-g="현금급여"><td class="k2" data-label="급여종류">임신·출산 진료비</td><td class="k3" data-label="수급권자">가입자 및 피부양자 중 임산부</td></tr>
 </tbody></table></div>
 <ul>
 <li><strong>본인부담</strong> — 입원 20%(식대는 50%), 외래는 요양기관 종별에 따라 30~60%, 처방조제 30%임.</li>
@@ -1491,15 +1496,15 @@ main{min-width:0}
 <li><strong>자격 증명</strong> — 생활유지 능력이 없음을 증명해야 하며, 심각한 질병이나 경제적 어려움을 입증해야 함.</li>
 </ul>
 <p class="tt"><strong>의료급여 제도의 발전 과정</strong></p>
-<div class="tw"><table class="c3"><colgroup><col style="width:28%"><col style="width:16%"><col style="width:56%"></colgroup>
+<div class="tw"><table class="mg c3"><colgroup><col style="width:28%"><col style="width:16%"><col style="width:56%"></colgroup>
 <thead><tr><th>시기</th><th>연도</th><th>주요 내용</th></tr></thead><tbody>
-<tr><td data-label="시기">초기 도입기(1960~1970년대)</td><td data-label="연도">1961</td><td data-label="주요 내용">「생활보호법」 제정, 의료보호 규정 포함(실제 시행은 안 됨)</td></tr>
-<tr><td data-label="시기">초기 도입기(1960~1970년대)</td><td data-label="연도">1976</td><td data-label="주요 내용">국·공립 의료기관에서 생활보호자 무료 의료급여사업 시행</td></tr>
-<tr><td data-label="시기">초기 도입기(1960~1970년대)</td><td data-label="연도">1977</td><td data-label="주요 내용">「의료보호에 관한 규칙」 제정(1월), 「의료보호법」 제정(12월, 생활보호법에서 분리·독립)</td></tr>
-<tr><td data-label="시기">제도 정비기(2000년대 초반)</td><td data-label="연도">2001</td><td data-label="주요 내용">의료보호제도를 '의료급여'로 개정, 수급기간 제한 폐지, 예방·재활치료까지 급여 확대</td></tr>
-<tr><td data-label="시기">제도 정비기(2000년대 초반)</td><td data-label="연도">2002</td><td data-label="주요 내용">급여일수 365일 제한 도입(초과 시 의사 소견서·기관 승인 필요)</td></tr>
-<tr><td data-label="시기">관리 강화기(2000년대 중·후반)</td><td data-label="연도">2007</td><td data-label="주요 내용">선택의료급여기관제도 시행(상한일수 초과 시 지정 의료기관에서 진료하면 급여 연장 가능, 1종 수급권자는 본인부담 면제)</td></tr>
-<tr><td data-label="시기">최근 변화기(2020년대 이후)</td><td data-label="연도">2025(시행예정)</td><td data-label="주요 내용">본인부담 차등제 도입: 외래진료 365회 초과 시 본인부담금 상향</td></tr>
+<tr><td data-label="시기" rowspan="3" class="rs k1">초기 도입기(1960~1970년대)</td><td class="k2" data-label="연도">1961</td><td class="k3" data-label="주요 내용">「생활보호법」 제정, 의료보호 규정 포함(실제 시행은 안 됨)</td></tr>
+<tr data-g="초기 도입기(1960~1970년대)"><td class="k2" data-label="연도">1976</td><td class="k3" data-label="주요 내용">국·공립 의료기관에서 생활보호자 무료 의료급여사업 시행</td></tr>
+<tr data-g="초기 도입기(1960~1970년대)"><td class="k2" data-label="연도">1977</td><td class="k3" data-label="주요 내용">「의료보호에 관한 규칙」 제정(1월), 「의료보호법」 제정(12월, 생활보호법에서 분리·독립)</td></tr>
+<tr><td data-label="시기" rowspan="2" class="rs k1">제도 정비기(2000년대 초반)</td><td class="k2" data-label="연도">2001</td><td class="k3" data-label="주요 내용">의료보호제도를 '의료급여'로 개정, 수급기간 제한 폐지, 예방·재활치료까지 급여 확대</td></tr>
+<tr data-g="제도 정비기(2000년대 초반)"><td class="k2" data-label="연도">2002</td><td class="k3" data-label="주요 내용">급여일수 365일 제한 도입(초과 시 의사 소견서·기관 승인 필요)</td></tr>
+<tr><td class="k1" data-label="시기">관리 강화기(2000년대 중·후반)</td><td class="k2" data-label="연도">2007</td><td class="k3" data-label="주요 내용">선택의료급여기관제도 시행(상한일수 초과 시 지정 의료기관에서 진료하면 급여 연장 가능, 1종 수급권자는 본인부담 면제)</td></tr>
+<tr><td class="k1" data-label="시기">최근 변화기(2020년대 이후)</td><td class="k2" data-label="연도">2025(시행예정)</td><td class="k3" data-label="주요 내용">본인부담 차등제 도입: 외래진료 365회 초과 시 본인부담금 상향</td></tr>
 </tbody></table></div>
 <ul>
 <li><strong>본인부담 차등제의 논란</strong> — 목적은 의료 남용 방지와 재정 절감임. 그러나 만성·중증 질환이 많은 수급자의 의료 접근성을 악화시킬 수 있고, 환자 수를 줄이기보다 과잉진료를 부추기는 공급자 개혁이 필요하다는 비판이 있음.</li>
@@ -1515,14 +1520,14 @@ main{min-width:0}
 <li><strong>급여 절차</strong> — 1차 의료기관에서 의료급여의뢰서를 받아야 2차 의료기관(병원·종합병원)으로, 2차에서 다시 의뢰서를 받아야 3차 의료기관(상급종합병원)으로 갈 수 있는 엄격한 단계를 거침.</li>
 </ul>
 <p class="tt"><strong>의료급여 본인부담금</strong></p>
-<div class="tw"><table class="c6">
+<div class="tw"><table class="mg c6">
 <thead><tr><th>구분</th><th>항목</th><th>1차(의원)</th><th>2차(병원·종합병원)</th><th>3차(상급종합병원)</th><th>약국</th></tr></thead><tbody>
-<tr><td data-label="구분">1종</td><td data-label="항목">입원</td><td data-label="1차(의원)">없음</td><td data-label="2차(병원·종합병원)">없음</td><td data-label="3차(상급종합병원)">없음</td><td data-label="약국">-</td></tr>
-<tr><td data-label="구분">1종</td><td data-label="항목">외래(2.5만 원 초과)</td><td data-label="1차(의원)">4%</td><td data-label="2차(병원·종합병원)">6%</td><td data-label="3차(상급종합병원)">8%</td><td data-label="약국">2%</td></tr>
-<tr><td data-label="구분">1종</td><td data-label="항목">외래(2.5만 원 이하)</td><td data-label="1차(의원)">1,000원</td><td data-label="2차(병원·종합병원)">1,500원</td><td data-label="3차(상급종합병원)">2,000원</td><td data-label="약국">500원</td></tr>
-<tr><td data-label="구분">2종</td><td data-label="항목">입원</td><td data-label="1차(의원)">10%</td><td data-label="2차(병원·종합병원)">10%</td><td data-label="3차(상급종합병원)">10%</td><td data-label="약국">-</td></tr>
-<tr><td data-label="구분">2종</td><td data-label="항목">외래(2.5만 원 초과)</td><td data-label="1차(의원)">4%</td><td data-label="2차(병원·종합병원)">15%</td><td data-label="3차(상급종합병원)">15%</td><td data-label="약국">2%</td></tr>
-<tr><td data-label="구분">2종</td><td data-label="항목">외래(2.5만 원 이하)</td><td data-label="1차(의원)">1,000원</td><td data-label="2차(병원·종합병원)">15%</td><td data-label="3차(상급종합병원)">15%</td><td data-label="약국">500원</td></tr>
+<tr><td data-label="구분" rowspan="3" class="rs k1">1종</td><td class="k2" data-label="항목">입원</td><td class="k3" data-label="1차(의원)">없음</td><td class="k4" data-label="2차(병원·종합병원)">없음</td><td class="k5" data-label="3차(상급종합병원)">없음</td><td class="k6" data-label="약국">-</td></tr>
+<tr data-g="1종"><td class="k2" data-label="항목">외래(2.5만 원 초과)</td><td class="k3" data-label="1차(의원)">4%</td><td class="k4" data-label="2차(병원·종합병원)">6%</td><td class="k5" data-label="3차(상급종합병원)">8%</td><td class="k6" data-label="약국">2%</td></tr>
+<tr data-g="1종"><td class="k2" data-label="항목">외래(2.5만 원 이하)</td><td class="k3" data-label="1차(의원)">1,000원</td><td class="k4" data-label="2차(병원·종합병원)">1,500원</td><td class="k5" data-label="3차(상급종합병원)">2,000원</td><td class="k6" data-label="약국">500원</td></tr>
+<tr><td data-label="구분" rowspan="3" class="rs k1">2종</td><td class="k2" data-label="항목">입원</td><td class="k3" data-label="1차(의원)">10%</td><td class="k4" data-label="2차(병원·종합병원)">10%</td><td class="k5" data-label="3차(상급종합병원)">10%</td><td class="k6" data-label="약국">-</td></tr>
+<tr data-g="2종"><td class="k2" data-label="항목">외래(2.5만 원 초과)</td><td class="k3" data-label="1차(의원)">4%</td><td class="k4" data-label="2차(병원·종합병원)">15%</td><td class="k5" data-label="3차(상급종합병원)">15%</td><td class="k6" data-label="약국">2%</td></tr>
+<tr data-g="2종"><td class="k2" data-label="항목">외래(2.5만 원 이하)</td><td class="k3" data-label="1차(의원)">1,000원</td><td class="k4" data-label="2차(병원·종합병원)">15%</td><td class="k5" data-label="3차(상급종합병원)">15%</td><td class="k6" data-label="약국">500원</td></tr>
 </tbody></table></div>
 <ul>
 <li><strong>본인부담의 문제 제기</strong> — 부담금 자체는 소액이지만, 수급자는 이미 소득 능력이 없음을 증명한 사람이므로 비용 때문에 서비스를 제대로 받지 못할 수 있음. 의료 오남용은 비용 부과가 아니라 공급자 쪽의 점검 체계로 막아야 한다는 시각이 있음.</li>
@@ -1872,13 +1877,13 @@ main{min-width:0}
 <li><strong>구분 기준</strong> — 의존성이 높을수록 양로시설에 가깝고, 의존성이 높으면서 가정과 같은 환경이면 공동생활가정에 해당함.</li>
 </ul>
 <p class="tt"><strong>비용에 따른 입소대상 자격</strong></p>
-<div class="tw"><table class="c3"><colgroup><col style="width:24%"><col style="width:20%"><col style="width:56%"></colgroup>
+<div class="tw"><table class="mg c3"><colgroup><col style="width:24%"><col style="width:20%"><col style="width:56%"></colgroup>
 <thead><tr><th>시설</th><th>비용에 의한 구분</th><th>입소대상 자격</th></tr></thead><tbody>
-<tr><td data-label="시설">양로시설·노인공동생활가정</td><td data-label="비용에 의한 구분">무료양로시설</td><td data-label="입소대상 자격">65세 이상 기초수급권자, 또는 65세 이상으로 적절한 부양을 받지 못하는 사람</td></tr>
-<tr><td data-label="시설">양로시설·노인공동생활가정</td><td data-label="비용에 의한 구분">실비양로시설</td><td data-label="입소대상 자격">65세 이상으로 실비 지불이 가능한 사람(차상위계층 등 경제적으로 넉넉하지 않은 사람이 해당)</td></tr>
-<tr><td data-label="시설">양로시설·노인공동생활가정</td><td data-label="비용에 의한 구분">유료양로시설</td><td data-label="입소대상 자격">60세 이상으로 본인이 100% 부담하면 누구나 가능함.</td></tr>
-<tr><td data-label="시설">양로시설·노인공동생활가정</td><td data-label="비용에 의한 구분">고급유료양로시설</td><td data-label="입소대상 자격">60세 이상으로 본인이 100% 부담하면 누구나 가능하며 건강한 사람</td></tr>
-<tr><td data-label="시설">노인복지주택</td><td data-label="비용에 의한 구분">노인복지주택</td><td data-label="입소대상 자격">60세 이상으로 본인이 100% 부담하면 누구나 가능하며 건강한 사람</td></tr>
+<tr><td data-label="시설" rowspan="4" class="rs k1">양로시설·노인공동생활가정</td><td class="k2" data-label="비용에 의한 구분">무료양로시설</td><td class="k3" data-label="입소대상 자격">65세 이상 기초수급권자, 또는 65세 이상으로 적절한 부양을 받지 못하는 사람</td></tr>
+<tr data-g="양로시설·노인공동생활가정"><td class="k2" data-label="비용에 의한 구분">실비양로시설</td><td class="k3" data-label="입소대상 자격">65세 이상으로 실비 지불이 가능한 사람(차상위계층 등 경제적으로 넉넉하지 않은 사람이 해당)</td></tr>
+<tr data-g="양로시설·노인공동생활가정"><td class="k2" data-label="비용에 의한 구분">유료양로시설</td><td class="k3" data-label="입소대상 자격">60세 이상으로 본인이 100% 부담하면 누구나 가능함.</td></tr>
+<tr data-g="양로시설·노인공동생활가정"><td class="k2" data-label="비용에 의한 구분">고급유료양로시설</td><td class="k3" data-label="입소대상 자격">60세 이상으로 본인이 100% 부담하면 누구나 가능하며 건강한 사람</td></tr>
+<tr><td class="k1" data-label="시설">노인복지주택</td><td class="k2" data-label="비용에 의한 구분">노인복지주택</td><td class="k3" data-label="입소대상 자격">60세 이상으로 본인이 100% 부담하면 누구나 가능하며 건강한 사람</td></tr>
 </tbody></table></div>
 <p class="sh"><strong>노인주택정책의 개선 필요성</strong></p>
 <ul>
@@ -1967,14 +1972,14 @@ main{min-width:0}
 <li>서비스의 제공 주체, 제공 장소, 제공 기간에 따라 구분함.</li>
 </ul>
 <p class="tt"><strong>노인복지서비스의 유형</strong></p>
-<div class="tw"><table class="c3">
+<div class="tw"><table class="mg c3">
 <thead><tr><th>기준</th><th>유형</th><th>내용</th></tr></thead><tbody>
-<tr><td data-label="기준">제공 주체</td><td data-label="유형">공식적 서비스</td><td data-label="내용">공공부문이 주체가 되는 서비스. 국가나 지방자치단체가 제공함.</td></tr>
-<tr><td data-label="기준"><span class="mk mw" title="워크북 문제(2026) 55번에 출제된 부분">📘</span>제공 주체</td><td data-label="유형">비공식적 서비스</td><td data-label="내용">민간 혹은 사적 영역이 주체가 되는 서비스. 가족, 이웃, 친척, 친구, 지역사회단체 등에 의한 서비스.</td></tr>
-<tr><td data-label="기준">제공 장소</td><td data-label="유형">재가 서비스</td><td data-label="내용">노인이 가정과 지역사회에서 생활이 가능하도록 제공하는 서비스.</td></tr>
-<tr><td data-label="기준">제공 장소</td><td data-label="유형">시설 서비스</td><td data-label="내용">시설에 거주하면서 제공받는 서비스.</td></tr>
-<tr><td data-label="기준">제공 기간</td><td data-label="유형">일시·단기보호</td><td data-label="내용">일시적이고 한시적인 보호가 필요할 때 이루어지는 서비스.</td></tr>
-<tr><td data-label="기준">제공 기간</td><td data-label="유형">중·장기보호</td><td data-label="내용">지속적이고 연속적인 관리가 필요할 때 이루어지는 서비스.</td></tr>
+<tr><td data-label="기준" rowspan="2" class="rs k1"><span class="mk mw" title="워크북 문제(2026) 55번에 출제된 부분">📘</span>제공 주체</td><td class="k2" data-label="유형">공식적 서비스</td><td class="k3" data-label="내용">공공부문이 주체가 되는 서비스. 국가나 지방자치단체가 제공함.</td></tr>
+<tr data-g="제공 주체"><td class="k2" data-label="유형">비공식적 서비스</td><td class="k3" data-label="내용">민간 혹은 사적 영역이 주체가 되는 서비스. 가족, 이웃, 친척, 친구, 지역사회단체 등에 의한 서비스.</td></tr>
+<tr><td data-label="기준" rowspan="2" class="rs k1">제공 장소</td><td class="k2" data-label="유형">재가 서비스</td><td class="k3" data-label="내용">노인이 가정과 지역사회에서 생활이 가능하도록 제공하는 서비스.</td></tr>
+<tr data-g="제공 장소"><td class="k2" data-label="유형">시설 서비스</td><td class="k3" data-label="내용">시설에 거주하면서 제공받는 서비스.</td></tr>
+<tr><td data-label="기준" rowspan="2" class="rs k1">제공 기간</td><td class="k2" data-label="유형">일시·단기보호</td><td class="k3" data-label="내용">일시적이고 한시적인 보호가 필요할 때 이루어지는 서비스.</td></tr>
+<tr data-g="제공 기간"><td class="k2" data-label="유형">중·장기보호</td><td class="k3" data-label="내용">지속적이고 연속적인 관리가 필요할 때 이루어지는 서비스.</td></tr>
 </tbody></table></div>
 <p class="sh"><strong>노인복지서비스의 발전과정</strong></p>
 <ul>
@@ -2110,22 +2115,22 @@ main{min-width:0}
 <li>직접서비스(4개 분야), 연계서비스, 특화서비스로 구분함.</li>
 </ul>
 <p class="tt"><strong>노인맞춤돌봄서비스의 종류</strong></p>
-<div class="tw"><table class="c3"><colgroup><col style="width:24%"><col style="width:20%"><col style="width:56%"></colgroup>
+<div class="tw"><table class="mg c3"><colgroup><col style="width:24%"><col style="width:20%"><col style="width:56%"></colgroup>
 <thead><tr><th>구분</th><th>중분류</th><th>내용</th></tr></thead><tbody>
-<tr><td data-label="구분">직접서비스 · 안전지원</td><td data-label="중분류">방문 안전지원</td><td data-label="내용">안전·안부확인, 정보제공(사회·재난안전, 보건·복지), 생활안전점검(안전관리점검, 위생관리점검), 말벗(정서지원)</td></tr>
-<tr><td data-label="구분">직접서비스 · 안전지원</td><td data-label="중분류">전화 안전지원</td><td data-label="내용">안전·안부확인, 정보제공(사회·재난안전, 보건·복지), 말벗(정서지원)</td></tr>
-<tr><td data-label="구분">직접서비스 · 안전지원</td><td data-label="중분류">ICT 안전지원</td><td data-label="내용">ICT 관리·교육, ICT 안전·안부확인</td></tr>
-<tr><td data-label="구분">직접서비스 · 사회참여</td><td data-label="중분류">사회관계 향상 프로그램</td><td data-label="내용">여가활동, 평생교육활동, 문화활동(프로그램 후 소모임·학습 동아리로 이어지도록 함)</td></tr>
-<tr><td data-label="구분">직접서비스 · 사회참여</td><td data-label="중분류">자조모임</td><td data-label="내용">자조모임</td></tr>
-<tr><td data-label="구분">직접서비스 · 생활교육</td><td data-label="중분류">신체건강분야</td><td data-label="내용">영양교육, 보건교육, 건강교육</td></tr>
-<tr><td data-label="구분">직접서비스 · 생활교육</td><td data-label="중분류">정신건강분야</td><td data-label="내용">우울예방 프로그램, 인지활동(치매예방) 프로그램</td></tr>
-<tr><td data-label="구분">직접서비스 · 일상생활지원</td><td data-label="중분류">이동활동지원</td><td data-label="내용">외출동행</td></tr>
-<tr><td data-label="구분">직접서비스 · 일상생활지원</td><td data-label="중분류">가사지원</td><td data-label="내용">식사관리, 청소관리</td></tr>
-<tr><td data-label="구분">연계서비스</td><td data-label="중분류">생활지원연계</td><td data-label="내용">생활용품, 식료품, 후원금 지원</td></tr>
-<tr><td data-label="구분">연계서비스</td><td data-label="중분류">주거개선연계</td><td data-label="내용">주거위생개선, 주거환경개선 지원</td></tr>
-<tr><td data-label="구분">연계서비스</td><td data-label="중분류">건강지원연계</td><td data-label="내용">의료연계 지원, 건강보조 지원</td></tr>
-<tr><td data-label="구분">연계서비스</td><td data-label="중분류">기타 서비스</td><td data-label="내용">기타 일상생활에 필요한 서비스 연계</td></tr>
-<tr><td data-label="구분">특화서비스</td><td data-label="중분류">-</td><td data-label="내용">개별 맞춤형 사례관리, 집단활동, 우울증 진단 및 투약 지원</td></tr>
+<tr><td data-label="구분" rowspan="3" class="rs k1">직접서비스 · 안전지원</td><td class="k2" data-label="중분류">방문 안전지원</td><td class="k3" data-label="내용">안전·안부확인, 정보제공(사회·재난안전, 보건·복지), 생활안전점검(안전관리점검, 위생관리점검), 말벗(정서지원)</td></tr>
+<tr data-g="직접서비스 · 안전지원"><td class="k2" data-label="중분류">전화 안전지원</td><td class="k3" data-label="내용">안전·안부확인, 정보제공(사회·재난안전, 보건·복지), 말벗(정서지원)</td></tr>
+<tr data-g="직접서비스 · 안전지원"><td class="k2" data-label="중분류">ICT 안전지원</td><td class="k3" data-label="내용">ICT 관리·교육, ICT 안전·안부확인</td></tr>
+<tr><td data-label="구분" rowspan="2" class="rs k1">직접서비스 · 사회참여</td><td class="k2" data-label="중분류">사회관계 향상 프로그램</td><td class="k3" data-label="내용">여가활동, 평생교육활동, 문화활동(프로그램 후 소모임·학습 동아리로 이어지도록 함)</td></tr>
+<tr data-g="직접서비스 · 사회참여"><td class="k2" data-label="중분류">자조모임</td><td class="k3" data-label="내용">자조모임</td></tr>
+<tr><td data-label="구분" rowspan="2" class="rs k1">직접서비스 · 생활교육</td><td class="k2" data-label="중분류">신체건강분야</td><td class="k3" data-label="내용">영양교육, 보건교육, 건강교육</td></tr>
+<tr data-g="직접서비스 · 생활교육"><td class="k2" data-label="중분류">정신건강분야</td><td class="k3" data-label="내용">우울예방 프로그램, 인지활동(치매예방) 프로그램</td></tr>
+<tr><td data-label="구분" rowspan="2" class="rs k1">직접서비스 · 일상생활지원</td><td class="k2" data-label="중분류">이동활동지원</td><td class="k3" data-label="내용">외출동행</td></tr>
+<tr data-g="직접서비스 · 일상생활지원"><td class="k2" data-label="중분류">가사지원</td><td class="k3" data-label="내용">식사관리, 청소관리</td></tr>
+<tr><td data-label="구분" rowspan="4" class="rs k1">연계서비스</td><td class="k2" data-label="중분류">생활지원연계</td><td class="k3" data-label="내용">생활용품, 식료품, 후원금 지원</td></tr>
+<tr data-g="연계서비스"><td class="k2" data-label="중분류">주거개선연계</td><td class="k3" data-label="내용">주거위생개선, 주거환경개선 지원</td></tr>
+<tr data-g="연계서비스"><td class="k2" data-label="중분류">건강지원연계</td><td class="k3" data-label="내용">의료연계 지원, 건강보조 지원</td></tr>
+<tr data-g="연계서비스"><td class="k2" data-label="중분류">기타 서비스</td><td class="k3" data-label="내용">기타 일상생활에 필요한 서비스 연계</td></tr>
+<tr><td class="k1" data-label="구분">특화서비스</td><td class="k2" data-label="중분류">-</td><td class="k3" data-label="내용">개별 맞춤형 사례관리, 집단활동, 우울증 진단 및 투약 지원</td></tr>
 </tbody></table></div>
 <ul>
 <li><strong>의의</strong> — 과거의 돌봄이 장기요양 등급을 받은 사후 상황 중심이었다면, 예방적이고 다양한 욕구에 기반한 서비스로 바뀜.</li>
@@ -2284,13 +2289,13 @@ main{min-width:0}
 <tr><td data-label="구분">심한 손상</td><td data-label="내용">ADL 기능이 전혀 되지 않을 때</td></tr>
 </tbody></table></div>
 <p class="tt"><strong>퇴직 시 적응유형 (계획 시 고려)</strong></p>
-<div class="tw"><table class="c3">
+<div class="tw"><table class="mg c3">
 <thead><tr><th>구분</th><th>유형</th><th>내용</th></tr></thead><tbody>
-<tr><td data-label="구분">퇴직에 잘 적응함</td><td data-label="유형">성숙(mature)</td><td data-label="내용">갈등이 없고, 과거에 대한 후회가 없음.</td></tr>
-<tr><td data-label="구분">퇴직에 잘 적응함</td><td data-label="유형">흔들의자(rocking chair)</td><td data-label="내용">퇴직 이후의 상황을 즐기고 만족함. 책임에서 벗어난 것을 즐김.</td></tr>
-<tr><td data-label="구분">퇴직에 잘 적응함</td><td data-label="유형">무장(armored)</td><td data-label="내용">자원 감소에 불안하지만 공격적 행위로 이를 상쇄함.</td></tr>
-<tr><td data-label="구분">퇴직에 적응 못함</td><td data-label="유형">분노(angry)</td><td data-label="내용">절망</td></tr>
-<tr><td data-label="구분">퇴직에 적응 못함</td><td data-label="유형">자아혐오(self-hating)</td><td data-label="내용">실패감, 자기비하, 우울, 소외, 무가치</td></tr>
+<tr><td data-label="구분" rowspan="3" class="rs k1">퇴직에 잘 적응함</td><td class="k2" data-label="유형">성숙(mature)</td><td class="k3" data-label="내용">갈등이 없고, 과거에 대한 후회가 없음.</td></tr>
+<tr data-g="퇴직에 잘 적응함"><td class="k2" data-label="유형">흔들의자(rocking chair)</td><td class="k3" data-label="내용">퇴직 이후의 상황을 즐기고 만족함. 책임에서 벗어난 것을 즐김.</td></tr>
+<tr data-g="퇴직에 잘 적응함"><td class="k2" data-label="유형">무장(armored)</td><td class="k3" data-label="내용">자원 감소에 불안하지만 공격적 행위로 이를 상쇄함.</td></tr>
+<tr><td data-label="구분" rowspan="2" class="rs k1">퇴직에 적응 못함</td><td class="k2" data-label="유형">분노(angry)</td><td class="k3" data-label="내용">절망</td></tr>
+<tr data-g="퇴직에 적응 못함"><td class="k2" data-label="유형">자아혐오(self-hating)</td><td class="k3" data-label="내용">실패감, 자기비하, 우울, 소외, 무가치</td></tr>
 </tbody></table></div>
 <p class="tt"><strong>종결 단계 평가의 기준</strong></p>
 <div class="tw"><table style="--gt:minmax(0,1fr)" class="c2 flat">
@@ -2620,18 +2625,18 @@ main{min-width:0}
 <li><strong>국내 시장에만 안주함</strong> — 해외 진출이 산업 성장의 큰 요인이 될 수 있는데도 국내 시장에 머물러 있음.</li>
 </ul>
 <p class="tt"><strong>한국의 고령친화산업 육성정책</strong></p>
-<div class="tw"><table style="--gt:minmax(0,1fr)" class="c2 flat">
+<div class="tw"><table class="mg" style="--gt:minmax(0,1fr)" class="c2 flat">
 <thead><tr><th>구분</th><th>주요 내용</th></tr></thead><tbody>
-<tr><td data-label="구분">정책 및 제도개선</td><td data-label="주요 내용">고령친화산업진흥법 개정(안) 마련: 육성지원을 위한 조항 추가 및 개정, 구체적인 육성지원제도 마련</td></tr>
-<tr><td data-label="구분">정책 및 제도개선</td><td data-label="주요 내용">고령친화산업 발전협의체(가칭) 운영: 종합적인 규제개선 및 활성화 정책 논의</td></tr>
-<tr><td data-label="구분"><span class="mk mf" title="강의 연습문제(형성평가) 51번에 출제된 부분">📙</span>정책 및 제도개선</td><td data-label="주요 내용">고령친화산업 활성화 포럼 운영: 육성지원 정책 발굴 및 정책 공감대 확산을 위한 국제 포럼 개최</td></tr>
-<tr><td data-label="구분">산업체 지원 확대</td><td data-label="주요 내용">전주기적 관점의 산업체 지원: 고령친화산업 전문기업 육성</td></tr>
-<tr><td data-label="구분">산업체 지원 확대</td><td data-label="주요 내용">고령친화우수제품(서비스) 지정제도 활성화: 다양한 제품 및 서비스로 확대(복지용구 탈피)</td></tr>
-<tr><td data-label="구분">산업체 지원 확대</td><td data-label="주요 내용">사용성 평가 시스템의 효율성 제고: 평가기관 인증 및 컨설팅 지원, 평가 기반 제품개발 연계지원</td></tr>
-<tr><td data-label="구분">시장 활성화 지원</td><td data-label="주요 내용">국내 판로개척 지원: 지역사회 밀착형 전시체험관을 통한 판매장려</td></tr>
-<tr><td data-label="구분">시장 활성화 지원</td><td data-label="주요 내용">해외진출 촉진: 해외박람회 참가지원, 국내 및 해외 유통상담회 개최</td></tr>
-<tr><td data-label="구분">고령친화 전문인력 양성</td><td data-label="주요 내용">친고령 특성화대학원 운영: 2개 대학 지정, 3~5년간(’15~’19) 예산지원</td></tr>
-<tr><td data-label="구분">고령친화 전문인력 양성</td><td data-label="주요 내용">국가 자격증화의 타당성 검토: 복지용구상담원, 고령친화 주택개조사, 고령자 심리상담원 등</td></tr>
+<tr><td data-label="구분" rowspan="3" class="rs k1"><span class="mk mf" title="강의 연습문제(형성평가) 51번에 출제된 부분">📙</span>정책 및 제도개선</td><td class="k2" data-label="주요 내용">고령친화산업진흥법 개정(안) 마련: 육성지원을 위한 조항 추가 및 개정, 구체적인 육성지원제도 마련</td></tr>
+<tr data-g="정책 및 제도개선"><td class="k2" data-label="주요 내용">고령친화산업 발전협의체(가칭) 운영: 종합적인 규제개선 및 활성화 정책 논의</td></tr>
+<tr data-g="정책 및 제도개선"><td class="k2" data-label="주요 내용">고령친화산업 활성화 포럼 운영: 육성지원 정책 발굴 및 정책 공감대 확산을 위한 국제 포럼 개최</td></tr>
+<tr><td data-label="구분" rowspan="3" class="rs k1">산업체 지원 확대</td><td class="k2" data-label="주요 내용">전주기적 관점의 산업체 지원: 고령친화산업 전문기업 육성</td></tr>
+<tr data-g="산업체 지원 확대"><td class="k2" data-label="주요 내용">고령친화우수제품(서비스) 지정제도 활성화: 다양한 제품 및 서비스로 확대(복지용구 탈피)</td></tr>
+<tr data-g="산업체 지원 확대"><td class="k2" data-label="주요 내용">사용성 평가 시스템의 효율성 제고: 평가기관 인증 및 컨설팅 지원, 평가 기반 제품개발 연계지원</td></tr>
+<tr><td data-label="구분" rowspan="2" class="rs k1">시장 활성화 지원</td><td class="k2" data-label="주요 내용">국내 판로개척 지원: 지역사회 밀착형 전시체험관을 통한 판매장려</td></tr>
+<tr data-g="시장 활성화 지원"><td class="k2" data-label="주요 내용">해외진출 촉진: 해외박람회 참가지원, 국내 및 해외 유통상담회 개최</td></tr>
+<tr><td data-label="구분" rowspan="2" class="rs k1">고령친화 전문인력 양성</td><td class="k2" data-label="주요 내용">친고령 특성화대학원 운영: 2개 대학 지정, 3~5년간(’15~’19) 예산지원</td></tr>
+<tr data-g="고령친화 전문인력 양성"><td class="k2" data-label="주요 내용">국가 자격증화의 타당성 검토: 복지용구상담원, 고령친화 주택개조사, 고령자 심리상담원 등</td></tr>
 </tbody></table></div>
 <p class="sh"><strong>고령친화산업 활성화를 위한 제안</strong></p>
 <ul>
@@ -2669,14 +2674,14 @@ main{min-width:0}
 <li>베이비붐은 여러 차례 있었으며, 이 세대가 노인이 되어 복지관에도 유입되고 있음.</li>
 </ul>
 <p class="tt"><span class="mk mw" title="워크북 문제(2026) 76번에 출제된 부분">📘</span><strong>나라별 베이비붐 세대</strong></p>
-<div class="tw"><table class="c4"><colgroup><col style="width:12%"><col style="width:20%"><col style="width:20%"><col style="width:48%"></colgroup>
+<div class="tw"><table class="mg c4"><colgroup><col style="width:12%"><col style="width:20%"><col style="width:20%"><col style="width:48%"></colgroup>
 <thead><tr><th>구분</th><th>세대</th><th>출생시기</th><th>비고</th></tr></thead><tbody>
-<tr><td data-label="구분">한국</td><td data-label="세대">1차 베이비부머</td><td data-label="출생시기">1955~1963년</td><td data-label="비고">6.25 전쟁 직후. 이후 산아제한 정책으로 출생률이 낮아짐.</td></tr>
-<tr><td data-label="구분">한국</td><td data-label="세대">2차 베이비부머</td><td data-label="출생시기">1968~1974년 (강의 설명)</td><td data-label="비고">15강 슬라이드의 통계 부분에서는 1964~1974년생으로 표기함.</td></tr>
-<tr><td data-label="구분"><span class="mk mf" title="강의 연습문제(형성평가) 57번에 출제된 부분">📙</span>한국</td><td data-label="세대">3차 베이비붐 세대</td><td data-label="출생시기">1979~1992년</td><td data-label="비고">에코세대라고 불림.</td></tr>
-<tr><td data-label="구분">미국</td><td data-label="세대">베이비붐 세대</td><td data-label="출생시기">1946~1965년</td><td data-label="비고">2차 세계대전 직후.</td></tr>
-<tr><td data-label="구분">일본</td><td data-label="세대">1차 베이비부머</td><td data-label="출생시기">1947~1949년</td><td data-label="비고">단카이 세대(하나의 덩어리라는 의미).</td></tr>
-<tr><td data-label="구분">일본</td><td data-label="세대">2차 베이비부머</td><td data-label="출생시기">1971~1974년</td><td data-label="비고">에코세대라고 부름.</td></tr>
+<tr><td data-label="구분" rowspan="3" class="rs k1"><span class="mk mf" title="강의 연습문제(형성평가) 57번에 출제된 부분">📙</span>한국</td><td class="k2" data-label="세대">1차 베이비부머</td><td class="k3" data-label="출생시기">1955~1963년</td><td class="k4" data-label="비고">6.25 전쟁 직후. 이후 산아제한 정책으로 출생률이 낮아짐.</td></tr>
+<tr data-g="한국"><td class="k2" data-label="세대">2차 베이비부머</td><td class="k3" data-label="출생시기">1968~1974년 (강의 설명)</td><td class="k4" data-label="비고">15강 슬라이드의 통계 부분에서는 1964~1974년생으로 표기함.</td></tr>
+<tr data-g="한국"><td class="k2" data-label="세대">3차 베이비붐 세대</td><td class="k3" data-label="출생시기">1979~1992년</td><td class="k4" data-label="비고">에코세대라고 불림.</td></tr>
+<tr><td class="k1" data-label="구분">미국</td><td class="k2" data-label="세대">베이비붐 세대</td><td class="k3" data-label="출생시기">1946~1965년</td><td class="k4" data-label="비고">2차 세계대전 직후.</td></tr>
+<tr><td data-label="구분" rowspan="2" class="rs k1">일본</td><td class="k2" data-label="세대">1차 베이비부머</td><td class="k3" data-label="출생시기">1947~1949년</td><td class="k4" data-label="비고">단카이 세대(하나의 덩어리라는 의미).</td></tr>
+<tr data-g="일본"><td class="k2" data-label="세대">2차 베이비부머</td><td class="k3" data-label="출생시기">1971~1974년</td><td class="k4" data-label="비고">에코세대라고 부름.</td></tr>
 </tbody></table></div>
 <p class="tt"><strong>한국 1차 베이비부머(베이비부머 세대)의 특징</strong></p>
 <div class="tw"><table class="c5">
