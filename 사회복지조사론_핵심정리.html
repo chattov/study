@@ -391,7 +391,7 @@ mark.hl-t{background:#99f6e4}
 .hlbar button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.12);padding:0;cursor:pointer}
 .hlbar button.y{background:#fde68a}.hlbar button.g{background:#bbf7d0}.hlbar button.p{background:#fbcfe8}.hlbar button.b{background:#bfdbfe}.hlbar button.o{background:#fed7aa}.hlbar button.r{background:#fecaca}.hlbar button.v{background:#ddd6fe}.hlbar button.t{background:#99f6e4}
 .hlbar button.x{width:auto;height:30px;border-radius:8px;padding:0 10px;background:var(--soft);color:var(--ink);font:inherit;font-size:13px;border:1px solid var(--line)}
-@media (max-width:640px),(pointer:coarse){.hlbar{left:50%!important;transform:translateX(-50%);top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))}.hlbar button{width:34px;height:34px}.hlbar button.x{height:36px}}
+@media (max-width:640px),(pointer:coarse){.hlbar button{width:34px;height:34px}.hlbar button.x{height:36px}}
 .hlsync{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;line-height:1.6}
 .hlsync summary{cursor:pointer;font-weight:700}
 .hlsync .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -453,8 +453,10 @@ function hide(){bar.hidden=true;curRange=null;curId=null;del.hidden=true;}
 function place(rect){
   bar.hidden=false;
   const w=bar.offsetWidth,h=bar.offsetHeight;
-  let x=rect.left+rect.width/2-w/2, y=rect.top-h-8;
-  if(y<70)y=rect.bottom+8;
+  const touch=matchMedia('(pointer:coarse)').matches||innerWidth<=640;
+  let x=rect.left+rect.width/2-w/2, y;
+  if(touch){y=rect.bottom+34; if(y+h>innerHeight-8)y=rect.top-h-72;}
+  else{y=rect.top-h-8; if(y<70)y=rect.bottom+8;}
   x=Math.max(8,Math.min(x,innerWidth-w-8));
   y=Math.max(64,Math.min(y,innerHeight-h-8));
   bar.style.left=x+'px';bar.style.top=y+'px';
@@ -499,7 +501,7 @@ bar.addEventListener('click',e=>{
   H.push({id,lec:sec.id,s,e:e2,c,t:txt.slice(s,e2),u:now});commit();
   getSelection().removeAllRanges();hide();
 });
-addEventListener('scroll',()=>{if(!bar.hidden&&innerWidth>640)hide();},{passive:true});
+addEventListener('scroll',()=>{if(bar.hidden)return;if(matchMedia('(pointer:coarse)').matches||innerWidth<=640){const m=curId&&document.querySelector('mark.hl[data-id="'+curId+'"]');if(curRange)place(curRange.getBoundingClientRect());else if(m)place(m.getClientRects()[0]||m.getBoundingClientRect());else hide();}else hide();},{passive:true});
 
 /* ---- 소개 칸: 모두 지우기 + 기기 간 연동 ---- */
 const intro=document.querySelector('section.intro');
