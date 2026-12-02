@@ -505,5 +505,89 @@ let tt; function toast(m){ const t = $('#toast'); t.textContent = m; t.classList
 build(); paint();
 </script>
 
+<script>
+/* 문제 기록 동기화: 형광펜과 같은 GitHub Gist에 답·채점 상태를 저장 */
+(function(){
+  const TOK='study-gist-token', GID='study-gist-id', GDESC='study 공부방 형광펜 (자동 저장)';
+  const FILE='quiz-'+KEY+'.json', UKEY=KEY+'-sync-u', API='https://api.github.com';
+  const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+  const chip=document.createElement('button');chip.type='button';chip.id='qsyncChip';
+  chip.style.cssText='position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;font:12px/1.4 inherit;padding:4px 9px;border-radius:999px;border:1px solid rgba(127,127,127,.35);background:rgba(127,127,127,.12);color:inherit;opacity:.75;cursor:pointer;backdrop-filter:blur(4px)';
+  chip.title='문제 기록을 다른 기기와 맞춥니다 (누르면 바로 맞추기)';
+  document.body.appendChild(chip);
+  const st=(t)=>{chip.textContent='☁ '+t;let bg=getComputedStyle(document.body).backgroundColor;if(!bg||bg==='rgba(0, 0, 0, 0)')bg=getComputedStyle(document.documentElement).backgroundColor;chip.style.background=bg;chip.style.opacity='.92';};
+  const on=()=>!!ls.get(TOK);
+  function show(){chip.hidden=!on();}
+  async function gh(path,opt={}){
+    const r=await fetch(API+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+ls.get(TOK),'X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+    if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e;}
+    return r.status===204?null:r.json();
+  }
+  async function findGist(){
+    let id=ls.get(GID);
+    if(id){try{return await gh('/gists/'+id);}catch(e){if(e.status!==404)throw e;}}
+    for(let p=1;p<=10;p++){const list=await gh('/gists?per_page=100&page='+p);const g=list.find(g=>g.description===GDESC);if(g){ls.set(GID,g.id);return await gh('/gists/'+g.id);}if(list.length<100)break;}
+    const g=await gh('/gists',{method:'POST',body:JSON.stringify({description:GDESC,public:false,files:{'highlights.json':{content:'[]'}}})});
+    ls.set(GID,g.id);return g;
+  }
+  async function readRemote(g){
+    const f=g.files&&g.files[FILE];if(!f)return null;
+    let t=f.content;if(f.truncated)t=await (await fetch(f.raw_url)).text();
+    try{return JSON.parse(t)}catch(e){return null}
+  }
+  let applying=false;
+  function apply(sJson){
+    let o;try{o=JSON.parse(sJson)}catch(e){return}
+    if(!o||typeof o!=='object')return;
+    applying=true;
+    try{
+      Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,o);
+      store.set(KEY,JSON.stringify(S));
+      if(typeof paint==='function')paint();
+      else{if(typeof all!=='undefined'&&typeof paintQ==='function')all.forEach(paintQ);if(typeof update==='function')update();}
+    }finally{applying=false;}
+  }
+  const hhmm=()=>{const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');};
+  let busy=false,again=false,dirty=false,gidCache=null;
+  async function sync(){
+    if(!on())return;
+    if(busy){again=true;return;}busy=true;
+    try{
+      st('맞추는 중…');
+      const g=await findGist();gidCache=g.id;
+      const rem=await readRemote(g);
+      const lu=+(ls.get(UKEY)||0), cur=store.get(KEY)||'{}';
+      let push=dirty;
+      if(rem&&rem.s){
+        if(!lu){ // 이 기기에서 처음 맞출 때: 기록이 더 많은 쪽을 남김
+          if(rem.s.length>=cur.length){apply(rem.s);ls.set(UKEY,String(rem.u||Date.now()));push=false;}
+          else{ls.set(UKEY,String(Date.now()));push=true;}
+        }else if((rem.u||0)>lu&&!dirty){apply(rem.s);ls.set(UKEY,String(rem.u));push=false;}
+        else if((rem.u||0)<lu)push=true;
+      }else{if(!lu)ls.set(UKEY,String(Date.now()));push=true;}
+      if(push){
+        const u=+(ls.get(UKEY)||Date.now());
+        await gh('/gists/'+g.id,{method:'PATCH',body:JSON.stringify({files:{[FILE]:{content:JSON.stringify({u,s:store.get(KEY)||'{}'})}}})});
+        dirty=false;
+      }
+      st('기록 저장됨 '+hhmm());
+    }catch(e){
+      st(e.status===401||e.status===403?'연결 확인 필요':'오프라인 — 이 기기에 저장됨');
+    }finally{busy=false;if(again){again=false;sync();}}
+  }
+  let pt;
+  const _set=store.set;
+  store.set=function(k,v){_set.call(store,k,v);if(k===KEY&&!applying&&on()){ls.set(UKEY,String(Date.now()));dirty=true;st('저장 대기…');clearTimeout(pt);pt=setTimeout(sync,2500);}};
+  chip.onclick=()=>{clearTimeout(pt);sync();};
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible'){if(on())sync();}
+    else if(dirty&&gidCache&&on()){
+      clearTimeout(pt);
+      try{fetch(API+'/gists/'+gidCache,{method:'PATCH',keepalive:true,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+ls.get(TOK),'Content-Type':'application/json'},body:JSON.stringify({files:{[FILE]:{content:JSON.stringify({u:+ls.get(UKEY),s:store.get(KEY)||'{}'})}}})});dirty=false;}catch(e){}
+    }
+  });
+  show();if(on())sync();
+})();
+</script>
 </body>
 </html>
