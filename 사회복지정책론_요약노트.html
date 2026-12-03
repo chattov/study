@@ -1,0 +1,2554 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<script>document.documentElement.setAttribute("data-theme","light")</script>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="keep-scroll.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사회복지정책론 요약노트</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap">
+<style>
+/* 레이아웃: 공부방과 같은 색·글꼴. 위에 얇은 도구 막대, 넓은 화면에선 왼쪽에 강의 목차, 오른쪽에 강의별 카드 */
+:root{
+  --bg:#e6dfcf; --card:#f8f3e6; --ink:#2f2a23; --sub:#6b6457; --line:#dcd2bd; --soft:#f0e9d8;
+  --accent:#2a5bd7; --accent-soft:#e8e0ca; --note:#1f7a55; --note-soft:#e4f4ec;
+  --m6:#b4471c; --m6-soft:#fcebe3; --m5:#7a4fc2; --m5-soft:#efe8fb; --th:#efe6d1;
+  --f-ui:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --f-head:"Noto Serif KR","Batang",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111418; --card:#1a1f25; --ink:#e6e9ed; --sub:#9ba5b1; --line:#2c343d; --soft:#20262d;
+  --accent:#86a8f5; --accent-soft:#1f2a40; --note:#6fd3a4; --note-soft:#16302a;
+  --m6:#f0a07c; --m6-soft:#3a2219; --m5:#c3a6f5; --m5-soft:#2a2140; --th:#212833; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111418; --card:#1a1f25; --ink:#e6e9ed; --sub:#9ba5b1; --line:#2c343d; --soft:#20262d;
+  --accent:#86a8f5; --accent-soft:#1f2a40; --note:#6fd3a4; --note-soft:#16302a;
+  --m6:#f0a07c; --m6-soft:#3a2219; --m5:#c3a6f5; --m5-soft:#2a2140; --th:#212833; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* 도구 막대 */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--card)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--card);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-block:8px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar .home{font-size:13px;font-weight:700;text-decoration:none;color:var(--accent);white-space:nowrap}
+.bar .ttl{font-family:var(--f-head);font-weight:900;font-size:16px;white-space:nowrap}
+.bar select{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 8px;max-width:min(260px,60vw)}
+.sp{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.btn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"]{background:var(--m6-soft);border-color:var(--m6);color:var(--m6)}
+
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;padding-block:22px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav.toc{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto}
+nav.toc h2{font-size:12px;letter-spacing:.12em;color:var(--sub);margin:0 0 8px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav.toc a{display:flex;gap:8px;align-items:baseline;text-decoration:none;padding:5px 8px;border-radius:8px;font-size:13.5px;line-height:1.4}
+nav.toc a b{flex:none;min-width:1.6em;color:var(--accent);font-variant-numeric:tabular-nums}
+nav.toc a:hover,nav.toc a.on{background:var(--accent-soft)}
+
+.intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.intro h1{font-family:var(--f-head);font-weight:900;font-size:28px;margin:0 0 4px;text-wrap:balance}
+.intro p{margin:4px 0;color:var(--sub);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+
+.lec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 22px 18px;margin-bottom:18px;scroll-margin-top:70px;min-width:0}
+.lh{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding:14px 0 8px;margin-bottom:6px}
+.lh .no{font-weight:900;color:var(--accent);font-size:15px;white-space:nowrap}
+.lh h2{margin:0;font-family:var(--f-head);font-weight:900;font-size:22px;text-wrap:balance}
+.ct > blockquote{margin:4px 0 12px;padding:0;color:var(--sub);font-size:13.5px;border:0}
+.ct > blockquote p{margin:0}
+.ct h3{font-size:17px;margin:22px 0 8px;padding-left:10px;border-left:4px solid var(--accent);line-height:1.4}
+.ct p{margin:8px 0}
+.ct ul,.ct ol{margin:6px 0;padding-left:1.3em}
+.ct li{margin:3px 0}
+.ct strong{font-weight:700}
+.ct em{font-style:normal;background:linear-gradient(transparent 62%,var(--accent-soft) 62%)}
+.tw{overflow-x:auto;margin:10px 0 12px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--th);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.mk{display:inline-block;font-size:14px;line-height:1;margin-right:3px;vertical-align:-1px;cursor:help}
+.totop{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--sub);text-decoration:none}
+.totop:hover{color:var(--accent)}
+footer{font-size:12.5px;color:var(--sub);margin-top:8px}
+
+/* 출제 표시만 강조 */
+body.focus .ct p:not(:has(.mk)), body.focus .ct li:not(:has(.mk)),
+body.focus .ct .tw:not(:has(.mk)), body.focus .ct tr:not(:has(.mk)), body.focus .ct > blockquote{opacity:.28}
+body.focus .ct h3:has(.mk) ~ .tw, body.focus .ct h3:has(.mk) + p, body.focus .ct h3:has(.mk) + ul, body.focus .ct h3:has(.mk) + ol{opacity:1}
+body.focus .ct p:has(.mk) + .tw, body.focus .ct p:has(.mk) + ul, body.focus .ct p:has(.mk) + ol{opacity:1}
+body.focus .ct p:has(.mk) + .tw tr, body.focus .ct p:has(.mk) + ul li, body.focus .ct p:has(.mk) + ol li{opacity:1}
+
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr}
+  nav.toc{display:none}
+  .lec{padding:4px 14px 14px}
+  .intro{padding:16px}
+  .intro h1{font-size:23px}
+  .lh h2{font-size:19px}
+  table{font-size:13.5px}
+  th{white-space:normal}
+}
+
+.ct p.sh{font-size:15.5px;margin:22px 0 6px;padding:4px 10px;background:var(--accent-soft);border-radius:6px;line-height:1.5}
+.ct h3 + p.sh{margin-top:10px}
+.ct h3{font-size:18px;margin-top:30px}
+.ct p.tt{margin:16px 0 6px;color:var(--accent)}
+.ct li.sub{list-style:circle;margin-left:18px}
+main{min-width:0}
+.ct{overflow-wrap:anywhere}
+
+/* 표: 남색 머리행, 첫 열 강조, 세로 구분선, 줄무늬 */
+:root{--thd:#e2d4b2;--thd-ink:#2f2a23;--c1:#efe6d1;--zebra:rgba(120,100,60,.06);--cell:#fffdf7}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--thd:#2c3542;--thd-ink:#e6e9ed;--c1:#222a35;--zebra:rgba(255,255,255,.035);--cell:#1d2229}}
+:root[data-theme="dark"]{--thd:#2c3542;--thd-ink:#e6e9ed;--c1:#222a35;--zebra:rgba(255,255,255,.035);--cell:#1d2229}
+.ct .tw{border:1px solid var(--line);border-radius:8px;background:var(--cell);-webkit-overflow-scrolling:touch}
+.ct table{font-size:14px;line-height:1.55}
+.ct th,.ct td{padding:8px 11px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.ct th:last-child,.ct td:last-child{border-right:0}
+.ct thead th{background:var(--thd);color:var(--thd-ink);text-align:center;font-weight:700;border-bottom:1px solid var(--line)}
+.ct tbody tr:nth-child(even) td{background:var(--zebra)}
+.ct tbody td:first-child{background:var(--c1);font-weight:700;white-space:nowrap;width:1%}
+.ct p.tt{margin:20px 0 6px}
+@media (max-width:640px){
+  .ct table{font-size:13.5px}
+  .ct th,.ct td{padding:7px 9px;min-width:7.5em}
+  .ct tbody td:first-child{white-space:normal;min-width:5.5em}
+}
+
+/* 글 많은 표: 행마다 카드 — 첫 칸은 머리띠, 나머지는 열 이름을 붙여 나란히(좁은 화면은 위아래) */
+.ct .tw:has(table.long){overflow:visible;border:0;background:none;border-radius:0}
+.ct table.long, .ct table.long tbody{display:block;width:100%}
+.ct table.long thead{display:none}
+.ct table.long tr{display:grid;grid-template-columns:var(--gt,repeat(var(--cols,2),minmax(0,1fr)));margin:0 0 12px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--cell)}
+.ct table.long.c2{--cols:1}.ct table.long.c3{--cols:2}.ct table.long.c4{--cols:3}
+.ct table.long td{display:block;border:0;border-right:1px solid var(--line);padding:10px 14px;line-height:1.75;font-size:14.5px;background:none!important;white-space:normal;width:auto}
+.ct table.long td:last-child{border-right:0}
+.ct table.long td:first-child{grid-column:1/-1;background:var(--thd)!important;color:var(--thd-ink);font-weight:700;padding:7px 14px;border-right:0;line-height:1.5}
+.ct table.long td:first-child .mk{filter:none}
+.ct table.long:not(.c2) td:not(:first-child)::before{content:attr(data-label);display:block;font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:3px;letter-spacing:.01em}
+@media (max-width:640px){
+  .ct table.long tr{grid-template-columns:1fr}
+  .ct table.long td{border-right:0;border-top:1px solid var(--line);min-width:0}
+  .ct table.long td:first-child{border-top:0}
+}
+
+/* 가로 스크롤 없음 */
+.ct .tw{overflow:visible}
+.ct th,.ct td{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.ct table.c5 tbody td:first-child,.ct table.c6 tbody td:first-child{min-width:6.5em}
+.ct table.c5 tbody td:first-child,.ct table.c6 tbody td:first-child{white-space:normal;width:auto}
+.ct table.c5,.ct table.c6{font-size:13px}
+@media (max-width:640px){
+  .ct .tw{border:0;background:none;border-radius:0}
+  .ct .tw table, .ct .tw tbody{display:block;width:100%}
+  .ct .tw thead{display:none}
+  .ct .tw tr{display:block;margin:0 0 10px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--cell)}
+  .ct .tw td{display:block;border:0;border-top:1px solid var(--line);padding:8px 12px;background:none!important;min-width:0;width:auto;white-space:normal}
+  .ct .tw td:first-child{border-top:0;background:var(--thd)!important;color:var(--thd-ink);font-weight:700;padding:7px 12px}
+  .ct .tw td:not(:first-child)::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:2px}
+  .ct .tw table.c2 td:not(:first-child)::before{content:none}
+}
+
+/* 색 정리: 머리행은 옅은 청회색, 첫 열은 더 옅은 청회색, 본문은 흰색. 비교표는 열(세로) 단위로 구분 */
+:root{--thd2:#cfd9e8;--tbd:#c9d3e1;--thd:#dbe3ef;--thd-ink:#1f3864;--c1:#eef2f8;--cell:#fffefb;--colt:#f3f6fa;--zebra:transparent}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--thd2:#313d50;--tbd:#2c343d;--thd:#2a3546;--thd-ink:#dfe7f5;--c1:#222a35;--cell:#1d2229;--colt:#232a33;--zebra:transparent}}
+:root[data-theme="dark"]{--thd2:#313d50;--tbd:#2c343d;--thd:#2a3546;--thd-ink:#dfe7f5;--c1:#222a35;--cell:#1d2229;--colt:#232a33;--zebra:transparent}
+.ct .tw{border-color:var(--tbd)}
+.ct tbody tr:nth-child(even) td{background:none}
+.ct tbody td:first-child{background:var(--c1);color:var(--thd-ink)}
+.ct table.c3 tbody td:nth-child(3),.ct table.c4 tbody td:nth-child(3),.ct table.c5 tbody td:nth-child(3),.ct table.c5 tbody td:nth-child(5),.ct table.c6 tbody td:nth-child(3),.ct table.c6 tbody td:nth-child(5){background:var(--colt)}
+.ct table.c3 thead th:nth-child(3),.ct table.c4 thead th:nth-child(3),.ct table.c5 thead th:nth-child(3),.ct table.c5 thead th:nth-child(5),.ct table.c6 thead th:nth-child(3),.ct table.c6 thead th:nth-child(5){background:var(--thd2)}
+.ct table.long tr{border-color:var(--tbd)}
+.ct table.long td:nth-child(3){background:var(--colt)!important}
+.ct table.long td:first-child{color:var(--thd-ink)}
+@media (max-width:640px){ .ct .tw td:nth-child(3){background:none!important} .ct .tw tr{border-color:var(--tbd)} }
+
+/* 최종 표 디자인: 제목줄은 진회색 바탕+흰 글씨(B안), 비교 열은 하나 건너 옅게(C안), 나머지는 흰 바탕+가는 가로줄 */
+:root{--tb-head:#4a5568;--tb-head-ink:#ffffff;--tb-bg:#fffdf8;--tb-line:#e4dccb;--tb-col:#f3efe6;--tb-ink:#2f2a23}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--tb-head:#3a4352;--tb-head-ink:#eef1f5;--tb-bg:#1d2229;--tb-line:#2f3741;--tb-col:#232a32;--tb-ink:#e6e9ed}}
+:root[data-theme="dark"]{--tb-head:#3a4352;--tb-head-ink:#eef1f5;--tb-bg:#1d2229;--tb-line:#2f3741;--tb-col:#232a32;--tb-ink:#e6e9ed}
+.ct .tw{border:0!important;border-radius:6px;overflow:hidden;background:var(--tb-bg)!important}
+.ct .tw:has(table.long){background:none!important;border-radius:0;overflow:visible}
+.ct th,.ct td{border-right:0!important;border-bottom:1px solid var(--tb-line)!important;background:none!important;color:var(--tb-ink)}
+.ct thead th{background:var(--tb-head)!important;color:var(--tb-head-ink)!important;text-align:left!important;border-bottom:0!important}
+.ct tbody td:first-child{background:none!important;color:var(--tb-ink)!important;font-weight:700}
+.ct table.c3 tbody td:nth-child(3),.ct table.c4 tbody td:nth-child(3),.ct table.c5 tbody td:nth-child(3),.ct table.c5 tbody td:nth-child(5),.ct table.c6 tbody td:nth-child(3),.ct table.c6 tbody td:nth-child(5){background:var(--tb-col)!important}
+.ct table.long tr{background:var(--tb-bg)!important;border:1px solid var(--tb-line)!important;border-radius:6px}
+.ct table.long td{border-bottom:0!important;border-right:0!important}
+.ct table.long td:first-child{background:var(--tb-head)!important;color:var(--tb-head-ink)!important}
+.ct table.long td:nth-child(3){background:var(--tb-col)!important}
+@media (max-width:640px){
+  .ct .tw{background:none!important;border-radius:0;overflow:visible}
+  .ct .tw tr{background:var(--tb-bg)!important;border:1px solid var(--tb-line)!important;border-radius:6px}
+  .ct .tw td{border-bottom:0!important;border-top:1px solid var(--tb-line)!important;background:none!important}
+  .ct .tw td:first-child{border-top:0!important;background:var(--tb-head)!important;color:var(--tb-head-ink)!important}
+  .ct .tw table tbody td{width:auto!important;white-space:normal!important}
+  .ct .tw table tbody td:not(:first-child){background:none!important}
+}
+
+/* 카드 뉴스: 사정·목표를 별도 카드로 */
+.cn{display:grid;gap:14px;margin:10px 0 14px}
+.cn-card{background:var(--tb-bg);border:1px solid var(--tb-line);border-radius:10px;overflow:hidden}
+.cn-top{background:var(--tb-head);color:var(--tb-head-ink);padding:10px 16px}
+.cn-tag{font-size:18px;font-weight:800;letter-spacing:.08em}
+.cn-cols,.cn-row{display:grid;grid-template-columns:1fr 1fr}
+.cn-h{padding:8px 16px;font-size:12.5px;font-weight:700;color:var(--accent);border-bottom:1px solid var(--tb-line)}
+.cn-h:nth-child(2),.cn-row>div:nth-child(2){background:var(--tb-col)}
+.cn-row>div{padding:9px 16px;line-height:1.65;font-size:14.5px;border-bottom:1px solid var(--tb-line);word-break:keep-all;overflow-wrap:anywhere}
+.cn-row:last-child>div{border-bottom:0}
+.cn-lead>div{font-weight:700;font-size:15.5px}
+.cn-end>div{font-weight:700;color:var(--accent);border-top:2px solid var(--tb-line)}
+@media (max-width:640px){
+  .cn-cols{display:none}
+  .cn-row{grid-template-columns:1fr}
+  .cn-row>div:nth-child(2){border-bottom:2px solid var(--tb-line)}
+  .cn-row>div::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:2px}
+  .cn-end>div{border-top:0}
+}
+
+/* 세로 구분 순서: 첫 번째 내용 열부터 옅은 색(2·4·6번째 열) */
+.ct table.c3 tbody td:nth-child(3),.ct table.c4 tbody td:nth-child(3),.ct table.c5 tbody td:nth-child(3),.ct table.c5 tbody td:nth-child(5),.ct table.c6 tbody td:nth-child(3),.ct table.c6 tbody td:nth-child(5){background:none!important}
+.ct table.c3 tbody td:nth-child(2),.ct table.c4 tbody td:nth-child(2),.ct table.c4 tbody td:nth-child(4),.ct table.c5 tbody td:nth-child(2),.ct table.c5 tbody td:nth-child(4),.ct table.c6 tbody td:nth-child(2),.ct table.c6 tbody td:nth-child(4),.ct table.c6 tbody td:nth-child(6){background:var(--tb-col)!important}
+.ct table.long td:nth-child(3){background:none!important}
+.ct table.long.c3 td:nth-child(2),.ct table.long.c4 td:nth-child(2),.ct table.long.c4 td:nth-child(4){background:var(--tb-col)!important}
+.cn-h:nth-child(2),.cn-row>div:nth-child(2){background:none}
+.cn-h:nth-child(1),.cn-row>div:nth-child(1){background:var(--tb-col)}
+@media (max-width:640px){
+  .ct .tw table tbody td:not(:first-child){background:none!important}
+  .cn-row>div:nth-child(1){background:none}
+}
+
+/* 강의 끝 핵심 정리 제목 바: 녹색 바탕 + 흰 글씨 */
+:root{--sum-bg:#2f7a57}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sum-bg:#2d6a4f}}
+:root[data-theme="dark"]{--sum-bg:#2d6a4f}
+.ct p.sh.sum{background:var(--sum-bg);color:#fff;border-left:0;margin-top:28px}
+.ct p.sh.sum strong{color:#fff}
+
+/* 현재 위치 줄·진행 막대 (모든 화면) */
+.where{display:none;max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.where b{color:var(--accent);font-weight:800}
+.prog{height:3px;background:var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s linear}
+.tocbtn{display:none}
+.scrim{display:none}
+/* 세로 태블릿·휴대폰: 본문은 넓게, 목차는 꺼내 보기 */
+@media (max-width:860px){
+  .where{display:block}
+  .tocbtn{display:inline-flex}
+  nav.toc{display:block;position:fixed;top:0;bottom:0;left:0;z-index:40;width:min(320px,82vw);max-height:none;
+    background:var(--card);border-right:1px solid var(--line);padding:calc(16px + env(safe-area-inset-top,0px)) 12px 24px;
+    transform:translateX(-105%);transition:transform .2s ease;box-shadow:0 0 30px rgba(0,0,0,.18)}
+  body.tocopen nav.toc{transform:none}
+  html body nav.toc{top:0;bottom:auto;height:100vh;height:100dvh;max-height:none;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .scrim{position:fixed;inset:0;z-index:39;background:rgba(0,0,0,.28)}
+  body.tocopen .scrim{display:block}
+  nav.toc a{font-size:15px;padding:8px 10px}
+  }
+@media (prefers-reduced-motion:reduce){nav.toc{transition:none}.prog i{transition:none}}
+
+/* 첫 열 반복 항목 셀 합치기: 넓은 화면에서만 합치고, 휴대폰 카드 보기에서는 항목마다 다시 보여 줌 */
+@media (min-width:641px){.ct td.dup{display:none}.ct td.grp{vertical-align:middle}}
+@media (max-width:640px){.ct td.grp{}}
+
+/* 2열 표(용어-설명)는 카드로 쪼개지 않고 표 그대로 — 색은 최종 표 디자인(진회색 제목줄·흰 바탕·가는 줄)과 동일 */
+.ct .tw table.c2.flat{display:table;width:100%}
+.ct .tw table.c2.flat thead{display:table-header-group}
+.ct .tw table.c2.flat tbody{display:table-row-group}
+.ct .tw table.c2.flat tr{display:table-row;margin:0;border:0!important;border-radius:0;background:none!important;overflow:visible}
+.ct .tw table.c2.flat th,.ct .tw table.c2.flat td{display:table-cell;padding:8px 12px;vertical-align:top;line-height:1.65;font-size:14.5px;text-align:left}
+.ct .tw table.c2.flat td{border-top:1px solid var(--tb-line)!important;border-bottom:0!important;background:none!important;color:var(--tb-ink)!important}
+.ct .tw table.c2.flat thead th{border-top:0!important}
+.ct .tw table.c2.flat td:first-child{width:var(--fw,28%);min-width:0;font-weight:700;background:var(--tb-col)!important;color:var(--tb-ink)!important}
+.ct .tw table.c2.flat td:not(:first-child)::before{content:none}
+@media (max-width:640px){.ct .tw:has(table.c2.flat){background:var(--tb-bg)!important;border-radius:6px;overflow:hidden}}
+/* 흐름도·기호식 도식 색을 표 색에 맞춤 */
+.nt{background:var(--tb-col);border-color:var(--tb-line)}
+.nc{color:var(--accent)}
+:root[data-theme="dark"] .nc{color:var(--accent)}
+.ct p.more{margin:14px 0 0;text-align:right;font-size:.92em}
+.ct p.more a{color:var(--accent);text-decoration:none;border-bottom:1px dotted currentColor}
+</style>
+</head>
+<body id="top">
+<div class="bar">
+  <div class="bar-in">
+    <a class="home" href="./">← 공부방</a>
+    <button class="btn tocbtn" id="tocBtn" aria-controls="toc" aria-expanded="false">목차</button>
+    <span class="ttl">사회복지정책론 요약노트</span>
+    <label for="jump" style="position:absolute;left:-9999px">강의 바로가기</label>
+    <select id="jump"><option value="">강의 바로가기</option><option value="l6">6강 · 사회복지정책 의제 및 대안의 형성</option><option value="l7">7강 · 사회복지정책의 결정, 집행 및 평가</option><option value="l8">8강 · 사회복지정책의 재원 및 경제적 효과</option><option value="l9">9강 · 사회복지정책의 설계: 할당 및 급여</option><option value="l10">10강 · 사회적 위험과 사회보장</option><option value="l11">11강 · 빈곤과 사회보장</option><option value="l12">12강 · 사회보험</option><option value="l13">13강 · 사회서비스</option><option value="l14">14강 · 한국 사회복지정책의 역사, 현황과 쟁점</option><option value="l15">15강 · 사회복지정책 실천과 사회운동</option></select>
+    <div class="sp">
+      <button class="btn" id="focusBtn" aria-pressed="false" title="출제 표시가 있는 부분만 진하게">출제 부분만 보기</button>
+      <button class="btn" id="fsDown" title="글자 작게" aria-label="글자 작게">가−</button>
+      <button class="btn" id="fsUp" title="글자 크게" aria-label="글자 크게">가+</button>
+      <button class="btn" id="themeBtn">다크</button>
+    </div>
+  </div>
+  <div class="where" aria-live="polite"><span id="whereTxt"></span></div>
+  <div class="prog" aria-hidden="true"><i id="progI"></i></div>
+</div>
+<div class="scrim" id="scrim"></div>
+<div class="wrap">
+  <nav class="toc" id="toc" aria-label="강의 목차"><h2>목차</h2><ol><li><a href="#l6"><b>6</b><span>사회복지정책 의제 및 대안의 형성</span></a></li><li><a href="#l7"><b>7</b><span>사회복지정책의 결정, 집행 및 평가</span></a></li><li><a href="#l8"><b>8</b><span>사회복지정책의 재원 및 경제적 효과</span></a></li><li><a href="#l9"><b>9</b><span>사회복지정책의 설계: 할당 및 급여</span></a></li><li><a href="#l10"><b>10</b><span>사회적 위험과 사회보장</span></a></li><li><a href="#l11"><b>11</b><span>빈곤과 사회보장</span></a></li><li><a href="#l12"><b>12</b><span>사회보험</span></a></li><li><a href="#l13"><b>13</b><span>사회서비스</span></a></li><li><a href="#l14"><b>14</b><span>한국 사회복지정책의 역사, 현황과 쟁점</span></a></li><li><a href="#l15"><b>15</b><span>사회복지정책 실천과 사회운동</span></a></li></ol></nav>
+  <main>
+    <section class="intro">
+      <h1>사회복지정책론 요약노트 6~15강</h1>
+      <p>강의노트의 문장을 줄인 요약판입니다. 출제 표시가 있는 부분은 강의노트 문장 그대로 두었습니다.</p>
+      <div class="legend">
+        <span><span class="mk">5️⃣</span>2025 기말시험 후기에 나온 부분</span><span><span class="mk">4️⃣</span>2024 기말시험 후기에 나온 부분</span>
+        <span><span class="mk">📕</span>워크북 연습문제에 출제된 부분</span><span><span class="mk">📙</span>워크북 연습문제(구)에 출제된 부분</span><span><span class="mk">📗</span>기출문제(2011~2019)에 출제된 부분</span>
+        <span><mark class="hl hl-y" style="cursor:default;white-space:nowrap;flex:none;align-self:flex-start">형광펜</mark> 글을 드래그(휴대폰은 길게 눌러 선택)하면 색을 고를 수 있습니다. 칠한 곳을 누르면 색 변경·지우기. 아래 「PC·휴대폰 연동」을 켜면 기기끼리 맞춰집니다.</span>
+      </div>
+    </section>
+    <section class="lec" id="l6"><header class="lh"><span class="no">6강</span><h2>사회복지정책 의제 및 대안의 형성</h2></header><div class="ct">
+<h3>1. 사회복지정책 과정의 개요</h3>
+<p class="sh"><strong>공공정책 진행 과정의 일반적 단계(앤더슨 1979, 존스 1984)</strong></p>
+<ul>
+<li><strong>1단계</strong> — 사회문제의 등장(problem formation) 및 정책의제의 설정(agenda setting).</li>
+<li><strong>2단계</strong> — 정책대안의 형성 및 분석(alternative formulation and analysis).</li>
+<li><strong>3단계</strong> — 정책대안의 채택 및 정책결정(adoption and decision making).</li>
+<li><strong>4단계</strong> — 정책의 집행(policy implementation).</li>
+<li><strong>5단계</strong> — 정책의 평가(policy evaluation).</li>
+</ul>
+<p class="sh"><strong>사회복지정책 과정과 연구 분야</strong></p>
+<ul>
+<li><strong>정책의제형성론</strong> — 사회문제 → 정책의제 설정 → 정책문제로 이어지는 과정을 다룸.</li>
+<li><strong>정책대안형성론·정책결정론</strong> — 정책분석을 통해 대안을 만들고 정책을 결정하는 과정을 다룸.</li>
+<li><strong>정책집행론·정책평가론</strong> — 정책이 집행되어 정책결과를 낳고, 이를 평가하는 과정을 다룸.</li>
+</ul>
+<p class="tt"><strong>사회복지정책 과정과 사회복지 전문가의 역할(길버트와 테렐, 2002)</strong></p>
+<div class="tw"><table class="c2 flat" style="--fw:13.0em">
+<thead><tr><th>정책 과정의 단계</th><th>사회복지 전문가의 역할</th></tr></thead><tbody>
+<tr><td data-label="정책 과정의 단계">1. 문제의 발견</td><td data-label="사회복지 전문가의 역할">사회 현실과 서비스 간의 갭(gap) 발견</td></tr>
+<tr><td data-label="정책 과정의 단계">2. 문제에 대한 분석</td><td data-label="사회복지 전문가의 역할">사회조사를 통한 문제의 성격 파악</td></tr>
+<tr><td data-label="정책 과정의 단계">3. 대중 홍보</td><td data-label="사회복지 전문가의 역할">지역사회 조직 및 홍보 기법의 파악</td></tr>
+<tr><td data-label="정책 과정의 단계">4. 정책목표의 개발</td><td data-label="사회복지 전문가의 역할">사회계획을 통한 최종목표와 수단목표 구분</td></tr>
+<tr><td data-label="정책 과정의 단계">5. 대중의 지지 및 정당성 확보</td><td data-label="사회복지 전문가의 역할">지역사회 조직 및 협상 기술의 습득</td></tr>
+<tr><td data-label="정책 과정의 단계">6. 프로그램 설계</td><td data-label="사회복지 전문가의 역할">사회계획을 통한 책임, 재원 및 인력의 배분</td></tr>
+<tr><td data-label="정책 과정의 단계">7. 집행</td><td data-label="사회복지 전문가의 역할">프로그램 운영 관리, 서비스에 대한 직접 조언</td></tr>
+<tr><td data-label="정책 과정의 단계">8. 평가와 사정</td><td data-label="사회복지 전문가의 역할">사회조사의 실시 및 직접 서비스에 관여</td></tr>
+</tbody></table></div>
+<h3>2. 사회복지정책 의제의 형성</h3>
+<p class="sh"><strong>개인 문제와 사회 문제</strong></p>
+<ul>
+<li><strong>개인 문제</strong> — 개인의 성격·당면한 관계 범위 내 문제. 개인 문제가 사회성·보편성을 가지면 사회 문제로 전환됨.</li>
+<li><strong>사회 문제</strong> — 사회성·보편성을 확보한 개인 문제로, 집단적 사회 행동을 내용으로 하는 사회적 개입이 필요한 사안임.</li>
+</ul>
+<p class="sh"><strong>사회 문제의 특성</strong></p>
+<ul>
+<li><strong>사회체계의 결함</strong> — 원인이 사회체계의 결함·실패에 있고, 그 결함에 개선의 여지가 있어야 함.</li>
+<li><strong>가치·규범에서의 이탈</strong> — 지배적 가치·규범에서 벗어났다고 판단되는 현상. 객관적 사실과 함께 많은 사람이 가치 위협으로 인식해야 함(주관적 판단).</li>
+<li><strong>사회·국가적 개입 필요</strong> — 정책결정 과정을 거쳐 정치적 영향을 받고, 많은 자원(세금)이 투입되어 사회구성원 전체에 영향을 미침.</li>
+<li><strong>지속성</strong> — 상당 기간 지속되며, 해결이 없으면 사회적 갈등과 추가 비용이 발생함.</li>
+<li><strong>해결책의 다양성</strong> — 해결책이 다양하고 서로 갈등관계여서 상호모순과 집단 간 갈등이 불가피함.</li>
+</ul>
+<p class="sh"><strong>사회 문제의 이슈화</strong></p>
+<ul>
+<li><strong>이슈(issue)의 개념</strong> — 공공의 해결방안이 요청되나 이해관계로 문제의 성격·원인·해결책에 의견 일치를 보지 못하는 사회문제임.</li>
+<li><strong>이슈의 제기</strong> — 개인·집단의 요청이나 특정 사건으로 사회적 주의를 환기함. 대형 참사·자연재해 등 이슈 촉발 장치(issue trigger device)가 작용함.</li>
+<li><strong>이슈 제기자와 방법</strong> — 클라이언트, 사회복지사, 언론, 정치인이 캠페인·청원·공청회·시위 등으로 제기함.</li>
+<li><strong>복지 이슈의 어려움</strong> — 복지 분야 문제는 약자의 문제라 이슈화되기 어려움. 억압된 이슈(depressed issue)는 논쟁의 중심에 서지 못함, 가짜 이슈(pseudo issue)는 실질적 해결 노력이 없음.</li>
+</ul>
+<p class="sh"><strong>사회복지 이슈화 전략</strong></p>
+<ul>
+<li><strong>강력한 상징 사용</strong> — 복지 이슈에 국민적 관심이 집중되도록 유도함.</li>
+<li><strong>클라이언트 입장의 문제 정의</strong> — 이슈의 구체성·이해 가능성을 높이기 위해 사회복지 전문가의 역할이 필요함.</li>
+<li><strong>다른 문제와의 연계</strong> — 현저하게 등장한 다른 문제와 연계시켜 유행·전파 가능성을 높임.</li>
+<li><strong>시간적 관련성</strong> — 중요 사건이 발생했을 때 즉시 문제를 제기함.</li>
+</ul>
+<p class="tt"><strong>의제 형성에 영향을 미치는 사회문제의 성격</strong></p>
+<div class="tw"><table class="c3"><colgroup><col style="width:20%"><col style="width:28%"><col style="width:52%"></colgroup>
+<colgroup><col><col style="width:13em"><col></colgroup>
+<thead><tr><th>성격</th><th>정책의제화 가능성</th><th>이유·내용</th></tr></thead><tbody>
+<tr><td data-label="성격">구체성</td><td data-label="정책의제화 가능성">구체적일수록 하락</td><td data-label="이유·내용">추상적일수록 지지는 보편화되고 반대는 희석되기 때문임</td></tr>
+<tr><td data-label="성격">단순성(이해 가능성)</td><td data-label="정책의제화 가능성">쉽게 이해될수록 증가</td><td data-label="이유·내용">기술적·개념적으로 쉽게 이해되는 문제</td></tr>
+<tr><td data-label="성격">사회적 유의성</td><td data-label="정책의제화 가능성">영향이 클수록 증가</td><td data-label="이유·내용">사회에 미치는 영향의 정도</td></tr>
+<tr><td data-label="성격">적시성</td><td data-label="정책의제화 가능성">사건과 밀접할수록 증가</td><td data-label="이유·내용">특정 사건과 밀접하거나 해결 시한이 임박할수록</td></tr>
+<tr><td data-label="성격">장기성</td><td data-label="정책의제화 가능성">장기간일수록 증가</td><td data-label="이유·내용">혜택이 특정 시점에 국한되지 않고 장기간에 걸칠수록</td></tr>
+<tr><td data-label="성격">선례</td><td data-label="정책의제화 가능성">선례가 많을수록 증가</td><td data-label="이유·내용">유사한 선례가 많은 경우</td></tr>
+<tr><td data-label="성격">체제 적합성</td><td data-label="정책의제화 가능성">체제 유지에 유리할수록 증가</td><td data-label="이유·내용">체제 유지에 유리하다고 판단되는 경우</td></tr>
+<tr><td data-label="성격">배분 vs 재분배</td><td data-label="정책의제화 가능성">재분배정책이 훨씬 낮음</td><td data-label="이유·내용">비용은 균등 분담, 혜택은 특정 집단에 집중될수록 의제화 가능성 증가. 따라서 배분정책(지역개발)보다 재분배정책(사회복지)의 의제화 가능성이 낮음.</td></tr>
+</tbody></table></div>
+<p class="sh"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><strong>이슈화 과정의 참여자</strong></p>
+<ul>
+<li><span class="mk mg" title="기출문제(2011~2019) 6번에 출제된 부분">📗</span> <strong>이슈 논쟁자(이슈 기업가)</strong> — 이슈 갈등과 논쟁에 직접 참여해 영향력을 행사하는 사람들임.</li>
+<li><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>이해당사자</strong> — 복지문제 해결을 위해 비용을 부담해야 하는 집단임.</li>
+<li><span class="mk mw" title="워크북 연습문제 1번에 출제된 부분">📕</span><strong>클라이언트</strong> — 사회복지문제의 당사자로 해결을 위한 압력을 행사함.</li>
+<li><span class="mk mo" title="워크북 연습문제(구) 1번에 출제된 부분">📙</span><strong>사회복지전문가</strong> — 사회복지문제를 이슈화할 수 있는 최적의 주체임.</li>
+<li><strong>정책 전문가</strong> — 정책 대안의 분석, 정책 집행 및 결과 분석을 주도함.</li>
+<li><strong>언론</strong> — 복지문제에 국민적 관심을 집중시킬 수 있는 영향력 있는 집단임.</li>
+<li><strong>정치인</strong> — 소극적·수동적 자세를 취하지만 실질적 영향력은 막강함.</li>
+<li><span class="mk mg" title="기출문제(2011~2019) 4번에 출제된 부분">📗</span> <strong>국민 일반</strong> — 평소 무관심하지만 여론이 형성되면 가장 큰 압력을 행사함.</li>
+</ul>
+<p class="tt"><strong>관련 공중(people)의 성격별 분류</strong></p>
+<ul>
+<li><strong>동일시 집단</strong> — 제기된 이슈에 걸린 이익과 자신의 이익을 동일시하며, 이슈 갈등에 가장 민감함</li>
+<li><strong>주의 집단</strong> — 즉각 개입하지 않으나 관심이 있어 이슈가 부상하면 쉽게 동원됨.</li>
+<li><strong>관심 대중</strong> — 이슈에 대해 일반적으로 알고 있고 관심을 가짐</li>
+<li><strong>일반 대중</strong> — 이슈를 잘 모르고 관심도 없음. 일반 대중으로 확산될수록 공공의제가 될 가능성이 커짐.</li>
+</ul>
+<p class="sh"><strong>이슈의 공공의제화</strong></p>
+<ul>
+<li><strong>공공 의제(public agenda)</strong> — 체제 의제(system agenda). 정부 채택 전이지만 많은 관심을 받고 정부 해결이 당연하다고 인정되는 사회문제임.</li>
+<li><strong>제도 의제(institutional agenda)</strong> — 정부 의제·공식 의제·행동 의제. 공식 정책결정기관이 채택한 의제임.</li>
+<li><strong>공공의제화의 요건</strong> — 대중의 관심, 정부 조치 필요성에 대한 공감, 정부가 해결 수단·권한을 가졌다는 믿음이 필요함.</li>
+</ul>
+<p class="tt"><span class="mk mg" title="기출문제(2011~2019) 7번에 출제된 부분">📗</span> <strong>정책의제 형성과정 모형 - 주도집단에 따른 설명</strong></p>
+<div class="tw"><table class="c3"><colgroup><col style="width:20%"><col style="width:24%"><col style="width:56%"></colgroup>
+<thead><tr><th>모형</th><th>주도집단</th><th>특징</th></tr></thead><tbody>
+<tr><td data-label="모형"><span class="mk mg" title="기출문제(2011~2019) 9번에 출제된 부분">📗</span> 외부주도형
+(outside initiative)</td><td data-label="주도집단">정부 밖의 이익집단, NGO, 언론, 정당 등</td><td data-label="특징">외부 주도 의제는 '강요된 정책문제'. 분화·민주화된 사회를 전제로 한 다원주의적 모형.</td></tr>
+<tr><td data-label="모형"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mg" title="기출문제(2011~2019) 8번에 출제된 부분">📗</span> 동원모형
+(mobilization)</td><td data-label="주도집단">정부 내 결정권자·권력자</td><td data-label="특징">이슈 생성 → 정부의제 채택 → 공공의제 확산. 엘리트론 기반, 상징과 대중매체 활용 강조.</td></tr>
+<tr><td data-label="모형"><span class="mk mo" title="워크북 연습문제(구) 2번에 출제된 부분">📙</span>내부접근형
+(inside access)</td><td data-label="주도집단">결정권자에 쉽게 접근하는 내부자</td><td data-label="특징">공공의제화를 막거나 무관심한 사람들에 의한 의제화. 비민주적·음모론적 시각, 후진국·관료 주도 국가에서 발견됨.</td></tr>
+</tbody></table></div>
+<p class="tt"><strong>정책의제 형성과정의 현실을 비판한 모형</strong></p>
+<div class="tw"><table class="c3">
+<thead><tr><th>모형</th><th>제시자</th><th>특징</th></tr></thead><tbody>
+<tr><td data-label="모형"><span class="mk mw" title="워크북 연습문제 2번에 출제된 부분">📕</span>무의사결정이론
+(non-decision making)</td><td data-label="제시자">바흐라흐와 바라츠
+(Bachrach &amp; Baratz, 1970)</td><td data-label="특징">신엘리트 이론 기반. 엘리트에 불리한 이슈는 사전에 통제됨(권력의 어두운 얼굴, 권력의 두 얼굴).</td></tr>
+<tr><td data-label="모형"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span>흐름모형
+(stream model)</td><td data-label="제시자">킹던
+(J. Kingdon, 1984)</td><td data-label="특징">쓰레기통 모형(garbage can model). 독자적인 네 흐름(문제, 해결책, 참여자, 기회)이 계기로 갑자기 결합될 때 의제가 형성됨.</td></tr>
+</tbody></table></div>
+<h3>3. 사회복지정책 대안의 형성</h3>
+<p class="sh"><strong>사회복지정책 대안 형성의 개념</strong></p>
+<ul>
+<li><strong>정책대안</strong> — 사회문제의 해결 방법, 즉 정책수단. 상위 정책에 대해 하위 정책 자체가 대안의 의미를 가짐.</li>
+<li><strong>협의의 대안 형성</strong> — 사회문제에 대한 해결 방법을 개발·식별하고 비교·분석하는 과정임.</li>
+<li><strong>광의의 대안 형성</strong> — 정책 문제·상황 파악(추가), 정책 목표 설정·구체화(추가), 대안 개발·식별, 대안 비교·분석을 포함함.</li>
+</ul>
+<p class="sh"><strong>대안 형성 과정의 성격과 단계</strong></p>
+<ul>
+<li><strong>기본적 성격</strong> — 합리적·기술적인 '비교적' 비정치적 과정이나, 현실에서는 정치적 요소가 개입됨.</li>
+<li><strong>4단계</strong> — ① 정책문제 및 상황의 파악 → ② 미래예측 및 정책목표의 명확화 → ③ 정책 대안의 탐색·개발 → ④ 가장 바람직한 대안을 찾기 위한 비교·분석.</li>
+</ul>
+<p class="sh"><strong>정책 문제 및 상황의 파악</strong></p>
+<ul>
+<li><strong>개념</strong> — 정책 문제 구조(structure of policy problem)의 이해. 문제의 원인·결과·구성요소·관련자 파악.</li>
+<li><strong>구체적 내용</strong> — 문제 원인의 소재(사회 제도 vs 고통받는 사람), 인식하는 사람의 규모·계층, 원하는 해결 형태, 영향 범위, 피해 강도·가치, 해결 비용·자원 조달 방법.</li>
+<li><strong>정책 문제의 여과(filtering)</strong> — 시간·경비가 많이 들어 새롭고 중요한 문제에 집중해야 하며, 기술적 제약보다 정치적 제약이 큼.</li>
+<li><strong>정책 문제의 주관성(subjectivity)</strong> — 정책 문제는 현실과 이상 상태의 격차이므로 이상 상태 인지에 따라 문제 인식이 결정됨. 이해관계·정보 부족·편견의 개입을 막아야 함.</li>
+</ul>
+<p class="sh"><strong>정책 목표의 설정 및 구체화</strong></p>
+<ul>
+<li><strong>개념과 기능</strong> — 정책으로 달성하려는 이상적 상태. 대안 선택의 기준, 집행의 지침, 평가의 기준이 됨.</li>
+<li><strong>설정 시 고려사항</strong> — 클라이언트·비용부담자·국민의 이해관계, 목표의 종류·성격(단일/복수, 장기/단기, 거시/미시), 목표의 기초 가치.</li>
+<li><strong>구체화</strong> — 상위·하위 목표 간 우선순위(최우선 목표 선별) 문제. 구체화 시기·정도는 정치·사회적 여건과 연관됨.</li>
+</ul>
+<p class="sh"><strong>정책 대안의 탐색 및 개발</strong></p>
+<ul>
+<li><strong>대안의 원천(sources)</strong> — 과거·현재 관련 정책, 외국 정책 사례, 관련 학문의 누적 문헌, 과학기술·모형에서의 추론, 부족할 때는 주관적·직관적 개발.</li>
+</ul>
+<p class="tt"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk mo" title="워크북 연습문제(구) 3번에 출제된 부분">📙</span><strong>정책 대안의 탐색 및 미래예측 기법</strong></p>
+<ul>
+<li><strong><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>점증적 접근방법
+(incremental approach)</strong> — 기존 정책에서 한정된 범위와 숫자의 대안만 탐색·개발함</li>
+<li><span class="mk mg" title="기출문제(2011~2019) 2번에 출제된 부분">📗</span> <strong>집단 토의
+(brainstorming)</strong> — 자유분방한 상태에서 다양한 아이디어와 전략을 제안함</li>
+<li><strong><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="워크북 연습문제 3번에 출제된 부분">📕</span>델파이 방법
+(Delphi method)</strong> — 소수 전문가에게 비정형적 문제에 대한 대안 개발과 미래예측을 주문함. 참여자를 비공개로 하여 자유로운 직관적 제안을 촉진함</li>
+<li><strong><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>계량적 분석기법</strong> — 수리경제학·통계 지식을 활용해 경향성(추세선)으로 미래를 예측함(시계열 분석, 선형·비선형 회귀분석 등)</li>
+</ul>
+<p class="sh"><strong>정책 대안의 비교 및 분석 - 예비 분석</strong></p>
+<ul>
+<li><strong>일반적 절차</strong> — 예비 분석(policy alternative screen) 후 선별된 대안을 본격 비교·분석함.</li>
+<li><strong>선별 기준</strong> — 실현가능성(feasibility) = 기술적 + 정치적 실현가능성. 소망성(desirability) = 효과성·능률성·형평성·만족도·대응성·일관성 종합.</li>
+<li><strong>정밀 분석</strong> — 장단점·비용·효과 면에서 우수한 대안만 선별해 정교하게 분석함.</li>
+</ul>
+<p class="tt"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="워크북 연습문제 4번에 출제된 부분">📕</span><span class="mk mo" title="워크북 연습문제(구) 4번에 출제된 부분">📙</span><strong>사회복지정책 대안 비교·분석 기법</strong></p>
+<div class="tw"><table class="c3"><colgroup><col style="width:24%"><col style="width:40%"><col style="width:36%"></colgroup>
+<thead><tr><th>기법</th><th>내용</th><th>특징·한계</th></tr></thead><tbody>
+<tr><td data-label="기법"><span class="mk mg" title="기출문제(2011~2019) 1번에 출제된 부분">📗</span> 비용-편익 분석
+(cost-benefit)</td><td data-label="내용">비용·편익을 모두 화폐 단위로 계량화해 비교. 절차: ① 경제적 수명 결정 ② 금전적 가치 계량화 ③ 할인율 구체화 ④ 현재가치 환산 ⑤ 효과성 측정 방법(순현재가치법, 편익·비용비율법, 내부수익률법) ⑥ 비교 ⑦ 민감도 분석 ⑧ 최적 대안 선택</td><td data-label="특징·한계">모든 것을 화폐로 환산해야 함</td></tr>
+<tr><td data-label="기법">비용-효과 분석
+(cost-effectiveness)</td><td data-label="내용">편익은 화폐가치로 측정하지 않고 비용만 화폐가치로 환산하여 비교함</td><td data-label="특징·한계">화폐가치화하기 힘든 사회복지 편익의 계량화 부담을 줄임</td></tr>
+<tr><td data-label="기법"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk mg" title="기출문제(2011~2019) 5번에 출제된 부분">📗</span> 정책 실험
+(policy experiment)</td><td data-label="내용">정책대상자 일부에 대해 소규모·시범적으로 프로그램을 실시함</td><td data-label="특징·한계">이론 모형으로 결과 예측이 불가능할 때 사용하며, 윤리적 한계가 존재함</td></tr>
+<tr><td data-label="기법"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>의사결정나무분석
+(decision tree)</td><td data-label="내용">대안을 나열하고 선택 결과(pay-off)에 확률을 부여해 나무 모양으로 표현함</td><td data-label="특징·한계">예: 유아복지 팽창(0.4/0.6), 건강가정 증가(0.5/0.5), 노인복지 확대(0.7/0.3)의 결과 비교</td></tr>
+</tbody></table></div>
+<p class="sh"><span class="mk mo" title="워크북 연습문제(구) 5번에 출제된 부분">📙</span><strong>사회복지정책 대안 형성의 한계</strong></p>
+<ul>
+<li><span class="mk mw" title="워크북 연습문제 5번에 출제된 부분">📕</span><span class="mk mg" title="기출문제(2011~2019) 3번에 출제된 부분">📗</span> <strong>분석 논리 및 기법상 한계</strong> — 사회적 가치가 다양하여 공통되고 객관적인 비교 척도가 없으며, 특히 사회복지 분야는 계량화의 한계가 심각함.</li>
+<li><strong>비용 및 능력의 한계</strong> — 막대한 정보 비용 부담, 예측 능력의 한계, 시간적 여유의 한계가 있음.</li>
+<li><strong>조직 및 집단적 한계</strong> — 비사회복지 분야 정책과의 갈등, 조직 할거주의, 계층제(hierarchy)의 장애.</li>
+<li><strong>정치적 한계</strong> — 절차적 합리성으로 실현가능성은 높아지나 공익 확보는 저하될 수 있음.</li>
+</ul>
+<p class="more"><a href="사회복지정책론_강의노트.html#l6">6강 강의노트 전체 보기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section><section class="lec" id="l7"><header class="lh"><span class="no">7강</span><h2>사회복지정책의 결정, 집행 및 평가</h2></header><div class="ct">
+<h3>1. 사회복지정책의 결정</h3>
+<p class="sh"><strong>사회복지정책 결정의 개념</strong></p>
+<ul>
+<li><strong>개념</strong> — 권위 있는 결정권자가 제시된 대안 중 하나를 선택하는 행위·과정임.</li>
+</ul>
+<p class="sh"><strong>사회복지정책 결정의 특성</strong></p>
+<ul>
+<li><strong>권위</strong> — 결정권자는 정당성을 가진 권력, 즉 권위를 보유함(힘의 사용에 수긍·순응하는 공감대).</li>
+<li><strong>정치적 성격</strong> — 여러 사회 세력들의 이해관계가 응집되므로 정치적 성격을 띰.</li>
+<li><strong>판단 기준</strong> — 최종 판단 기준은 공익(public interest). 단순 다수가 아니라 성숙한 다수의 결정임.</li>
+<li><strong>거시적 시각</strong> — 다른 정책과의 관계, 장래 상황 변화 등 사회 전체를 고려하는 거시적 시각이 필요함.</li>
+</ul>
+<p class="sh"><span class="mk mw" title="워크북 연습문제 7번에 출제된 부분">📕</span><span class="mk mo" title="워크북 연습문제(구) 7번에 출제된 부분">📙</span><strong>사회복지정책 결정모형의 개요</strong></p>
+<ul>
+<li><strong>결정모형의 공통 전제</strong> — 분석결과를 토대로 최적 대안을 선택하되 초합리적·비합리적·정치적 요소까지 고려함.</li>
+<li><strong>합리적 최적 선택에 중점을 둔 모형(개인적 결정)</strong> — 개인적 선택 결과에 초점. 합리모형, 만족모형, 점증모형, 혼합모형, 최적모형.</li>
+<li><span class="mk mo" title="워크북 연습문제(구) 6번에 출제된 부분">📙</span><strong>정부조직 내부의 선택 과정 설명에 중점을 둔 모형(집단적 결정)</strong> — 집단적 참여 및 상호작용에 초점을 둠. 조직모형, 회사모형, 앨리슨모형, 쓰레기통모형 등이 있음.</li>
+<li><span class="mk mg" title="기출문제(2011~2019) 10번에 출제된 부분">📗</span> <strong>거시적 시각에서 정책결정 과정을 설명하는 이론(거시적 결정)</strong> — 엘리트이론, 체계이론, 제도이론, 공공선택이론 등이 있음.</li>
+</ul>
+<p class="sh"><strong>개인적 결정 ① 합리 모형(rational model)</strong></p>
+<ul>
+<li><strong>가정</strong> — 인간은 완전한 정보와 고도의 합리성을 바탕으로 최선의 대안을 선택한다고 가정함.</li>
+<li><strong>합리성의 의미</strong> — 합리성은 '말이 된다'가 아니라 목표를 가장 빠르고 군더더기 없이 달성하는 목표 지향성임.</li>
+<li><strong>선택 방식</strong> — 가능한 모든 대안을 검토하고 최고의 합리성을 가진 대안을 선택함.</li>
+<li><strong>배경</strong> — 20세기 초 경제학자들이 주로 선호하였던 정책결정모형임.</li>
+<li><strong>한계</strong> — 지나치게 규범적·이상적인 방법이어서 현실적 적용 가능성이 미약함.</li>
+</ul>
+<p class="sh"><strong>개인적 결정 ② 만족 모형(satisficing model)</strong></p>
+<ul>
+<li><strong>가정</strong> — 감정·무지·망각 때문에 인간은 제한된 합리성(bounded rationality) 추구가 불가피함.</li>
+<li><strong>선택 방식</strong> — 제한된 대안 중 동의할 만한(agreeable) 차선의 대안을 선택함.</li>
+<li><strong>현실의 정책결정</strong> — 만족할 만하고(satisfying) 충분한(sufficient) 대안을 선택함.</li>
+<li><strong>한계</strong> — 현실적이나, 객관적 평가 기준이 없어 결국 보수화·습관화되는 경향이 있음.</li>
+</ul>
+<p class="sh"><strong>개인적 결정 ③ 점증 모형(incremental model)</strong></p>
+<ul>
+<li><strong>선택 방식</strong> — 기존 정책을 바탕으로 변화된 상황·문제점을 수정·보완하는 대안을 선택. 출발점은 현실(기존 정책).</li>
+<li><strong>중시하는 것</strong> — 목표와 수단의 상호 조절, 계속적 결정, 참여 집단의 합의를 중시함.</li>
+<li><strong>장점</strong> — 현재의 상황에서 저항을 적게 받음으로써 결과적으로 효율적인 문제 해결이 가능함.</li>
+<li><strong>한계</strong> — 급속한 환경 변화에 대한 대응에 취약하며, 보수주의적 성향을 가짐.</li>
+</ul>
+<p class="sh"><strong>개인적 결정 ④ 혼합 모형(mixed scanning model)</strong></p>
+<ul>
+<li><strong>기본 입장</strong> — '합리모형'(규범·이상적)과 '점증모형'(현실·실증적)을 보완적으로 혼용함.</li>
+<li><strong>근본적·맥락적 결정</strong> — 합리적 시각에서 모든 대안을 검토함.</li>
+<li><strong>세부적·세목적 결정</strong> — 큰 방향을 정한 뒤 그 안에서 현실 적용성 있는 소수 대안을 미시적으로 검토해 선택함.</li>
+<li><strong>한계</strong> — 합리모형과 점증모형의 장점만 취하기보다 약점만 종합될 가능성이 있음.</li>
+</ul>
+<p class="sh"><strong>개인적 결정 ⑤ 최적 모형(optimal model)</strong></p>
+<ul>
+<li><strong>초합리적 요인</strong> — 전례 없는 결정에는 직관·판단·창의성 등 초합리적(extra-rational) 요인이 불가피함. 초합리성은 비합리성과 다르며, 근거가 없을 때 직관·창의력으로 돌파구를 만드는 것임.</li>
+<li><strong>최적 여부의 평가</strong> — 정책결정의 정치적·경제적 실현가능성 여부에 따라 그 최적 여부를 평가함.</li>
+<li><strong>초정책결정 단계 강조</strong> — 초정책결정 단계(meta-policy making stage)를 강조해 집행·평가·환류 등 정책과정 전반을 종합 고려함.</li>
+<li><strong>한계</strong> — 초합리성의 개념이 다소 모호하고, 지나치게 이상적인 입장임.</li>
+</ul>
+<p class="sh"><strong>집단적 결정 ① 조직 모형(organization model)</strong></p>
+<ul>
+<li><span class="mk mg" title="기출문제(2011~2019) 11번에 출제된 부분">📗</span> <strong>기본 골격</strong> — '만족 모형'의 기본 골격을 집단 내 의사결정에 유추하여 적용함.</li>
+<li><strong>의사결정의 구분</strong> — 상례화된 의사결정(정해진 방식대로), 문제 해결, 비정형적 의사결정(문제 자체가 규정되지 않은 결정)을 구분함.</li>
+<li><strong>만족화 추구</strong> — 불확실성의 흡수를 통해 최적화 대신 만족화를 추구함.</li>
+<li><span class="mk mw" title="워크북 연습문제 6번에 출제된 부분">📕</span><strong>갈등 해결</strong> — 조직 내 갈등 해결을 위한 설득·흥정·연합(정치) 활동을 강조함.</li>
+</ul>
+<p class="sh"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><strong>집단적 결정 ② 회사 모형(firm model)</strong></p>
+<ul>
+<li><strong>기본 입장</strong> — '조직 모형'을 더욱 발전시켜 실제 기업체에서의 결정 과정을 설명함.</li>
+<li><strong>갈등의 준 해결(quasi-resolution)</strong> — 갈등의 준 해결을 위한 국지적(local) 합리성. 전체 합리성 대신 일부에서라도 합리적 결정을 붙잡음.</li>
+<li><strong>불확실성의 회피(uncertainty avoidance)</strong> — 불확실성을 회피하기 위해 환경과의 타협을 시도함.</li>
+<li><strong>조직의 학습(organizational learning)</strong> — 환경 적응을 위한 조직의 학습을 인정. 조직은 배우면서 생명체처럼 진화함.</li>
+</ul>
+<p class="sh"><strong>집단적 결정 ③ 앨리슨 모형(Allison model)</strong></p>
+<ul>
+<li><strong>배경</strong> — 1962년 쿠바(Cuba) 사태에 대한 미국의 위기적 정책결정 과정을 설명함.</li>
+<li><strong>세 가지 모형</strong> — Model 1 합리모형(완전 합리), Model 2 조직과정모형(중간), Model 3 정치모형(완전 비합리)을 종합해 설명함.</li>
+<li><strong>적용 방식</strong> — 참여자 간 상호 응집력 정도에 따라 3개 모형 중 하나를 적용함.</li>
+</ul>
+<p class="sh"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>집단적 결정 ④ 쓰레기통 모형(garbage can model)</strong></p>
+<ul>
+<li><strong>설명 대상</strong> — 고도로 복잡하고 혼란한 상황에서의 조직 의사결정 형태를 설명함.</li>
+<li><strong>결정 방식</strong> — 선택 기회·문제·대안·참여자가 우연한 접점에서 맞물릴 때 정책결정이 이루어짐.</li>
+<li><strong>적합한 상황</strong> — 조직화된 무정부상태(organized anarchy)의 결정을 설명하기에 적합함.</li>
+</ul>
+<p class="sh"><strong>거시적 결정 ① 엘리트 이론(elite theories)</strong></p>
+<ul>
+<li><strong>결정 방식</strong> — 소수 엘리트들의 독단적 결정으로 사회복지정책이 결정됨.</li>
+<li><strong>정책 내용</strong> — 정책의 내용에 엘리트 집단의 지배적 가치관·개인적 선호가 반영됨.</li>
+<li><strong>다원주의 국가에서도</strong> — 다원주의 국가에서도 정책결정 상층부에 소수 엘리트 간 연결고리가 존재함(예: 철의 삼각(iron triangle)).</li>
+</ul>
+<p class="sh"><strong>거시적 결정 ② 체계 이론(system theories)</strong></p>
+<ul>
+<li><strong>기본 관점</strong> — 정책결정 기구를 하나의 체계로 보고, 하위체계 간 상호작용으로 정책이 결정된다고 봄.</li>
+<li><strong>전환 기능</strong> — 환경에서 투입(요구, 지지)을 받아 정책을 산출하는 전환 기능을 수행함.</li>
+<li><strong>의의</strong> — 국민으로부터의 환류 기능을 강조함.</li>
+</ul>
+<p class="sh"><strong>거시적 결정 ③ 제도 이론(institution theories)</strong></p>
+<ul>
+<li><strong>제도의 의미</strong> — 제도는 가치·이념·판단·행태의 누적물이며, 정책결정의 합법적 장치가 정부기구임.</li>
+<li><strong>초점</strong> — 정부 정책결정 기구의 공식적·법적 절차 및 구조의 해석에 초점을 둠.</li>
+<li><strong>신 제도 이론</strong> — 환경 변화와 제도 내 인간 선택의 영향을 강조. 인간이 제도를 변화시키기도 함(사람↔제도 순환).</li>
+</ul>
+<p class="sh"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>거시적 결정 ④ 공공선택 이론(public choice theories)</strong></p>
+<ul>
+<li><strong>기본 관점</strong> — 경제학적 분석기법을 정책결정 과정에 대한 설명에 도입함.</li>
+<li><strong>다수결 투표</strong> — 민주적인 참여 논리로 진행하는 다수결 투표 방식에 따른 정책결정을 설명함.</li>
+<li><strong>유기체적 접근</strong> — 유기체적 접근으로 정당 지지와 관료제의 예산 규모 결정을 설명함.</li>
+<li><strong>파급 효과</strong> — 공공재 공급 수준 결정 분석에 초점, 사회복지정책 결정의 파급 효과를 강조함(사회복지정책은 대표적 공공재).</li>
+</ul>
+<h3>2. 사회복지정책의 집행</h3>
+<p class="sh"><strong>사회복지정책 집행의 개념 및 의의</strong></p>
+<ul>
+<li><strong>개념</strong> — 정책목표(사회문제 해결) 달성을 위해 결정 사항을 구체화·실체화하는 활동임.</li>
+<li><strong>의의 ①</strong> — 정책 의도(intention) 및 목표를 구현하는 활동임.</li>
+<li><strong>의의 ②</strong> — 결정 내용을 실질적으로 수정·보완하는 활동으로, 구체화 과정에서 변형될 수도 있음.</li>
+<li><strong>의의 ③</strong> — 잠재되어 있던 정치적 갈등 및 타협이 현실화되는 과정임.</li>
+<li><strong>의의 ④</strong> — 비용의 분담 및 혜택의 발생 등을 통해 국민 생활에 직결됨.</li>
+</ul>
+<p class="sh"><strong>정책집행의 일반적 성격</strong></p>
+<ul>
+<li><strong>관리 기술적 성격</strong> — 관료의 능력·태도, 집행 기구의 조직 문화·선례·표준 운영 절차(SOP)의 영향이 큼. 쇄신적 집행이 어렵고 관료제 병리가 노정되기도 함.</li>
+<li><strong>상황 변화의 영향</strong> — 결정의 의도·목표가 상황에 따라 달리 해석되며, 결정과 집행 시점 차이로 시차 효과가 나타남.</li>
+<li><strong>체제적 성격</strong> — 정치체제의 분권적 성격 및 참여자의 상호작용에 의해 정책 내용이 변질됨.</li>
+</ul>
+<p class="sh"><strong>사회복지정책 집행의 특성</strong></p>
+<ul>
+<li><strong>정치적·이념적 갈등</strong> — 가치·이념 논쟁이 지속될 수 있음. 재분배적 성격(강자→약자 가치 재분배) 때문에 정치적 반대가 격화되고, 사회적 약자 옹호 활동이 부각됨.</li>
+<li><strong>민간 위탁의 일반화</strong> — 생활·연성(soft) 분야라 집행방식 다양화가 필요함. 민간, 제3섹터, NGO의 참여가 요망됨.</li>
+<li><strong>지방 위임의 필요성</strong> — 지역 특화 수요 해결을 위해 지방정부 위임이 불가피하나, 재정·조직·인력 한계로 순응 확보가 어려움.</li>
+</ul>
+<p class="sh"><strong>사회복지정책 집행의 단계</strong></p>
+<ul>
+<li><span class="mk mg" title="기출문제(2011~2019) 17번에 출제된 부분">📗</span> <strong>1) 정책지침(policy guideline)의 개발 및 작성</strong> — 정책집행자가 따라야 할 규정·지침·안내서 역할을 함. 표준운영절차(SOP)의 개발을 통해 구체적 절차와 시간적 선후관계를 규명함.</li>
+<li><strong>2) 자원의 확보 및 배분</strong> — 정책내용 실현을 위해 필요한 인적·물적 자원, 집행조직·구조를 확보함.</li>
+<li><strong>3) 정책실현 활동</strong> — 정책내용 실현을 위한 물리적 활동, 현장의 서비스 전달이 이루어짐.</li>
+<li><strong>4) 집행의 감독 및 통제</strong> — 활동 점검(monitoring), 성과(performance) 확인, 형성적 과정 평가(process evaluation).</li>
+</ul>
+<p class="sh"><strong>사회복지정책 집행의 성공 요인</strong></p>
+<ul>
+<li><strong>의사전달의 제약 여부</strong> — 정보 왜곡, 집행자의 오해, 지적 능력 부족, 현장의 지역적 산재.</li>
+<li><strong>정책 내용의 특성</strong> — 정책의 일관성·명확성·소망성·중요성이 클수록 성공 가능성이 큼. 요구되는 변화 정도, 문제 특성도 중요함.</li>
+<li><strong>정책집행 수단 및 자원의 확보 여부</strong> — 수단 및 자원의 규모(양), 질, 지속성이 관련됨.</li>
+<li><strong>정책결정자의 태도, 관심, 의지</strong> — 결정자의 지도 역량, 의회(넓은 의미의 결정자)의 협조·지지 확보 여부.</li>
+<li><strong>정책 관련 집단의 태도와 정치력</strong> — 관련 공중(people), 대중 매체, 중간 매개 집단, 정책 대상 집단의 단결·능력.</li>
+<li><strong>집행 조직의 구조 및 절차</strong> — 분업·조정 체계, 조직 문화와 관료 규범, 부처 할거주의, 느슨한 연계, 거부점(veto points)의 개수.</li>
+<li><strong>정책집행 담당자의 능력 및 태도</strong> — 지적·조직 관리·정치적 능력, 동기 부여 유인, 신념, 정책결정 참여.</li>
+<li><strong>정책집행 상의 순응(compliance)</strong> — 순응은 정책·법규가 요구하는 행동에 따르는 것. 주체는 정책 대상 집단, 중간 매개 집단, 일선 집행 담당자. 수단은 설득(이성), 유인·보상(당근), 처벌·강제(채찍).</li>
+<li><strong>정책집행자의 재량</strong> — 상황론적·현장 적응적 집행(adaptive implementation)의 핵심. 현장은 정책 내용의 실질적 결정 공간이자 환류를 통한 정책 형성의 현장임. 정책 지침의 불명확성과 타협의 불가피성 때문에 일선 재량권 강화가 필요함. 재량(discretion)은 상황을 알고 지혜롭게 판단해 정책을 현장에 맞게 적용하는 것임.</li>
+</ul>
+<p class="sh"><strong>하향식 접근방법(top-down approach)</strong></p>
+<ul>
+<li><strong>다른 이름</strong> — 전 방향적 접근(forward mapping)이라고도 함.</li>
+<li><strong>초점 ①</strong> — 목표의 달성 정도 및 정책 의도와의 일치 여부를 분석함.</li>
+<li><span class="mk mg" title="기출문제(2011~2019) 12번에 출제된 부분">📗</span> <strong>초점 ②</strong> — 정책 목표 및 정책 영향(policy impact)의 결정 요인을 분석함.</li>
+<li><strong>초점 ③</strong> — 정책 집행자와 정책 대상 집단의 행동, 즉 정책 순응을 분석함.</li>
+<li><strong>초점 ④</strong> — 정책 내용의 수정·보완 필요성을 분석함.</li>
+</ul>
+<p class="sh"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>상향식 접근방법(bottom-up approach)</strong></p>
+<ul>
+<li><strong>다른 이름</strong> — 후 방향적 접근(backward mapping)이라고도 함.</li>
+<li><strong>출발점</strong> — 일선 집행 요원(street-level bureaucrat)에서 출발해 위로 올라가며 분석함.</li>
+<li><strong>초점 ①</strong> — 정책 대상 집단, 이익 집단, 중간 매개 집단, 지방 관료 등과의 상호작용과 목표-행동 전략을 분석함.</li>
+<li><strong>초점 ②</strong> — 실제 집행되는 정책 내용을 분석함.</li>
+<li><strong>초점 ③</strong> — 지방 및 중앙정부 관계자에 대해 분석함.</li>
+</ul>
+<p class="tt"><strong>하향식·상향식 접근방법의 장점 및 단점</strong></p>
+<div class="tw"><table class="c3">
+<thead><tr><th>구분</th><th>장점</th><th>단점</th></tr></thead><tbody>
+<tr><td data-label="구분"><span class="mk mw" title="워크북 연습문제 8번에 출제된 부분">📕</span>하향식 접근방법</td><td data-label="장점">성공적 정책집행 결정 요인의 체계적인 파악</td><td data-label="단점">반대자들의 전략 및 행동에 무관심, 집행 현장의 중요성을 과소 평가</td></tr>
+<tr><td data-label="구분"><span class="mk mo" title="워크북 연습문제(구) 8번에 출제된 부분">📙</span><span class="mk mg" title="기출문제(2011~2019) 15번에 출제된 부분">📗</span> 상향식 접근방법</td><td data-label="장점">일선 집행자가 인지한 문제의 성격·전략 파악, 현장의 부작용·부수 효과 파악</td><td data-label="단점">정책 의도의 경시, 현장 참여자들이 인지한 요인 분석에만 치중</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>상향식 접근의 주의점</strong> — 현장 참여자의 인지가 늘 옳지는 않아 치우치면 본말이 전도될 수 있음.</li>
+</ul>
+<h3>3. 사회복지정책의 평가</h3>
+<p class="sh"><strong>사회복지정책 평가의 개념</strong></p>
+<ul>
+<li><strong>개념</strong> — 정책 활동과 관련한 정보를 수집·분석·해석하여 그 가치를 판단하는 것임.</li>
+<li><strong>협의</strong> — 정책집행 결과에 대한 평가로, 의도한 사회문제 해결 정도를 분석함.</li>
+<li><strong>광의</strong> — 정책 과정 전반에 걸친 평가 활동임.</li>
+</ul>
+<p class="sh"><strong>사회복지정책 평가의 필요성</strong></p>
+<ul>
+<li><strong>정책 의도 실현 확인</strong> — 애초의 정책 의도(복지욕구 충족)를 실현하였는지 여부를 확인함.</li>
+<li><strong>판단의 근거</strong> — 정책 추진 여부, 내용 수정, 집행 전략 수정 판단의 근거가 됨.</li>
+<li><strong>책임성 확보</strong> — 정책 과정의 관리적, 법·회계적, 정치적 책임성을 확보함.</li>
+<li><strong>설득과 자원 확보</strong> — 비용 부담자를 설득하고 자원을 지속 확보함. 이를 위해 좋은 결과보다 냉정하고 정확한 평가가 중요함.</li>
+<li><strong>기초 자료 확보</strong> — 추가적인 연구, 계획, 기법 개발을 위한 기초 자료를 확보함.</li>
+</ul>
+<p class="sh"><strong>사회복지정책 평가의 일반적 절차</strong></p>
+<ul>
+<li><strong>1) 평가의 목표 설정</strong> — 평가의 방향을 결정하는 나침반 역할을 함.</li>
+<li><strong>2) 평가 범위의 설정</strong> — 평가 대상 정책의 시간적·공간적 범위를 확정함.</li>
+<li><strong>3) 정책 프로그램의 내용 파악</strong> — 대상 정책의 목표, 대상, 수단, 관련 이해 단체·구조 관련 정보를 수집함.</li>
+<li><strong>4) 평가의 설계</strong> — 정책 평가 기준을 정리하고, 정책 타당도 증명을 위한 인과모형을 구성함.</li>
+<li><strong>5) 자료의 수집</strong> — 자료 유형은 1차·2차 자료, 수집 방법은 관찰·면접·설문지.</li>
+<li><strong>6) 분석 및 해석</strong> — 분석은 질적(직관)·양적(수학적) 분석, 해석은 설명(있는 그대로)·처방(개선 제시).</li>
+<li><strong>7) 평가보고서의 작성 및 제출</strong> — 평가 결과의 실질적 활용 가능성 제고에 초점을 둠.</li>
+</ul>
+<p class="sh"><span class="mk mg" title="기출문제(2011~2019) 18번에 출제된 부분">📗</span> <strong>사회복지정책 평가의 유형</strong></p>
+<p class="tt"><strong>사회복지정책 평가의 유형</strong></p>
+<div class="tw"><table class="c3">
+<thead><tr><th>분류 기준</th><th>유형</th><th>내용</th></tr></thead><tbody>
+<tr><td rowspan="2" class="grp" data-label="분류 기준">평가 대상</td><td data-label="유형">총괄평가</td><td data-label="내용">정책 결과의 목적 달성 여부에 대한 분석</td></tr>
+<tr><td class="dup" data-label="분류 기준">평가 대상</td><td data-label="유형">과정평가</td><td data-label="내용">정책집행 절차 및 활동에 대한 분석, 점검의 목적</td></tr>
+<tr><td rowspan="2" class="grp" data-label="분류 기준">평가 시기</td><td data-label="유형"><span class="mk mw" title="워크북 연습문제 9번에 출제된 부분">📕</span>총괄평가</td><td data-label="내용">정책집행 종료 이후에 실시, 정책의 최종적 영향을 평가</td></tr>
+<tr><td class="dup" data-label="분류 기준">평가 시기</td><td data-label="유형">형성평가</td><td data-label="내용">사업의 초기 또는 집행 도중에 실시, 정책의 수정·보완을 위한 평가</td></tr>
+<tr><td rowspan="3" class="grp" data-label="분류 기준">정책 결과</td><td data-label="유형"><span class="mk mo" title="워크북 연습문제(구) 9번에 출제된 부분">📙</span>정책 산출 평가(outputs)</td><td data-label="내용">직접적 처리 건수, 클라이언트 수</td></tr>
+<tr><td class="dup" data-label="분류 기준">정책 결과</td><td data-label="유형">정책 성과 평가(outcomes)</td><td data-label="내용">영양 상태 개선, 가정폭력 감소</td></tr>
+<tr><td class="dup" data-label="분류 기준">정책 결과</td><td data-label="유형">정책 영향 평가(impacts)</td><td data-label="내용">차세대 육성, 건전 가정문화 조성</td></tr>
+<tr><td rowspan="2" class="grp" data-label="분류 기준">평가 주체</td><td data-label="유형">내부 평가</td><td data-label="내용">정책결정 및 집행기관에 의한 평가</td></tr>
+<tr><td class="dup" data-label="분류 기준">평가 주체</td><td data-label="유형">외부 평가</td><td data-label="내용">정책 주관 기관과 무관한 외부인사가 주도하는 평가</td></tr>
+<tr><td rowspan="2" class="grp" data-label="분류 기준">평가 횟수</td><td data-label="유형">1회의 종합평가</td><td data-label="내용">주로 총괄평가 방식으로 진행, 평가 요약을 산출</td></tr>
+<tr><td class="dup" data-label="분류 기준">평가 횟수</td><td data-label="유형">수시 평가·주기적 평가</td><td data-label="내용">주로 과정 평가·형성 평가로서 평가 결과를 환류</td></tr>
+</tbody></table></div>
+<ul>
+<li><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><strong>형성평가</strong> — 집행 도중에 정책을 수정·보완하므로 사실상 정책의 형성이 이루어진다는 의미에서 붙은 이름임.</li>
+<li><strong>산출·성과·영향의 관계</strong> — 산출(몇 명, 몇 건)은 성과(영양 상태 개선)를 위한 것이고, 성과는 영향(차세대 육성)을 위한 것임.</li>
+<li><strong>조망적 평가 종합(prospective evaluation synthesis) - 사업 전략 평가</strong> — 정책 영향을 최대화하는 기법의 혼합이 설계되었는지를 평가함.</li>
+<li><span class="mk mg" title="기출문제(2011~2019) 19번에 출제된 부분">📗</span> <strong>조망적 평가 종합 - 메타 평가(meta evaluation)·평가 결산(evaluation audit)</strong> — 사업 수행을 통해 '무엇을 배웠는가'를 결정하고, 평가에서 발견된 사실의 재분석 및 해석을 통해 이론을 구축함.</li>
+</ul>
+<p class="sh"><strong>사회복지정책 평가전략의 설계</strong></p>
+<ul>
+<li><strong>설계의 목적</strong> — 사회복지정책에 의한 개입이 사회문제 해결의 원인이 되었는지를 입증함.</li>
+<li><strong>유형 1. 실험적 설계</strong> — 자연과학에서의 실험 설계 방법을 적용 또는 준용함.
+<ul>
+<li><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>진 실험</strong> — 무작위 배정을 통해 실험집단과 통제집단의 동질성을 확보함.</li>
+<li><strong>준 실험</strong> — 비동질적 통제집단을 비교집단으로 활용함. 사회과학에서는 진실험이 사실상 불가능해, 예로 옆 동네 집단과의 차이를 감안해 해석함.</li>
+</ul></li>
+<li><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mg" title="기출문제(2011~2019) 14번에 출제된 부분">📗</span> <strong>유형 2. 비실험적 설계</strong> — 인과관계의 파악을 위해 통계적 분석 기법을 동원하여 검증함. 허위적 관계(spurious relation)의 소거가 관건임. 예로 추위, 코로나처럼 프로그램과 관계없는 요인이 결과에 작용했는지를 가려내야 함.</li>
+<li><strong>유형 3. 사례 연구</strong> — 대표적인 질적 방법으로, 단일 사례 연구와 다중 사례 비교연구가 있음.</li>
+</ul>
+<p class="sh"><strong>사회복지정책 평가의 타당성</strong></p>
+<ul>
+<li><strong>의미</strong> — 정책은 개방체계에서 작동하므로 외적 요인의 효과와 구분해야 함. 타당성을 확보하면 연구 결과의 일반화(generalization)가 가능함.</li>
+<li><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk mo" title="워크북 연습문제(구) 10번에 출제된 부분">📙</span><strong>구성 타당성</strong> — 이론적 구성요소(개념)에 대한 성공적인 조작화를 의미함. 예로 '복지'를 아동으로 볼지 가족으로 볼지, 아동이라면 건강인지 정신 상태인지 구체화하는 것임.</li>
+<li><span class="mk mg" title="기출문제(2011~2019) 13번에 출제된 부분">📗</span> <strong>내적 타당성</strong> — 효과(문제 해결)와 처리(정책) 간 인과관계를 증명하는 것임.</li>
+<li><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>외적 타당성</strong> — 평가결과의 일반화 가능성을 의미함.</li>
+<li><strong>저해 요인 - 경쟁적 설명 요인</strong> — 허위 변수(관계없이 끼어들어 혼동), 혼란 변수(약간 관련되나 분석에서 놓쳐 효과를 부풀리거나 방해).</li>
+<li><strong>저해 요인 - 내적 타당성의 저해 요인</strong> — 선발 효과, 역사와 사건(정책 외 사건의 영향), 성숙 효과(긴 기간 동안의 성숙이 효과와 섞임).</li>
+</ul>
+<p class="sh"><strong>사회복지정책의 커버리지 및 바이어스</strong></p>
+<ul>
+<li><strong>공통점</strong> — 과정평가의 한 방법으로서 시행되는 점검(monitoring)의 초점임.</li>
+<li><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="워크북 연습문제 10번에 출제된 부분">📕</span><span class="mk mg" title="기출문제(2011~2019) 16번에 출제된 부분">📗</span> <strong>커버리지(coverage)</strong> — 특정 사회복지정책 프로그램의 대상 집단이 보여주는 실질적인 참여 정도로, 해당 정책의 욕구 충족도 및 효과성에 직결됨.</li>
+<li><strong>낮은 커버리지</strong> — 복지 욕구가 충족되지 않은 채 잔존한다는 의미임.</li>
+<li><strong>초과 커버리지</strong> — 부적절한 수급자의 서비스 남용으로, 정책 설계 수정이 필요함.</li>
+<li><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><strong>바이어스(bias)</strong> — 애초에 의도한 대상 집단 외 다른 집단이나 하위집단의 참여가 두드러지는 것임. 예로 공공 보육 시설의 주된 이용자가 일하는 부모가 아닌 전업 주부인 경우가 있음.</li>
+</ul>
+<p class="sh"><strong>사회복지정책 평가의 영향 요인</strong></p>
+<ul>
+<li><strong>정책 자체 요인</strong> — 정책 목표 및 수단 자체의 불명확성, 양자 간 관계의 모호함이 있음.</li>
+<li><strong>인적 요인</strong> — 평가자의 이념·가치, 피평가자의 정당화 경향, 이해관계자의 태도·성향.</li>
+<li><strong>시간적 요인</strong> — 너무 촉박하면 부정확, 너무 여유로우면 환류 적기를 놓침.</li>
+<li><strong>기술적 요인</strong> — 적절한 자료 수집·분석 기법이 필요하며 특히 비실험적 설계에서 중요함. 관계없는 자료에 복잡한 통계를 적용한 잘못된 분석에 주의.</li>
+<li><strong>제도적 요인</strong> — 평가에 대한 행정적 지지의 존재, 평가 결과 환류의 상례화 및 내실화가 관련됨.</li>
+</ul>
+<p class="sh"><strong>사회복지정책 평가의 활용</strong></p>
+<ul>
+<li><strong>도구적 이용(instrumental use)</strong> — 평가결과의 구체적·실질적 사용으로, 평가 결과를 현장에 적극 반영함.</li>
+<li><strong>관념적 이용(conceptual use)</strong> — 계몽적 사용. 당장 반영하지 않아도 언젠가 챙겨야 할 문제라는 인식을 넓힘.</li>
+</ul>
+<p class="tt"><strong>평가결과 활용의 결정요인</strong></p>
+<div class="tw"><table class="c2 flat" style="--fw:11.2em">
+<thead><tr><th>결정요인</th><th>내용</th></tr></thead><tbody>
+<tr><td data-label="결정요인">신뢰성</td><td data-label="내용">평가자 선입견의 배제, 타당성의 조건</td></tr>
+<tr><td data-label="결정요인">적실성(relevance)</td><td data-label="내용">복지 욕구 충족, 적시성(timeliness), 실현 가능한 정책변화 방법 제시</td></tr>
+<tr><td data-label="결정요인">표현과 전달</td><td data-label="내용">결과의 왜곡·삭제의 최소화, 보고서에 대한 이해의 용이성 확보 정도</td></tr>
+<tr><td data-label="결정요인">이용자의 저항</td><td data-label="내용">현 상태 및 책임자에 대한 비판 정도, 평가 과정에의 참여</td></tr>
+<tr><td data-label="결정요인">악용 가능성</td><td data-label="내용">개인적·정치적 이익 옹호의 수단, 유리한 정보 및 결과의 선택적 이용</td></tr>
+</tbody></table></div>
+<h3>4. 강의 정리</h3>
+<p class="sh"><strong>사회복지정책 과정론의 마무리</strong></p>
+<ul>
+<li><strong>정리</strong> — 7강으로 정책 과정론이 마무리되고, 8강부터 제4부 정책 분석론(재원과 경제적 효과)을 다룸.</li>
+</ul>
+<p class="more"><a href="사회복지정책론_강의노트.html#l7">7강 강의노트 전체 보기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section><section class="lec" id="l8"><header class="lh"><span class="no">8강</span><h2>사회복지정책의 재원 및 경제적 효과</h2></header><div class="ct">
+<h3>1. 사회복지정책 재원의 개요</h3>
+<p class="sh"><strong>사회복지정책 재원의 의미</strong></p>
+<ul>
+<li><strong>필수요건</strong> — 성공적 집행에는 충분한 재원 확보가 필수(교수님: 재원은 정책을 돌게 하는 피).</li>
+<li><strong>공공부문 재원 중심</strong> — 사회복지가 발전한 선진산업국가의 복지정책 재원은 대다수가 공공부문 재원임.</li>
+<li><strong>민간부문 재원의 재부각</strong> — 복지국가 위기와 재정 압박으로 민영화가 확대되며 민간부문 재원이 다시 부각됨. 민간부문 복지의 중요성은 늘 상존해 왔음.</li>
+<li><strong>공공부문 재원의 위상</strong> — 민간 재원이 늘었다고 민간이 주종이 된 것은 아님. 구조적 문제 해결을 위한 공공부문 재원의 중요성은 여전함.</li>
+</ul>
+<p class="sh"><strong>사회복지정책 재원의 유형</strong></p>
+<p class="tt"><strong>사회복지정책 재원의 유형</strong></p>
+<div class="tw"><table class="c2 flat" style="--fw:8.8em">
+<thead><tr><th>구분</th><th>재원의 종류</th></tr></thead><tbody>
+<tr><td data-label="구분"><span class="mk mg" title="기출문제(2011~2019) 24번에 출제된 부분">📗</span> 공공부문 재원</td><td data-label="재원의 종류">정부 일반예산, 사회보장성 조세(사회보험료), 조세지출</td></tr>
+<tr><td data-label="구분"><span class="mk mg" title="기출문제(2011~2019) 27번에 출제된 부분">📗</span> 민간부문 재원</td><td data-label="재원의 종류">사용자 부담, 자발적 기여, 기업복지, 비공식부문 복지 재원</td></tr>
+</tbody></table></div>
+<h3>2. 공공부문 사회복지정책 재원</h3>
+<p class="sh"><strong>정부 일반예산(general revenue)의 특징</strong></p>
+<ul>
+<li><strong>의미</strong> — 용도를 정하지 않고 정부 판단에 따라 어디에든 쓰는 예산으로 복지 재원을 충당함.</li>
+<li><strong>비중</strong> — 일반적으로 사회복지가 발달할수록 공공부문 일반예산의 비중이 증가함.</li>
+<li><strong>국가별 차이</strong> — 뉴질랜드·덴마크는 주로 정부 일반예산, 독일·프랑스는 주로 사회보장성 조세에 의존함.</li>
+</ul>
+<p class="sh"><strong>일반예산에 의한 재원조달의 필요성</strong></p>
+<ul>
+<li><strong>1) 평등(소득재분배)·사회적 적절성 달성이 용이</strong> — 일반예산의 조세가 더 소득재분배적(누진적)임. 직접세(개인소득세·법인세·재산세) 비중이 커 재원 마련 단계부터 재분배 역할을 함.</li>
+<li><strong>1) 평등 달성 용이(계속)</strong> — 납부액과 급여를 연동할 필요가 없어 재분배적 급여의 효과 제한이 적고, 국가의 정책 판단을 재량껏 반영함.</li>
+<li><strong>2) 대상 확대와 급여의 보편성 달성에 유리</strong> — 일반예산으로만 모든 국민 대상 급여가 가능하며, 차별 없이 공급하기 쉬움.</li>
+<li><strong>다른 재원과의 비교</strong> — 사회보장성 조세는 납부자만 혜택을 받고, 민간 자발적 기여는 기여자 목적에 따라 제한적 대상에 쓰임.</li>
+<li><strong>3) 재원의 안정성·지속성으로 복지정책 집행의 계속성 확보가 용이</strong> — 조세수입에 변동이 있어도 국가가 망하지 않는 한 공권력으로 재원이 안정적으로 공급됨.</li>
+</ul>
+<p class="sh"><strong>사회보장성 조세(social security tax, 사회보험료)의 특징</strong></p>
+<ul>
+<li><strong>강제 부과</strong> — 5대 사회보험(국민연금·건강보험·산재보험·고용보험·노인장기요양보험) 보험료를 세금처럼 강제 부과함. 강제성 때문에 조세 수입으로 분류함.</li>
+<li><strong>목적세(ear-marked tax)</strong> — 사회보장이라는 특별 목적을 위한 목적세. 가축 귀에 주인 표시를 하던 데서 나온 말로, 쓸 곳이 정해진 세금임.</li>
+<li><strong>부담 주체</strong> — 피고용자와 사용자 모두에게 부과하며, 자영업자는 전액을 스스로 부담함.</li>
+<li><strong>3자 부담제도(tri-partite scheme)</strong> — 유럽식으로 가입자·고용주에 국가까지 공동 분담함.</li>
+</ul>
+<p class="sh"><strong>사회보장성 조세(사회보험료)의 필요성</strong></p>
+<ul>
+<li><strong>1) 모든 해당자에 대한 강제적 가입이 갖는 장점</strong> — 역선택(adverse selection) 해결에 유리(강제가입이라 잘못된 선택의 여지가 없음). 위험 분산과 규모의 경제로 재정 안정성 확보에 유리함.</li>
+<li><span class="mk mo" title="워크북 연습문제(구) 11번에 출제된 부분">📙</span><strong>2) 보험료로서 보험의 고유 성격 유지가 갖는 장점</strong> — 사회보험도 본질적으로 하나의 보험상품이므로 보험료를 많이 낸 사람에게 고액 급여가 불가피함(개별적 공평성). 일반 조세와 달리 납세자들이 사회보장세를 납부한 뒤 미래에 받을 급여액에 대한 ‘권리’를 갖는다는 생각에 부응하므로 정치적으로 유리함. 교수님은 보험료를 많이 내는 계층의 반대 명분이 줄어든다고 설명함.</li>
+<li><strong>3) 사회보장 목적세 성격 유지가 갖는 장점</strong> — 용처에 대한 납세자의 관심을 충족해 거부감을 줄임. 바람직하지 않은 재화 소비에 징벌적 조세 부과 가능(예: 미국 주정부의 주세·복권세로 교육 재원 확보).</li>
+<li><strong>4) 사회보장 급여에 대한 국민 정서상의 거부감 축소</strong> — 일반예산 복지는 적선으로 인식되어 거부감이 있었으나, 사회보장세에 의한 급여는 자조로 인식됨.</li>
+</ul>
+<p class="sh"><strong>사회보장성 조세(사회보험료)의 한계</strong></p>
+<ul>
+<li><strong>1) 평등 목표 추구의 한계</strong> — 많이 낸 사람에게 많이 주는 차등을 인정하므로 일반예산보다 평등 추구에 한계가 있음.</li>
+<li><strong>2) 부과방식 운영으로 인한 권리의 허구성</strong> — 선진국 사회보험(국민연금)은 적립방식(fund system)이 아닌 부과방식(pay-as-you-go system)이라 적립되지 않음. 인구 구조·경제 변동으로 재정이 불안정해 급여 ‘권리’ 보장은 허구임.</li>
+<li><strong>3) 사회보장성 조세의 역진성</strong> — 근로소득에 동률 부과라 자산 소득이 많은 고소득층의 실질 부담이 줄고, 소득 상한액이 있어 고소득층에 유리함.</li>
+</ul>
+<p class="sh"><strong>조세지출(tax expenditures)의 개념</strong></p>
+<ul>
+<li><strong>정의</strong> — 직접 급여 대신 조세를 감면해 복지 목적을 추구함. 감면액이 납세자에게 남아 스스로 복지에 쓰게 됨.</li>
+<li><strong>대표적 사례</strong> — 인적 공제(본인·배우자·아동·노인·장애인), 소득 공제(보험료·의료비·주택비), 세액 공제, 부의 소득세(negative income tax)·근로장려세제(EITC).</li>
+<li><strong>잠재적 복지 예산</strong> — 정부예산에 직접 표시되지 않으나 사실상 잠재적 복지 예산임.</li>
+</ul>
+<p class="sh"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>조세지출의 장점</strong></p>
+<ul>
+<li><strong>선택의 자유 보장</strong> — 직접적인 재정지출보다 수혜자의 선택의 자유를 더 확실히 보장함.</li>
+<li><strong>전가 방지와 시장 능률성</strong> — 조세 부담 전가(shifting, 세금을 가격 인상 등으로 떠넘김)를 막고 소비자 주권에 의한 시장 능률성 증진에 기여함.</li>
+</ul>
+<p class="sh"><strong>조세지출의 한계</strong></p>
+<ul>
+<li><span class="mk mg" title="기출문제(2011~2019) 25번에 출제된 부분">📗</span> <strong>저소득층 배제</strong> — 저소득층은 처음부터 과세 대상에서 제외되어 감면 혜택을 누리지 못함.</li>
+<li><strong>고소득층에 유리</strong> — 누진적인 개인소득세 구조에서는 조세 감면이 고소득층에 유리함.</li>
+<li><strong>근로 의욕 감소</strong> — 부의 소득세·근로장려세제는 소득이 오를수록 지원금이 줄어 근로 의욕을 감소시킴.</li>
+</ul>
+<h3>3. 민간부문 사회복지정책 재원</h3>
+<p class="sh"><strong>사용자 부담(user charges)의 개념</strong></p>
+<ul>
+<li><strong>정의</strong> — 제공하는 재화·서비스 사용료의 일부분을 수급자에게 부담시키는 제도임.</li>
+<li><strong>경향</strong> — 복지 후발국뿐 아니라 선진국에서도 사용자 부담을 강조하는 경향이 있음.</li>
+</ul>
+<p class="sh"><strong>사용자 부담의 필요성</strong></p>
+<ul>
+<li><strong>1) 사회복지서비스 남용 방지에 효과적</strong> — 불필요한 이용을 억제해 필수 서비스 재원을 확보하고, 도덕적 해이(moral hazard)를 줄여 스스로 주의하게 함.</li>
+<li><span class="mk mo" title="워크북 연습문제(구) 12번에 출제된 부분">📙</span><strong>2) 치욕감 감소 및 자기 존중(self-respect) 의식 제고에 기여</strong> — 일정 부분 유료로 서비스를 제공함으로써 권리 의식을 증진함. 복지 상담 등 개별적 사회서비스의 경우 적극적 이용을 촉진하는 효과가 큼.</li>
+<li><strong>3) 사회복지 서비스의 질 향상에 기여</strong> — 무료보다 수요자·제공자 모두의 관심을 높여 선호·불만족 표시와 제공자의 대응을 끌어내 질 유지에 유리함.</li>
+<li><strong>4) 과대한 정부 부담의 한계를 극복하는 방법으로 유용</strong> — 시장 가격과 일정한 차이만 유지해도 재분배 효과가 가능함.</li>
+</ul>
+<p class="sh"><strong>사용자 부담의 한계 및 극복 방안</strong></p>
+<ul>
+<li><span class="mk mw" title="워크북 연습문제 12번에 출제된 부분">📕</span><strong>한계</strong> — 강요된 부담으로서 소득계층에 따라 역진적이거나 부담이 가혹할 수 있음. 소득이 아주 적은 사람에게는 적은 금액도 큰 부담이 될 수 있음.</li>
+<li><strong>극복 방안</strong> — 소득 계층별 차등 부담제(sliding scale)로 부담 조절 가능. 다만 소득 파악이 어려워 현실성은 떨어짐(교수님).</li>
+</ul>
+<p class="sh"><strong>자발적 기여(voluntary contribution)의 개념</strong></p>
+<ul>
+<li><span class="mk mw" title="워크북 연습문제 13번에 출제된 부분">📕</span><strong>역할 변화</strong> — 국가 주도적 사회복지정책이 발전하기 이전 시대에 중요한 역할을 수행함. 복지국가 발전 이후 중요성이 감소되었으나 영역별로 여전히 중요함.</li>
+<li><strong>자발적 기여의 주체</strong> — 개인, 재단(foundation), 기업, 유산 등이 있음.</li>
+<li><strong>유형별 기여 총액의 규모</strong> — 개인 기여 &gt; 재단(공동 모금) &gt; 기업 &gt; 유산 순임.</li>
+</ul>
+<p class="sh"><strong>자발적 기여의 필요성</strong></p>
+<ul>
+<li><strong>1) 시장의 실패와 국가의 실패를 동시에 해결하는 제3의 방법</strong> — 기여에 대한 대가(이웃의 존경·감사)로 기여자의 효용을 증가시킴.</li>
+<li><strong>준 강제적 기여</strong> — 사회적 압력에 의한 준 강제적 기여로 무임승차에 대처하며, 국가 강제보다 효과적으로 재원 확보 가능.</li>
+<li><strong>2) 다양한 집단 간 욕구 충족을 둘러싼 갈등 해결에 효과적</strong> — 지역·집단별 소규모로 이루어져 이질적·다양한 수요(종교·인종·문화)에 효율적으로 대처함. 자기 집단에 자기 돈을 써 다른 집단의 반발이 적음.</li>
+<li><strong>3) 새롭고 창의적인 서비스의 개발에 유리</strong> — 국가 복지는 책임성·관료성으로 탄력성이 부족하나, 자발적 기여는 기여자와 합의해 신규 서비스 개발이 쉬움(예: 미국 유태인 사회복지기관).</li>
+</ul>
+<p class="sh"><strong>기업복지(occupational welfare)의 개념</strong></p>
+<ul>
+<li><strong>정의</strong> — 기업주(사용자)들이 피고용자들의 복지 향상을 위하여 지출하는 재원임.</li>
+<li><strong>발전 과정</strong> — 초기에는 생산성·이윤 증가를 위한 근로자와 가족 대상 사내 복지로 시작함.</li>
+<li><strong>종류</strong> — 기업연금, 기업의료보험, 자녀 학비보조, 사원주택, 탁아 프로그램 등.</li>
+<li><span class="mk mw" title="워크북 연습문제 11번에 출제된 부분">📕</span><span class="mk mo" title="워크북 연습문제(구) 13번에 출제된 부분">📙</span><span class="mk mg" title="기출문제(2011~2019) 22번에 출제된 부분">📗</span> <strong>현재의 기능</strong> — 공공부문 사회복지정책을 보충하는 공적 기능을 수행함. 최근에는 산업재해 대책과 결부되어 단순 민간재원 차원을 넘어 중시되고 있음.</li>
+</ul>
+<p class="sh"><strong>기업복지의 필요성</strong></p>
+<ul>
+<li>1) 사용자에게 세제상 유리: 명목임금 인상 시 늘어나는 사용자의 사회보장성 조세 부담을 피하고, 적립 재원의 이자 소득에 세금 감면이 가능함.</li>
+<li>2) 사용자의 양질 근로자 고용·유지에 유리: 명목임금 인상보다 기업복지 향상이 유리하고, 기업연금 수혜 근무 기간으로 이직을 억제함.</li>
+<li>3) 국가의 재원 확보 압력 축소: 기업복지가 늘어난 만큼 국가복지 재원을 줄일 여유가 생김. 국가복지는 소득격차 축소, 기업복지는 고소득층 소득 유지를 담당함.</li>
+<li>4) 피고용자에게 세제상 유리: 기업복지 급여는 과세 대상에서 제외되어, 누진율이 높은 선진국에서는 명목임금 상승보다 순 가용소득 증가에 유리함.</li>
+</ul>
+<p class="sh"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>기업복지의 한계</strong></p>
+<ul>
+<li><strong>제한된 혜택</strong> — 근로가 가능하고 취업에 성공한 중간·고소득층에 국한된 혜택일 뿐임.</li>
+<li><strong>공공복지의 필요</strong> — 결국 전 국민 소득 격차 해소에는 공공 복지 강화가 필요 불가결함.</li>
+</ul>
+<p class="sh"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>비공식부문 복지 재원의 개념</strong></p>
+<ul>
+<li><strong>정의</strong> — 가족·친척·이웃의 재정적 원조를 통해 비공식적 민간복지를 제공하는 것임.</li>
+</ul>
+<p class="sh"><strong>국가복지 발달 이후에도 비공식부문 복지재원이 여전히 중요한 이유</strong></p>
+<ul>
+<li>1) 사회·문화적 관습에 의한 비공식부문 역할 잔존: 일본은 국가복지가 발달해도 노인 약 70%가 자녀와 공동 생활 희망(2010년).</li>
+<li>2) 국가복지보다 자유선택의 폭이 큼: 관료제의 절차적 비용(transaction costs)을 줄임.</li>
+<li>3) 공식 절차가 없어 신속한 복지욕구 해소가 가능함.</li>
+<li><span class="mk mg" title="기출문제(2011~2019) 28번에 출제된 부분">📗</span> 4) 국가복지보다 비물질적 측면에서 질 높은 서비스 제공이 가능함: 병든 노인 간호의 경우 외부인보다 친 자녀에 의한 구호가 수혜자의 비물질적·정신적 복지 향상에 더 효과적이기 때문임.</li>
+</ul>
+<h3>4. 사회복지정책의 경제적 효과</h3>
+<p class="sh"><span class="mk mw" title="워크북 연습문제 14번에 출제된 부분">📕</span><span class="mk mo" title="워크북 연습문제(구) 14번에 출제된 부분">📙</span><strong>사회복지정책의 소득재분배 기능</strong></p>
+<ul>
+<li><span class="mk mw" title="워크북 연습문제 15번에 출제된 부분">📕</span><span class="mk mo" title="워크북 연습문제(구) 15번에 출제된 부분">📙</span><strong>대표적 기능</strong> — 사회복지정책은 소득재분배 기능을 갖는 대표적인 정책 유형임. 경제적·사회적 강자에서 약자 쪽으로 소득이 이동하는 것을 말함.</li>
+<li><strong>세부 유형</strong> — 소득재분배 기능도 시간·계층 구조·세대에 따라 다양한 유형으로 구분됨.</li>
+</ul>
+<p class="tt"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><strong>소득재분배의 유형</strong></p>
+<div class="tw"><table class="c3">
+<thead><tr><th>구분 기준</th><th>재분배 유형</th><th>내용 및 사례</th></tr></thead><tbody>
+<tr><td rowspan="2" class="grp" data-label="구분 기준"><span class="mk mg" title="기출문제(2011~2019) 21번에 출제된 부분">📗</span> 시간</td><td data-label="재분배 유형"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>단기적 재분배</td><td data-label="내용 및 사례">현재의 자원으로 재분배 (예) 공공부조</td></tr>
+<tr><td class="dup" data-label="구분 기준">시간</td><td data-label="재분배 유형">장기적 재분배</td><td data-label="내용 및 사례">생애(세대)에 걸친 재분배 (예) 국민연금</td></tr>
+<tr><td rowspan="2" class="grp" data-label="구분 기준">계층 구조</td><td data-label="재분배 유형">수직적 재분배</td><td data-label="내용 및 사례">고소득층 ⇒ 저소득층 (예) 누진소득세</td></tr>
+<tr><td class="dup" data-label="구분 기준">계층 구조</td><td data-label="재분배 유형"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk mo" title="워크북 연습문제(구) 22번에 출제된 부분">📙</span>수평적 재분배</td><td data-label="내용 및 사례">동일 소득계층 내 재분배 (예) 건강보험</td></tr>
+<tr><td rowspan="2" class="grp" data-label="구분 기준">세대</td><td data-label="재분배 유형">세대 내 재분배</td><td data-label="내용 및 사례">동일 세대 내 재분배 (예) 적립방식 국민연금</td></tr>
+<tr><td class="dup" data-label="구분 기준">세대</td><td data-label="재분배 유형"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>세대 간 재분배</td><td data-label="내용 및 사례">후손 세대 ⇒ 앞 세대 (예) 부과방식 국민연금</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>경제에 미치는 영향의 불분명성</strong> — 재분배기능이 경제성장·안정에 미치는 영향은 불분명함. 이를 무시하고 밀어붙이면 정책에 대한 저항이 커짐(교수님).</li>
+</ul>
+<p class="sh"><strong>사회복지정책의 민간 저축 효과</strong></p>
+<ul>
+<li><strong>단기 보험</strong> — 건강보험, 산재보험, 고용보험 같은 단기 보험은 저축에 대한 영향이 미미함.</li>
+<li><strong>장기 보험</strong> — 국민연금 같은 장기 보험은 의무 가입과 가입기간 요건 때문에 저축 효과가 큼. 특히 적립방식은 본인 기여가 급여 규모에 중요함.</li>
+<li><strong>계층별 차이(적립방식)</strong> — 서민은 가처분 소득 감소로 민간 저축이 억제될 수 있고, 중산층은 저축 습관이 강화되어 민간 저축이 늘 수 있음.</li>
+<li><strong>부과방식 국민연금의 개인저축 감소 효과</strong> — 본인 기여가 급여 규모와 무관해 노후 대비 저축 필요성이 감소함.</li>
+<li><strong>부과방식 국민연금의 저축 증가 가능성</strong> — 조기 퇴직을 조장하면 노후 기간이 길어져 오히려 저축이 늘 수도 있음.</li>
+</ul>
+<p class="sh"><strong>사회복지정책의 유효 수요·인플레이션 효과</strong></p>
+<ul>
+<li><strong>일반적 효과</strong> — 서민층 유효 수요는 늘고 중산층 유효 수요는 감소함.</li>
+<li><strong>결정 요인</strong> — 계층별 소비의 소득 탄력성과 상품의 가격 탄력성에 따라 유효 수요 규모와 인플레이션 효과가 결정됨.</li>
+<li><strong>민간 저축과의 연계</strong> — 유효 수요·인플레이션 효과는 민간 저축 규모와도 연계되어 있음.</li>
+<li><strong>적립방식 장기보험(국민연금)</strong> — 가처분 소득 감소와 저축 증대로 유효 수요가 줄어 인플레이션 억제가 가능함.</li>
+<li><strong>장기적 변화</strong> — 장기적으로 수급자가 늘어 급여액이 보험료보다 많아지면 유효 수요 증가와 인플레이션을 야기할 수 있음.</li>
+</ul>
+<p class="sh"><strong>사회복지정책의 투자 효과</strong></p>
+<ul>
+<li><strong>단기적 측면</strong> — 기업의 연금보험료 부담으로 투자 여력이 감소함.</li>
+<li><strong>장기적 측면(1) World Bank의 긍정적 평가</strong> — 민영화된 연금기금을 재정 투융자에 활용하면 자본시장이 강화되고 투자수익률도 우수하며, 경제가 건전하게 성장한다고 봄.</li>
+<li><strong>장기적 측면(2) 국제노동기구(ILO) 및 국제사회보장협회(ISSA)의 부정적 평가</strong> — 재정 투융자·자본시장 강화 효과가 불확실하고, 정보 불균형·거래비용으로 수익률이 미미하며, 주식시장의 휘발성으로 투자 증대가 불확실하다고 봄.</li>
+</ul>
+<p class="sh"><strong>사회복지정책의 노동공급 효과</strong></p>
+<ul>
+<li><strong>인적 자본론(human capital theory)</strong> — 보건 의료와 공교육은 양질의 노동력 재생산에 기여해 노동 공급이 양적·질적으로 좋아짐.</li>
+<li><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>부과 방식의 국민연금</strong> — 본인 기여와 관계없이 급여를 받으므로 근로 의욕이 약해지고 조기 퇴직을 조장하는 효과가 가능함.</li>
+<li><strong>‘all or nothing 방식’으로 운영되는 공공부조 및 고용보험</strong> — 취업하면 급여가 끊겨 실질 소득이 줄 것으로 예상되면 재취업 의지가 떨어져 노동 공급이 축소됨.</li>
+<li><strong>부의 소득세(negative income tax) 및 근로장려세제(EITC)의 부작용</strong> — 소득이 늘수록 지원금이 줄어 총소득 증가율이 낮아지므로 저소득층·고소득층 모두 근로 의욕이 감소함.</li>
+</ul>
+<p class="sh"><strong>사회복지정책의 경제성장 촉진기능</strong></p>
+<p class="tt"><strong>사회복지정책의 경제성장 촉진기능에 대한 평가</strong></p>
+<div class="tw"><table class="c3"><colgroup><col style="width:8%"><col style="width:16%"><col style="width:76%"></colgroup>
+<thead><tr><th>평가</th><th>입장</th><th>내용</th></tr></thead><tbody>
+<tr><td rowspan="2" class="grp" data-label="평가"><span class="mk mg" title="기출문제(2011~2019) 26번에 출제된 부분">📗</span> 긍정적 평가</td><td data-label="입장">인적 자본론</td><td data-label="내용">보건의료·공교육은 양질의 노동력 재생산에 기여</td></tr>
+<tr><td class="dup" data-label="평가">긍정적 평가</td><td data-label="입장">케인즈 경제학</td><td data-label="내용">약자·실업자 급여는 유효수요를 창출해 투자·성장을 유도</td></tr>
+<tr><td rowspan="2" class="grp" data-label="평가">부정적 평가</td><td data-label="입장">신자유주의</td><td data-label="내용">막대한 복지지출로 인한 통화 팽창이 자원 위기(오일쇼크)의 취업률 저하를 악화시켜 스태그플레이션 유발</td></tr>
+<tr><td class="dup" data-label="평가">부정적 평가</td><td data-label="입장">World Bank</td><td data-label="내용">부과방식 국민연금은 노동생산성을 악화하고 조기 퇴직을 유발해 경제 활력 저하</td></tr>
+</tbody></table></div>
+<p class="sh"><strong>사회복지정책의 경제안정화 기능</strong></p>
+<ul>
+<li><strong>의미</strong> — 실업급여의 자동안정장치(automatic stabilizer) 기능. 경기 변동 폭을 줄여 줌.</li>
+<li><strong>경기 호황 시</strong> — 고용보험료 수입 증가 ⇒ 유효 수요 감소 ⇒ 경기 과열을 억제함.</li>
+<li><strong>경기 불황 시</strong> — 실업급여 지출 증가 ⇒ 유효 수요 증가 ⇒ 경기 급랭을 억제함.</li>
+<li><strong>의의</strong> — 재량적 재정정책보다 효과는 미약하나, 경제체계 안에서 지속적으로 작동한다는 의미가 있음.</li>
+</ul>
+<p class="sh"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>가치재로서의 사회복지정책</strong></p>
+<ul>
+<li><strong>가치재의 위치</strong> — 공공재(public goods)는 아니지만 국가가 복지정책 차원에서 관여하는 재화가 가치재임.</li>
+<li><strong>가치재(merit goods)의 개념</strong> — 경합성·배제 원칙이 적용될 수 있으나, 국민이 가치를 몰라 공급·소비가 부족한 시장 결함을 보완하려 정부가 간섭·공급하는 재화(예: 안전벨트, 안전모).</li>
+<li><strong>온정적 간섭주의(paternalism)</strong> — 소비자 주권 제한과 정부의 온정적 간섭주의의 논리적 기초가 됨(부모의 잔소리처럼 선택 제한).</li>
+<li><strong>사례</strong> — 공교육, 공공 임대 주택, 원격·과소 지역 대중교통 등.</li>
+<li><strong>효과</strong> — 인재 양성·주거·물류를 보완해 시장경제의 안정·성장에 기여하고, 장기적으로 계층·지역 간 격차와 위화감을 줄임.</li>
+</ul>
+<p class="sh"><strong>사회복지정책과 도덕적 해이</strong></p>
+<ul>
+<li><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>도덕적 해이(moral hazard)의 개념</strong> — 보험이나 국가의 급여 등을 염두에 두고 각종 위험에 대비하거나 근로하려는 노력을 복지서비스가 없을 때보다 현저히 적게 하거나, 불필요한 서비스나 급여를 과도하게 남용하는 행위임.</li>
+<li><strong>건강보험의 경우</strong> — 건강 유지를 위한 노력을 게을리하거나 과도하게 진료를 남용함.</li>
+<li><strong>고용보험의 경우</strong> — 재취업 노력을 게을리하고 실업급여에 의존하여 빈곤 함정(poverty trap)·실업 함정(unemployment trap)에 빠짐.</li>
+<li><strong>민영화의 위험</strong> — 도덕적 해이를 줄이려 사회보험을 민영화하면 진정한 약자를 위험에 노출시킬 수 있음.</li>
+</ul>
+<p class="sh"><span class="mk mg" title="기출문제(2011~2019) 20·23번에 출제된 부분">📗</span> <strong>공적 사회복지체계의 X-비능률성</strong></p>
+<ul>
+<li><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>X-비능률성의 개념</strong> — 국가, 특히 공무원에 의해 운영되는 공적 사회복지체계의 비능률성임.</li>
+<li><strong>발생 배경</strong> — 공적 체계는 재원 마련·운용·전달체계 운영을 위해 거대한 관리체계가 필요하고, 관료 중심의 독점적 관리기구를 당연시함.</li>
+<li><strong>발생 조건</strong> — 성과 경쟁과 객관적 평가의 필요성을 느끼지 못할 때 X-비능률성(X-inefficiency)이 발생함.</li>
+<li><strong>라이벤스타인(H. Leibenstein)</strong> — X-비능률성을 주장한 학자. 일반적 비능률을 넘는 독점에 의한 추가적(extra) 비능률이라는 의미.</li>
+<li><strong>결과와 대응</strong> — X-비능률성은 정부 실패를 야기할 수 있음. 민영화까지 가지 않더라도 평가체계 등 보완 전략이 필요함(교수님).</li>
+</ul>
+<p class="more"><a href="사회복지정책론_강의노트.html#l8">8강 강의노트 전체 보기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section><section class="lec" id="l9"><header class="lh"><span class="no">9강</span><h2>사회복지정책의 설계: 할당 및 급여</h2></header><div class="ct">
+<h3><span class="mk mg" title="기출문제(2011~2019) 30·34번에 출제된 부분">📗</span> 1. 수혜자 선정의 기본원칙</h3>
+<p class="sh"><span class="mk mw" title="워크북 연습문제 16번에 출제된 부분">📕</span><span class="mk mo" title="워크북 연습문제(구) 16번에 출제된 부분">📙</span><strong>수혜자 선정 기본원칙의 의미</strong></p>
+<ul>
+<li><strong>자격 설정의 문제</strong> — 누구에게 급여하고 누구에게 급여하지 않을지의 문제임.</li>
+<li><strong>논란의 중심</strong> — 사회복지정책의 내용 분석·설계에서 가장 논란이 되는 부분임.</li>
+<li><strong>논란이 되는 이유</strong> — 시장의 쌍방 교환이 아니라 가격 없이 국가로부터 일방향 이전 형태로 제공됨.</li>
+<li><strong>수요와 공급의 차이</strong> — 대가 없이 제공되므로 수요보다 국가 급여의 공급량이 항상 적음.</li>
+<li><strong>수요 제한의 필요성</strong> — 따라서 수요를 제한해야 하며 '수요 제한의 기준'이 쟁점이 됨.</li>
+<li><strong>쟁점의 요약</strong> — 결국 보편주의 원칙 vs. 선별(선택)주의 원칙 간 선택의 문제로 요약됨.</li>
+</ul>
+<p class="sh"><strong>보편주의(universalism)의 개념</strong></p>
+<ul>
+<li><strong>의미</strong> — 모든 시민이 사회권으로서 똑같이 누릴 권리(시민권: citizenship)가 있다는 주장.</li>
+<li><strong>대표적인 예</strong> — 무상 초등교육. 교수는 무상급식도 예로 듦.</li>
+</ul>
+<p class="sh"><strong>선별(선택)주의(selectivity; selectivism)의 개념</strong></p>
+<ul>
+<li><strong>의미</strong> — 자산 조사(means test) 등으로 필요성이 입증된 사람에게만 선별적으로 혜택을 주자는 주장.</li>
+<li><strong>대표적인 예</strong> — 한국을 위시한 대다수 국가의 공공부조.</li>
+<li><strong>해석의 차이</strong> — 두 입장의 해석은 관점에 따라 다르며 항상 명백히 구별되지는 않음.</li>
+</ul>
+<p class="sh"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>보편주의자들의 견해</strong></p>
+<ul>
+<li><strong>사회적 욕구(social needs) 충족</strong> — 전 국민 대상이 당연함. 모두에게 필수적인 것(예: 생명 관련 의료)은 소득과 무관하게 권리로 받아야 함.</li>
+<li><strong>사회적(집단적) 효과성(social effectiveness)</strong> — 주는 자와 받는 자로 나누지 않아 반목·결속력 약화의 우려가 없음.</li>
+<li><strong>통합의 중시</strong> — 경제적 효과보다 사회적·정치적 통합이 더 중요한 목표라고 봄.</li>
+<li><strong>사회적 낙인(stigma)에 의한 차별의 방지</strong> — 수혜자가 일부로 한정되면 적선받는 사람이라는 낙인과 수치감을 갖게 됨.</li>
+<li><strong>사회적 낙인의 부작용</strong> — 도움 요청이 무능력 인정이 되어 수혜를 기피하게 하고, 정책 목표 달성을 막음.</li>
+<li><strong>장기적 경제 효과</strong> — 모두가 혜택을 받으면 예방적 치료가 가능해 사회 전체의 복지 총비용이 오히려 적게 듦.</li>
+<li><strong>낮은 행정관리비</strong> — 선별주의는 자격 심사·감시에 큰 예산이 듦. 보편주의는 이 행정 비용을 복지 혜택에 쓸 수 있음.</li>
+</ul>
+<p class="sh"><strong>선별(선택)주의자들의 견해</strong></p>
+<ul>
+<li><strong>경제적 효과성(cost effectiveness)</strong> — 1차적 기준은 경제적 효과성. 한정된 자원을 가장 절실한 사람에게 쓰는 것이 효율적임.</li>
+<li><strong>보편주의의 문제</strong> — 절실하지 않은 사람에게도 혜택이 가 정말 필요한 사람이 못 받고, 공짜라는 생각에 낭비하는 도덕적 해이가 퍼질 수 있음.</li>
+<li><strong>사회적 효과성 주장에 대한 비판</strong> — 소득과 무관하게 똑같이 주면 소득재분배를 통한 불평등 해소라는 본연의 목적을 이룰 수 없음.</li>
+<li><strong>평등의 실현</strong> — 필요한 사람과 아닌 사람을 차별 대우하는 것이 평등 실현에 더 부합함(교수: 적극적 평등).</li>
+</ul>
+<p class="sh"><strong>제도적 관점과 잔여적 관점</strong></p>
+<ul>
+<li><strong>보편주의</strong> — 제도적 관점(제도주의)과 일치. 복지제도가 1차적으로 혜택을 제공한다고 봄.</li>
+<li><strong>선별(선택)주의</strong> — 잔여적 관점(잔여주의)과 일치. 기존 제도로 보호받지 못하는 약자만 선별해 혜택을 줌.</li>
+</ul>
+<p class="tt"><span class="mk mg" title="기출문제(2011~2019) 36번에 출제된 부분">📗</span> <strong>보편주의와 선별(선택)주의 비교</strong></p>
+<div class="tw"><table class="c3"><colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup>
+<thead><tr><th>구분</th><th>보편주의(universalism)</th><th>선별(선택)주의(selectivity)</th></tr></thead><tbody>
+<tr><td data-label="구분">개념</td><td data-label="보편주의(universalism)">모든 시민이 사회권(시민권)으로서 똑같이 혜택을 누릴 권리가 있음</td><td data-label="선별(선택)주의(selectivity)">자산 조사(means test) 등으로 필요성이 입증된 사람에게만 혜택을 줌</td></tr>
+<tr><td data-label="구분">대표적인 예</td><td data-label="보편주의(universalism)">무상 초등교육</td><td data-label="선별(선택)주의(selectivity)">한국을 위시한 대다수 국가의 공공부조</td></tr>
+<tr><td data-label="구분">중시하는 가치</td><td data-label="보편주의(universalism)">사회적(집단적) 효과성, 사회적·정치적 통합</td><td data-label="선별(선택)주의(selectivity)">경제적 효과성(cost effectiveness)</td></tr>
+<tr><td data-label="구분">관련 관점</td><td data-label="보편주의(universalism)">제도적 관점(제도주의)</td><td data-label="선별(선택)주의(selectivity)">잔여적 관점(잔여주의)</td></tr>
+</tbody></table></div>
+<h3>2. 사회복지 수혜의 자격 조건</h3>
+<p class="sh"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>거주여부·거주기간·시민권</strong></p>
+<ul>
+<li><span class="mk mw" title="워크북 연습문제 17번에 출제된 부분">📕</span><strong>의미</strong> — 사회복지정책 수혜의 자격 조건 가운데 가장 기본적인 것으로, 특정한 나라 혹은 특정한 지역에 거주한다는 사실만으로 자격 여부를 판단함.</li>
+<li><strong>오늘날의 경향</strong> — 대부분 국가에서는 거주 여부와 함께 다른 자격조건을 추가로 요구함.</li>
+<li><span class="mk mg" title="기출문제(2011~2019) 31번에 출제된 부분">📗</span> <strong>거주 여부만 적용할 경우</strong> — 거주 여부만으로 모두에게 복지급여 수혜 자격을 주면 사회복지 수급을 보편적 권리(사회권)로 인정하는 것에 해당함.</li>
+<li><strong>거주 개념에 따른 제한</strong> — '거주' 정의에 따라 거주 기간, 시민권·영주권 소지로 자격을 제한할 수 있음. 단기 거주자는 보통 제외.</li>
+<li><strong>캐나다의 예</strong> — 연금 수령을 위해서는 18세 이후부터 최소 10년 이상의 거주가 필요함.</li>
+</ul>
+<p class="sh"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><strong>인구학적 조건</strong></p>
+<ul>
+<li><strong>의미</strong> — 거주 요건 외에 추가된 연령, 성별, 특정 인종 등의 인구 구성적 요소임.</li>
+<li><strong>대표적 예</strong> — 65세 이상 보편 지급 연금, 아동 양육 모든 가구의 아동수당 등.</li>
+<li><span class="mk mw" title="워크북 연습문제 18번에 출제된 부분">📕</span><strong>추가 조건</strong> — 인구학적 조건에 더해 다른 조건을 갖추어야 급여를 받을 수 있는 경우가 일반적임. 국민연금은 기여(최소 10년 이상 국민연금 보험료 납부)를, 공공부조는 소득 및 자산 조사를 통한 적격성 확인을 추가로 요구함.</li>
+<li><strong>연령</strong> — 인구학적 조건 중 가장 중요하게 사용되는 것은 연령임.</li>
+</ul>
+<p class="sh"><strong>기여</strong></p>
+<ul>
+<li><strong>직접적 기여</strong> — 사회보험에 대한 직접적 기여(보험료 납부). 5대 사회보험의 핵심 자격 조건임.</li>
+<li><strong>사회적·경제적 기여</strong> — 국가·사회에 대한 헌신·공적을 기여로 인정하는 경우임.</li>
+<li><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mo" title="워크북 연습문제(구) 18번에 출제된 부분">📙</span><strong>사회적 기여를 인정한 예</strong> — 군인 및 경찰 연금(국가 방위 및 질서 유지를 위한 활동 중 사망), 공무원 및 교원 연금(국가 발전 및 근대화에 대한 기여).</li>
+<li><strong>경제적 기여를 인정한 예</strong> — 1995년 7월부터 실시하고 있는 농어민연금제도.</li>
+</ul>
+<p class="sh"><strong>근로 능력</strong></p>
+<ul>
+<li><strong>역사적 의미</strong> — 역사적으로 가장 먼저·가장 보편적으로 쓰인 자격조건. 1601년 『엘리자베스 구빈법』에서 근로 능력 보유 여부를 기준으로 적용함.</li>
+<li><strong>교수 보충</strong> — 근로 능력자에게 강제 노역을 시켜 복지보다 빈민 통제·관리의 사회통제 성격이 강했음.</li>
+<li><strong>국가별 차이</strong> — 근로 능력 존재 여부에 대한 기준은 국가와 프로그램에 따라 다름.</li>
+<li><strong>발전이 늦은 나라</strong> — 근로 능력을 좁게 보아 육체적 근로 능력이 없는 사람(장애인·고령자)에게만 혜택.</li>
+<li><strong>넓게 인정하는 경우</strong> — 근로 능력이 있어도 실질적으로 근로할 수 없으면 포함(예: 자녀 양육 단독 세대주).</li>
+<li><strong>유일한 조건이 되는 경우</strong> — 근로 무능력이 유일 조건인 예: 복지 선진국의 장애수당.</li>
+<li><strong>추가적 요건이 필요한 경우</strong> — 근로 무능력 외에 보험료 납부, 소득·자산 조사, 전문가·행정적 판단을 추가로 요구함.</li>
+<li><strong>근로 능력이 있어야 하는 제도</strong> — 고용·훈련 프로그램, 실업보험, 근로자 세제 혜택 등 노동시장 정책. 실업급여 자격은 실업 + 근로능력(비자발적 실업).</li>
+</ul>
+<p class="sh"><strong>소득·자산 조사</strong></p>
+<ul>
+<li><span class="mk mo" title="워크북 연습문제(구) 17번에 출제된 부분">📙</span><strong>의미</strong> — 개별적인 수혜 자격을 판단하는 방법으로 가장 많이 사용됨. 오늘날 거의 모든 나라의 공공부조제도에서 대표적인 수혜 자격 결정 기준으로 확립됨.</li>
+<li><strong>선진 복지국가</strong> — 자산보다 소득을 더 강조. 자산이 많아도 소득이 적으면 자격을 주는 경향이며, 집·자동차 등 생활 필수 항목은 제외함.</li>
+<li><strong>급여 수준이 낮은 국가</strong> — 자산과 소득을 모두 조사해 어느 한쪽이라도 기준 이상이면 급여하지 않음.</li>
+<li><strong>소득 수준 조사를 강조하는 이유</strong> — 소득이 없으면 기본 욕구도 해결 못 하기 때문. 자산은 생활비가 즉시·꾸준히 나오지 않는 경우가 많음(교수).</li>
+<li><strong>소득 수준의 구체적 형태(택 1)</strong> — 최소한의 기본 욕구 충족 수준(절대적) 또는 사회 대다수 생활 수준을 고려한 수준(상대적) 중 하나를 택함.</li>
+<li><strong>절대적 소득수준</strong> — 과거 대부분 국가가 선호했고, 오늘날에도 복지 후발국 대부분이 채택함.</li>
+<li><strong>절대적 소득수준의 장점</strong> — 시장경제 활성화(저축, 근로 동기 강화)에 기여하고, 대상 선정·급여액 결정 등 운영이 편리함.</li>
+<li><strong>절대적 소득수준의 단점</strong> — 고정된 기준이 실제 생활수준과 분리되어 수혜자 소외와 인간 존엄성 훼손 위험이 있음.</li>
+<li><strong>상대적 소득수준의 장점</strong> — 국민 다수의 생활수준 변화에 따라 기준을 바꿔 시대 정서에 맞고 사회통합에 기여함.</li>
+<li><strong>상대적 소득수준의 단점</strong> — 정확한 측정이 어려워 정치적으로 결정되는 경향. 경제성장에도 대상자 수가 잘 줄지 않아 비용이 계속 커짐.</li>
+</ul>
+<p class="tt"><strong>절대적 소득수준과 상대적 소득수준 비교</strong></p>
+<div class="tw"><table class="c3"><colgroup><col style="width:12%"><col style="width:40%"><col style="width:48%"></colgroup>
+<thead><tr><th>구분</th><th>절대적 소득수준</th><th>상대적 소득수준</th></tr></thead><tbody>
+<tr><td data-label="구분">기준</td><td data-label="절대적 소득수준">최소한의 기본적 욕구를 충족시킬 수 있는 수준</td><td data-label="상대적 소득수준">사회 구성원 대다수의 생활 수준을 고려해 상대적으로 결정</td></tr>
+<tr><td data-label="구분">장점</td><td data-label="절대적 소득수준">시장경제 활성화, 운영의 편리성</td><td data-label="상대적 소득수준">생활수준 변화에 따라 기준이 변동되어 시대 정서에 부합, 사회통합에 기여</td></tr>
+<tr><td data-label="구분">단점</td><td data-label="절대적 소득수준">기준이 고정되면 실제 생활수준과 분리되어 소외·인간 존엄성 훼손 위험</td><td data-label="상대적 소득수준">측정이 어려워 정치적으로 결정, 대상자·비용 지속 증가</td></tr>
+</tbody></table></div>
+<p class="sh"><strong>전문적·행정적 판단</strong></p>
+<ul>
+<li><strong>의미</strong> — 주로 사회복지가 발달되지 않은 국가에서 많이 이용되는 방법임.</li>
+<li><strong>내용</strong> — 객관적 조건에 더해 사회사업가·의사 등 전문가와 행정 관료의 주관적 판단을 활용함(전문가적 직관의 권위 인정).</li>
+</ul>
+<p class="sh"><strong>소결론</strong></p>
+<ul>
+<li><strong>자격조건의 활용 방식</strong> — 실제로는 여섯 가지 자격조건 중 하나만이 아니라 여러 조건을 혼합·병용해 판단함.</li>
+</ul>
+<h3>3. 사회복지정책의 급여 형태</h3>
+<p class="sh"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>현금 급여의 개요</strong></p>
+<ul>
+<li><span class="mk mg" title="기출문제(2011~2019) 32번에 출제된 부분">📗</span> <strong>의미</strong> — 현대 복지국가에서는 사회복지 급여의 대부분이 현금의 형태로 지급됨.</li>
+<li><strong>예</strong> — 공공부조, 국민연금(노령·장애·유족연금), 질병수당, 산재보험 장애수당, 실업급여, 아동수당, 주택수당 등.</li>
+</ul>
+<p class="sh"><strong>현금 급여의 장점</strong></p>
+<ul>
+<li><strong>수혜자의 효용 제고 1 - 소비자 주권(consumer sovereignty)에 기초</strong> — 소비자는 선택에 절대적 권리를 가지며, 각자 욕구·선호대로 소비할 때 복지가 최적화된다는 믿음을 전제함.</li>
+<li><strong>선택의 자유(freedom of choice)</strong> — 소비 선택의 자유를 보장해야 하며, 현금 급여가 이를 최대한 보장함.</li>
+<li><strong>수혜자의 효용 제고 2 - 자유시장경제의 우월성에 기초</strong> — 시장은 공급자들이 경쟁하는 가장 효율적인 제도. 소비자는 현금으로 필요한 것을 사고, 공급자는 저렴·양질의 서비스를 제공함.</li>
+<li><strong>인간의 존엄성 유지</strong> — 사회복지정책은 신청·수여·소비 전 단계에서 치욕감을 주기 쉬우며 특히 소비 단계가 큼. 현금 급여는 소비 단계에서 수급자 구분을 불가능하게 해 치욕감을 막음.</li>
+<li><strong>대표적 사례</strong> — 1960년대 이후 미국의 대규모 공공 주택 사업은 슬럼화로 실패. 1970년대 중반 이후 주택 부조·주택 융자 등 현금 급여로 대체함.</li>
+<li><span class="mk mo" title="워크북 연습문제(구) 20번에 출제된 부분">📙</span><strong>낮은 운영비용</strong> — 현물 급여는 현물의 보관·관리·전달이 필요하고 이에 드는 경비가 막대하여 사회복지정책 총비용이 늘어남. 특히 오늘날 현대사회는 복잡성이 커지고 상품의 유통·물류 비용이 더 증가하고 있어 현금 급여의 장점이 더욱 부각됨.</li>
+</ul>
+<p class="sh"><strong>현금 급여의 단점</strong></p>
+<ul>
+<li><strong>자유시장경제의 우월성 주장에 대한 비판</strong> — 효용 극대화 조건: 1. 공급자의 완전 경쟁 2. 소비자의 정확한 기호·수요 파악 3. 상품·시장에 대한 완전한 정보.</li>
+<li><strong>현실의 불완전경쟁</strong> — 현실 시장은 불완전경쟁으로 소수 공급자가 선택 범위를 제한하고 광고로 정보도 제한됨. 따라서 현금으로 효용을 극대화하는 최적 결정은 사실상 불가능함.</li>
+<li><strong>수혜자의 제한된 소비 행태·능력에 따른 비판</strong> — 복지 대상인 어린이·정신 장애자 등은 합리적 결정 능력이 제한되어 현금으로 독자적 소비가 불가능함.</li>
+<li><strong>현물 주의의 필요</strong> — 따라서 현물 주의로 선택의 자유를 일부 제한하고 수혜자 이익 보호에 치중함이 마땅함.</li>
+</ul>
+<p class="sh"><strong>현물 급여의 개요</strong></p>
+<ul>
+<li><strong>역사</strong> — 역사적으로 복지국가 수립 이전(즉, 20세기 이전)에 중요시됨.</li>
+<li><strong>비중의 변화</strong> — 본격적 소득보장 정책이 발전하면서 현금 급여보다 비중이 축소됨.</li>
+<li><strong>오늘날</strong> — 복지 후발국에서 여전히 강조됨. 미국은 저소득층 복지 지출의 80%, 전체의 50% 이상이 현물 급여이며, 의료·교육서비스 비중이 가장 큼.</li>
+</ul>
+<p class="sh"><strong>현물 급여의 장점</strong></p>
+<ul>
+<li><strong>소비 행위의 통제</strong> — 가능한 소비가 한정돼 소비를 쉽게 통제하고, 의도한 용도로 쓰여 목적 달성도가 높음(사회 전체 효용을 위해 소비 자유를 통제).</li>
+<li><strong>정치적 선호</strong> — 용도가 명확해 납세자의 관심을 쉽게 충족함. 복지 확대 반대 세력이 강한 국가에서 특히 중시됨.</li>
+<li><strong>경제성</strong> — 표준화된 대량 생산과 중앙 집중식 일괄 공급으로 현금 급여보다 경제적이라고 봄.</li>
+</ul>
+<p class="sh"><strong>현물 급여에 대한 비판</strong></p>
+<ul>
+<li><strong>비판 1</strong> — 관료적 운영의 폐단으로 경비 절감·제품 개량이 이루어지지 않아 경비가 더 듦(교수: 8강 X-비능률성과 연결).</li>
+<li><strong>비판 2</strong> — 대량 생산·표준화의 한계. 복지서비스는 다양한 기술·개인 접촉이 필요하고 개인 취향과 선택의 자유를 존중해야 해 표준화가 어렵거나 바람직하지 않음.</li>
+<li><strong>결론</strong> — 현금·현물 급여의 장단점을 고려해 상황에 따라 선택·배합이 필요함.</li>
+</ul>
+<p class="sh"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>증서·상환권(voucher)</strong></p>
+<ul>
+<li><strong>의미</strong> — 현금·현물의 장단점을 고려한 제3의 급여 형태. 일정 용도 내에서 원하는 재화·서비스를 선택함.</li>
+<li><strong>대표적인 예</strong> — 미국의 식품 증서(SNAP), 교육 증서(School Choice).</li>
+<li><strong>장점 1</strong> — 현금의 장점(선택의 자유)을 어느 정도 충족하고, 단점(비합리적 선택)을 줄임(예: 식품 증서로 술 구입 제한).</li>
+<li><strong>장점 2</strong> — 공급자 간 경쟁을 유발해 질 향상이 가능함(교육 증서 확대론의 주요 논리).</li>
+<li><strong>장점 3</strong> — 현물의 장점(목적 달성도 제고)을 가지면서, 현물보다 주관적 효용을 높이고 운영 비용을 줄임.</li>
+<li><strong>정치적 지지</strong> — 정치적으로 현물 급여와 비슷해 납세자·생산자가 지지함. 다만 관료에게는 현물보다 불리함.</li>
+<li><strong>단점</strong> — 오용으로 목표 효율성이 크게 낮아질 수 있음(예: 식품 증서를 담배·주류·마약 구입에 불법 사용).</li>
+<li><strong>현실</strong> — 대부분 복지국가는 증서를 주요 급여 형태로 쓰지 않으며, 주로 미국에서 볼 수 있음.</li>
+</ul>
+<p class="sh"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>사회적 특혜·기회(opportunities)</strong></p>
+<ul>
+<li><strong>의미</strong> — 불이익 집단(소수 인종·여성·노인·장애인)에게 진학·취업·진급에서 유리한 지위를 제공하는 급여 형태.</li>
+<li><strong>특징</strong> — 정형화된 형태가 없어 명백하게 규정하기 어렵지만, 상황에 맞게 응용할 수 있음.</li>
+<li><strong>대표적 사례</strong> — 예: 직업 훈련생 모집에서 기초생활보장 대상자 자녀 몫을 일정 비율로 미리 정해 선발함.</li>
+<li><span class="mk mw" title="워크북 연습문제 20번에 출제된 부분">📕</span><strong>한계</strong> — 사회 기득권자들이 자기들의 이득 독점 관행을 합리화하기 위한 수단으로 악용할 가능성에 주의가 필요함.</li>
+</ul>
+<p class="sh"><strong>정책과정에 대한 참여·권력(powers)</strong></p>
+<ul>
+<li><span class="mk mw" title="워크북 연습문제 19번에 출제된 부분">📕</span><span class="mk mo" title="워크북 연습문제(구) 19번에 출제된 부분">📙</span><strong>의미</strong> — 평상시에는 정책에 영향력을 행사할 여지가 없는 관련 주민들의 의견·이해 관계를 정책결정 과정에 반영할 수 있는 기회를 제공하는 급여 형태임.</li>
+<li><strong>선진 복지국가</strong> — 선진 복지국가는 시민 참여를 중요한 사회적 재화로 간주함('뉴 거버넌스 체계').</li>
+<li><strong>현실</strong> — 현실에서 시민 참여는 명목적 수준에 그쳐 정책 내용에 큰 영향력을 행사하지 못함.</li>
+</ul>
+<p class="tt"><strong>정책과정 참여의 형태</strong></p>
+<div class="tw"><table class="c2 flat" style="--fw:7.8em">
+<thead><tr><th>구분</th><th>내용</th></tr></thead><tbody>
+<tr><td data-label="구분"><span class="mk mg" title="기출문제(2011~2019) 33번에 출제된 부분">📗</span> 소극적 방법</td><td data-label="내용">여론 조사, 공청회 등</td></tr>
+<tr><td data-label="구분">적극적 방법</td><td data-label="내용">특정 프로그램의 형성·집행에서 결정권을 행사</td></tr>
+</tbody></table></div>
+<p class="sh"><strong>최종 결론</strong></p>
+<ul>
+<li><strong>적절한 급여 형태의 선택</strong> — 정책의 궁극적 목표에 대한 인식, 진정성 있는 의지, 프로그램 목표·상황에 대한 종합적 고려가 있어야 적절한 급여 형태를 선택할 수 있음.</li>
+</ul>
+<p class="more"><a href="사회복지정책론_강의노트.html#l9">9강 강의노트 전체 보기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section><section class="lec" id="l10"><header class="lh"><span class="no">10강</span><h2>사회적 위험과 사회보장</h2></header><div class="ct">
+<h3>1. 사회적 위험</h3>
+<p class="sh"><strong>사회적 위험의 구분</strong></p>
+<ul>
+<li><strong>구분 기준</strong> — 전통적 위험인 구사회위험과 현대에 새로 등장한 신사회위험으로 나누어 봄.</li>
+<li><strong>두 위험의 관계</strong> — 구사회위험이 이어지는 가운데 신사회위험이 더해진 것. 생활은 편리해졌으나 사회적 위험은 확대됨.</li>
+</ul>
+<p class="sh"><strong>구사회위험</strong></p>
+<ul>
+<li><span class="mk mw" title="워크북 연습문제 21·23번에 출제된 부분">📕</span><span class="mk mo" title="워크북 연습문제(구) 25번에 출제된 부분">📙</span><span class="mk mg" title="기출문제(2011~2019) 38·41번에 출제된 부분">📗</span> <strong>베버리지 5대 악</strong> — 빈곤, 질병, 무지, 불결, 나태. 국가가 사회보장제도로 이 다섯 가지 위험에 대응해야 한다고 봄. 전통적 사회적 위험을 대표하는 설명임.</li>
+<li><strong>국제노동기구(ILO)의 사회적 위험</strong> — '사회보장의 최저기준에 관한 협약(1952년)'은 의료, 질병, 실업, 노령, 산업재해, 자녀양육, 직업능력 상실, 임신·분만, 부양자 사망을 사회적 위험으로 제시함.</li>
+<li><strong>시대적 배경</strong> — 1950년대 유럽은 '요람에서 무덤까지'의 복지국가 최고조 시기로, 사회보장제도로 위험에 대응해야 한다고 봄.</li>
+</ul>
+<p class="sh"><strong>신사회위험</strong></p>
+<ul>
+<li><strong>등장 배경</strong> — 1970년대 오일쇼크 이후 전통적 소득보장프로그램이 포괄하지 못하는 '새로운 사회적 위험'이 등장함.</li>
+<li><strong>여성의 일·가정 양립</strong> — 여성이 사회활동을 하게 되었으나 돌봄·육아·가사에 사회적으로 충분히 대응하지 못해 생기는 문제.</li>
+<li><strong>고령화와 돌봄 욕구 급증</strong> — 여성의 사회활동 증가와 고령화가 맞물려 돌봄 서비스 욕구가 늘어남.</li>
+<li><strong>근로빈곤</strong> — 일을 하고 있는데도 빈곤한 상태를 의미함.</li>
+<li><strong>그 밖의 위험</strong> — 청년 실업·빈곤, 코로나19, 기후위기 등. 전통적 소득보장·사회보장만으로 대응하기 어려워 새로운 해결책이 필요함.</li>
+</ul>
+<p class="sh"><strong>울리히 벡(Ulrich Beck, 1944~2015)의 위험사회</strong></p>
+<ul>
+<li><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>위험사회의 탄생</strong> — 저서 『위험사회』에서 자본주의의 저돌적 근대화 과정(무한질주)에서 위험사회가 탄생했다고 봄. 이윤 추구를 위해 생태계 파괴까지 이어지는 과정을 가리키며, '위험사회'라는 말을 처음 사용함.</li>
+<li><strong>자본주의 위험은 민주적이면서도 계급적임</strong> — 위험은 누구에게나 닥친다는 점에서 민주적이나, 대응은 계층에 따라 다르다는 점에서 계급적임.</li>
+<li><strong>코로나19의 예</strong> — 누구나 감염될 수 있었으나, 부유층은 빨리 회복하고 노숙인·저소득층은 직접 타격과 높은 사망 확률을 겪음.</li>
+</ul>
+<p class="sh"><strong>사례: 코로나 시대 노동 계급(한겨레 그림판, 2020.4.28)</strong></p>
+<ul>
+<li><strong>내용</strong> — 미국 학자의 '코로나 시대 노동자의 계급도 나뉜다'를 그린 것으로, 위험의 계급적 작용을 보여 줌(우리나라에도 적용).</li>
+</ul>
+<p class="tt"><strong>코로나 시대 노동자 4계급</strong></p>
+<div class="tw"><table class="c3"><colgroup><col style="width:12%"><col style="width:32%"><col style="width:56%"></colgroup>
+<thead><tr><th>계급</th><th>노동자 유형</th><th>설명</th></tr></thead><tbody>
+<tr><td data-label="계급">1계급</td><td data-label="노동자 유형">원격 근무가 가능한 노동자</td><td data-label="설명">IT 직종 등 재택근무가 가능했던 노동자. 피해가 거의 없음.</td></tr>
+<tr><td data-label="계급">2계급</td><td data-label="노동자 유형">필수적 일을 해내는 노동자</td><td data-label="설명">택배 노동자, 의료진. 일은 늘고 감염 위험에 늘 노출됨.</td></tr>
+<tr><td data-label="계급">3계급</td><td data-label="노동자 유형">임금을 받지 못한 노동자</td><td data-label="설명">불경기로 해고되어 일자리와 임금이 끊기고 생활이 어려워진 노동자.</td></tr>
+<tr><td data-label="계급">4계급</td><td data-label="노동자 유형">잊혀진 노동자</td><td data-label="설명">이주노동자 등. 생활이 관심 밖에 놓인 노동자.</td></tr>
+</tbody></table></div>
+<p class="sh"><strong>지그문트 바우만(Zygmunt Bauman, 1925~2017)의 부수적 피해자</strong></p>
+<ul>
+<li><strong>부수적 피해자</strong> — 위험의 원인을 제공하지 않았는데도 재난으로 예측하지 못한 더 큰 피해를 입은 사람들.</li>
+<li><strong>재난은 불평등하다</strong> — 위험은 공평하지 않음('부는 상층에, 위험은 하층에 쌓인다'). 자본을 가진 사람이 위험을 더 잘 막는다는 불평등 지적(울리히 벡과 같은 맥락).</li>
+</ul>
+<p class="sh"><strong>정리</strong></p>
+<ul>
+<li><strong>사회적 위험의 현재</strong> — 빈곤 같은 전통적 위험이 해결되지 않은 채 새로운 위험이 더해져 불평등하게 사회를 덮고 있으며, 이에 대응하는 것이 사회보장임.</li>
+</ul>
+<h3>2. 사회보장: 개념, 유형</h3>
+<p class="sh"><strong>사회적 위험에 대응하는 사회보장</strong></p>
+<ul>
+<li><strong>위험은 사회적인데 대응은 개인적으로?</strong> — 기후위기·코로나19·근로빈곤 등은 개인 잘못이 아니므로 개인이 대응할 문제가 아님.</li>
+<li><span class="mk mw" title="워크북 연습문제 22번에 출제된 부분">📕</span><strong>사회적 위험에 대한 공적인 대응</strong> — 사회복지는 사회적 위험에 대한 공적인 대응임. 큰 위험은 국가와 사회가 1차적으로 맡고, 그 뒤 개인·가족·이웃이 함께 해결해 나가야 함.</li>
+<li><strong>우리 사회의 역순 구조</strong> — 우리 사회는 개인→가족→이웃→국가 순의 역순 대응 체계라 이를 바꿔야 함.</li>
+<li><strong>공적인 대응의 구체적 실현</strong> — 공적 대응의 철학을 현실에서 구체적으로 실현하는 것이 사회보장이며, 이를 배우는 것이 사회복지정책론임.</li>
+</ul>
+<p class="sh"><strong>사회보장(Social Security)이라는 용어의 탄생</strong></p>
+<ul>
+<li><strong>사회보장법(Social Security Act of 1935)</strong> — 미국 사회보장법에서 '사회보장'이라는 단어가 처음 쓰임. 1929년 대공황을 극복한 루스벨트(1882~1945) 대통령 시기.</li>
+<li><strong>제도적 맥락 &lt; 정치적 목표</strong> — 당시 '사회보장'은 구체적 제도보다 함께 위기를 이겨내자는 정치적 목표의 성격이 컸음.</li>
+</ul>
+<p class="sh"><strong>사회보장의 제도적 구체화</strong></p>
+<ul>
+<li><strong>베버리지 보고서</strong> — 원제 'Social Insurance and Allied Services'. 다섯 가지 사회적 위험에 국가가 소득·교육·노동·의료정책으로 제도적으로 대응해야 한다고 제시함.</li>
+<li><strong>라로크 플랜</strong> — 프랑스의 1945년 '사회보장의 조직에 관한 법령', 1946년 '사회보장의 일반화에 관한 법률'로 구체화됨. 라로크는 당시 복지부 장관에 해당함.</li>
+<li><strong>정리</strong> — 사회보장 개념은 1935년 미국에서 시작, 구체적 제도로 실현된 계기는 베버리지 보고서와 라로크 플랜임.</li>
+</ul>
+<p class="sh"><strong>국제노동기구(ILO)의 사회보장 정의</strong></p>
+<ul>
+<li><strong>사회보장 최저 기준에 관한 협약(1952)</strong> — 2차 세계대전 이후 사회적 위험을 정의하고 각국이 대응 정책을 시행하도록 권고함.</li>
+<li><strong>'사회보장'(1984)</strong> — 질병·출산·산업재해·실업·장애·노령·사망으로 근로소득이 중단·감소했을 때 대처하는 공공대책과 의료서비스, 아동수당 등 사회가 제공하는 보호조치(신사회위험 등장 이후의 정의).</li>
+<li><strong>의의</strong> — ILO 권고를 각국이 자국 상황에 맞게 받아들임. 아동수당도 이때 권고되었고 우리나라는 2018년 도입함.</li>
+</ul>
+<p class="sh"><strong>우리나라의 사회보장 정의(사회보장기본법 제3조)</strong></p>
+<ul>
+<li><strong>정의</strong> — '사회보장'이란 출산, 양육, 실업, 노령, 장애, 질병, 빈곤 및 사망 등의 사회적 위험으로부터 모든 국민을 보호하고 삶의 질을 향상시키는 데 필요한 소득·서비스를 보장하는 사회보험, 공공부조, 사회서비스를 말함.</li>
+<li><span class="mk mo" title="워크북 연습문제(구) 23번에 출제된 부분">📙</span><strong>ILO 정의와의 차이</strong> — 사회적 위험의 범위와 국가의 대책 마련 책임은 유사하나, 우리나라는 사회보장을 사회보험, 공공부조, 사회서비스라는 구체적 제도로 명확하게 지정하고 있음.</li>
+</ul>
+<p class="sh"><strong>사회보장 유형</strong></p>
+<ul>
+<li><strong>공공부조</strong> — 빈곤선 이하 사람들의 기초 생활 보장 제도. 국민기초생활보장제도가 대표적(11강).</li>
+<li><strong>사회보험</strong> — 국민건강보험, 산재보험 등 우리나라의 5대 사회보험이 해당함(12강에서 다룸).</li>
+<li><strong>사회서비스</strong> — 공공부조·사회보험을 제외한 영역으로 아동수당, 상담 등 다양한 서비스를 포함함. 범위가 넓고 정의가 학자마다 다름(13강).</li>
+<li><strong>유의점</strong> — 공공부조와 사회보험은 경계가 명확함. 현재 법상 유형이 세 가지라는 점을 기억해야 함.</li>
+</ul>
+<p class="sh"><strong>사회보장 vs. 사회복지, 사회정책</strong></p>
+<ul>
+<li><strong>용어 구분의 성격</strong> — 사회과학의 특성상 정해진 정답은 없으며, 보는 관점에 따라 해석이 달라짐.</li>
+<li><strong>사회정책과 사회복지정책</strong> — 사회정책은 사회구조적 문제까지 넓게 보는 개념, 사회복지정책은 그 안에서 빈곤 등 당장 도움이 필요한 영역에 초점을 둔 협의의 개념으로 해석하기도 함.</li>
+<li><strong>광의의 관점</strong> — 사회복지를 사회적 위험에 대한 공적 대응이자 구조를 보는 것으로 넓게 해석하면 사회복지정책을 곧 사회정책으로 봄.</li>
+<li><strong>사회보장의 위치</strong> — 사회보장은 같은 층위의 개념이라기보다 공공부조·사회보험·사회서비스라는 구체적 제도에 관한 개념임.</li>
+<li><strong>법상 사회복지서비스</strong> — 사회보장기본법은 사회서비스 중 빈곤·장애·노령 등으로 도움이 더 필요한 사람에게 제공하는 것을 사회복지서비스로 좁게 정의함. 사회복지를 잔여적으로 보는 것으로 개선이 필요함.</li>
+</ul>
+<h3><span class="mk mg" title="기출문제(2011~2019) 37번에 출제된 부분">📗</span> 3. 사회보장의 위기와 대응</h3>
+<p class="sh"><strong>사회보장의 위기</strong></p>
+<ul>
+<li><strong>재원의 필요</strong> — '급여' 전달을 위해서는 '재원'이 필요함.</li>
+<li><strong>위기의 의미</strong> — 재원(투입) &gt; 급여(산출). 서비스 제공에 드는 돈이 더 많아지면서 위기를 말하게 됨(4강 복지국가의 위기와 같은 맥락).</li>
+<li><strong>질문 1</strong> — 과다 복지지출이 경제위기를 가져왔는가? 복지 비용을 줄여야 한다는 위기 담론이 사실인지 따져 봐야 함.</li>
+<li><strong>질문 2</strong> — 사회보장제도 축소가 정답인가? 스스로 답을 가질 수 있도록 공부해야 함.</li>
+</ul>
+<p class="sh"><strong>복지 위기의 성격</strong></p>
+<ul>
+<li><strong>복지 위기는 '철학'과 '권력관계'에 기인함</strong> — 위기의 문제는 정치의 문제. 위기를 보는 관점, 대응, 국민의 지지에 따라 결과가 달라짐.</li>
+<li><strong>상이한 대응이 상이한 결과를 가져옴</strong> — 1970년대 오일쇼크라는 같은 위기에 영국과 스웨덴은 다르게 대응함.</li>
+</ul>
+<p class="tt"><span class="mk mg" title="기출문제(2011~2019) 45·46번에 출제된 부분">📗</span> <strong>1970년대 복지국가 위기에 대한 대응: 영국 vs. 스웨덴</strong></p>
+<div class="tw"><table class="c3"><colgroup><col style="width:12%"><col style="width:52%"><col style="width:36%"></colgroup>
+<thead><tr><th>구분</th><th>영국</th><th>스웨덴</th></tr></thead><tbody>
+<tr><td data-label="구분">대응 방식</td><td data-label="영국">대처 수상이 하이에크 등의 영향으로 신자유주의로 대응. 복지 지출을 줄이고 시장에 적응 못 하는 사람에게만 국가가 대응함.</td><td data-label="스웨덴">중산층이 복지를 지지하여 세금을 더 내더라도 복지를 포기하지 않는 방식으로 대응함.</td></tr>
+<tr><td data-label="구분">결과</td><td data-label="영국">베버리지 보고서의 나라지만 현재는 미국과 함께 신자유주의 국가의 대표임.</td><td data-label="스웨덴">현재도 덴마크, 핀란드 등과 함께 사회민주주의 복지국가의 대표로 불림.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>우리나라에 주는 함의</strong> — 철학과 방향성을 자각하고, 정책 결정자에게 목소리를 내며 공동체 일에 참여하는 생각하는 주체가 되어야 함.</li>
+</ul>
+<p class="sh"><strong>대응: 한국의 복지 재원 쟁점</strong></p>
+<ul>
+<li><strong>어떻게 불평등을 완화할 것인가</strong> — 복지지출이 계층 간 불평등 완화의 수단이 됨. 과거 세입 중심에서 점차 세출(복지지출) 중심으로 완화하며 북유럽도 그러함.</li>
+<li><strong>사회복지세 도입?</strong> — 확보 재원 규모와 확장성이 제한적. 사회복지세 도입 시 복지 영역이 좁게 규정되어 잔여적으로 갈 가능성이 크다는 것이 교수의 견해임.</li>
+<li><span class="mk mw" title="워크북 연습문제 24번에 출제된 부분">📕</span><strong>중앙정부와 지방정부의 재원구조</strong> — 우리나라는 중앙정부가 복지 지침을 내리고 지방정부가 매칭펀드식으로 비용을 함께 부담하는 구조임. 농촌과 도시 등 지역마다 상황이 다르므로, 지방정부가 지역에 맞는 복지정책을 펼 수 있도록 재원을 확보하고 융통성 있게 쓸 수 있는 재량권이 필요함. 북유럽 복지국가는 지방정부의 역량이 큰 편임.</li>
+</ul>
+<p class="sh"><strong>재정확대: 세금을 어떻게 늘릴 것인가?</strong></p>
+<ul>
+<li><strong>배경</strong> — 재정 확대는 결국 세금을 어떻게 늘릴 것인가의 문제이므로 사회복지 관점에서도 함께 고민해야 함.</li>
+<li><strong>누진적 보편증세(안)</strong> — 고소득층에 더 높은 세율(누진)을 적용하면서 모든 국민에게 적용(보편)하는 방식. 일부 학자의 제안.</li>
+<li><strong>단계적 전략 필요</strong> — 세금 사용에 대한 믿음이 부족해 증세 거부감이 있으므로 10~20년에 걸쳐 단계적으로 추진하자는 제안.</li>
+</ul>
+<p class="tt"><strong>누진적 보편증세의 단계적 전략</strong></p>
+<div class="tw"><table class="c3"><colgroup><col style="width:8%"><col style="width:32%"><col style="width:60%"></colgroup>
+<thead><tr><th>단계</th><th>내용</th><th>설명</th></tr></thead><tbody>
+<tr><td data-label="단계">1단계</td><td data-label="내용">조세의 공정성과 공평성 확보, 보편적 복지확대 위해 사용</td><td data-label="설명">부유층·대기업 감면을 줄이고 비과세 영역에 과세해, 늘어난 세금을 보편적 복지에 써서 믿음을 쌓음.</td></tr>
+<tr><td data-label="단계">2단계</td><td data-label="내용">소득세에 대한 누진적 보편증세 추진</td><td data-label="설명">믿음이 생기면 소득이 많은 사람에게 더 많이 부과하는 증세를 추진함.</td></tr>
+<tr><td data-label="단계">3단계</td><td data-label="내용">사회보장세의 고용주 부담금 확대</td><td data-label="설명">보편적 복지의 혜택을 경험한 뒤 대기업 등 고용주의 부담을 늘림.</td></tr>
+<tr><td data-label="단계">4단계</td><td data-label="내용">소비세 확대</td><td data-label="설명">모든 국민이 쓰는 소비에 대한 세금을 늘려 보편복지 재원을 더 확보함.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>전제 조건</strong> — 세금을 더 내야 한다는 사회적 합의가 필요하며, 이를 위해 세금이 고소득층을 포함한 모든 국민의 보편적 복지에 쓰인다는 믿음이 함께 형성되어야 함.</li>
+</ul>
+<p class="sh"><strong>강의 정리</strong></p>
+<ul>
+<li><span class="mk mo" title="워크북 연습문제(구) 21번에 출제된 부분">📙</span><span class="mk mg" title="기출문제(2011~2019) 44번에 출제된 부분">📗</span> <strong>사회보장</strong> — 사회적 위험에 대한 공적인 대응이 구체적으로 실현되는 방법이며, 사회보험, 공공부조, 사회서비스가 있음.</li>
+<li><strong>사회보장의 위기</strong> — 위기 대응은 철학에 따라 달라지므로 위기의 문제는 정치의 문제임. 재원 확보 대안으로 누진적 보편증세를 생각해 볼 수 있음.</li>
+</ul>
+<p class="more"><a href="사회복지정책론_강의노트.html#l10">10강 강의노트 전체 보기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section><section class="lec" id="l11"><header class="lh"><span class="no">11강</span><h2>빈곤과 사회보장</h2></header><div class="ct">
+<h3>1. 빈곤 개념과 측정</h3>
+<p class="sh"><strong>강의의 위치</strong></p>
+<ul>
+<li><strong>11~13강의 구성</strong> — 사회보장의 세 제도(공공부조, 사회보험, 사회서비스) 중 11강은 공공부조를 빈곤과 함께 다룸.</li>
+</ul>
+<p class="sh"><strong>세 모녀의 자살</strong></p>
+<ul>
+<li><strong>송파 세 모녀 자살 사건(2014)</strong> — "마지막 집세와 공과금입니다. 정말 죄송합니다."라는 메시지를 남긴 사건. 이후 새 법 제정, 국민기초생활보장법 개정 등 변화가 있었음.</li>
+<li><strong>수원 세 모녀 사건</strong> — 법 개정과 부양의무제 단계적 폐지 이후에도 비슷한 사건이 반복됨. 바탕에는 빈곤이 있음.</li>
+</ul>
+<p class="sh"><strong>자본주의와 빈곤</strong></p>
+<ul>
+<li><strong>자본가의 탄생</strong> — 중세 이후 근대로 들어오면서 자본가(부르주아)가 생겨남.</li>
+<li><strong>인클로저 운동</strong> — 농지에 울타리를 치고 양을 키워 양모 산업으로 돈을 벌자, 쫓겨난 농민이 도시 빈민이 됨(자본주의로 인한 빈곤의 탄생, '양이 사람을 잡아먹는' 비유).</li>
+</ul>
+<p class="sh"><strong>빈곤의 정의</strong></p>
+<ul>
+<li><strong>빈곤</strong> — 생존에 필요한 최소한의 기본적 욕구가 충족되지 않은 상태, 그 욕구 충족에 필요한 자원이 충분하지 않은 상태.</li>
+<li><strong>쟁점 1</strong> — 기본적 욕구가 '무엇'인가? 무엇을 어느 수준으로 먹어야 최소한인지는 사회적 합의가 필요하고 사회마다 다름.</li>
+<li><strong>쟁점 2</strong> — 어느 정도 충족되어야 '충분'한가? 계속 논쟁이 남으며, 사회복지는 끊임없이 토론해야 하는 영역임.</li>
+</ul>
+<p class="sh"><strong>빈곤의 구분</strong></p>
+<ul>
+<li><span class="mk mw" title="워크북 연습문제 26번에 출제된 부분">📕</span><strong>절대적 빈곤</strong> — 인간의 생존과 기본욕구 충족에 필요한 기준(선)을 정하고, 그 기준 이하로 떨어진 상태임. 일반적으로 빈곤을 말할 때 주로 쓰는 개념임.</li>
+<li><strong>빈곤선</strong> — 절대적 빈곤의 기준선. 정하는 방법으로 전물량 방식과 반물량 방식이 있음.</li>
+<li><span class="mk mo" title="워크북 연습문제(구) 27번에 출제된 부분">📙</span><strong>전물량 방식</strong> — 사람이 생활하는 데 필요한 최소한의 물품(쌀, 반찬, 물 등)을 모두 정하고 각각의 금액을 더해 1인당 한 달 생활비 기준선을 정하는 방식임. 우리나라 기초수급자 선정에도 이 방식을 사용함.</li>
+<li><strong>반물량 방식</strong> — 앵겔계수(소비 지출 중 식비 비율)를 이용해 거꾸로 빈곤선을 계산하는 방식.</li>
+<li><strong>상대적 빈곤</strong> — 상대적 박탈. 빈곤선 이상이라도 남과 비교해 가난하다고 느끼는 상태. 중위소득의 특정 비율(50%, 40%, 60% 등)로 측정함.</li>
+<li><strong>중위소득</strong> — 전체 인구를 소득순으로 세웠을 때 가운데 사람의 소득(예: 100명 중 50번째). 평균소득과 다름.</li>
+<li><strong>주관적 빈곤</strong> — 스스로 느끼는 빈곤으로 절대적·상대적 빈곤을 보완함. 직접 질문으로 측정하며 대표적으로 라이덴 방식(현재 소득과 필요하다고 생각하는 소득을 물음)을 씀.</li>
+</ul>
+<p class="tt"><strong>빈곤의 구분과 측정 방식</strong></p>
+<div class="tw"><table class="c3">
+<thead><tr><th>구분</th><th>의미</th><th>측정 방식</th></tr></thead><tbody>
+<tr><td data-label="구분"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span>절대적 빈곤</td><td data-label="의미">인간의 생존과 기본욕구 충족 기준 이하의 상태</td><td data-label="측정 방식">빈곤선(전물량 방식, 반물량 방식)</td></tr>
+<tr><td data-label="구분">상대적 빈곤</td><td data-label="의미">상대적 박탈</td><td data-label="측정 방식">중위소득의 특정 비율</td></tr>
+<tr><td data-label="구분">주관적 빈곤</td><td data-label="의미">절대적 빈곤과 상대적 빈곤의 보완적 활용</td><td data-label="측정 방식">직접 질문(라이덴 방식)</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>빈곤을 여러 종류로 나누는 이유</strong> — 빈곤을 하나의 기준·답으로 정하기 어려워 다양하게 해석함.</li>
+</ul>
+<p class="sh"><strong>빈곤 개념의 확대 - 박탈과 사회적 배제</strong></p>
+<ul>
+<li><strong>배경</strong> — 절대적·상대적 빈곤은 주로 경제적 측면을 다루나, 현대에는 경제적인 것만으로 빈곤을 설명하기 어려움.</li>
+<li><strong>박탈</strong> — 빈곤 범위가 확대된 개념. 의식주 결여에 더해 사회적 조건·관계·활동 참여의 제한까지 포함함.</li>
+<li><strong>사회적 배제</strong> — 상대적 박탈감·소득불평등에서 비롯되는 신빈곤. 사회 참여 제한까지 포괄하는 다차원적 빈곤 개념이며 정의가 다양함.</li>
+<li><strong>EU의 사회적 배제 정의</strong> — 개인과 집단이 사회활동 참여에서 전반적·부분적으로 배제되는 과정.</li>
+<li><strong>정리</strong> — 빈곤·박탈·사회적 배제의 경계가 딱 나뉘지 않으나, 빈곤 개념이 경제적 영역에서 사회적 영역으로 확대되고 있음.</li>
+</ul>
+<p class="sh"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>공공부조 제도 형성</strong></p>
+<ul>
+<li><strong>공공부조</strong> — 빈곤에 대한 사회보장적 대응으로 생겨난 제도임.</li>
+<li><strong>사회보장기본법 제3조의 정의</strong> — 국가·지방자치단체 책임 하에 생활이 어려운 국민의 최저생활을 보장하고 자립을 지원하는 제도.</li>
+</ul>
+<p class="sh"><strong>공공부조의 특징과 기능</strong></p>
+<ul>
+<li><strong>비기여·자산조사 방식의 사회보장</strong> — 보험료(기여)가 아니라 세금으로 재원을 마련하며, 자산조사로 기준 이하인 사람을 대상자로 선정함.</li>
+<li><strong>모든 국민의 최저생활을 보장하는 안전망 기능</strong> — 최저선 아래로 떨어지는 사람이 없도록 하는 기능임.</li>
+<li><strong>소득불평등을 완화하는 재분배 기능</strong> — 소득이 있는 사람이 낸 세금으로 운영되므로 소득 재분배 기능이 있음.</li>
+<li><strong>시장경제를 지원하는 기능 vs 경제성장 둔화</strong> — 최저선 이하로 떨어지지 않게 해 시장경제를 돕는다는 측면과, 자립 의지를 꺾는다는 회의적 시각이 있음. 지원이 충분한 수준인지를 묻는 시각도 있음.</li>
+</ul>
+<h3><span class="mk mg" title="기출문제(2011~2019) 62번에 출제된 부분">📗</span> 2. 상이한 인식과 서로 다른 대응</h3>
+<p class="sh"><strong>빈곤에 대한 관점과 태도가 중요한 이유</strong></p>
+<ul>
+<li><span class="mk mw" title="워크북 연습문제 25번에 출제된 부분">📕</span><strong>관점과 대응</strong> — 빈곤을 어떻게 바라보느냐에 따라 제도적으로 대응하는 방식이 달라짐. 빈곤은 사회복지의 출발점이 되는 핵심 주제이므로, 빈곤에 대한 관점과 태도는 곧 사회복지를 바라보는 관점과 태도이기도 함.</li>
+</ul>
+<p class="sh"><span class="mk mg" title="기출문제(2011~2019) 58번에 출제된 부분">📗</span> <strong>빈곤에 대한 관점, 태도</strong></p>
+<ul>
+<li><strong>자선과 시혜</strong> — "가난은 개인 책임이지만 불쌍하니 도와야 한다"는 관점. 동정에서 비롯된 자선·시혜로 대응함.</li>
+<li><strong>국가의 책임</strong> — "개인의 불성실이 아닌 질병, 노령, 실업 등 사회문제"로 보는 관점. 국가가 책임져야 하며 대응은 권리의 관점이 됨.</li>
+<li><strong>권리의 근거</strong> — 국가의 최저생활 보장 책임이 법에 명시되고, 헌법도 인간다운 생활·행복 추구의 권리를 규정함. 다만 법이 있다고 현실에서 그대로 실현되지는 않음.</li>
+<li>사회복지는 시혜와 자선이 아니라 권리라는 주장도 이런 맥락에서 나온 것임.</li>
+</ul>
+<p class="sh"><strong>국가 책임의 관점에 기여한 인물</strong></p>
+<ul>
+<li><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>찰스 부스(Charles Booth)</strong> — 19세기 영국에서 사회조사를 통해 빈곤이 개인의 문제가 아니라 사회 구조적 문제임을 객관적 수치로 밝혀냄. 빈곤을 보는 관점이 달라지는 단서를 제공함. 사회복지조사론 1강에서도 다룬 인물임.</li>
+<li><span class="mk mg" title="기출문제(2011~2019) 61번에 출제된 부분">📗</span> <strong>웹 부부(비어트리스 웹, 시드니 웹)</strong> — 소수파 보고서로 유명함. 페이비언 협회(Fabian Society)를 만듦. 빈곤은 사회 구조적 문제이므로 국가의 의무이며, 가난한 사람이 지원을 받는 것은 시혜가 아니라 권리라는 철학적 관점을 제시함.</li>
+<li><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>베버리지(Beveridge)</strong> — 웹 부부와 같은 흐름에 있던 인물로, 이러한 생각을 제도화함. 사회적 위험을 국가가 정책으로 막아야 한다고 주장함(10강 참고).</li>
+<li><strong>의의</strong> — 이들의 기여로 빈곤과 사회복지를 국가·사회의 문제, 시혜가 아닌 권리로 보는 이론적 기반이 마련됨.</li>
+</ul>
+<p class="sh"><strong>빈곤에 대한 상이한 인식</strong></p>
+<ul>
+<li><strong>세 가지 인식</strong> — "가난은 운명", "가난은 죄악", "가난은 나라의 책임". 왼쪽일수록 개인 책임, 오른쪽일수록 국가 책임 강조.</li>
+<li><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>가난은 운명이다</strong> — 가난의 원인을 운명으로 보고 순응을 요구함. 교회와 수도원이 불쌍하니 돕는다는 시혜로 대응함.</li>
+<li><strong>가난은 죄악이다</strong> — 게으르고 부도덕해서 가난하다고 보는 자유주의적 관점. 핵심 가치는 자조·자립·근면.</li>
+<li><span class="mk mo" title="워크북 연습문제(구) 30번에 출제된 부분">📙</span><strong>가난은 나라의 책임이다</strong> — 가난의 원인을 환경과 구조, 시장의 실패로 봄. 핵심 가치는 사회적 연대이며, 국가가 적극적으로 개입하고 공동체가 함께 해결해야 한다고 봄.</li>
+</ul>
+<p class="tt"><strong>빈곤에 대한 상이한 인식</strong></p>
+<div class="tw"><table class="c4">
+<thead><tr><th><span class="mk mg" title="기출문제(2011~2019) 51번에 출제된 부분">📗</span> 구분</th><th>가난은 운명이다</th><th>가난은 죄악이다</th><th>가난은 나라의 책임이다</th></tr></thead><tbody>
+<tr><td data-label="구분">시기와 토대</td><td data-label="가난은 운명이다">튜더 왕조 이전, 봉건주의</td><td data-label="가난은 죄악이다">산업혁명기, 자본주의 형성기</td><td data-label="가난은 나라의 책임이다">제2차 세계대전 이후, 자본주의 성숙기</td></tr>
+<tr><td data-label="구분">철학</td><td data-label="가난은 운명이다">기독교 공동체주의, 봉건적 온정주의, 계급 간 계약</td><td data-label="가난은 죄악이다">자유주의, 개인 및 시장의 자유 기회의 평등</td><td data-label="가난은 나라의 책임이다">사회민주주의, 시장에 대한 규제, 조건과 결과의 평등</td></tr>
+<tr><td data-label="구분">시장과 국가</td><td data-label="가난은 운명이다">존재하지 않음, 이익개념 없음</td><td data-label="가난은 죄악이다">시장은 진보의 상징, 원동력은 이익과 경쟁, 최소한의 국가개입</td><td data-label="가난은 나라의 책임이다">시장의 실패 인정, 원동력은 연대, 복지국가의 개입</td></tr>
+<tr><td data-label="구분">가난의 원인</td><td data-label="가난은 운명이다">운명</td><td data-label="가난은 죄악이다">게으름, 부도덕</td><td data-label="가난은 나라의 책임이다">환경, 구조</td></tr>
+<tr><td data-label="구분">빈민</td><td data-label="가난은 운명이다">위험한 자, 구제의 대상</td><td data-label="가난은 죄악이다">게으르고 부도덕한 자, 노동 강제의 대상</td><td data-label="가난은 나라의 책임이다">사회적 권리를 가진 시민</td></tr>
+<tr><td data-label="구분">핵심가치</td><td data-label="가난은 운명이다">순응과 복종, 자선</td><td data-label="가난은 죄악이다">자조, 자립, 근면</td><td data-label="가난은 나라의 책임이다">사회적 연대</td></tr>
+<tr><td data-label="구분">사회복지와 제도</td><td data-label="가난은 운명이다">교회와 수도원, 시혜</td><td data-label="가난은 죄악이다">국가의 소극적 개입, 신구빈법, 시혜와 스티그마(stigma: 낙인, 수치심, 굴욕감)</td><td data-label="가난은 나라의 책임이다">국가의 적극적 개입, 사회보장제도, 시민으로서의 권리</td></tr>
+<tr><td data-label="구분">주체와 정치</td><td data-label="가난은 운명이다">봉건영주와 주교, 신정정치</td><td data-label="가난은 죄악이다">자본가와 노동자, 자유방임주의</td><td data-label="가난은 나라의 책임이다">노·사·정·시민, 사회적 조합주의(Corporatism)</td></tr>
+</tbody></table></div>
+<p class="sh"><strong>빈곤을 보는 관점에 따라 정책과 실천이 달라진다</strong></p>
+<ul>
+<li><strong>잔여적 관점의 한계</strong> — 잔여적 관점에서는 빈곤을 개인 문제로 보고 시혜·자선으로 대응했으나, 빈곤에는 계속 빈곤하게 만드는 사회 구조가 있음.</li>
+<li><strong>원인의 원인</strong> — 예: 알코올 중독으로 가난한 사람은 중독이 생길 수밖에 없었던 구조적 문제까지 보고 개선해야 함.</li>
+<li><span class="mk mg" title="기출문제(2011~2019) 56번에 출제된 부분">📗</span> <strong>자선조직협회(COS)</strong> — 영국에서 빈곤을 개인의 문제로 보고, 가진 사람들이 시혜를 베푸는 방식으로 활동함(우애방문 등).</li>
+<li><strong>인보관(Settlement House)</strong> — 빈곤을 구조적 문제로 보고 공동체가 연대해 사회를 바꾸자는 관점. 영국 토인비홀이 인보관 운동의 시초임.</li>
+<li><strong>정치의 삼각형과의 연결</strong> — 정책은 철학을 가진 세력이 만들어 철학이 담기며, 세력의 철학에 따라 정책이, 정책에 따라 실천이 달라짐(사회복지 전 영역에 해당).</li>
+</ul>
+<h3><span class="mk mg" title="기출문제(2011~2019) 57번에 출제된 부분">📗</span> 3. 국민기초생활보장제도</h3>
+<p class="sh"><strong>제도와 법의 관계</strong></p>
+<ul>
+<li><span class="mk mo" title="워크북 연습문제(구) 29번에 출제된 부분">📙</span><strong>국민기초생활보장제도</strong> — 우리나라의 대표적인 공공부조 제도이며, 근거 법은 국민기초생활보장법임.</li>
+<li><strong>법과 정책</strong> — 법은 정책 실현의 근거, 정책은 법 내용을 현실에서 실현하는 것. 특정 철학을 가진 사람들이 만들어 중립적이지 않음.</li>
+</ul>
+<p class="sh"><strong>수급권자 범위</strong></p>
+<ul>
+<li><span class="mk mw" title="워크북 연습문제 27번에 출제된 부분">📕</span><strong>수급권자</strong> — 부양의무자가 없거나, 있어도 부양능력이 없거나 부양을 받을 수 없는 자로서 소득인정액이 최저보장수준 이하인 자임.</li>
+<li><strong>수급권자와 수급자의 차이</strong> — 수급권자는 수급받을 권리가 있는 사람, 수급자는 실제로 급여를 받는 사람.</li>
+</ul>
+<p class="sh"><strong>급여의 종류(7가지)</strong></p>
+<ul>
+<li><span class="mk mg" title="기출문제(2011~2019) 63번에 출제된 부분">📗</span> <strong>급여</strong> — 생계급여, 주거급여, 교육급여, 해산급여, 장제급여, 자활급여, 의료급여가 있음.</li>
+<li><strong>생계급여</strong> — 대표적인 급여로, 돈을 직접 지급해 필요한 물품을 구입할 수 있게 함.</li>
+<li><strong>의료급여</strong> — 다른 급여는 국민기초생활보장법을 따르나 의료급여는 별도의 의료급여법이 있음.</li>
+<li><strong>맞춤형 급여</strong> — 급여별로 따로 받을 수 있음(예: 주거급여만, 교육급여만). 세부 내용은 매년 보건복지부 자료에서 확인.</li>
+</ul>
+<p class="sh"><strong>생활보호법에서 국민기초생활보장법으로</strong></p>
+<ul>
+<li><strong>생활보호법(1961)</strong> — 시혜적 보호의 성격을 가짐.</li>
+<li><strong>국민기초생활보장법(2000)</strong> — 국가 의무·국민 권리로 바뀐 큰 패러다임(paradigm) 전환. 다만 현실에서 완전히 권리로 운영되는지는 차이가 있음.</li>
+</ul>
+<p class="tt"><strong>생활보호법과 국민기초생활보장법의 비교</strong></p>
+<div class="tw"><table class="c3">
+<thead><tr><th>구분</th><th>생활보호법</th><th>국민기초생활보장법</th></tr></thead><tbody>
+<tr><td data-label="구분">제정 연도</td><td data-label="생활보호법">1961년</td><td data-label="국민기초생활보장법">2000년</td></tr>
+<tr><td data-label="구분"><span class="mk mg" title="기출문제(2011~2019) 55·64번에 출제된 부분">📗</span> 성격</td><td data-label="생활보호법">시혜적 보호</td><td data-label="국민기초생활보장법">국가 의무, 국민 권리</td></tr>
+</tbody></table></div>
+<p class="sh"><span class="mk mw" title="워크북 연습문제 28번에 출제된 부분">📕</span><span class="mk mo" title="워크북 연습문제(구) 26·28번에 출제된 부분">📙</span><span class="mk mg" title="기출문제(2011~2019) 65번에 출제된 부분">📗</span> <strong>국민기초생활보장제도의 문제점</strong></p>
+<ul>
+<li><strong>사각지대</strong> — 안전망으로 긍정적이나 여전히 사각지대가 있음.</li>
+<li><strong>부양의무제</strong> — 사각지대의 주요 원인. 법상 부양의무자가 있으면 연락이 끊겨도 수급자가 못 됨(송파 세 모녀). 부양의무자인 저임금 노동자 가족이 탈수급되어 빈곤이 대물림되기도 함.</li>
+<li><strong>부양의무제의 단계적 폐지</strong> — 시민단체 요구로 폐지가 진행됨. 주거급여, 이후 생계급여에서 폐지되었으나 2024년 기준 의료급여에는 여전히 적용됨.</li>
+<li><strong>선별주의</strong> — 자산조사로 신청자가 가난을 스스로 증명해야 해 낙인감을 줌. 대안으로 기본소득 논의가 있으나 재원 합의·신뢰 부족으로 어려운 과제임.</li>
+<li><strong>『아빠의 아빠가 됐다』(조기현)</strong> — 치매에 걸린 아버지를 돌본 경험을 쓴 책임. "불쌍한 존재가 되야 하고, 불쌍한데 착해야 하고, 그래서 지원이 더 의미 있어야 한다. 내 삶 전체를 가난으로 설명하고, 그 삶을 심사 받아야 한다. … 가난하기 때문에, 이런 절차들 속에서 길을 헤매는 모욕은 마땅히 감수해야 했다." 수급 과정에서 개인이 겪는 문제를 보여 주는 대목임.</li>
+<li><strong>수급자 현황</strong> — 2024년 기준 수급자는 약 255만 명으로 인구의 약 4.9%(교수).</li>
+</ul>
+<p class="sh"><strong>세 모녀 자살, 반복되지 않으려면?</strong></p>
+<ul>
+<li><strong>지원책이 아닌 해결책</strong> — 2014년 이후 나아진 점은 있으나 사회복지를 협소·잔여적으로 해석해, 관점이 바뀌지 않으면 사후적 지원만 강화됨.</li>
+<li><strong>근본적 해결책</strong> — 가난한 사람이 생긴 뒤 지원을 늘리기보다, 가난한 사람이 생기지 않는 공동체를 위한 근본적 해결책(예방 포함)을 고민해야 함.</li>
+<li><strong>다음 시간(12강)</strong> — 사회보장제도의 두 번째 제도인 사회보험(5대 사회보험)을 다룸.</li>
+</ul>
+<p class="more"><a href="사회복지정책론_강의노트.html#l11">11강 강의노트 전체 보기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section><section class="lec" id="l12"><header class="lh"><span class="no">12강</span><h2>사회보험</h2></header><div class="ct">
+<h3>1. 사회보험 개요</h3>
+<p class="sh"><strong>사회보험의 등장 배경</strong></p>
+<ul>
+<li><strong>자본주의 등장</strong> — 자본과 노동을 바탕으로 산업이 이루어지는 체계가 생기면서 노동자 계급이 탄생함.</li>
+<li><strong>새로운 사회적 위험</strong> — 기계 등을 이용한 노동 과정에서 산업재해로 다치거나 사망하는 일이 생겨남.</li>
+<li><strong>노동자들의 사회적 위험에 대응</strong> — 노동자 계급의 사회적 위험에 대비할 방편으로 사회보험이 등장함.</li>
+<li><strong>사회보험의 시초</strong> — 최초의 사회보험은 독일 비스마르크의 산재보험이며, 이후 건강보험·연금으로 확대됨.</li>
+</ul>
+<p class="sh"><strong>사회보험의 정의(사회보장기본법)</strong></p>
+<ul>
+<li><strong>사회보험</strong> — 사회적 위험에 보험 방식으로 대처해 국민의 건강과 소득을 보장하는 제도.</li>
+<li><strong>'사회'보험의 의미</strong> — 선택 가입하는 민간보험(사보험)과 달리 사회적 위험에 대응하는 사회적 성격의 보험.</li>
+</ul>
+<p class="sh"><strong>우리나라의 5대 사회보험</strong></p>
+<ul>
+<li><span class="mk mo" title="워크북 연습문제(구) 33·37번에 출제된 부분">📙</span><strong>종류</strong> — 국민연금, 국민건강보험, 산업재해보상보험, 고용보험, 노인장기요양보험의 다섯 가지임.</li>
+<li><span class="mk mw" title="워크북 연습문제 32번에 출제된 부분">📕</span><strong>4대 보험에서 5대 보험으로</strong> — 노인장기요양보험이 2007년 법 제정으로 가장 늦게 도입되기 전에는 4대 사회보험이라고 불렀음.</li>
+</ul>
+<p class="sh"><span class="mk mo" title="워크북 연습문제(구) 35번에 출제된 부분">📙</span><strong>사회보험과 민간보험의 비교</strong></p>
+<ul>
+<li><span class="mk mw" title="워크북 연습문제 29번에 출제된 부분">📕</span><strong>가입</strong> — 사회보험은 국민이면 반드시 가입해야 하는 강제가입임. 민간보험은 본인 필요에 따라 들 수도 있고 안 들 수도 있음.</li>
+<li><strong>원리</strong> — 사회보험은 사회적 충분성(복지요소), 민간보험은 낸 만큼 받는 개인적 공평성(보험요소)을 강조함.</li>
+<li><strong>관계와 보험료</strong> — 사회보험은 국가가 주체인 법적 권리이며, 보험료는 소득의 일정 비율 등 정해진 기준으로 부과됨.</li>
+</ul>
+<p class="tt"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>사회보험과 민간보험</strong></p>
+<div class="tw"><table class="c3">
+<thead><tr><th>구분</th><th>사회보험</th><th>민간보험</th></tr></thead><tbody>
+<tr><td data-label="구분">가입</td><td data-label="사회보험">강제적·비선택적</td><td data-label="민간보험">자발적·임의적·선택적</td></tr>
+<tr><td data-label="구분">원리</td><td data-label="사회보험">사회적 충분성 강조(복지요소)</td><td data-label="민간보험">개인적 공평성 강조(보험요소)</td></tr>
+<tr><td data-label="구분">보험자와 피보험자의 관계</td><td data-label="사회보험">법적 권리</td><td data-label="민간보험">계약적 권리</td></tr>
+<tr><td data-label="구분">보험료 부과</td><td data-label="사회보험">평균적 위험 정도와 소득수준에 따라 부과</td><td data-label="민간보험">개별적 위험 정도와 급여수준에 따라 부과</td></tr>
+<tr><td data-label="구분">보호수준</td><td data-label="사회보험">최저소득 보장</td><td data-label="민간보험">요구와 능력에 따라 결정</td></tr>
+</tbody></table></div>
+<p class="sh"><span class="mk mg" title="기출문제(2011~2019) 69번에 출제된 부분">📗</span> <strong>사회보험과 공공부조의 비교</strong></p>
+<ul>
+<li><strong>급여의 양</strong> — 사회보험은 인구·연령·소득 자료로 총량 예상이 가능하나, 공공부조는 대상자 수 예측이 어려움.</li>
+<li><strong>자산조사</strong> — 사회보험은 욕구조사·자산조사가 필요 없음. 공공부조는 자산조사가 대표적 특징임.</li>
+<li><strong>재원</strong> — 사회보험은 일부 조세와 보험료(기여금) 중심, 공공부조는 100% 일반 조세.</li>
+<li><strong>낙인감(스티그마)</strong> — 사회보험은 낸 만큼의 권리라 낙인감이 없으나, 공공부조는 가난을 증명해야 해 낙인감으로 신청을 꺼릴 수 있음.</li>
+</ul>
+<p class="tt"><strong>사회보험과 공공부조</strong></p>
+<div class="tw"><table class="c3">
+<thead><tr><th>구분</th><th>사회보험</th><th>공공부조</th></tr></thead><tbody>
+<tr><td data-label="구분">급여의 양</td><td data-label="사회보험">예상 가능</td><td data-label="공공부조">예상 불가</td></tr>
+<tr><td data-label="구분">욕구조사·자산조사</td><td data-label="사회보험">불필요</td><td data-label="공공부조">필요</td></tr>
+<tr><td data-label="구분">재원</td><td data-label="사회보험">지정된 조세·기여금</td><td data-label="공공부조">일반 조세</td></tr>
+<tr><td data-label="구분">낙인감(스티그마)</td><td data-label="사회보험">낙인감이 없고 권리로 인정됨</td><td data-label="공공부조">낙인감이 있어 신청 기피의 소지가 있음</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>제도 운영의 차이</strong> — 여러 국가가 세 제도를 함께 쓰지만 철학·이념에 따라 운영 방식이 달라짐.</li>
+</ul>
+<h3>2. 연금</h3>
+<p class="sh"><strong>연금의 의미</strong></p>
+<ul>
+<li><strong>연금</strong> — 노령으로 인한 소득상실·감소에 대한 대비책.</li>
+<li><strong>사회적 책임으로의 변화</strong> — 가족이 맡던 노후 부양을 사회가 책임져야 한다는 인식이 생기며 연금이 제도화됨.</li>
+<li><strong>기본 이념</strong> — 소득이 줄어도 인간다운 생활은 시민의 권리이고 이를 지키는 것은 국가의 의무라는 생각이 바탕임.</li>
+<li><strong>공적연금의 원칙</strong> — 강제가입, 최저수준 보장, 재원 수지에 맞춘 사회적 적절성 등이 원칙.</li>
+</ul>
+<p class="sh"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><strong>국민연금</strong></p>
+<ul>
+<li><span class="mk mo" title="워크북 연습문제(구) 31·32번에 출제된 부분">📙</span><strong>시행</strong> — 1988년 시행. 처음에는 10인 이상 사업장 근로자부터 시작해 점차 확대되었고, 1999년 4월 전국민 연금시대가 시작됨.</li>
+<li><strong>강제가입</strong> — 모든 국민이 가입 대상임.</li>
+<li><span class="mk mo" title="워크북 연습문제(구) 34번에 출제된 부분">📙</span><strong>급여</strong> — 흔히 '국민연금을 받는다'고 할 때의 노령연금 외에 장애연금, 유족연금, 반환일시금 등 다양한 급여를 포함함.</li>
+<li><strong>기초연금과의 구분</strong> — 기초연금은 100% 조세 운영으로 보험 방식이 아님. 보험 방식 공적연금은 현재 국민연금뿐임.</li>
+</ul>
+<p class="sh"><strong>노후보장 구조(OECD, World Bank가 권고하는 3층 구조)</strong></p>
+<ul>
+<li><strong>1층 국민연금</strong> — 기초생활 보장, 사회보장에 해당함. 노후보장의 밑바탕으로 탄탄해야 함.</li>
+<li><strong>2층 퇴직연금</strong> — 표준생활 보장, 기업보장에 해당함.</li>
+<li><strong>3층 개인연금</strong> — 여유생활 보장, 자기보장에 해당함. 개인 상황에 따라 달라짐.</li>
+<li><strong>OECD '한국 연금제도 검토보고서'(2022. 9)</strong> — '더 내고 더 받는' 방식의 개혁을 제안함.</li>
+</ul>
+<p class="sh"><strong>국민연금의 이슈</strong></p>
+<ul>
+<li><strong>끊임없는 개혁 논의</strong> — 세대 간 형평성, 소득대체율의 충분성 등 이슈가 많아 개혁 방안이 계속 논의됨.</li>
+<li><strong>2024년 9월 정부 개혁안</strong> — 보험료율을 9%→13%로 올리고, 연령대별로 인상 폭을 달리하는 방안을 발표함.</li>
+<li><strong>공적연금강화 국민행동의 평가</strong> — '더 내고 덜 받는' 구조라고 보고 자동삭감과 보험료 차등인상에 반대함.</li>
+<li><strong>정책을 보는 관점</strong> — 세부 지식보다, 정책은 특정 철학을 가진 세력이 만든다는 관점에서 개혁 방향을 비판적으로 읽는 것이 중요함.</li>
+</ul>
+<h3>3. 건강보험</h3>
+<p class="sh"><strong>질병과 생활고</strong></p>
+<ul>
+<li><strong>송파 세 모녀 사건(2014)</strong> — 당시 부양의무제 등이 주로 논의되었으나 근본에는 질병 문제가 있었음.</li>
+<li><strong>수원 세 모녀 사건(2022)</strong> — 60대 어머니는 암, 40대 딸들은 희귀 난치병을 앓아 병원비로 월세도 못 내는 생활고에 내몰림.</li>
+<li><strong>건강보험의 역할</strong> — 질병은 모든 개인의 중요한 문제이며, 이에 대응하는 사회보험이 국민건강보험임.</li>
+</ul>
+<p class="sh"><strong>보건의료제도의 유형</strong></p>
+<ul>
+<li><strong>국민보건서비스(NHS)</strong> — 국가가 통제하는 의료기관이 전국민에게 무상의료를 제공하는 방식임.</li>
+<li><strong>사회보험</strong> — 전국민 대상, 단일 보험자 운영 방식. 우리나라 보험자는 국민건강보험공단.</li>
+</ul>
+<p class="tt"><strong>보건의료제도의 유형</strong></p>
+<div class="tw"><table class="c3">
+<thead><tr><th>구분</th><th>국민보건서비스</th><th>사회보험</th></tr></thead><tbody>
+<tr><td data-label="구분">운영</td><td data-label="국민보건서비스">국가가 통제하는 의료기관이 전국민에게 무상의료 제공</td><td data-label="사회보험">전국민 대상 단일 보험자가 운영</td></tr>
+<tr><td data-label="구분">일차적 재원</td><td data-label="국민보건서비스">세금</td><td data-label="사회보험">소득비례의 고용주와 노동자의 납입 보험료</td></tr>
+<tr><td data-label="구분">의료서비스 제공자</td><td data-label="국민보건서비스">공공기관</td><td data-label="사회보험">민간+공공기관</td></tr>
+</tbody></table></div>
+<p class="sh"><strong>영국의 NHS(National Health Service)</strong></p>
+<ul>
+<li><strong>대표 국가</strong> — 대표 국가는 영국. 2012년 런던 올림픽 개막식에서 NHS와 'This is for everyone'을 내세움.</li>
+<li><strong>의의</strong> — 베버리지의 나라로 보편복지를 시작했으나 대처 이후 신자유주의 성격이 강해짐. 그래도 전국민 무상의료 NHS는 유지함.</li>
+</ul>
+<p class="sh"><strong>의료에 대한 상이한 대응과 경로</strong></p>
+<ul>
+<li><strong>의료를 상품으로 볼 때</strong> — 기업의 상품개발, 능력에 따른 구매, 사후치료로 이어짐.</li>
+<li><strong>의료를 탈상품으로 볼 때</strong> — 사후치료가 더 비싸므로 국가의 예방노력, 필요에 따른 사용, 사전예방으로 이어짐.</li>
+<li><strong>의미</strong> — 의료를 어떤 관점으로 보느냐에 따라 의료보장의 방식과 정책이 크게 달라짐.</li>
+</ul>
+<p class="sh"><span class="mk mg" title="기출문제(2011~2019) 75번에 출제된 부분">📗</span> <strong>우리나라 건강보험</strong></p>
+<ul>
+<li><strong>시행</strong> — 1977년 '의료보험'으로 시작, 2000년 7월 '건강보험'으로 개칭.</li>
+<li><strong>의무적인 보험 가입 및 보험료 납부</strong> — 사회보험이므로 가입과 보험료 납부가 의무임.</li>
+<li><strong>부담능력에 따른 보험료 부과</strong> — 소득 수준에 따라 보험료가 다르게 부과됨.</li>
+<li><strong>균등한 보장</strong> — 보험료는 달라도 같은 질병에 같은 보장을 받아 일정한 소득재분배 효과가 있음.</li>
+</ul>
+<h3>4. 산재보험</h3>
+<p class="sh"><strong>산재사망률 현황(통계개발원, 2012~2022)</strong></p>
+<ul>
+<li><strong>산재사망자 수</strong> — 2012년 1,864명에서 2022년 2,223명으로 늘어남.</li>
+<li><strong>산재사망률(근로자 만 명당)</strong> — 2022년 1.10명으로 산재사망 비율이 높은 편이며, 부상까지 더하면 더 심각함.</li>
+</ul>
+<p class="sh"><span class="mk mo" title="워크북 연습문제(구) 36번에 출제된 부분">📙</span><span class="mk mg" title="기출문제(2011~2019) 66·67·77번에 출제된 부분">📗</span> <strong>산재보험의 목적(산업재해보상보험법 제1조)</strong></p>
+<ul>
+<li><strong>목적</strong> — 근로자의 업무상 재해를 신속·공정하게 보상하고, 재활·사회 복귀를 촉진하며, 재해 예방과 복지 증진 사업으로 근로자 보호에 이바지하는 것이 목적.</li>
+<li><strong>업무상 재해의 범위</strong> — 처음에는 통근버스 사고만 인정했으나, 최근에는 출근을 위한 이동이면 개인 차량 사고도 산재로 인정함.</li>
+</ul>
+<p class="sh"><strong>산재보험의 특징</strong></p>
+<ul>
+<li><span class="mk mo" title="워크북 연습문제(구) 24번에 출제된 부분">📙</span><strong>시행</strong> — 1964년 시행. 우리나라 최초의 사회보험 제도임.</li>
+<li><span class="mk mo" title="워크북 연습문제(구) 40번에 출제된 부분">📙</span><strong>무과실책임주의</strong> — 사업주에게 직접적인 잘못이 없더라도 그 사업장에서 일어난 산재사고는 사업주가 책임짐.</li>
+<li><span class="mk mw" title="워크북 연습문제 31번에 출제된 부분">📕</span><strong>보험료 전액 사업주 부담</strong> — 국민연금·건강보험은 사업주와 노동자가 나누어 내지만, 산재보험은 사업주가 전액 부담함.</li>
+<li><strong>정률보상방식</strong> — 실제 치료비 전액이 아니라 임금 등을 기준으로 계산한 일정 금액을 지급함.</li>
+<li><strong>사업장 중심 관리</strong> — 한 사업주가 여러 사업장을 가져도 각 사업장 단위로 적용함.</li>
+</ul>
+<p class="sh"><strong>중대재해처벌법</strong></p>
+<ul>
+<li><strong>도입 배경</strong> — 높은 산재사망률은 사업주의 예방 소홀 결과라는 지적에 따라 노동계·시민단체 요구로 사업주 처벌 강화법이 만들어짐.</li>
+<li><strong>시행</strong> — 2022년 1월 27일 50인 이상 우선시행, 2024년 1월 27일 50인 미만까지 전면시행.</li>
+<li><strong>중대산업재해</strong> — 상시근로자 5인 이상 기업에서 1명 이상 사망, 2명 이상 부상, 3명 이상 직업성 질병이 발생하는 재해.</li>
+<li><strong>중대시민재해</strong> — 공공시설 사고 등 시민이 피해를 입는 재해로, 중대산업재해와 구분됨.</li>
+<li><strong>남은 과제</strong> — 5인 미만 사업장은 제외되어 있으나 산재 비율이 높아 확대 요구가 계속됨. 법의 주목적은 처벌이 아니라 노동자가 죽거나 다치지 않게 하는 것임.</li>
+</ul>
+<h3>5. 고용보험</h3>
+<p class="sh"><strong>실업에 대한 보호적 제도가 필요한 이유</strong></p>
+<ul>
+<li><strong>소득원 상실</strong> — 갑자기 해고되면 곧바로 소득이 끊기므로 국가가 제도적으로 대응해야 함.</li>
+<li><strong>공적 대응</strong> — 실업은 사회적 위험이므로 개인의 대응이 아닌 공적 대응이 필요함.</li>
+<li><strong>정책을 보는 관점</strong> — 제도의 탄생 배경과 의의를 알아야 설계의 미비점과 문제점을 볼 수 있음.</li>
+</ul>
+<p class="sh"><strong>고용보험의 도입과 의의</strong></p>
+<ul>
+<li><strong>시행</strong> — 1993년 고용보험법 제정, 1995년 7월 시행.</li>
+<li><strong>실직자에 대한 생계지원</strong> — 해고·계약 만료 등 비자발적 퇴사에 실업급여 지급. 자발적 퇴사는 대상이 아님.</li>
+<li><strong>그 밖의 기능</strong> — 재취업 촉진, 실업 예방 및 고용안정, 직업훈련 강화 등을 포괄함.</li>
+</ul>
+<p class="sh"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><strong>고용보험의 구상</strong></p>
+<ul>
+<li><span class="mk mg" title="기출문제(2011~2019) 78번에 출제된 부분">📗</span> <strong>실업보험</strong> — 사후적·소극적 사회보장임. 실업급여 지급이 중심임.</li>
+<li><strong>고용안정사업·직업능력개발사업</strong> — 사전적·적극적 노동시장정책. 실직을 막고, 실직하면 빨리 재취업하도록 도움.</li>
+<li><span class="mk mo" title="워크북 연습문제(구) 39번에 출제된 부분">📙</span><span class="mk mg" title="기출문제(2011~2019) 80번에 출제된 부분">📗</span> <strong>고용보험</strong> — 실업보험과 고용안정사업·직업능력개발사업을 합친 것으로, 두 가지 목적을 함께 가짐.</li>
+</ul>
+<p class="sh"><span class="mk mw" title="워크북 연습문제 30번에 출제된 부분">📕</span><strong>고용보험 사각지대</strong></p>
+<ul>
+<li><span class="mk mo" title="워크북 연습문제(구) 38번에 출제된 부분">📙</span><strong>문제</strong> — 고용보험은 사업주와 근로계약을 맺고 임금을 받는 노동자 중심으로 적용됨. 고용 형태가 다양해지면서 배달 라이더 등 고용보험을 받지 못하는 사람이 많아짐.</li>
+<li><strong>전 국민 고용보험 로드맵(2020년 하반기)</strong> — 코로나19로 실직자가 늘며 마련됨. 소득이 있는 모든 노동자가 혜택받도록 2025년까지 적용 확대 계획.</li>
+<li><strong>적용 확대 대상</strong> — 예술인(2020년 12월), 특고·플랫폼 종사자(2021년 7월, 2022년 1월, 2022년 7월 단계 적용), 자영업자(사회적 합의 시 적용).</li>
+<li><strong>평가</strong> — 보완되고 있으나 여전히 계획대로 진행되지 못한 미흡한 부분이 있음.</li>
+<li><strong>실업급여 이슈</strong> — 반복 수급을 이유로 급여액을 낮추자는 논의가 있으나, 지나친 제한은 대다수 노동자에게 피해를 주므로 제도 취지를 생각해야 함.</li>
+</ul>
+<h3><span class="mk mg" title="기출문제(2011~2019) 68번에 출제된 부분">📗</span> 6. 노인장기요양보험</h3>
+<p class="sh"><strong>돌봄의 위기</strong></p>
+<ul>
+<li><strong>『아빠의 아빠가 됐다』(조기현)</strong> — 치매를 앓는 아버지를 홀로 돌본 작가의 경험을 담은 책임.</li>
+<li><strong>책의 문제 제기</strong> — 돌봄이 필요한 사람은 못 받고, 돌보는 사람은 삶이 위태로우며, 공적 돌봄은 50대 여성 노동자의 희생으로 유지된다고 봄(돌봄 = '위기').</li>
+</ul>
+<p class="sh"><strong>노인장기요양서비스의 대두 배경</strong></p>
+<ul>
+<li><strong>고령화 사회 진입</strong> — 다른 나라도 속도의 차이만 있을 뿐 같은 상황임.</li>
+<li><strong>산업구조와 가족구조의 변화</strong> — 돌봄을 맡던 여성의 사회 진출이 늘고, 돌봄을 가족·개인이 전부 책임져야 하느냐는 인식 변화가 생김.</li>
+<li><strong>돌봄의 사회화</strong> — 돌봄은 모두의 문제로 사회적 맥락에서 논의되어야 한다는 것. 이런 맥락에서 노인장기요양보험이 도입됨.</li>
+<li><strong>의제 형성의 특징</strong> — 당사자·시민보다 학자·전문가 집단이 먼저 필요성을 제기해 의제(agenda)가 형성됨.</li>
+</ul>
+<p class="sh"><span class="mk mo" title="워크북 연습문제(구) 41·42번에 출제된 부분">📙</span><span class="mk mg" title="기출문제(2011~2019) 72·81번에 출제된 부분">📗</span> <strong>노인장기요양보험의 특징</strong></p>
+<ul>
+<li><strong>시행</strong> — 2007년 노인장기요양보험법 제정, 2008년 7월 시행(사회보험 중 마지막). 제정과 시행 시기가 다름에 유의.</li>
+<li><strong>건강보험제도와 별도 운영</strong> — 건강보험료와 함께 징수하나 고지서에 따로 적히며, 법과 관리 주체도 다름.</li>
+<li><strong>사회보험+국고지원 부가 방식</strong> — 기본은 사회보험 방식이며, 여기에 일부 국고지원을 더하는 방식임.</li>
+<li><strong>노인 중심의 급여 체계</strong> — 65세 이상 노인 대상. 65세 미만도 치매 등 노인성 질환이 있으면 해당. 장기요양등급은 1~5급.</li>
+<li><span class="mk mo" title="워크북 연습문제(구) 45번에 출제된 부분">📙</span><strong>문제점</strong> — 65세 이상이 되면 병원 이용과 요양서비스가 함께 필요해지는데, 두 제도가 서로 다른 법(국민건강보험법, 노인장기요양보험법)으로 따로 운영되어 비효율이 생김. 전문가들은 통합적인 서비스 제공을 제안함.</li>
+</ul>
+<p class="sh"><strong>사회보험을 공부하는 관점</strong></p>
+<ul>
+<li><strong>변화하는 정책</strong> — 5대 사회보험은 범위가 넓고 세부 내용이 많으며 계속 바뀜.</li>
+<li><strong>근본 취지의 중요성</strong> — 제도의 탄생 이유와 지향 방향을 놓치지 않아야 제도 변화 시 문제를 판단할 수 있음.</li>
+</ul>
+<p class="more"><a href="사회복지정책론_강의노트.html#l12">12강 강의노트 전체 보기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section><section class="lec" id="l13"><header class="lh"><span class="no">13강</span><h2>사회서비스</h2></header><div class="ct">
+<h3><span class="mk mg" title="기출문제(2011~2019) 89번에 출제된 부분">📗</span> 1. 사회서비스 개념, 대상</h3>
+<p class="sh"><strong>사회보장제도 속 사회서비스의 위치</strong></p>
+<ul>
+<li><strong>사회보장제도의 구성</strong> — 공공부조, 사회보험, 사회서비스 중 13강은 마지막인 사회서비스를 다룸.</li>
+<li><strong>개념의 특징</strong> — 사회보험·공공부조는 범위가 명확하나 사회서비스는 범위가 넓고 추상적임.</li>
+</ul>
+<p class="sh"><strong>어떤 사회서비스가 필요할까?(안산온마음센터 사례)</strong></p>
+<ul>
+<li><strong>안산온마음센터</strong> — 세월호 참사 이후 피해 가족의 치료와 심리적 지지를 위해 만들어진 센터임.</li>
+<li><strong>필요한 서비스의 범위</strong> — 상담을 통한 심리적 지지, 자녀 돌봄 공백 지원, 진상규명·책임자 처벌을 위한 연대 활동 지원까지 다양함.</li>
+<li><strong>시사점</strong> — 개인적 지원부터 사회 구조적 문제 접근까지 다각적으로 사회적 위험에 대응하는 것.</li>
+</ul>
+<p class="sh"><span class="mk mg" title="기출문제(2011~2019) 85번에 출제된 부분">📗</span> <strong>사회서비스의 법적 정의(사회보장기본법)</strong></p>
+<ul>
+<li><strong>정의</strong> — 국가·지자체·민간이 도움이 필요한 모든 국민에게 복지·보건의료·교육·고용·주거·문화·환경 분야에서 인간다운 생활을 보장하고, 상담·재활·돌봄·정보 제공·시설 이용·역량 개발·사회 참여 지원으로 삶의 질 향상을 지원하는 제도.</li>
+<li><strong>개념의 변화</strong> — 2014년 사회보장기본법 전부개정으로 '사회서비스'를 광의로 정의함. 사회복지사업법 등에는 '사회복지서비스'가 남아 있음.</li>
+<li><span class="mk mw" title="워크북 연습문제 36번에 출제된 부분">📕</span><span class="mk mo" title="워크북 연습문제(구) 46·47·50번에 출제된 부분">📙</span><strong>사회복지서비스와의 차이</strong> — 사회복지서비스는 취약계층, 저소득층 등 도움이 필요한 사람에게 주는 협소한 개념이었으나, 사회서비스는 모든 국민을 대상으로 다양한 분야에서 삶의 질을 보장하는 보편적 개념임.</li>
+</ul>
+<p class="sh"><strong>사회서비스의 공공성</strong></p>
+<ul>
+<li><span class="mk mg" title="기출문제(2011~2019) 90번에 출제된 부분">📗</span> <strong>변화의 방향</strong> — 사회취약계층의 최소한의 보호에서 사회서비스 보편성에 대한 요구 확대로 바뀜(사회복지서비스 → 사회서비스).</li>
+<li><strong>배경</strong> — 모든 국민이 위험에 처할 수 있어, 국가가 공공성을 확보해 대응해야 한다는 요구가 증가함.</li>
+<li><strong>공공성의 의미</strong> — 국가가 책임지는 제도로, 욕구·필요가 있는 모든 국민이 받을 수 있음.</li>
+<li><strong>일자리 창출의 중요한 수단</strong> — 국가가 돌봄 등을 제공하면 서비스를 제공할 인력이 필요하므로 일자리가 생김.</li>
+<li><strong>사회투자정책</strong> — 성장과 복지의 선순환을 강조하며, 일자리 창출 자체가 성장에 기여함.</li>
+</ul>
+<p class="sh"><span class="mk mw" title="워크북 연습문제 33번에 출제된 부분">📕</span><span class="mk mg" title="기출문제(2011~2019) 82번에 출제된 부분">📗</span> <strong>사회서비스의 대상</strong></p>
+<ul>
+<li><strong>대상의 범위</strong> — 원칙은 모든 국민이나 우리나라는 아동·청소년, 장애인, 노인에 집중함.</li>
+<li><strong>강의의 초점</strong> — 세부 목록은 교재로 확인하고, 대상을 보는 관점이 서비스 설계 방향을 결정함을 강조함.</li>
+</ul>
+<p class="sh"><strong>아동·청소년</strong></p>
+<ul>
+<li><strong>관점</strong> — 아동·청소년은 '되어가는 시민(becoming citizen)'이 아닌 '현존하는 시민(being citizen)'이어야 함('후배시민').</li>
+<li><strong>관점에 따른 차이</strong> — 미성숙한 비시민으로 보느냐 어린 시민으로 보느냐에 따라 설계가 완전히 달라짐. 우리나라는 여전히 되어가는 시민으로 보는 경향.</li>
+<li><strong>한계</strong> — 방과후 서비스 등은 많지만 소득 수준으로 선별하는 경우가 여전히 많으며, 이것이 향후 과제임.</li>
+</ul>
+<p class="sh"><strong>아동수당</strong></p>
+<ul>
+<li><strong>시행과 근거</strong> — 2018년 9월 시행, '아동수당법'에 근거함.</li>
+<li><strong>대상과 급여</strong> — 만 8세 미만 모든 아동, 1인당 월 10만 원을 부모에게 현금 입금. 7세 미만에서 확대됐고 2024년에도 월 10만 원 그대로임.</li>
+<li><strong>의의</strong> — 우리나라 최초의 보편복지 지향 수당. 모든 아동 대상으로, 양육을 사회가 함께 책임진다는 취지('한 아이를 키우는 데 한 마을이 필요').</li>
+<li><strong>도입 당시 논란</strong> — '왜 잘사는 집 아이에게도 주나'는 반대로 2018년 9월~12월에는 소득 상위 10%를 제외하고 지급함.</li>
+<li><strong>보편 지급으로 전환</strong> — 상위 10% 선별 비용이 전체 지급보다 훨씬 많이 들어(선별복지의 문제점), 2019년 1월부터 모든 아동에게 지급함.</li>
+</ul>
+<p class="sh"><strong>장애인</strong></p>
+<ul>
+<li><strong>스웨덴 사례</strong> — 사고로 휠체어를 쓰게 된 사람에게 활동지원사 여러 명이 배치되며 일자리도 창출됨.</li>
+<li><strong>핵심 관점</strong> — '삶의 방향은 바뀌더라도 삶의 질은 바뀌지 않아야 한다.' 장애로 일이 바뀌어도 삶의 질이 유지되도록 국가가 지원해야 함.</li>
+<li><strong>덴마크 학교 사례</strong> — 시각장애 학생이 일반 학교에서 점자 교재·보조교사 지원을 받으며 함께 공부함. '단지 한 아이가 필요한 도움을 받고 있는지 여부가 중요합니다.'</li>
+<li><strong>시사점</strong> — 특별 대우가 아니라 모든 국민의 삶의 질 보장을 위해 각자 필요한 지원을 하는 관점이면 스티그마(낙인감)를 줄일 수 있음.</li>
+</ul>
+<p class="sh"><strong>노인</strong></p>
+<ul>
+<li><strong>주요 제도</strong> — 노인일자리사업 등을 통해 사회서비스를 제공함.</li>
+<li><strong>선배시민 관점</strong> — 노인은 나이 든 보통사람이며, 시민인데 선배인 노인, 즉 선배시민임.</li>
+<li><strong>돌봄의 주체</strong> — 노인은 돌봄의 대상이 아닌 사회권을 가진 돌봄의 주체로, 지역사회와 후배시민을 돌볼 수 있는 존재로 보는 관점 변화가 필요함.</li>
+<li><strong>선배시민협회</strong> — 2024년 선배시민 철학으로 설립된 당사자 조직. 사회권을 위해 목소리를 내고 잔여적·낙인적 사회서비스 개선을 요구함.</li>
+</ul>
+<h3>2. 사회서비스 전달체계</h3>
+<p class="sh"><span class="mk mw" title="워크북 연습문제 35번에 출제된 부분">📕</span><span class="mk mg" title="기출문제(2011~2019) 86번에 출제된 부분">📗</span> <strong>사회서비스 전달체계의 정의</strong></p>
+<ul>
+<li><strong>정의 1</strong> — 사회서비스를 중복·누락 없이 적절히 전달하는 환경·구조·제도.</li>
+<li><strong>정의 2</strong> — 사회서비스 공급 주체들 간 조직적 연계 및 공급자와 이용자들 간 조직적 연결임.</li>
+</ul>
+<p class="sh"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="워크북 연습문제 34번에 출제된 부분">📕</span><strong>사회서비스 전달체계 요건(길버트와 테렐)</strong></p>
+<ul>
+<li><strong>통합성·지속성</strong> — 서비스가 끊기지 않고 통합적으로, 필요한 기간 동안 계속 전달되어야 함.</li>
+<li><strong>접근성</strong> — 이용자가 필요할 때 바로 서비스를 이용할 수 있어야 함.</li>
+<li><strong>책임성</strong> — 책임 있게 전달하고, 이용자의 건의·불만을 관련 기관이 처리·조정해야 함.</li>
+</ul>
+<p class="sh"><strong>사례 예시(자활사업에 참여하며, 5세 아동을 둔, 알코올 중독이 있는 한부모 실직 여성)</strong></p>
+<ul>
+<li><strong>통합성</strong> — 어린이집 이용, 자활사업 참여, 알코올 중독 치료가 하루 일정 안에서 끊기지 않고 연결되어야 함.</li>
+<li><strong>지속성</strong> — 치료 완료, 어린이집 기간, 자활 후 취업까지 서비스가 이어져야 함.</li>
+<li><strong>접근성</strong> — 집·어린이집·자활센터·치료 기관이 이동 가능한 범위에 있어야 함.</li>
+<li><strong>책임성</strong> — 건의가 생기면 관련 기관이 듣고 책임 있게 처리해야 함.</li>
+</ul>
+<p class="sh"><strong>사회서비스 전달체계 구성</strong></p>
+<ul>
+<li><strong>구성 주체</strong> — 시민, 공공부문, 민간부문의 세 주체로 이루어짐.</li>
+<li><strong>시민</strong> — 모든 국민이 수급권자이자 이용자이며, 민간서비스 구매자이기도 함.</li>
+<li><strong>공공부문</strong> — 직접 제공보다 위탁 비율이 높고, 민간부문에 재정을 지원함.</li>
+<li><strong>민간부문</strong> — 서비스를 직접 제공하거나 위탁받아 제공함.</li>
+</ul>
+<p class="tt"><strong>사회서비스 전달체계 구성</strong></p>
+<div class="tw"><table class="c3">
+<thead><tr><th>주체</th><th>포함 범위</th><th>역할</th></tr></thead><tbody>
+<tr><td data-label="주체">시민</td><td data-label="포함 범위">-</td><td data-label="역할">사회서비스 수급권자, 사회서비스 이용자, 민간서비스 구매자</td></tr>
+<tr><td data-label="주체">공공부문</td><td data-label="포함 범위">중앙·지방정부, 공공기관</td><td data-label="역할">사회서비스 제공자, 사회서비스 위탁자, 민간부문 재정지원자</td></tr>
+<tr><td data-label="주체">민간부문</td><td data-label="포함 범위">영리·비영리 조직, 가족, 이웃</td><td data-label="역할">사회서비스 제공자, 사회서비스 위탁 제공자</td></tr>
+</tbody></table></div>
+<p class="sh"><strong>국가바우처</strong></p>
+<ul>
+<li><strong>정의</strong> — 현금·서비스·물품 대신 정해진 이용처에서 교환 가능한 이용권을 제공하는 것.</li>
+<li><strong>패러다임 전환</strong> — 도입 전에는 지정 기관에서 정해진 서비스만 받았으나, 도입 후 원하는 기관을 골라 선택의 폭이 넓어짐(국민행복카드 등).</li>
+<li><strong>기대 효과</strong> — 기관 간 경쟁으로 질·전문성이 높아지고, 이용권이라 꼭 필요한 도움을 받으며, 고용취약계층 고용에도 도움이 됨.</li>
+<li><strong>대상의 특징</strong> — 임산부 누구나 받는 보편적 바우처도 있으나, 소득 기준 등으로 제한하는 바우처가 더 많음.</li>
+</ul>
+<p class="tt"><strong>국가바우처의 주요 내용(슬라이드 예시)</strong></p>
+<ul>
+<li><strong>건강보험 임신출산 진료비 지원</strong> — 임산부라면 누구나 60~100만 원 지원</li>
+<li><strong>청소년산모 임신출산 의료비 지원</strong> — 청소년산모라면 120만 원 지원</li>
+<li><strong>첫만남바우처지원</strong> — 생애 초기 200만 원 지원</li>
+<li><strong>기저귀·조제분유 지원</strong> — 만 2세 미만 영아 대상, 최대 24개월 지원</li>
+<li><strong>에너지바우처 지원</strong> — 에너지 취약 계층, 279,500원~692,700원</li>
+<li><strong>아이돌봄 서비스 지원</strong> — 양육공백 가정, 가구 소득에 따라 이용요금 차등 지원</li>
+<li><strong>여성청소년 생리대 바우처 지원</strong> — 자격·연령 기준에 따른 여성청소년에게 생리대 구매비용 지원</li>
+<li><strong>사회서비스 사업 10종</strong> — 산모·신생아 건강관리 지원, 장애인활동지원, 지역사회서비스투자, 가사간병방문지원, 발달재활서비스, 언어발달지원, 발달장애인 부모상담지원사업, 발달장애인 주간활동서비스, 청소년 발달장애학생 방과후 활동서비스, 전국민 마음투자사업</li>
+</ul>
+<p class="sh"><strong>바우처 도입의 문제점</strong></p>
+<ul>
+<li><strong>민간기관 증가와 경쟁</strong> — 서비스를 제공하는 민간기관이 크게 늘어나 경쟁하게 됨.</li>
+<li><strong>종사자 처우 악화</strong> — 이용자를 늘리며 수익을 내야 해 종사자 임금을 낮추는 등 문제가 생기고 서비스 질이 떨어지기도 함.</li>
+</ul>
+<p class="sh"><strong>사회서비스원</strong></p>
+<ul>
+<li><strong>설립 배경</strong> — 민간 종사자의 열악한 처우와 임금 단가 하락에 대응해, 사회서비스를 공공에서 관리하고 처우를 개선하려 지자체마다 설립한 공공기관.</li>
+<li><strong>서울시 사회서비스원 폐지 조례</strong> — 시장 자율이라는 자유주의적 가치로 폐지 조례가 발의되었고, 공공성과 국가 책임을 이유로 폐기를 요구하는 기자회견·시위가 이어짐.</li>
+<li><strong>시사점</strong> — 정책의 철학과 복지의 방향에 입각해 현실의 정책 이슈를 해석하는 눈이 필요함.</li>
+</ul>
+<h3>3. 사회서비스 정책동향, 과제</h3>
+<p class="sh"><strong>제1차 사회서비스 기본계획(2024~2028)</strong></p>
+<ul>
+<li><strong>성격</strong> — 5년 주기 사회서비스 기본계획의 첫 번째로, 2024년부터 시행됨.</li>
+<li><strong>비전과 목표</strong> — 비전은 '약자부터 촘촘하게 지속가능한 복지국가', 목표는 '국민 누구나 필요할 때 누리는 질 높은 사회서비스'.</li>
+<li><strong>평가</strong> — 보편성을 지향하는 듯하나 2024년 예산 증액이 크지 않고 여전히 취약계층에 집중되어 있다는 아쉬움이 제기됨.</li>
+</ul>
+<p class="tt"><strong>제1차 사회서비스 기본계획(2024~2028)의 전략과 중점과제</strong></p>
+<ul>
+<li><strong>다양한 서비스 확충</strong> — ① 新수요 대응 서비스 강화, ② 전 국민 서비스 확대, ③ 융합서비스 확충</li>
+<li><strong>질 높은 서비스 제공</strong> — ④ 품질 관리 강화, ⑤ 규제 합리화, ⑥ 공급자 성장 지원</li>
+<li><strong>공급혁신 기반 조성</strong> — ⑦ 기술개발 및 사업화 촉진, ⑧ 복지기술 활용 확산, ⑨ 제도적 기반 강화</li>
+</ul>
+<p class="sh"><strong>한계</strong></p>
+<ul>
+<li><strong>대상 중심</strong> — 대상 중심 설계로 모든 국민을 포괄하기 어려움. 누구나 장애·출산·노화를 겪는 생애의 관점에서 설계해야 함.</li>
+<li><strong>이벤트성의 단기적 사업</strong> — 장기적 설계 없이 단기 사업이 여전히 많음.</li>
+<li><strong>취약계층 중심</strong> — 여전히 취약계층 위주로 운영됨.</li>
+<li><strong>소득 기반 대상자 선정</strong> — 필요와 욕구보다 소득을 기준으로 대상자를 선정함.</li>
+<li><strong>단편적 서비스</strong> — 서비스가 서로 연결되지 않고 단편적으로 이루어짐.</li>
+<li><strong>시설과 기관 중심</strong> — 지역사회 안에서 활성화되지 못하고 기관과 시설에 가야만 서비스가 이루어짐.</li>
+<li><strong>사후 구호의 치료 방식</strong> — 위험을 미리 예방하기보다 문제가 생긴 뒤에 대응하는 방식에 머묾.</li>
+<li><strong>대안의 방향</strong> — 소득 기반 → 필요·욕구 기반, 취약계층 → 모든 국민, 사후 구호 → 사전 예방, 단기 사업 → 생애주기 장기 설계로 바꾸는 것.</li>
+</ul>
+<p class="sh"><strong>과제</strong></p>
+<ul>
+<li><strong>다양한 서비스의 양적 확대</strong> — 대상별 서비스도 충분하지 않아 사각지대가 생기므로 양적 확대가 기본적으로 필요함.</li>
+<li><strong>사회서비스 전달체계의 효율화</strong> — 부처·사업별로 따로 형성된 전달체계(부처 간 칸막이)로 중복·누락·사각지대가 생기므로 통합적 전달체계가 필요함. 사회서비스는 범위가 넓고 여러 부처·법이 관련되어 분절적임.</li>
+<li><strong>사회서비스 틀 변화, 방향 전환</strong> — 모든 시민이 생애주기의 위험·욕구에 낙인감 없이 접근성 있게 서비스를 받도록 틀을 바꾸는 것이 가장 중요함.</li>
+<li><strong>기관의 역할 전환</strong> — 사회복지기관은 케어센터에서 커뮤니티센터로 바뀌어, 지역사회에서 시민들이 구조적 문제와 예방 정책을 함께 논의하는 곳이 되어야 함.</li>
+</ul>
+<p class="sh"><strong>정책의 삼각형</strong></p>
+<ul>
+<li><strong>구성</strong> — 철학과 그 철학을 가진 세력이 만드는 것이 정책임.</li>
+<li><strong>시민의 역할</strong> — 세력의 주체는 시민(시민력)이어야 하며 정책에 시민의 목소리가 가장 많이 반영되어야 함. 이 틀로 세 제도의 과제를 모두 해석할 수 있음.</li>
+</ul>
+<p class="sh"><strong>사회복지사의 과도한 업무</strong></p>
+<ul>
+<li><strong>문제 제기</strong> — 전달체계의 핵심인 사회복지사·사회서비스 인력의 과도한 업무, 복지·인권 문제도 함께 고민해야 함('사회복지사에게도 복지를!').</li>
+<li><strong>관련 조직</strong> — 공공운수노조 사회복지사 노조가 보수·부당 문제를 말하는 창구 역할을 하며, 2024년 9월 사회복지사권익증진센터가 새로 만들어짐.</li>
+</ul>
+<p class="more"><a href="사회복지정책론_강의노트.html#l13">13강 강의노트 전체 보기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section><section class="lec" id="l14"><header class="lh"><span class="no">14강</span><h2>한국 사회복지정책의 역사, 현황과 쟁점</h2></header><div class="ct">
+<h3><span class="mk mw" title="워크북 연습문제 37번에 출제된 부분">📕</span>1. 한국 사회복지정책의 역사</h3>
+<p class="sh"><strong>시대 구분</strong></p>
+<ul>
+<li><span class="mk mw" title="워크북 연습문제 39번에 출제된 부분">📕</span><strong>구분 방식</strong> — 한국 사회복지정책의 역사를 시기별로 나누는 데 정답은 없으며, 학자·전문가마다 구분이 다를 수 있음. 이 강의에서는 원조 복지체제, 개발국가 복지체제, 복지국가 체제로의 이행의 세 시기로 나눔.</li>
+<li><strong>원조 복지체제(1945~1961)</strong> — 해방과 6·25 전쟁기로, 주로 미국 선교사·종교 단체를 통해 원조를 받던 시기.</li>
+<li><strong>이후 시기 구분</strong> — 개발국가 복지체제부터는 정권 기준으로 세분해 살펴봄.</li>
+</ul>
+<p class="tt"><strong>한국 사회복지정책의 시대 구분</strong></p>
+<div class="tw"><table class="c3"><colgroup><col style="width:28%"><col style="width:32%"><col style="width:40%"></colgroup>
+<thead><tr><th>시기</th><th>세부 시기</th><th>주요 특징</th></tr></thead><tbody>
+<tr><td data-label="시기">원조 복지체제(1945~1961)</td><td data-label="세부 시기">-</td><td data-label="주요 특징">미국 중심의 원조로 복지가 이루어짐</td></tr>
+<tr><td data-label="시기">개발국가 복지체제(1961~1997)</td><td data-label="세부 시기">권위주의 개발국가 복지체제(1961~1987)</td><td data-label="주요 특징">성장과 일자리 증가, 계층 간 불평등 확대 시작</td></tr>
+<tr><td data-label="시기"></td><td data-label="세부 시기">민주화와 개발국가 복지체제 지속(1988~1997)</td><td data-label="주요 특징">사회보험 중심 확장의 전환점, 대기업의 자동화 선택</td></tr>
+<tr><td data-label="시기">복지국가 체제로의 이행(1998~)</td><td data-label="세부 시기">자유주의 정부 10년(1998~2007)</td><td data-label="주요 특징">사회보장제도 보편성 확대, 불평등 심각</td></tr>
+<tr><td data-label="시기"></td><td data-label="세부 시기">보수정부 9년(2008~2016)</td><td data-label="주요 특징">복지정책 계승·확장, 확장성의 제약</td></tr>
+<tr><td data-label="시기"></td><td data-label="세부 시기">문재인 정부(2017~2021)</td><td data-label="주요 특징">포용적 복지국가 국정전략, 국가 책임의 한계</td></tr>
+</tbody></table></div>
+<p class="sh"><strong>개발국가 복지체제 ① 권위주의 개발국가 복지체제(1961~1987)</strong></p>
+<ul>
+<li><strong>개발국가 복지체제 황금기</strong> — 박정희~전두환 정권. 대기업 중심 경제성장으로 일자리가 늘어 절대적 빈곤·불평등이 많이 완화됨.</li>
+<li><strong>계층 간 불평등 확대</strong> — 경제성장이 계층 간 불평등 확대의 시작점이 됨. 대기업 임금 노동자 중심으로 복지가 시작되어 특정 계층에 집중됨.</li>
+<li><strong>공공복지 확대의 걸림돌</strong> — 특정 계층 중심 복지가 전 국민 공공복지 확대의 걸림돌이 됨(경제성장에 집중해야 했던 시대적 한계).</li>
+</ul>
+<p class="sh"><strong>개발국가 복지체제 ② 민주화와 개발국가 복지체제 지속(1988~1997)</strong></p>
+<ul>
+<li><strong>시기 특징</strong> — 노태우·김영삼 정부. 민주화가 있었으나 개발국가 복지체제가 지속된 시기.</li>
+<li><strong>사회보험 중심 확장의 전환점</strong> — 사회보험 중심 확장의 전환점. 실제 확립은 1998년 이후이나 그 여건이 이때 만들어졌고 '1987년 민주화'가 크게 기여함.</li>
+<li><strong>노동자 실질임금 증가</strong> — 민주화를 거치며 시민의식과 노동자 세력이 커져 노동자 실질임금이 증가함.</li>
+<li><strong>대기업의 자동화를 통한 생산성 확대 선택</strong> — 신자유주의 확대 영향으로 기업이 어려워지자 대기업은 노동자와 상생 대신 자동화·아웃소싱으로 비용을 줄임. 그 결과 일자리와 복지가 불안정해졌고 지금까지 문제로 남음.</li>
+</ul>
+<p class="sh"><strong>복지국가 체제로의 이행 ① 자유주의 정부 10년(1998~2007)</strong></p>
+<ul>
+<li><strong>'이행' 시기의 의미</strong> — 김대중 정부부터 복지국가 체제로 이행. 아직 황금기를 누리지 못해 '이행' 시기라 표현함.</li>
+<li><strong>사회보장제도 보편성 확대</strong> — 김대중·노무현 정부에서 보편성이 확대됨. 2007년 노인장기요양보험까지 사회보험이 거의 제도화되고 GDP 대비 복지 지출이 크게 증가함.</li>
+<li><strong>시민권에 기초한 국민기초생활보장제도 시행</strong> — 2000년 생활보호법을 대신해 국민기초생활보장제도 시행. 복지를 시민의 권리로 본 점에 의의가 있으나 부양의무제 등 문제는 남아 있음.</li>
+<li><strong>노사정 합의</strong> — 노사정 합의 등 복지를 보는 관점에 의미 있는 변화가 있었음.</li>
+<li><strong>불평등 심각</strong> — 개발국가 성장체제 지속으로 특정 계층 중심 복지가 확대됨. 대기업 노동자, 외주 노동자, 노동시장 밖 사람들로 층이 나뉘고 '기업복지'라는 말이 등장함. 사회보험도 임금 노동자에 유리해 고용보험 등 사각지대가 나타남.</li>
+<li><strong>양극화</strong> — 성장·지출 증가·제도 확립의 긍정적 측면과 함께 상대적 불평등·양극화가 심해지고, 사각지대에 놓인 사람들의 불만이 생김.</li>
+</ul>
+<p class="sh"><strong>복지국가 체제로의 이행 ② 보수정부 9년(2008~2016)</strong></p>
+<ul>
+<li><strong>자유주의 정부 복지정책 계승·확장</strong> — 이명박·박근혜 정부. 높아진 권리 의식으로 이전 정책이 계승·정교화·확대됨. 보수정부라고 복지가 줄지 않음.</li>
+<li><strong>단기적 공공복지 확대, 중장기적 확대를 막는 전략</strong> — 단기적으로 기초연금 도입 등 공공복지가 확대되었으나, 고령화를 고려한 중장기 정책은 세우지 못해 중장기적으로는 확대를 막았다고 평가됨.</li>
+<li><strong>확장성의 제약</strong> — 이러한 이유로 이 시기는 복지의 확장성에 제약이 있었던 시기로 평가할 수 있음.</li>
+</ul>
+<p class="sh"><strong>복지국가 체제로의 이행 ③ 문재인 정부(2017~2021)</strong></p>
+<ul>
+<li><strong>'모두가 누리는 포용적 복지국가' 국정전략</strong> — 촛불 집회의 열망으로 출범해 포용적 복지국가를 국정전략으로 세우고 보편복지를 지향함.</li>
+<li><strong>복지와 경제의 동반성장 추구</strong> — 경제성장과 복지를 함께 추구하는 전략으로 여러 복지제도를 정비함.</li>
+<li><strong>사회서비스원</strong> — 사회서비스를 공공성 측면에서 운영하려 사회서비스원을 만들어 전국 지자체로 확대함. 종사자 지위·임금 안정화와 서비스 질 향상이 목표.</li>
+<li><strong>국가의 책임 있는 복지정책 시행이 이루어지지 못한 한계</strong> — 보편복지와 공공성을 내세웠으나 표면적 수준에 그쳤다는 평가가 많음. 모든 국민의 위험을 국가가 촘촘히 막는다는 분명한 철학으로 시행했다고 보기 어려움.</li>
+</ul>
+<p class="sh"><strong>앞으로의 복지국가</strong></p>
+<ul>
+<li><strong>시민의 역할</strong> — 복지국가의 미래와 후세대의 평가는 시민에게 달려 있으며, 소수의 결정 세력에게만 맡겨서는 안 됨(정치의 삼각형).</li>
+</ul>
+<h3>2. 한국사회와 사회복지정책</h3>
+<p class="sh"><strong>사회복지정책의 두 가지 측면</strong></p>
+<ul>
+<li><strong>사회적 위험에 대응하는 분배제도</strong> — 사회복지정책은 사회적 위험에 대응하는 분배제도로서 긍정적인 역할을 할 수 있음.</li>
+<li><strong>사회적 위험을 확산시키는 제도</strong> — 설계에 따라 특정 계층에만 복지가 가거나 특정 집단을 배제해 불평등을 키울 수 있음. 국민이 소외 없이 복지를 권리로 받도록 정책을 만드는 것이 중요함.</li>
+</ul>
+<p class="sh"><strong>한국의 사회복지는 잔여주의다</strong></p>
+<ul>
+<li><strong>잔여적 성격</strong> — 위험이 닥쳐도 국가가 바로 대응하지 않고 소득을 따져 기초수급자·차상위계층일 때만 지원하는 잔여적 성격을 아직 가짐.</li>
+<li><strong>사회권에 의존하지 않는 한국</strong> — 한국은 사회권에 의존하지 않고, 발전국가·재벌 그리고 가족에 의존하는 국가임.</li>
+<li><strong>발전국가와 시장</strong> — 재벌 대기업이 경제를 이끌고 정부는 대기업 특혜·세금 혜택에 초점. '대기업이 잘 돼야 모두 잘 산다'는 논리가 국민 의식을 지배해 옴.</li>
+<li><strong>피난처 가족(가족의 집)</strong> — 사회적 위험을 국가보다 개인과 가족이 먼저 막아야 함.</li>
+<li><strong>잔여적 복지(동정의 집)</strong> — 개인·가족·이웃·지역사회가 모두 막지 못했을 때 국가가 마지막에 동정의 시각으로 최소한만 지원함.</li>
+<li><span class="mk mg" title="기출문제(2011~2019) 94번에 출제된 부분">📗</span> <strong>이념적 바탕</strong> — 이러한 구조의 바탕에는 발전주의, 반공주의, 유교주의, 신자유주의가 결합되어 있음.</li>
+</ul>
+<p class="sh"><strong>한국사회 변화(고령화)</strong></p>
+<ul>
+<li><strong>주요 변화</strong> — 코로나19, 기후 위기, 재난, 돌봄 등 변화 중 가장 큰 축은 인구 구성 변화, 특히 고령화임.</li>
+<li><strong>고령화 기준</strong> — 65세 이상 인구 비율 7% 고령화 사회, 14% 고령사회, 20% 초고령사회.</li>
+<li><strong>고령인구 전망(통계청 자료)</strong> — 65세 이상 비중은 2023년 18.4%, 2025년 초고령사회 진입 전망, 2070년 46.4% 전망.</li>
+<li><strong>OECD 주요국 비교</strong> — 65세 이상 비중(2023년)은 일본이 30.1%로 가장 높지만, 14%→20% 도달 연수는 한국이 7년으로 OECD 주요국 중 가장 짧음.</li>
+<li><strong>노인 빈곤</strong> — 노인 빈곤율 40.4%로 OECD 1위(평균 14.2%). 노인 1인 가구 빈곤율 70.3%로 청년(36.9%)·중장년(43.4%)보다 크게 높음. 개인 파산 신청자 10명 중 4명이 60세 이상이고 노인 자살률도 높음.</li>
+</ul>
+<p class="sh"><strong>대안: 공적연금 강화</strong></p>
+<ul>
+<li><strong>공적연금 강화의 필요성</strong> — 노인 빈곤율 1위 탈피의 1차 과제는 공적연금 강화. 노인 일자리도 있으나 핵심은 연금임.</li>
+<li><strong>연금 보험료 인상 + 정부 기여분 강화</strong> — 보험료 인상은 많은 학자가 동의하며 2023년 개혁안에 담겼음. 정부 기여분도 확대되어야 함. 한국은 연금 국가 재원이 GDP 4% 이하, 그리스·이탈리아 등은 16% 수준.</li>
+<li><strong>공적연금 사각지대 해소</strong> — 국민연금 역사가 짧아 가입하지 못한 고령층 등 사각지대 구제 방안이 필요함.</li>
+<li><strong>기초연금 지원 강화</strong> — 기초연금은 국가가 세금으로 주는 사회임금. 2024년 기준 65세 이상 하위 70%에게 월 33만 원 정도로 생활하기에 충분하지 않음.</li>
+<li><strong>중장기 전략과 철학</strong> — 20~30년을 내다보는 중장기 전략으로 설계해야 하며, 가장 중요한 것은 보편주의와 잔여주의 중 어느 관점을 택할지의 철학임.</li>
+</ul>
+<p class="sh"><strong>생각해 볼 질문</strong></p>
+<ul>
+<li><strong>질문</strong> — 경제력이 유럽에 크게 뒤지지 않는데 복지 제도화·지출 수준이 낮은 것을 어떻게 설명할까?</li>
+<li><span class="mk mw" title="워크북 연습문제 38번에 출제된 부분">📕</span><strong>성찰의 방향</strong> — 복지가 확대되면서 특정 계층에 혜택이 집중되고 상대적 불평등과 양극화가 심해진 역사, 그리고 한국 사회복지정책을 관통해 온 철학적·이념적 방향성이 무엇이었는지에 대한 반성과 성찰이 필요함.</li>
+</ul>
+<p class="sh"><strong>사회변화에 따른 사회적 위험과 대응</strong></p>
+<ul>
+<li><strong>사회적 위험</strong> — 돌봄 부담, 질병, 빈곤, 정신건강, 사회적 고립, 차별, 실업·불안정노동, 재난, 교육불평등(능력주의), 주거불안정 등.</li>
+<li><strong>사회보장의 대응</strong> — 이러한 사회적 위험에 사회보장이 공적으로 대응해야 하며, 그만큼 과제가 많음.</li>
+</ul>
+<h3>3. 한국 사회복지정책의 쟁점</h3>
+<p class="sh"><strong>보편주의 논쟁의 계기</strong></p>
+<ul>
+<li><strong>2010년 서울시 무상급식 문제</strong> — 보편·선별주의 논쟁이 모든 국민 사이로 확산된 계기. 주민투표 등 '모두에게 무상급식을 해야 하는가' 논쟁으로 보편복지 논의가 시작됨.</li>
+<li><strong>용어의 혼동</strong> — 정책 방향성인 '정책모델'과 할당의 '수급자 선정 원리'로 섞여 쓰여 혼동이 생김.</li>
+</ul>
+<p class="sh"><strong>정책모델로서의 보편주의</strong></p>
+<ul>
+<li><strong>의미</strong> — 모든 서비스를 모두에게 준다는 것이 아니라, 누구나 위험이 닥쳤을 때 국가가 보편적으로 대응한다는 지향점임.</li>
+<li><strong>한국의 현실</strong> — 서비스가 있어도 선별해서 줌(예: 장애가 있어도 소득이 낮아야 장애 수당을 받음).</li>
+<li><strong>지향점</strong> — 정책모델로서 한국 사회복지정책이 지향해야 할 철학은 보편주의임.</li>
+</ul>
+<p class="sh"><strong>수급자 선정 원리로서의 보편주의와 선별주의</strong></p>
+<ul>
+<li><strong>보편주의</strong> — 전체 사회구성원을 수급자로 선정함.</li>
+<li><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><strong>선별주의</strong> — 어떤 기준에 따라 일부 사람들만 수급자로 선정함.</li>
+<li><strong>선별주의와 잔여주의</strong> — 선별 기준은 다양할 수 있으나 한국에서는 거의 소득·경제력에 집중되어 선별주의가 잔여주의와 거의 같은 개념으로 쓰임.</li>
+<li><strong>선별의 문제점 사례</strong> — 부양의무제는 2024년 기준 생계·교육·주거급여에서 폐지, 의료급여에는 남아 있음. 연락 끊긴 부양의무자에 대해서도 증명해야 해 신청을 포기하는 사람이 많음.</li>
+<li><strong>정리</strong> — 보편주의 실현을 위해 일부 선별이 필요할 수 있으나, 기준은 소득이 아니라 제도 성격에 맞아야 함. 장애만으로 받아야 할 지원을 경제력으로 다시 선별하는 것이 문제임.</li>
+</ul>
+<p class="tt"><strong>보편주의 논쟁의 두 가지 차원</strong></p>
+<div class="tw"><table class="c3">
+<thead><tr><th>구분</th><th>선별주의</th><th>보편주의</th></tr></thead><tbody>
+<tr><td data-label="구분">정책모델</td><td data-label="선별주의">사회적 위험에 국가가 선별적으로 대응</td><td data-label="보편주의">사회적 위험에 국가가 모든 국민에게 보편적으로 대응(한국이 지향해야 할 철학)</td></tr>
+<tr><td data-label="구분">수급자 선정 원리</td><td data-label="선별주의">일부만 수급자로 선정(한국에서는 잔여주의와 거의 같은 의미)</td><td data-label="보편주의">전체 사회구성원을 수급자로 선정</td></tr>
+</tbody></table></div>
+<p class="sh"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>민영화</strong></p>
+<ul>
+<li><strong>정의</strong> — 사회 여러 활동에서 정부의 역할을 줄이고 민간의 역할을 증대시키는 것임.</li>
+<li><strong>논쟁의 근거</strong> — 찬성·반대 모두 비용, 이념, 재화·서비스의 성격을 근거로 내세움.</li>
+</ul>
+<p class="tt"><span class="mk mw" title="워크북 연습문제 40번에 출제된 부분">📕</span><strong>민영화에 대한 찬성과 반대의 논거</strong></p>
+<div class="tw"><table class="c3">
+<thead><tr><th>근거</th><th>민영화 찬성</th><th>민영화 반대</th></tr></thead><tbody>
+<tr><td data-label="근거">비용</td><td data-label="민영화 찬성">정부 제공은 세금이 많이 듦. 민간 경쟁이 더 효율적</td><td data-label="민영화 반대">국가는 이윤 목적이 없음. 민간은 이윤 때문에 비용이 올라감</td></tr>
+<tr><td data-label="근거">이념</td><td data-label="민영화 찬성">정부의 개입과 통제는 자유로운 시장경제 질서를 해치고 시장을 위축시킴</td><td data-label="민영화 반대">시장에서 서비스를 구매하게 하면 구매력이 없는 사람은 배제되어 불평등이 심해짐</td></tr>
+<tr><td data-label="근거">재화·서비스의 성격</td><td data-label="민영화 찬성">관료적 정부는 공급자 위주라 개인 필요에 맞추기 어려움</td><td data-label="민영화 반대">의료처럼 공급자·수요자가 평등하지 않은 서비스는 시장에 맡기기 어려움</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>사회서비스 민영화 사례</strong> — 2024년 서울시 사회서비스원 폐지 조례가 통과됨. 시민단체는 의료 민영화 등에도 강하게 반대해 옴.</li>
+<li><strong>근저의 문제</strong> — 공공이냐 민간이냐는 복지를 보는 철학·이념의 문제이며, 이 판단은 정책 결정권자가 아니라 시민이 해야 함.</li>
+</ul>
+<p class="sh"><strong>정리: 한국 사회복지정책의 방향</strong></p>
+<ul>
+<li><strong>철학</strong> — 보편복지의 방향으로 나아가야 함.</li>
+<li><strong>재원</strong> — 소득이전으로 충당할 수밖에 없으며, 더 가진 사람이 세금을 더 내는 등 형평을 맞추는 방안이 필요함.</li>
+<li><strong>세력</strong> — 시민력. 시민이 목소리를 내고 건의하는 것이 중요함(정치의 삼각형).</li>
+</ul>
+<p class="more"><a href="사회복지정책론_강의노트.html#l14">14강 강의노트 전체 보기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section><section class="lec" id="l15"><header class="lh"><span class="no">15강</span><h2>사회복지정책 실천과 사회운동</h2></header><div class="ct">
+<h3><span class="mk mg" title="기출문제(2011~2019) 107번에 출제된 부분">📗</span> 1. 정치의 삼각형과 사회복지정책 실천</h3>
+<p class="sh"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><strong>정치의 삼각형</strong></p>
+<ul>
+<li><strong>구성 요소</strong> — 이념(철학), 정치, 정책, 세력으로 이루어짐.</li>
+<li><strong>의미</strong> — 정책은 특정 철학(이념)을 가진 세력이 정치 과정을 통해 만들므로 중립적인 정책은 없음.</li>
+<li><strong>강조점</strong> — 철학과 방향성이 중요하며, 시민이 세력화의 중심이 되어 정책 관철 과정에 참여해야 모두에게 도움이 되는 정책이 만들어짐.</li>
+<li><strong>정책을 바라보는 관점</strong> — 예: 민영화 찬성·반대 세력의 정책은 크게 다름. 어떤 세력이 어떤 철학으로 정책화하는지 읽어 내는 것이 공부의 목적임.</li>
+</ul>
+<p class="sh"><strong>사회복지정책 실천</strong></p>
+<ul>
+<li><strong>개념</strong> — 다양한 주체가 정책의 형성·개혁·운영 과정에 참여하는 것. 법적 개념은 아니고 일반적 표현임.</li>
+<li><strong>다양한 주체</strong> — 정부, 민간, 학자 등이 포함됨.</li>
+</ul>
+<p class="sh"><strong>사회복지운동</strong></p>
+<ul>
+<li><span class="mk mw" title="워크북 연습문제 44번에 출제된 부분">📕</span><strong>개념</strong> — 민간이 수행하는 방향성 있는 실천을 의미함. 정부 등 공공 영역이 아니라 민간 영역에서 이루어지는 사회복지정책 실천임.</li>
+<li><span class="mk mw" title="워크북 연습문제 43번에 출제된 부분">📕</span><strong>범위</strong> — 시민운동, 노동운동 등 다양한 운동이 포함될 수 있음.</li>
+<li><span class="mk mw" title="워크북 연습문제 41번에 출제된 부분">📕</span><strong>정책형성의 주요 세력</strong> — 정책형성의 주요 세력은 '시민'이어야 함. 특히 사회권을 시민의 권리로 자각하는 시민이 사회복지운동의 주체로 참여하여 더 나은 공동체를 위한 정책을 만들어 가야 함.</li>
+<li><strong>대담 안내</strong> — 사회복지종사자 권익지원센터 이경민 센터장과 정책의 역할, 복지운동의 종류, 시민단체 경험, 향후 과제를 주제로 대담함.</li>
+</ul>
+<h3>2. 사회복지정책의 역할과 사회복지정책 실천의 의미</h3>
+<p class="sh"><strong>대담자 및 기관 소개(Q1)</strong></p>
+<ul>
+<li><strong>사회복지종사자 권익지원센터</strong> — 인권침해를 당한 종사자 보호 기관. 제21대 국회 법 개정으로 근거가 마련되고, 보건복지부가 한국사회복지사협회에 위탁해 2024년 9월 24일 개소함.</li>
+<li><strong>주요 사업</strong> — 피해 종사자 노무·법률·심리 지원, 예방 교육 콘텐츠·매뉴얼 개발, 현장 조사·연구를 통한 정책 대안 제시.</li>
+<li><strong>지원 대상 범위</strong> — 20개 넘는 법의 종사자(사회복지사, 영양사, 조리사 등)를 포함함. 보육교사는 육아종합지원센터, 요양보호사는 장기요양요원지원센터(2016년 법 개정)에서도 보호함.</li>
+<li><strong>대담자 경력</strong> — 참여연대에서 약 10년간 사회복지·노동·조세재정 분야 정책 개선과 입법 활동을 함.</li>
+</ul>
+<p class="sh"><strong>사회복지정책의 역할(Q2)</strong></p>
+<ul>
+<li><strong>재분배기제</strong> — 복지는 정치적으로 결정되는 재분배기제임.</li>
+<li><strong>정책의 영향력</strong> — 정책과 법으로 결정된 복지제도가 서비스의 종류·양을 정해 시민 삶에 직접 영향을 미침.</li>
+<li><strong>행위자의 중요성</strong> — 누가 정책 결정자가 되느냐에 따라 복지가 크게 달라짐(정치의 삼각형의 '특정한 철학을 가진 세력'과 같은 맥락).</li>
+<li><strong>현장의 인식 문제</strong> — 사회복지 교육이 기관 실천 위주라 정책은 남의 일로 여기는 경향이 있음.</li>
+</ul>
+<p class="sh"><strong>사회복지정책 실천의 의미 - 사회운동 관점(Q3)</strong></p>
+<ul>
+<li><strong>복지국가 지향</strong> — 지향하는 바가 적극적인 복지국가이므로 복지국가가 무엇인지에 대한 고민이 필요함.</li>
+<li><strong>권력자원론</strong> — 임금노동자 세력의 크기가 복지국가를 좌우한다는 이론. 행위자가 중요한 자원이며 누가 어떤 복지정치를 하느냐가 관건.</li>
+<li><strong>서구 복지국가</strong> — 주요 행위자는 노동계급(노동조합, 정당, 고용주 등).</li>
+<li><strong>한국 사회</strong> — 노동운동, 정당, 시민운동이 주요 행위자이며, 서구와 달리 시민운동이 주요 역할을 해 왔음.</li>
+<li><strong>한국에서 시민운동의 역할이 컸던 이유</strong> — 정당의 정책 생산 능력이 부족했고 노동조합 조직률이 10%대로 낮았음.</li>
+<li><strong>의의</strong> — 그동안 시혜적이던 복지가 시민운동을 통해 권리로서 인식되는 계기가 됨.</li>
+<li><strong>한계</strong> — 우리 사회에는 그동안 사회복지사의 복지정치 참여에 대한 부정적 인식이 있었음.</li>
+</ul>
+<p class="tt"><strong>복지국가 발전의 주요 행위자 비교</strong></p>
+<div class="tw"><table class="c3"><colgroup><col style="width:32%"><col style="width:32%"><col style="width:36%"></colgroup>
+<thead><tr><th>구분</th><th>서구 민주국가</th><th>한국</th></tr></thead><tbody>
+<tr><td data-label="구분">주요 행위자</td><td data-label="서구 민주국가">노동계급(노동조합), 정당, 고용주</td><td data-label="한국">노동운동, 정당, 시민운동</td></tr>
+<tr><td data-label="구분">특징</td><td data-label="서구 민주국가">노동조합 활동이 활발하여 복지제도 발전을 견인함</td><td data-label="한국">노동조합 조직률이 낮고 정당의 정책 생산 능력이 부족하여 시민운동의 역할이 컸음</td></tr>
+</tbody></table></div>
+<h3>3. 노동운동·시민운동·세대운동과 사회운동 사례</h3>
+<p class="sh"><strong>시민운동의 등장과 역할(Q4)</strong></p>
+<ul>
+<li><strong>등장 배경</strong> — 1987년 민주화운동 이후 시민운동이 여러 분야의 주요 행위자로 등장함.</li>
+<li><strong>노동조합 결성이 어려웠던 이유</strong> — 권위주의·반공주의 잔존과 산업 구조 변화로 안정적 노동계급 형성이 어려워 시민운동이 주요 의제를 주도함.</li>
+<li><strong>주요 성과</strong> — 국민기초생활보장법 제정, 의료보험 통합, 연금개혁까지 시민운동이 주도해 보편적 권리로서의 복지를 인식하는 계기가 됨.</li>
+</ul>
+<p class="sh"><strong>국민기초생활보장법 제정 과정과 의의</strong></p>
+<ul>
+<li><strong>배경</strong> — 외환위기로 빈곤이 심각해지고 복지국가 논의가 대두됨. 빈곤층은 구조적·제도적 한계로 빈곤 탈출이 어려웠음.</li>
+<li><strong>제정 과정</strong> — 복지는 시혜가 아니라 요구할 수 있는 권리라는 내용을 담아 시민단체가 법안을 만들고 입법로비를 해 2000년 제정됨. 100개 넘는 단체가 연대한 성과임.</li>
+<li><strong>의의</strong> — '사회복지는 자선·시혜가 아니라 권리'라는 관점이 제도로 구체화된 사례.</li>
+<li><strong>남은 한계</strong> — 부양의무자 기준이 완전히 폐지되지 않았고 여전히 사각지대가 존재함.</li>
+</ul>
+<p class="sh"><strong>2010년 이후 시민운동의 변화와 과제</strong></p>
+<ul>
+<li><strong>지형 변화</strong> — 제도 기틀과 정당의 정책 능력이 갖춰지고, 시민이 직접 참여를 원하게 되면서 시민운동이 한계에 직면함.</li>
+<li><strong>비판</strong> — 민주정부 출범 후 참여자들이 정치에 직접 참여하면서 비판·견제 기능을 잃었다는 비판을 받음.</li>
+<li><strong>여전한 의미</strong> — 대통령제·양당 구조로 진보정당이 발전하기 어려워 권력을 견제하는 시민운동·노동운동의 역할이 여전히 필요함.</li>
+<li><strong>과제</strong> — 사회구조 변화에 대응해 운동 전략·방식을 바꾸는 새로운 복지운동 담론이 필요함.</li>
+</ul>
+<p class="sh"><strong>세대운동</strong></p>
+<ul>
+<li><strong>형성</strong> — 2010년대 세대별 복지운동조직 형성: 청년유니온, 민달팽이유니온(청년 주거), 노년유니온 등.</li>
+<li><strong>의미</strong> — 다양한 공론의 장이 중요하며, 각 세대가 입장을 표명할 단체가 많아질 필요가 있음.</li>
+<li><strong>선배시민협회</strong> — 노인을 돌봄의 주체로 보는 '선배시민' 개념의 당사자 조직으로 2024년 초 결성. 향후 노년운동의 주체로 기대됨.</li>
+</ul>
+<p class="sh"><strong>사회복지종사자들의 사회복지운동</strong></p>
+<ul>
+<li><strong>단체 예시</strong> — 부산 사회복지연대, 서울복지시민연대, 세상을 바꾸는 사회복지사 등이 있음.</li>
+<li><strong>의미</strong> — 철학은 달라도 스스로 세력화하고 연대해 목소리를 내는 과정이 중요함.</li>
+</ul>
+<p class="tt"><strong>사회복지운동의 다양한 형태와 예시</strong></p>
+<div class="tw"><table class="c2 flat" style="--fw:11.8em">
+<thead><tr><th>구분</th><th>예시</th></tr></thead><tbody>
+<tr><td data-label="구분">시민운동</td><td data-label="예시">참여연대 등 시민단체의 입법 활동(국민기초생활보장법 제정 등)</td></tr>
+<tr><td data-label="구분">세대운동</td><td data-label="예시">청년유니온, 민달팽이유니온, 노년유니온, 선배시민협회</td></tr>
+<tr><td data-label="구분">사회복지종사자 운동</td><td data-label="예시">부산 사회복지연대, 서울복지시민연대, 세상을 바꾸는 사회복지사</td></tr>
+</tbody></table></div>
+<p class="sh"><strong>정책운동 및 사회운동 사례(Q5)</strong></p>
+<ul>
+<li><strong>주요 성과</strong> — 사회서비스원법 제정(2021), 노인장기요양법 개정(2016), 중대재해처벌법 제정(2022) 등. 서비스 질 향상, 노동자 안전, 시민 권익에 중요한 법임.</li>
+</ul>
+<p class="sh"><strong>사회서비스원법 제정 과정</strong></p>
+<ul>
+<li><strong>배경</strong> — 보육·요양·장애인 등 사회서비스의 공공성이 매우 약했음. 국가 직영 비율이 보육·노인 분야 0.3~0.4%에 불과하고 대부분 민간 위탁.</li>
+<li><strong>시장 실패</strong> — 민간 경쟁으로 질이 높아질 것을 기대했으나, 처우·노동환경 악화와 서비스 질 저하라는 시장 실패가 나타남.</li>
+<li><strong>추진 경과</strong> — 2006년 민주노동당이 제4회 지방선거에서 처음 제시, 문재인 정부가 '사회서비스공단'으로 국정과제 채택. 반대로 '원'으로 후퇴해 시도별 설치됨.</li>
+<li><strong>지연 원인</strong> — 야당·민간 기관장이 '민간 영역 침범'이라며 반대했고(실제로는 국가 재정 지원 영역), 여당도 적극 추진하지 않음. 정책 결정자들이 이용자·돌봄 노동자보다 표심에 좌우됨.</li>
+<li><strong>통과</strong> — 민주노총, 공공운수노조, 한국노총, 정치하는엄마들 등의 입법 로비로 2021년 8월 31일 국회 통과(정부 출범 4년 5개월 만). 예산을 안정적으로 지원받을 기반이 마련됨.</li>
+<li><strong>이후 상황</strong> — 시도 단위 운영이라 서울시는 2024년 조례로 사회서비스원이 폐지됨.</li>
+<li><strong>교수 보충</strong> — 정책은 어떤 철학의 세력·행위자가 만드느냐에 따라 크게 달라짐(민영화 쟁점). 시민이 수혜자에 머물지 말고 목소리를 내야 함.</li>
+</ul>
+<p class="tt"><strong>정책운동 및 사회운동 주요 사례</strong></p>
+<div class="tw"><table class="c3">
+<thead><tr><th>사례</th><th>연도</th><th>의미</th></tr></thead><tbody>
+<tr><td data-label="사례">사회서비스원법 제정</td><td data-label="연도">2021</td><td data-label="의미">사회서비스 공공성 강화와 질적 향상</td></tr>
+<tr><td data-label="사례">노인장기요양법 개정</td><td data-label="연도">2016</td><td data-label="의미">장기요양요원지원센터 설치 등 종사자 권익 보호</td></tr>
+<tr><td data-label="사례">중대재해처벌법 제정</td><td data-label="연도">2022</td><td data-label="의미">노동자 안전 보호</td></tr>
+</tbody></table></div>
+<h3>4. 향후 사회복지정책 과제와 사회복지사의 역할</h3>
+<p class="sh"><strong>향후 사회복지정책 과제와 방향성(Q6)</strong></p>
+<ul>
+<li><strong>사회 변화</strong> — 코로나 팬데믹(2020~2022년), 기후위기, 저출생·고령화 등 인구 구조 변화에 직면함.</li>
+<li><strong>필요한 논의</strong> — 기존 정책도 유효하고 세부 개선도 필요하지만, 전체 방향에 대한 담론을 논의할 시점임.</li>
+<li><strong>핵심 과제 '돌봄'</strong> — 돌봄 위기의 대안으로 사회복지정책의 역할이 요구되며, 기후위기 대안으로도 돌봄이 대두됨.</li>
+<li><strong>탈성장 논의</strong> — 탈성장 논의도 나옴. 케이트 소퍼(Kate Soper)는 성장 너머의 대안적 쾌락으로 돌봄 가능한 시간과 관계 맺기를 중요하게 봄.</li>
+<li><strong>현장의 과제</strong> — 학계의 돌봄 복지국가 논의에 비해 현장 논의가 적어, 현장과 소통하며 하나의 목소리로 모일 필요가 있음.</li>
+<li><strong>당사자 조직의 중요성</strong> — 노인·피돌봄자는 직접 나서기 어렵고 가족도 꺼리는 경우가 많아(보육과 다른 점) 당사자 조직이 돌봄 논의를 이어 가는 것이 중요함.</li>
+<li><strong>교수 보충</strong> — 서로·상호·함께 돌봄 등 논의가 나오나 아직 명확한 방향성이 없는 쉽지 않은 문제임.</li>
+</ul>
+<p class="sh"><span class="mk mw" title="워크북 연습문제 42번에 출제된 부분">📕</span><strong>사회복지정책 실천 주체로서 사회복지사의 역할(Q7)</strong></p>
+<ul>
+<li><strong>정책과 실천의 연계</strong> — 정책과 실천의 연계가 중요하며, 사회복지사가 정책 실천·형성의 주요 행위자로 등장해야 함.</li>
+<li><strong>현실</strong> — 정책 개선 활동에서 사회복지사와 함께한 경험이 거의 없음. 요양보호사·보육교사 등은 직접 나서지만 사회복지사는 나서지 않아 의견 청취 대상에서 제외되어 옴.</li>
+<li><strong>사례 - 사회복지사 처우개선위원회</strong> — 사회정책 위원회에는 노조 대표가 참여하나, 사회복지사 처우개선위원회의 노동자 대표 자리에는 협회 대표(기관장, 교수)가 들어가 사회복지사를 대표하기 어려움.</li>
+<li><strong>사례 - 노동조합 조사</strong> — 2023년 공공운수노조 조사에서 사회복지사 77%가 노조 결성이 필요하다고 했으나, 조합원 중 사회복지사는 0.2%에 불과함.</li>
+<li><strong>적극적 정치참여</strong> — 사회복지사의 정치세력화와 적극적 정치참여가 필요하며, 노동조합이나 결속력 있는 연대(세상을 바꾸는 사회복지사, 사회복지사 연대 등)를 구축해야 함.</li>
+<li><strong>교육의 개선</strong> — 시설 중심 교육의 한계를 개선하고 새로운 사회적 욕구에 대응하는 교육이 필요함.</li>
+<li><strong>교수 보충</strong> — 업무 부담, '착한 일을 하니 조용히 있어야 한다'는 인식 등 한계가 있으나, 법 제정·개정에 참여하고 연대해 목소리를 내야 정책이 끌려가지 않음.</li>
+</ul>
+<h3>5. 학우들에게 전하는 이야기와 정책평론의 눈</h3>
+<p class="sh"><strong>대담자가 학우들에게 하고 싶은 이야기(Q8)</strong></p>
+<ul>
+<li><strong>연대의 중요성</strong> — 노동조합 등 연대가 필요함. 노조는 투쟁뿐 아니라 위원회에 참여해 시민 목소리를 대변하고 제도·법을 만드는 행위자임.</li>
+<li><strong>넓은 시각</strong> — 처우 문제만이 아니라 정책·제도 전체를 아우르는 시각으로 연대해 활동해야 함.</li>
+<li><strong>이론 공부</strong> — 실천 학문이지만 탄탄한 이론에 기반해야 하므로 사회학 등 기본 이론 공부가 필요함.</li>
+<li><strong>세상읽기</strong> — 미시적 실천을 넘어 거시적으로 사회현상을 진단하는 세상읽기가 필요함(예: 불평등이 낳는 구조적 문제와 대안 고민이 클라이언트 문제를 깊이 보게 함).</li>
+<li><strong>마무리 말</strong> — '세상은 저절로 변하지 않는다'(참여연대 표어). 사회복지사는 사회문제에 민감하게 반응·실천하고 대안을 제시해야 함.</li>
+</ul>
+<p class="sh"><strong>방송대 사회복지학과의 교육 과정(교수 보충)</strong></p>
+<ul>
+<li><strong>대학원</strong> — 세미나1은 아리스토텔레스·마르크스·푸코, 세미나2는 계약론·권리론·국가론 고전 강독. 3학기는 프레리·알린스키로 교육을 매개로 한 조직화·연대를 배움.</li>
+<li><strong>학부</strong> — 2024년 1학년 과정이 처음 생겼고, 자격증 과목 외에 분배와 평등, 돌봄과 노동, 사회복지정의론 등 이론 과목을 운영함.</li>
+</ul>
+<p class="sh"><strong>사회복지사의 실천, 프락시스(praxis)</strong></p>
+<ul>
+<li><strong>개념</strong> — 의미를 물으며 실천하는 것. 하는 일의 의미, 정책의 철학적 방향성과 그 지침에 따라 일하는지를 질문함.</li>
+<li><span class="mk mg" title="기출문제(2011~2019) 109번에 출제된 부분">📗</span> <strong>토인비</strong> — 인보관 운동의 시초인 토인비홀과 관련된 인물임. 인보관 운동은 자선조직협회(COS)와 대비되는 개념으로, 지역사회에서 사람들이 함께 공부하고 권리를 자각하며 지역사회를 바꾸는 주체로 나서는 운동임.</li>
+<li><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><strong>베버리지</strong> — 토인비홀의 부관장을 지낸 실천 현장 경험을 바탕으로, 보편복지의 필요성과 사회적 위험에 대한 국가의 대응을 제도화함. 정책 형성을 담당하는 공무원들과 함께 작업함.</li>
+<li><strong>애틀리 총리</strong> — 2차 대전 후 처칠과 경쟁해 당선된 영국 총리, 사회복지사 출신. 베버리지의 보편복지를 실천해 '요람에서 무덤까지' 황금기에 기여함(강의 추가 소개).</li>
+</ul>
+<p class="sh"><strong>정책평론의 눈</strong></p>
+<ul>
+<li><strong>개념</strong> — 정치의 삼각형 구조를 이해하는 눈. 평론은 일을 비판적으로 해석하고 바라보는 것.</li>
+<li><strong>세상읽기</strong> — 세상에 접속해 현실을 드러내고 의미를 부여하는 과정(예: 가난이 계속되는 불평등 구조를 밝혀냄).</li>
+<li><strong>프락시스의 질문</strong> — 사회적 관계 속 나는 누구인지, 공동체를 위해 무엇을 할 수 있는지, 내 일의 의미는 무엇인지 질문하는 과정.</li>
+</ul>
+<p class="sh"><strong>강의를 마치며</strong></p>
+<ul>
+<li><strong>의미 이해의 중요성</strong> — 법 하나를 더 외우기보다 누가 어떤 철학으로 만들었는지 아는 것이 중요함.</li>
+<li><strong>기대</strong> — 정치의 삼각형과 정책의 의미를 기억하고, 현장에서 목소리를 내며 함께 토론하는 동료가 되기를 기대함.</li>
+</ul>
+<p class="more"><a href="사회복지정책론_강의노트.html#l15">15강 강의노트 전체 보기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+    <footer>원본: 사회복지정책론 강의노트 (1~15강) 구글 문서</footer>
+  </main>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const sget = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+const sset = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} };
+function go(id){
+  const el = document.getElementById(id); if(!el) return;
+  const y = el.getBoundingClientRect().top + window.scrollY - $('.bar').getBoundingClientRect().bottom - 8;
+  window.scrollTo({top: Math.max(0,y), behavior:'instant'});
+}
+$('#jump').onchange = e => { if(e.target.value) go(e.target.value); e.target.value=''; };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if(!a) return;
+  const id = a.getAttribute('href').slice(1);
+  if(id === 'top'){ e.preventDefault(); window.scrollTo({top:0}); return; }
+  if(document.getElementById(id)){ e.preventDefault(); go(id); }
+});
+/* 목차 현재 위치 */
+const links = [...document.querySelectorAll('nav.toc a')];
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if(en.isIntersecting){ links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#'+en.target.id)); }
+}), {rootMargin:'-80px 0px -70% 0px'});
+/* 강 강조는 아래 '현재 위치' 코드가 맡음 */
+
+/* ── 현재 위치 줄 · 진행 막대 · 목차 서랍 ── */
+{
+const lecs=[...document.querySelectorAll('section.lec')];
+const bar=document.querySelector('.bar'), wt=document.getElementById('whereTxt'), pi=document.getElementById('progI');
+window.__barY=()=>bar.getBoundingClientRect().bottom+32;
+let last='';
+function where(){
+  const y=window.__barY();
+  let sec=null; for(const s of lecs){ if(s.getBoundingClientRect().top<=y) sec=s; else break; }
+  let h=null; if(sec){ for(const x of sec.querySelectorAll('.ct h3')){ if(x.getBoundingClientRect().top<=y) h=x; else break; } }
+  const max=document.documentElement.scrollHeight-innerHeight;
+  pi.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';
+  const key=(sec?sec.id:'')+'|'+(h?h.id:''); if(key===last) return; last=key;
+  wt.textContent='';
+  if(sec){
+    const b=document.createElement('b'); b.textContent=sec.querySelector('.lh .no').textContent; wt.appendChild(b);
+    const t=h?h.textContent:sec.querySelector('.lh h2').textContent;
+    wt.appendChild(document.createTextNode(' '+t.replace(/[0-9]\uFE0F?\u20E3/g,'').replace(/\s+/g,' ').trim()));
+  } else wt.textContent='처음 · 목차 버튼으로 강을 고르세요';
+  document.querySelectorAll('nav.toc > ol > li > a').forEach(x=>x.classList.toggle('on',!!sec && x.getAttribute('href')==='#'+sec.id));
+}
+let tk=false; addEventListener('scroll',()=>{ if(!tk){ tk=true; requestAnimationFrame(()=>{ tk=false; where(); }); } },{passive:true});
+addEventListener('resize',where); where(); setTimeout(where,600);
+const nav=document.getElementById('toc'), tb=document.getElementById('tocBtn');
+function openToc(on){
+  document.body.classList.toggle('tocopen',on); tb.setAttribute('aria-expanded',String(on));
+  if(on){ const c=nav.querySelector('ul.sub a.on')||nav.querySelector(':scope > ol > li > a.on');
+    if(c){ const r=c.getBoundingClientRect(), nr=nav.getBoundingClientRect(); nav.scrollTop+=r.top-nr.top-nr.height/3; } }
+}
+tb.onclick=()=>openToc(!document.body.classList.contains('tocopen'));
+document.getElementById('scrim').onclick=()=>openToc(false);
+nav.addEventListener('click',e=>{ if(e.target.closest('a')) openToc(false); });
+addEventListener('keydown',e=>{ if(e.key==='Escape') openToc(false); });
+}
+/* 출제 부분만 */
+const FK='policy-note-focus';
+function setFocus(on){ document.body.classList.toggle('focus', on); $('#focusBtn').setAttribute('aria-pressed', String(on)); sset(FK, on?'1':'0'); }
+$('#focusBtn').onclick = () => setFocus(!document.body.classList.contains('focus'));
+setFocus(sget(FK) === '1');
+/* 글자 크기 */
+const ZK='cm-note-fs', ZL=[13,14,15,16.5,18,20]; let zi = ZL.indexOf(parseFloat(sget(ZK))); if(zi<0) zi=2;
+function setFs(){ document.body.style.fontSize = ZL[zi]+'px'; $('#fsDown').disabled = zi===0; $('#fsUp').disabled = zi===ZL.length-1; sset(ZK, String(ZL[zi])); }
+$('#fsDown').onclick = () => { if(zi>0){ zi--; setFs(); } };
+$('#fsUp').onclick = () => { if(zi<ZL.length-1){ zi++; setFs(); } };
+setFs();
+/* 테마 */
+const TK='cm-note-theme';
+const cur = () => document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const paint = () => { $('#themeBtn').textContent = cur()==='dark' ? '라이트' : '다크'; };
+(() => { const t = sget(TK); if(t) document.documentElement.setAttribute('data-theme', t); paint(); })();
+$('#themeBtn').onclick = () => { const n = cur()==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme', n); sset(TK, n); paint(); };
+</script>
+<!-- 형광펜: 글을 드래그(휴대폰은 길게 눌러 선택)하면 색 버튼이 뜸. 이 기기 브라우저에 저장 + (선택) 깃허브 Gist로 기기 간 연동 -->
+<style>
+mark.hl{color:inherit;border-radius:2px;padding:0 1px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.hl-y{background:#fde68a}
+mark.hl-g{background:#bbf7d0}
+mark.hl-p{background:#fbcfe8}
+mark.hl-b{background:#bfdbfe}
+mark.hl-o{background:#fed7aa}
+mark.hl-r{background:#fecaca}
+mark.hl-v{background:#ddd6fe}
+mark.hl-t{background:#99f6e4}
+:is(.ct th,.ct table.long td:first-child) mark.hl{color:#1f2937}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.ct th,.ct table.long td:first-child) mark.hl{color:inherit}}:root[data-theme="dark"] :is(.ct th,.ct table.long td:first-child) mark.hl{color:inherit}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) mark.hl-y{background:#6b5a14}:root:not([data-theme="light"]) mark.hl-g{background:#1f5135}:root:not([data-theme="light"]) mark.hl-p{background:#6a2a4c}:root:not([data-theme="light"]) mark.hl-b{background:#23416e}:root:not([data-theme="light"]) mark.hl-o{background:#7a4416}:root:not([data-theme="light"]) mark.hl-r{background:#7a2626}:root:not([data-theme="light"]) mark.hl-v{background:#43306f}:root:not([data-theme="light"]) mark.hl-t{background:#155e57}}
+:root[data-theme="dark"] mark.hl-y{background:#6b5a14}:root[data-theme="dark"] mark.hl-g{background:#1f5135}:root[data-theme="dark"] mark.hl-p{background:#6a2a4c}:root[data-theme="dark"] mark.hl-b{background:#23416e}:root[data-theme="dark"] mark.hl-o{background:#7a4416}:root[data-theme="dark"] mark.hl-r{background:#7a2626}:root[data-theme="dark"] mark.hl-v{background:#43306f}:root[data-theme="dark"] mark.hl-t{background:#155e57}
+.hlbar{position:fixed;z-index:60;display:flex;flex-wrap:wrap;max-width:calc(100vw - 20px);align-items:center;gap:6px;padding:6px 8px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.hlbar[hidden]{display:none}
+.hlbar button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.12);padding:0;cursor:pointer}
+.hlbar button.y{background:#fde68a}.hlbar button.g{background:#bbf7d0}.hlbar button.p{background:#fbcfe8}.hlbar button.b{background:#bfdbfe}.hlbar button.o{background:#fed7aa}.hlbar button.r{background:#fecaca}.hlbar button.v{background:#ddd6fe}.hlbar button.t{background:#99f6e4}
+.hlbar button.x{width:auto;height:30px;border-radius:8px;padding:0 10px;background:var(--soft);color:var(--ink);font:inherit;font-size:13px;border:1px solid var(--line)}
+@media (max-width:640px),(pointer:coarse){.hlbar button{width:34px;height:34px}.hlbar button.x{height:36px}}
+.hlsync{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;line-height:1.6}
+.hlsync summary{cursor:pointer;font-weight:700}
+.hlsync .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hlsync input{flex:1 1 220px;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+.hlsync .st{color:var(--sub);margin-top:6px}
+.hlsync .st.ok{color:var(--note)}.hlsync .st.err{color:var(--m6)}
+.hlsync [hidden]{display:none!important}
+.hltools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+</style>
+<div class="hlbar" id="hlbar" hidden role="toolbar" aria-label="형광펜">
+  <button class="y" data-c="y" title="노랑" aria-label="노랑 형광펜"></button>
+  <button class="g" data-c="g" title="연두" aria-label="연두 형광펜"></button>
+  <button class="p" data-c="p" title="분홍" aria-label="분홍 형광펜"></button>
+  <button class="b" data-c="b" title="하늘" aria-label="하늘 형광펜"></button>
+  <button class="o" data-c="o" title="주황" aria-label="주황 형광펜"></button>
+  <button class="r" data-c="r" title="빨강" aria-label="빨강 형광펜"></button>
+  <button class="v" data-c="v" title="보라" aria-label="보라 형광펜"></button>
+  <button class="t" data-c="t" title="민트" aria-label="민트 형광펜"></button>
+  <button class="x" id="hlDel" hidden>지우기</button>
+</div>
+<script>
+(function(){
+const PAGE='사회복지정책론_요약노트';
+const KEY='pol-short-hl-v1', TOK='study-gist-token', GID='study-gist-id', GDESC='study 공부방 형광펜 (자동 저장)';
+const FILE=PAGE+'.json';
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+// H: [{id,lec,s,e,c,t,u(수정시각),d(지움 표시)}]
+let H=[];try{H=JSON.parse(ls.get(KEY)||'[]')||[]}catch(e){H=[]}
+H.forEach(h=>{if(!h.u)h.u=1;});
+const live=()=>H.filter(h=>!h.d);
+const bar=document.getElementById('hlbar'), del=document.getElementById('hlDel');
+let curRange=null, curId=null;
+const box=sec=>sec.querySelector('.ct');
+function texts(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const a=[];let n;while(n=w.nextNode())a.push(n);return a;}
+function offsetOf(root,node,off){let s=0;for(const t of texts(root)){if(t===node)return s+off;s+=t.length;}const r=document.createRange();r.setStart(root,0);r.setEnd(node,off);return r.toString().length;}
+function wrap(root,start,end,c,id){
+  let pos=0;
+  for(const t of texts(root)){
+    const a=pos,b=pos+t.length;pos=b;
+    if(b<=start||a>=end)continue;
+    let node=t;const s=Math.max(start,a)-a,e=Math.min(end,b)-a;
+    if(!node.data.slice(s,e).trim())continue;
+    if(e<node.length)node.splitText(e);
+    if(s>0)node=node.splitText(s);
+    const m=document.createElement('mark');m.className='hl hl-'+c;m.dataset.id=id;
+    node.parentNode.insertBefore(m,node);m.appendChild(node);
+  }
+}
+function unwrap(id){document.querySelectorAll('mark.hl[data-id="'+id+'"]').forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize();});}
+function render(){
+  document.querySelectorAll('.ct mark.hl').forEach(m=>unwrap(m.dataset.id));
+  live().forEach(h=>{const sec=document.getElementById(h.lec);if(!sec)return;const root=box(sec);
+    const txt=texts(root).map(t=>t.data).join('');
+    let s=h.s,e=h.e;
+    if(txt.slice(s,e)!==h.t){let best=-1,i=txt.indexOf(h.t);while(i>=0){if(best<0||Math.abs(i-h.s)<Math.abs(best-h.s))best=i;i=txt.indexOf(h.t,i+1);}if(best<0||!h.t)return;s=best;e=best+h.t.length;}
+    wrap(root,s,e,h.c,h.id);});
+  paint();
+}
+function commit(){ls.set(KEY,JSON.stringify(H));paint();queuePush();}
+/* 강의노트의 형광펜을 요약노트에도 표시 (같은 글이 요약에 남아 있는 것만) */
+const NKEY='pol-note-hl-v1', NFILE='사회복지정책론_강의노트.json';
+function importNote(src){
+  if(!Array.isArray(src)||!src.length)return false;
+  let ch=false;
+  src.forEach(n=>{
+    if(!n||!n.id||!n.t)return;
+    const id='n-'+n.id, mine=H.find(h=>h.id===id);
+    if(mine&&(mine.u||0)>=(n.u||0))return;
+    if(n.d){if(mine&&!mine.d){mine.d=1;mine.u=n.u;ch=true;}return;}
+    const sec=document.getElementById(n.lec);if(!sec)return;
+    const txt=texts(box(sec)).map(t=>t.data).join('');
+    let best=-1,i=txt.indexOf(n.t);while(i>=0){if(best<0||Math.abs(i-n.s)<Math.abs(best-n.s))best=i;i=txt.indexOf(n.t,i+1);}
+    if(best<0)return;
+    const h={id,lec:n.lec,s:best,e:best+n.t.length,c:n.c,t:n.t,u:n.u||1};
+    if(mine)Object.assign(mine,h,{d:undefined});else H.push(h);
+    ch=true;
+  });
+  if(ch)ls.set(KEY,JSON.stringify(H));
+  return ch;
+}
+try{importNote(JSON.parse(ls.get(NKEY)||'[]'));}catch(e){}
+function hide(){bar.hidden=true;curRange=null;curId=null;del.hidden=true;}
+function place(rect){
+  bar.hidden=false;
+  const w=bar.offsetWidth,h=bar.offsetHeight;
+  const touch=matchMedia('(pointer:coarse)').matches||innerWidth<=640;
+  let x=rect.left+rect.width/2-w/2, y;
+  if(touch){y=rect.bottom+34; if(y+h>innerHeight-8)y=rect.top-h-72;}
+  else{y=rect.top-h-8; if(y<70)y=rect.bottom+8;}
+  x=Math.max(8,Math.min(x,innerWidth-w-8));
+  y=Math.max(64,Math.min(y,innerHeight-h-8));
+  bar.style.left=x+'px';bar.style.top=y+'px';
+}
+function check(){
+  const sel=getSelection();
+  if(!sel||sel.isCollapsed||!sel.rangeCount){ return; }
+  const r=sel.getRangeAt(0);
+  const el=r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement;
+  const sec=el.closest('section.lec');
+  if(!sec||!box(sec).contains(r.startContainer)||!box(sec).contains(r.endContainer)){hide();return;}
+  if(!r.toString().trim()){hide();return;}
+  curRange=r;curId=null;del.hidden=true;place(r.getBoundingClientRect());
+}
+let tm;
+document.addEventListener('selectionchange',()=>{clearTimeout(tm);tm=setTimeout(check,250);});
+document.addEventListener('mouseup',()=>setTimeout(check,10));
+document.addEventListener('click',e=>{
+  if(bar.contains(e.target))return;
+  const m=e.target.closest('mark.hl');
+  const sel=getSelection();
+  if(m&&(!sel||sel.isCollapsed)){curId=m.dataset.id;curRange=null;del.hidden=false;place(m.getClientRects()[0]||m.getBoundingClientRect());return;}
+  if(!sel||sel.isCollapsed)hide();
+});
+bar.addEventListener('mousedown',e=>e.preventDefault());
+bar.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const now=Date.now();
+  if(b===del){if(curId){unwrap(curId);const h=H.find(h=>h.id===curId);if(h){h.d=1;h.u=now;}commit();}hide();return;}
+  const c=b.dataset.c;
+  if(curId){
+    document.querySelectorAll('mark.hl[data-id="'+curId+'"]').forEach(m=>m.className='hl hl-'+c);
+    const h=H.find(h=>h.id===curId);if(h){h.c=c;h.u=now;}commit();hide();return;}
+  if(!curRange)return;
+  const r=curRange;const sec=(r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement).closest('section.lec');const root=box(sec);
+  let s=offsetOf(root,r.startContainer,r.startOffset), e2=offsetOf(root,r.endContainer,r.endOffset);
+  if(e2<=s){hide();return;}
+  const txt=texts(root).map(t=>t.data).join('');
+  live().filter(h=>h.lec===sec.id&&h.s<e2&&h.e>s).forEach(h=>{unwrap(h.id);h.d=1;h.u=now;});
+  const id=now.toString(36)+Math.random().toString(36).slice(2,6);
+  wrap(root,s,e2,c,id);
+  H.push({id,lec:sec.id,s,e:e2,c,t:txt.slice(s,e2),u:now});commit();
+  getSelection().removeAllRanges();hide();
+});
+addEventListener('scroll',()=>{if(bar.hidden)return;if(matchMedia('(pointer:coarse)').matches||innerWidth<=640){const m=curId&&document.querySelector('mark.hl[data-id="'+curId+'"]');if(curRange)place(curRange.getBoundingClientRect());else if(m)place(m.getClientRects()[0]||m.getBoundingClientRect());else hide();}else hide();},{passive:true});
+
+/* ---- 소개 칸: 모두 지우기 + 기기 간 연동 ---- */
+const intro=document.querySelector('section.intro');
+const tools=document.createElement('div');tools.className='hltools';
+const cb=document.createElement('button');cb.className='btn';cb.title='형광펜을 모두 지움(연동 중이면 다른 기기에서도 지워짐)';
+tools.appendChild(cb);
+const sync=document.createElement('details');sync.className='hlsync';
+sync.innerHTML='<summary>형광펜 PC·휴대폰 연동</summary>'+
+ '<div class="st" id="hlSt"></div>'+
+ '<div id="hlSetup"><div>깃허브에서 만든 <b>Gist 전용 토큰</b>을 붙여넣고 연결을 누르세요. 토큰은 이 기기 브라우저에만 보관됩니다.</div>'+
+ '<div class="row"><input id="hlTok" type="password" autocomplete="off" placeholder="ghp_ 로 시작하는 토큰"><button class="btn" id="hlConn">연결</button></div></div>'+
+ '<div class="row" id="hlOn" hidden><button class="btn" id="hlNow">지금 맞추기</button><button class="btn" id="hlOff">이 기기 연결 끊기</button></div>';
+intro.appendChild(tools);intro.appendChild(sync);
+const $=s=>sync.querySelector(s);
+let armed=false;
+function paint(){if(armed)return;const n=live().length;cb.textContent='형광펜 '+n+'개 지우기';cb.style.display=n?'':'none';}
+cb.onclick=()=>{if(!armed){armed=true;cb.textContent='한 번 더 누르면 모두 지움';setTimeout(()=>{armed=false;paint();},3000);return;}
+  const now=Date.now();live().forEach(h=>{unwrap(h.id);h.d=1;h.u=now;});armed=false;commit();};
+
+function status(msg,cls){const st=$('#hlSt');st.textContent=msg;st.className='st'+(cls?' '+cls:'');}
+function ui(){const on=!!ls.get(TOK);$('#hlSetup').hidden=on;$('#hlOn').hidden=!on;if(!on)status('연결 안 됨 — 형광펜은 이 기기에만 저장됩니다.');}
+const API='https://api.github.com';
+async function gh(path,opt={}){
+  const r=await fetch(API+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+ls.get(TOK),'X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+  if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e;}
+  return r.status===204?null:r.json();
+}
+function merge(remote){
+  const m=new Map();[...remote,...H].forEach(h=>{const o=m.get(h.id);if(!o||(h.u||0)>=(o.u||0))m.set(h.id,h);});
+  const month=30*864e5, now=Date.now();
+  H=[...m.values()].filter(h=>!(h.d&&now-h.u>month)); // 지운 표시는 30일 뒤 정리
+}
+async function findGist(){
+  let id=ls.get(GID);
+  if(id){try{return await gh('/gists/'+id);}catch(e){if(e.status!==404)throw e;}}
+  for(let page=1;page<=10;page++){
+    const list=await gh('/gists?per_page=100&page='+page);
+    const g=list.find(g=>g.description===GDESC);
+    if(g){ls.set(GID,g.id);return await gh('/gists/'+g.id);}
+    if(list.length<100)break;
+  }
+  const g=await gh('/gists',{method:'POST',body:JSON.stringify({description:GDESC,public:false,files:{[FILE]:{content:'[]'}}})});
+  ls.set(GID,g.id);return g;
+}
+async function readRemote(g){
+  const f=g.files&&g.files[FILE];if(!f)return [];
+  let txt=f.content;
+  if(f.truncated){txt=await (await fetch(f.raw_url)).text();}
+  try{return JSON.parse(txt)||[]}catch(e){return []}
+}
+let busy=false, again=false;
+async function syncNow(){
+  if(!ls.get(TOK))return;
+  if(busy){again=true;return;}busy=true;
+  try{
+    status('맞추는 중…');
+    const g=await findGist();
+    merge(await readRemote(g));
+    try{const nf=g.files&&g.files[NFILE];if(nf){const t=nf.truncated?await (await fetch(nf.raw_url)).text():nf.content;importNote(JSON.parse(t)||[]);}}catch(e){}
+    ls.set(KEY,JSON.stringify(H));render();
+    await gh('/gists/'+g.id,{method:'PATCH',body:JSON.stringify({files:{[FILE]:{content:JSON.stringify(H)}}})});
+    const d=new Date();status('연동됨 · '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')+' 저장','ok');
+  }catch(e){
+    if(e.status===401||e.status===403)status('토큰이 맞지 않거나 Gist 권한이 없습니다. 토큰을 확인해 주세요.','err');
+    else status('연동하지 못했습니다(인터넷 연결 확인). 형광펜은 이 기기에는 저장되어 있습니다.','err');
+  }finally{busy=false;if(again){again=false;syncNow();}}
+}
+let pt;function queuePush(){if(!ls.get(TOK))return;clearTimeout(pt);pt=setTimeout(syncNow,1500);}
+$('#hlConn').onclick=async()=>{const v=$('#hlTok').value.trim();if(!v){status('토큰을 붙여넣어 주세요.','err');return;}
+  ls.set(TOK,v);$('#hlTok').value='';ls.del(GID);ui();await syncNow();if(/토큰이 맞지/.test($('#hlSt').textContent)){ls.del(TOK);ui();status('토큰이 맞지 않거나 Gist 권한이 없습니다. 토큰을 확인해 주세요.','err');}};
+$('#hlNow').onclick=()=>syncNow();
+$('#hlOff').onclick=()=>{ls.del(TOK);ls.del(GID);ui();};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow();});
+render();ui();syncNow();
+})();
+</script>
+
+<!-- 목차 하위: 강의명 아래 소제목(h3)까지 보이고, 강의별로 접고 펼 수 있음 -->
+<style>
+nav.toc li.tl{position:relative}
+nav.toc li.tl>.tg{position:absolute;left:-4px;top:4px;width:20px;height:22px;border:0;background:none;color:var(--sub);cursor:pointer;font-size:11px;line-height:22px;padding:0;border-radius:4px;transition:transform .15s}
+nav.toc li.tl>.tg:hover{background:var(--accent-soft);color:var(--accent)}
+nav.toc li.tl.open>.tg{transform:rotate(90deg)}
+nav.toc li.tl>a{margin-left:14px}
+nav.toc ul.sub{list-style:none;margin:2px 0 6px 36px;padding:0 0 0 8px;border-left:1px solid var(--line);display:none}
+nav.toc li.tl.open>ul.sub{display:block}
+nav.toc ul.sub a{display:block;padding:3px 8px;font-size:12.5px;line-height:1.4;color:var(--sub);margin:0}
+nav.toc ul.sub a:hover{color:var(--ink)}
+nav.toc ul.sub a.on{color:var(--accent);background:var(--accent-soft);font-weight:700}
+nav.toc .tocall{float:right;border:0;background:none;color:var(--accent);font:inherit;font-size:11.5px;letter-spacing:0;cursor:pointer;padding:0 2px}
+</style>
+<script>
+(function(){
+const nav=document.querySelector('nav.toc');if(!nav)return;
+const SK='toc-open-'+location.pathname.split('/').pop();
+const get=()=>{try{return JSON.parse(localStorage.getItem(SK)||'null')}catch(e){return null}};
+const put=v=>{try{localStorage.setItem(SK,JSON.stringify(v))}catch(e){}};
+let open=new Set(get()||[]);
+const subLinks=[];
+nav.querySelectorAll(':scope > ol > li').forEach(li=>{
+  const a=li.querySelector('a');if(!a)return;const id=a.getAttribute('href').slice(1);
+  const sec=document.getElementById(id);if(!sec)return;
+  const hs=[...sec.querySelectorAll('.ct h3')];if(!hs.length)return;
+  li.classList.add('tl');
+  const ul=document.createElement('ul');ul.className='sub';
+  hs.forEach((h,i)=>{if(!h.id)h.id=id+'-h'+(i+1);
+    const t=h.textContent.replace(/[0-9]️?⃣|📙|📕|📗|📝/g,'').replace(/\s+/g,' ').trim();
+    const sa=document.createElement('a');sa.href='#'+h.id;sa.textContent=t;sa.title=t;
+    const sli=document.createElement('li');sli.appendChild(sa);ul.appendChild(sli);subLinks.push([sa,h]);});
+  li.appendChild(ul);
+  const b=document.createElement('button');b.className='tg';b.type='button';b.textContent='▶';b.setAttribute('aria-label',a.textContent.trim()+' 소제목 펼치기/접기');
+  li.insertBefore(b,a);
+  const set=(on)=>{li.classList.toggle('open',on);b.setAttribute('aria-expanded',String(on));};
+  set(open.has(id));
+  b.onclick=()=>{const on=!li.classList.contains('open');set(on);on?open.add(id):open.delete(id);if(autoLi===li)autoLi=null;put([...open]);paintAll();};
+  li._set=set;li._id=id;
+});
+const h2=nav.querySelector('h2');
+const all=document.createElement('button');all.className='tocall';all.type='button';
+const tls=[...nav.querySelectorAll('li.tl')];
+function paintAll(){all.textContent=tls.every(li=>li.classList.contains('open'))?'모두 접기':'모두 펼치기';}
+all.onclick=()=>{const on=!tls.every(li=>li.classList.contains('open'));tls.forEach(li=>{li._set(on);on?open.add(li._id):open.delete(li._id);});put([...open]);paintAll();};
+if(h2)h2.appendChild(all);paintAll();
+// 현재 보고 있는 소제목 표시 + 그 강의는 자동으로 펼침
+let last=null,autoLi=null;
+function mark(){
+  // 지금 보고 있는 강의(섹션)를 먼저 정하고, 그 강의 안에서만 소제목을 찾음
+  let sec=null;document.querySelectorAll('section.lec').forEach(s=>{if(s.getBoundingClientRect().top<(window.__barY?window.__barY():140))sec=s;});
+  let cur=null;
+  if(sec)for(const [a,h] of subLinks){if(!sec.contains(h))continue;if(h.getBoundingClientRect().top<(window.__barY?window.__barY():140))cur=a;else break;}
+  const key=(sec?sec.id:'')+'|'+(cur?cur.getAttribute('href'):'');
+  if(key===last)return;last=key;
+  subLinks.forEach(([a])=>a.classList.toggle('on',a===cur));
+  const li=sec?nav.querySelector('li.tl > a[href="#'+sec.id+'"]')?.parentElement:null;
+  // 스크롤로 자동으로 펼친 강의는 지나가면 다시 접음(직접 펼친 강의는 그대로 둠)
+  if(autoLi&&autoLi!==li&&!open.has(autoLi._id)){autoLi._set(false);autoLi=null;paintAll();}
+  if(li&&!li.classList.contains('open')){li._set(true);autoLi=li;paintAll();}
+  const tgt=cur||(li&&li.querySelector('a'));
+  if(tgt){const r=tgt.getBoundingClientRect(),nr=nav.getBoundingClientRect();
+    if(r.top<nr.top||r.bottom>nr.bottom)nav.scrollTop+=r.top-nr.top-nr.height/3;}
+}
+let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;mark();});}},{passive:true});
+setTimeout(mark,300);
+})();
+</script>
+
+<!-- 문제지 → 강의노트 바로가기: 주소 끝 #n=강id~출제표시~글조각 을 찾아 이동하고 잠깐 강조 -->
+<style>
+.dl-flash{animation:dlflash 2.6s ease-out 1;border-radius:6px}
+@keyframes dlflash{0%,35%{background:#ffe58a;box-shadow:0 0 0 4px #ffe58a}100%{background:transparent;box-shadow:0 0 0 4px transparent}}
+:root[data-theme="dark"] .dl-flash{animation-name:dlflashd}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dl-flash{animation-name:dlflashd}}
+@keyframes dlflashd{0%,35%{background:#5c4d12;box-shadow:0 0 0 4px #5c4d12}100%{background:transparent;box-shadow:0 0 0 4px transparent}}
+.ct table.c3 tbody td:first-child,.ct table.c4 tbody td:first-child{white-space:normal;width:auto;min-width:5.5em}
+</style>
+<script>
+(function(){
+const norm=s=>s.replace(/[0-9]️?⃣|📕|📝|📙/g,'').replace(/[\s​]+/g,'');
+function find(){
+  const h=decodeURIComponent(location.hash||'');
+  const m=h.match(/^#n=([^~]+)~([01])~(.+)$/);if(!m)return;
+  const sec=document.getElementById(m[1]);if(!sec)return;
+  const want=norm(m[3]);
+  const els=[...sec.querySelectorAll('.ct h3, .ct p, .ct li, .ct tr, .ct .cn-row')];
+  let hit=els.filter(e=>norm(e.textContent).includes(want));
+  if(m[2]==='1'){const mk=hit.filter(e=>e.querySelector('.mk'));if(mk.length)hit=mk;}
+  const el=hit[0]||sec;
+  const bar=document.querySelector('.bar');const off=(bar?bar.getBoundingClientRect().bottom:60)+24;
+  const go=()=>scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-off),behavior:'instant'});
+  go();setTimeout(go,350);setTimeout(go,900);
+  if(el!==sec){el.classList.remove('dl-flash');void el.offsetWidth;el.classList.add('dl-flash');}
+}
+addEventListener('hashchange',find);
+if(document.readyState==='complete')find();else addEventListener('load',find);
+})();
+</script>
+
+</body>
+</html>
