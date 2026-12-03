@@ -141,7 +141,7 @@ document.getElementById('grid').innerHTML = GRS.map(g => `<h3 class="grp">${esc(
     <div class="row"><span class="tag q">문제·정리</span><div class="links">${s.quiz.filter(x => x.k !== '문서').length ? s.quiz.filter(x => x.k !== '문서').map(lk).join('') : '<span class="none">아직 없음</span>'}</div></div>
     ${[...s.notes, ...s.quiz].some(x => x.k === '문서') ? `<div class="row"><span class="tag f">구글 문서</span><div class="links">${[...s.notes, ...s.quiz].filter(x => x.k === '문서').map(lk).join('')}</div></div>` : ''}
     <div class="row"><span class="tag f">폴더</span><div class="links">${lk({t:'과목 폴더 열기', k:'폴더', u:s.folder})}</div></div>
-    ${s.memo ? `<p class="memo">${esc(s.memo).replace(/([54])\uFE0F?\u20E3/g,'<span class="yb y$1">2$1</span>')}</p>` : ''}
+    ${s.memo ? `<p class="memo">${esc(s.memo).replace(/([54])\uFE0F?\u20E3/g,'<span class="yb y$1">$1</span>')}</p>` : ''}
   </section>`).join('')).join('');
 document.querySelectorAll('.jump a').forEach(a => a.addEventListener('click', e => {
   const el = document.querySelector(a.getAttribute('href')); if(!el) return; e.preventDefault(); el.scrollIntoView({block:'start'});
