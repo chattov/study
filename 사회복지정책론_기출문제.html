@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<script>document.documentElement.setAttribute("data-theme","light")</script>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="keep-scroll.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사회복지정책론 6~15강 기출문제</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 회색 책상 위에 놓인 A4 시험지 한 장. 머리말 표 → 2단 문항 → 끝. 상단에는 얇은 감독 바, 오른쪽에는 OMR 답안지 서랍 */
+:root{
+  --desk:#e6dfcf; --paper:#f8f3e6; --ink:#2f2a23; --sub:#6b6457; --rule:#3a3329; --hair:#d6cbb4;
+  --soft:#efe7d5; --mark:#2f2a23; --mark-ink:#f8f3e6;
+  --red:#d0221b; --red-soft:#fdecea; --blue:#1d4fa3; --blue-soft:#e9eff9;
+  --bar:#f3ecdc;
+  --f-q:"Noto Serif KR","Batang","AppleMyungjo",serif;
+  --f-ui:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --desk:#101216; --paper:#1b1e23; --ink:#e8e9ec; --sub:#a2a7b0; --rule:#cfd2d8; --hair:#3a3f47;
+  --soft:#242830; --mark:#e8e9ec; --mark-ink:#16181c;
+  --red:#ff6b62; --red-soft:#3a1f1e; --blue:#8fb3f5; --blue-soft:#1f2a3d; --bar:#16181c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#101216; --paper:#1b1e23; --ink:#e8e9ec; --sub:#a2a7b0; --rule:#cfd2d8; --hair:#3a3f47;
+  --soft:#242830; --mark:#e8e9ec; --mark-ink:#16181c;
+  --red:#ff6b62; --red-soft:#3a1f1e; --blue:#8fb3f5; --blue-soft:#1f2a3d; --bar:#16181c; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* 감독 바 */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--bar)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bar);border-bottom:1px solid var(--hair)}
+.bar-in{max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-block:8px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar label{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.bar select{max-width:min(250px,52vw);border:1px solid var(--hair);background:var(--paper);border-radius:6px;padding:4px 8px;font-size:14px}
+.count{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.count small{font-weight:500;color:var(--sub)}
+.prog{flex:1 1 120px;min-width:80px;height:5px;background:var(--hair);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
+.sp{display:flex;gap:6px;margin-left:auto}
+.b{border:1px solid var(--rule);background:var(--paper);border-radius:6px;padding:5px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.b:hover{background:var(--soft)}
+.b.main{background:var(--ink);color:var(--paper)}
+.b.main:hover{opacity:.88}
+.b.warn{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+.b.ghost{border-color:var(--hair);font-weight:500}
+.fs{display:inline-flex;align-items:center;border:1px solid var(--hair);border-radius:6px;overflow:hidden;background:var(--paper)}
+.fs button{border:0;background:transparent;padding:4px 9px;white-space:nowrap;font-size:14px;font-weight:700;line-height:1.4}
+.fs button:hover:not(:disabled){background:var(--soft)}
+.fs button:disabled{opacity:.35;cursor:default}
+.fs output{min-width:3.2em;text-align:center;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;border-inline:1px solid var(--hair);padding:5px 2px;line-height:1.4}
+.sheet{zoom:var(--zoom,1)}
+
+/* 시험지 */
+.desk{padding-block:20px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet{max-width:1000px;margin:0 auto;background:var(--paper);border:1px solid var(--hair);box-shadow:0 2px 0 var(--hair),0 10px 30px rgba(0,0,0,.06);padding:34px 40px 48px}
+.ht{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--sub);border-bottom:1px solid var(--rule);padding-bottom:6px}
+.title{text-align:center;margin:18px 0 6px}
+.title .t1{font-family:var(--f-q);font-size:15px;font-weight:600;letter-spacing:.06em}
+.title h1{font-family:var(--f-q);font-weight:900;font-size:34px;letter-spacing:.18em;margin:2px 0 0;text-wrap:balance}
+.title .t2{font-size:13px;color:var(--sub);margin-top:2px}
+.info{width:100%;border-collapse:collapse;margin:16px 0 8px;font-size:14px;table-layout:fixed}
+.info th,.info td{border:1px solid var(--rule);padding:6px 8px;text-align:center}
+.info th{background:var(--soft);font-weight:700;width:12%}
+.info input{width:100%;border:0;background:transparent;text-align:center;padding:2px;min-width:0}
+.info td.num{font-variant-numeric:tabular-nums;font-weight:700}
+.notice{font-size:13px;color:var(--sub);border:1px solid var(--hair);padding:8px 12px;margin:0 0 6px;line-height:1.55}
+.notice b{color:var(--ink)}
+
+/* 성적표 */
+.report{border:2px solid var(--red);margin:14px 0 4px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:14px 20px;align-items:center}
+.score{font-family:var(--f-q);color:var(--red);text-align:center;line-height:1.1;min-width:120px}
+.score .v{font-size:52px;font-weight:900;font-variant-numeric:tabular-nums}
+.score .u{font-size:16px;font-weight:700}
+.score .s{display:block;font-family:var(--f-ui);font-size:13px;color:var(--sub);margin-top:4px}
+.rep-r{min-width:0}
+.lecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px;margin-bottom:10px}
+.lecs a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--hair);padding:3px 4px;text-align:center;font-size:12px;line-height:1.35;font-variant-numeric:tabular-nums}
+.lecs a b{display:block;font-size:13px}
+.lecs a.bad b{color:var(--red)}
+.rep-btns{display:flex;flex-wrap:wrap;gap:6px}
+
+/* 문항 2단 */
+.qs{column-count:2;column-gap:36px;column-rule:1px solid var(--rule);margin-top:18px}
+.lh{column-span:all;font-family:var(--f-q);font-weight:700;font-size:16px;border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:5px 2px;margin:20px 0 14px;display:flex;justify-content:space-between;gap:10px}
+.lh:first-child{margin-top:0}
+.lh span{font-family:var(--f-ui);font-size:12px;font-weight:500;color:var(--sub);white-space:nowrap;align-self:center}
+.q{break-inside:avoid;margin:0 0 22px;position:relative;font-family:var(--f-q);font-size:15.5px;line-height:1.7}
+.qt{margin:0 0 8px;font-weight:600;padding-left:2.1em;text-indent:-2.1em}
+.qt .no{font-weight:900;display:inline-block;min-width:2.1em;text-indent:0}
+.box{border:1px solid var(--rule);padding:14px 12px 8px;margin:4px 0 10px 1.2em;position:relative;white-space:pre-line;font-size:14.5px}
+.box .lb{position:absolute;top:-.8em;left:50%;transform:translateX(-50%);background:var(--paper);padding:0 8px;font-size:13px;font-weight:700;white-space:nowrap}
+.ops{list-style:none;margin:0;padding:0 0 0 1.2em;display:grid;gap:2px}
+.op{width:100%;display:flex;gap:6px;align-items:flex-start;text-align:left;border:0;background:transparent;padding:3px 6px;border-radius:4px;font-family:var(--f-q);font-size:15px;line-height:1.6}
+.op:hover:not(:disabled){background:var(--soft)}
+.op .c{flex:none;width:1.5em;height:1.5em;border:1.5px solid var(--ink);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--f-ui);font-size:12px;font-weight:700;margin-top:.1em;transition:background .12s,color .12s}
+.op .tx{min-width:0}
+.op.on .c{background:var(--mark);color:var(--mark-ink);border-color:var(--mark)}
+.op.on .tx{font-weight:600}
+.op:disabled{cursor:default}
+/* 채점 표시 */
+.graded .op.key .c{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--red)}
+.graded .op.key .tx{color:var(--red);font-weight:700}
+.graded .op.on.wrong .tx{text-decoration:line-through;text-decoration-color:var(--red)}
+.qt .no{position:relative}
+.res-o .qt .no::after,.res-x .qt .no::after{content:"";position:absolute;left:-.35em;top:50%;width:1.9em;height:1.9em;transform:translateY(-50%);pointer-events:none}
+.res-o .qt .no::after{border:2.5px solid var(--red);border-radius:50%;opacity:.85}
+.res-x .qt .no::after{background:linear-gradient(to top right,transparent calc(50% - 1.5px),var(--red) calc(50% - 1.5px),var(--red) calc(50% + 1.5px),transparent calc(50% + 1.5px));opacity:.85;height:2.2em}
+.nores{display:inline-block;text-indent:0;font-family:var(--f-ui);font-size:11px;font-weight:700;color:var(--mute,#888);border:1px solid currentColor;border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:2px;line-height:1.5}
+.exp{margin:8px 0 0 1.2em;border-left:3px solid var(--red);background:var(--red-soft);padding:7px 10px;font-family:var(--f-ui);font-size:13.5px;line-height:1.6}
+.exp b{color:var(--red);margin-right:4px}
+.tolink{display:inline-block;margin:6px 0 0 1.2em;font-family:var(--f-ui);font-size:12px;color:var(--sub);text-decoration:none;border-bottom:1px dotted currentColor;line-height:1.3}
+.tolink:hover{color:var(--red)}
+.graded .tolink{color:var(--red);border-bottom-style:solid}
+.answers{margin-top:48px;border-top:3px double var(--rule);padding-top:22px}
+.ch-h{text-align:center;margin-bottom:16px}
+.ch-t{display:block;font-family:var(--f-q);font-weight:900;font-size:26px;letter-spacing:.2em}
+.ch-s{font-size:13px;color:var(--sub)}
+.keyw{overflow-x:auto;margin-bottom:20px}
+.keyt{border-collapse:collapse;width:100%;min-width:420px;table-layout:fixed;font-variant-numeric:tabular-nums}
+.keyt th,.keyt td{border:1px solid var(--rule);text-align:center;padding:3px 2px;font-size:13px}
+.keyt th{background:var(--soft);font-weight:700;font-size:12px}
+.keyt th a{color:inherit;text-decoration:none;display:block}
+.keyt td{font-family:var(--f-q);font-weight:700;font-size:15px}
+.keyt td.ng{color:var(--red);background:var(--red-soft)}
+.alist{column-count:2;column-gap:36px;column-rule:1px solid var(--rule)}
+.ai{break-inside:avoid;margin:0 0 14px;font-size:14px;line-height:1.65}
+.ah{margin:0 0 3px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-family:var(--f-q)}
+.ah b{font-weight:900}
+.ah .key{font-weight:900;color:var(--red)}
+.ah .mine{font-family:var(--f-ui);font-size:12px;font-weight:700;color:var(--sub)}
+.ai.ok .mine{color:var(--blue)}
+.ai.ng .mine{color:var(--red)}
+.ah .back{margin-left:auto;font-family:var(--f-ui);font-size:12px;color:var(--sub);text-decoration:none}
+.ah .back:hover{color:var(--ink);text-decoration:underline}
+.ax{margin:0;padding-left:1.4em;color:var(--ink);white-space:pre-line}
+.cnt{display:inline-block;text-indent:0;font-size:.72em;font-weight:700;color:var(--red);border:1px solid var(--red);border-radius:4px;padding:0 4px;margin-left:6px;vertical-align:2px;white-space:nowrap;line-height:1.5}
+.ai.ng{border-left:3px solid var(--red);padding-left:8px;margin-left:-11px}
+.end{text-align:center;font-family:var(--f-q);font-weight:700;letter-spacing:.3em;margin-top:26px;border-top:1px solid var(--rule);padding-top:12px}
+.empty{text-align:center;color:var(--sub);padding:40px 0;font-size:15px}
+
+/* OMR 답안지 */
+.omr{position:fixed;top:0;right:0;bottom:0;width:min(330px,92vw);background:var(--paper);border-left:2px solid var(--blue);z-index:40;
+  transform:translateX(102%);transition:transform .22s;display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.omr.open{transform:none;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
+.omr-h{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--blue);color:#fff}
+.omr-h strong{font-size:15px;letter-spacing:.08em}
+.omr-h button{border:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:5px;padding:2px 10px;font-size:13px}
+:root[data-theme="dark"] .omr-h,:root[data-theme="dark"] .omr-h button{color:#0f1420;border-color:#0f1420}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .omr-h,:root:not([data-theme="light"]) .omr-h button{color:#0f1420;border-color:#0f1420}}
+.omr-b{overflow:auto;padding:10px 12px 20px}
+.orow{display:grid;grid-template-columns:2.6em repeat(4,1fr);align-items:center;gap:4px;padding:2px 0;border-bottom:1px dashed var(--hair);font-variant-numeric:tabular-nums}
+.orow:nth-child(5n){border-bottom:1px solid var(--blue)}
+.orow .n{font-size:12px;font-weight:700;color:var(--blue);text-align:right;padding-right:6px;background:none;border:0}
+.bub{width:22px;height:28px;justify-self:center;border:1.5px solid var(--blue);border-radius:11px;background:transparent;font-size:11px;color:var(--blue);padding:0;font-weight:700}
+.bub.on{background:var(--mark);border-color:var(--mark);color:transparent}
+.orow.ok .n{color:var(--blue)}
+.lecs a.skip{opacity:.5}
+.orow.ng .n{color:var(--red);text-decoration:underline}
+.orow .bub.key{box-shadow:0 0 0 2px var(--red)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:39;display:none}
+.scrim.on{display:block}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);
+  padding:8px 16px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.toast.show{opacity:.95}
+
+@media (max-width:820px){
+  .qs,.alist{column-count:1;column-rule:none}
+  .sheet{padding:22px 16px 36px}
+  .title h1{font-size:26px;letter-spacing:.1em}
+  .info th{width:auto}
+}
+@media (max-width:560px){
+  .info{font-size:13px}
+  .info tr{display:grid;grid-template-columns:auto 1fr auto 1fr}
+  .info th,.info td{display:block;padding:5px 6px;margin:-1px 0 0 -1px}
+  .info th{white-space:nowrap}
+  .report{grid-template-columns:1fr}
+  .prog{order:5;flex-basis:100%}
+  .sp{margin-left:0}
+}
+.tolink.nlink{margin-left:12px;color:var(--blue)}
+.back.nlink{margin-left:10px}
+@media (max-width:560px){.sp{flex-wrap:wrap}}
+.title h1{word-break:keep-all}
+</style>
+
+</head>
+<body>
+<div class="bar" role="region" aria-label="시험 진행">
+  <div class="bar-in">
+    <label for="scope">바로가기
+      <select id="scope"></select>
+    </label>
+    <span class="count">답안 <span id="cnt">0/0</span> <small id="cntPct"></small></span>
+    <div class="prog" aria-hidden="true"><i id="progI"></i></div>
+    <div class="sp">
+      <div class="fs" role="group" aria-label="글자 크기">
+        <button id="fsDown" title="글자 작게" aria-label="글자 작게">가<small>−</small></button>
+        <output id="fsVal">100%</output>
+        <button id="fsUp" title="글자 크게" aria-label="글자 크게">가<small>+</small></button>
+      </div>
+      <button class="b ghost" id="omrBtn" aria-controls="omr" aria-expanded="false">OMR 답안지</button>
+      <button class="b ghost" id="themeBtn" title="화면 밝기 전환">다크</button>
+      <button class="b ghost" id="resetBtn" title="표기한 답을 모두 지움">초기화</button>
+      <button class="b" id="retryBtn" hidden>오답만 다시</button>
+      <button class="b ghost" id="ungradeBtn" hidden title="표기한 답은 그대로 두고 채점 전 상태로 돌아갑니다">채점 전으로</button>
+      <button class="b main" id="submitBtn">제출·채점</button>
+    </div>
+  </div>
+</div>
+
+<main class="desk">
+  <article class="sheet">
+    <div class="ht"><span>2026학년도 2학기 기말시험 대비</span><span>사회복지학과 2학년</span></div>
+    <header class="title">
+      <div class="t1">기 출 문 제 (2011~2019)</div>
+      <h1>사회복지정책론</h1>
+      <div class="t2" id="scopeLabel">출제범위 6~15강</div>
+    </header>
+    <table class="info">
+      <tr>
+        <th scope="row">문항 수</th><td class="num" id="iTotal">0</td>
+        <th scope="row">배점</th><td class="num">100점</td>
+        <th scope="row">학번</th><td><input id="sid" aria-label="학번" autocomplete="off"></td>
+        <th scope="row">성명</th><td><input id="sname" aria-label="성명" autocomplete="off"></td>
+      </tr>
+    </table>
+    <p class="notice">※ 각 문항에서 답을 하나 골라 번호를 누르세요. 오른쪽 위 <b>OMR 답안지</b>에서도 표기할 수 있습니다.
+      다 풀었으면 <b>제출·채점</b>을 누르세요. 채점 결과는 문항 번호에 ○, ╱로 표시되고, 정답과 해설은 시험지 맨 뒤 <b>정답 및 해설</b>에 모여 있습니다. 위쪽 <b>바로가기</b>에서 강의를 고르면 그 문항으로 이동합니다. 표기한 답은 이 기기의 브라우저에 저장됩니다.</p>
+    <section id="report" class="report" hidden aria-live="polite"></section>
+    <div class="qs" id="qs"></div>
+    <div class="end">― 문제 끝 ―</div>
+    <section class="answers" id="answers" aria-label="정답 및 해설"></section>
+  </article>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="omr" id="omr" aria-label="OMR 답안지">
+  <div class="omr-h"><strong>답 안 지</strong><button id="omrClose">닫기</button></div>
+  <div class="omr-b" id="omrBody"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const DATA = [{"n": 6, "t": "사회복지정책 의제 및 대안의 형성", "qs": [{"text": "사회복지 정책대안을 상호 비교, 분석하기 위한 기법들을 설명한 내용으로 타당하지 않은 것은?", "passage": "", "plabel": "", "opts": ["비용-효과분석은 비용 측면만으로 대안을 비교하여 편익의 계량화 부담을 감소시킨다.", "의사결정나무분석은 선택 가능한 대안을 식별, 나열한 후 경향성을 부여, 표시한다.", "비용-편익분석은 비용 및 편익을 모두 화폐적 가치로 환산하여 대안을 비교한다.", "정책실험은 소규모 대상자에게 시범적 프로그램을 실시하므로 윤리적 한계를 발생시킨다."], "ans": 1, "exp": "의사결정나무분석은 선택 가능한 대안을 식별, 나열한 후 경향성을 부여, 표시한다. [6 강 대안 비교, 분석 기법]\n- 의사결정나무분석: 대안 나열 후 결과에 확률 부여(경향성 아님)\n- 비용-효과분석: 비용 측면 비교, 편익 계량화 부담 감소\n- 비용-편익분석: 비용, 편익 모두 화폐 단위 / 효과성 측정은 순현재가치법, 편익비용비율법, 내부수익률법\n- 정책실험: 소규모 시범 실시, 윤리적 한계\n- 변형 정답: ③ 비용-편익분석 - 사업효과성은 순현재가치법보다는 내부수익율법을 통해 구체화", "no": 1, "cnt": 2, "note": "#n=l6~0~%EB%B9%84%EC%9A%A9-%ED%8E%B8%EC%9D%B5%EB%B6%84%EC%84%9D%28"}, {"text": "사회복지 정책대안의 탐색 및 미래예측기법 중, 자유분방한 상태에서 다양한 아이디어와 전략을 제안하는 것은?", "passage": "", "plabel": "", "opts": ["점증적 접근방법", "계량적 분석기법", "집단 토의", "델파이 방법"], "ans": 2, "exp": "집단 토의 [6 강 대안 탐색, 예측 기법]\n- 집단토의: 자유분방하게 아이디어 제안\n- 델파이: 소수 전문가, 발언 비공개로 자유로운 직관적 제안\n- 점증적 접근: 기존 정책 범위 내 / 계량적 분석: 통계로 예측\n- 변형 정답: ③ 델파이 방법", "no": 2, "cnt": 2, "note": "#n=l6~0~%EC%A7%91%EB%8B%A8%ED%86%A0%EC%9D%98%28bra"}, {"text": "사회복지 정책대안형성의 일반적 특성 및 한계에 관한 설명으로 적절하지 않은 것은?", "passage": "", "plabel": "", "opts": ["막대한 정보비용이 소요되며 시간적 여유 및 예측능력에 한계가 있다.", "계층제적 장애와 조직할거주의 및 비 사회복지정책과의 갈등이 매우 크다.", "사회적 가치가 다양하나 평등의 공통되고 객관적인 비교척도는 풍부하다.", "정치적 과정을 거치면 절차적 합리성은 제고되나 공익은 저하될 수 있다."], "ans": 2, "exp": "사회적 가치가 다양하나 평등의 공통되고 객관적인 비교척도는 풍부하다. [6 강 대안 형성의 한계]\n- 복지 분야는 공통되고 객관적인 비교척도가 없음(계량화 한계)\n- 정치적 과정 → 절차적 합리성 제고, 공익 저하 가능\n- 막대한 정보비용, 예측능력과 시간의 한계\n- 비복지 분야 정책과 갈등, 조직할거주의, 계층제적 장애\n- 변형 정답: ④ 비사회복지 분야 정책과의 갈등이나 조직할거주의 및 계층제적 장애가 존재한다.", "no": 3, "cnt": 2, "note": "#n=l6~0~%EB%B6%84%EC%84%9D%EB%85%BC%EB%A6%AC%EB%B0%8F%EA%B8%B0%EB%B2%95%EC%83%81"}, {"text": "사회복지 정책의제의 형성단계에서 나타나는 사회문제 이슈화 과정 참여자들에 관한 설명으로 타당하지 않은 것은?", "passage": "", "plabel": "", "opts": ["이슈기업가는 이슈 갈등 및 논쟁에 직접 참여하여 영향력을 행사한다.", "이해당사자는 사회복지문제 해결을 위해 비용을 부담하는 집단이다.", "사회복지 정책전문가는 정책대안 분석, 정책집행 및 결과분석을 주도한다.", "언론은 평소 무관심하나 여론이 형성되면 가장 큰 압력을 행사한다."], "ans": 3, "exp": "언론은 평소 무관심하나 여론이 형성되면 가장 큰 압력을 행사한다. [6 강 이슈 참여자]\n- 일반 국민: 평소 무관심, 여론 형성 시 가장 큰 압력(언론 아님)\n- 언론: 국민적 관심 집중\n- 사회복지 전문가: 이슈화의 최적 주체(클라이언트 아님)\n- 이슈기업가: 논쟁에 직접 참여 / 이해당사자: 비용 부담 집단\n- 변형 정답: ② 클라이언트 - 사회복지문제를 이슈화할 수 있는 최적의 주체", "no": 4, "cnt": 2, "note": "#n=l6~0~%EA%B5%AD%EB%AF%BC%EC%9D%BC%EB%B0%98%E2%80%94%ED%8F%89%EC%86%8C%EB%AC%B4"}, {"text": "사회복지 정책대안을 상호 비교, 분석하기 위한 기법 중, 소규모 대상자에게 시범적 프로그램을 실시하므로 윤리적 한계를 발생시키는 것은?", "passage": "", "plabel": "", "opts": ["비용-효과분석", "정책실험", "비용-편익분석", "의사결정나무분석"], "ans": 1, "exp": "정책실험 [6 강 대안 비교, 분석 기법]\n- 정책실험: 소규모 대상자에 시범 실시, 윤리적 한계", "no": 5, "note": "#n=l6~0~%EC%A0%95%EC%B1%85%EC%8B%A4%ED%97%98%28pol"}, {"text": "사회복지 정책의제의 형성단계에서 나타나는 사회문제 이슈화 과정 참여자들 중, 특히 이슈 갈등 및 논쟁에 직접 참여하여 영향력을 행사하는 데 초점을 두는 것은?", "passage": "", "plabel": "", "opts": ["정치인", "정책전문가", "사회복지전문가", "이슈논쟁자(이슈기업가)"], "ans": 3, "exp": "이슈논쟁자(이슈기업가) [6 강 이슈 참여자]\n- 이슈논쟁자(이슈기업가): 갈등, 논쟁에 직접 참여해 영향력 행사", "no": 6, "note": "#n=l6~0~%EC%9D%B4%EC%8A%88%EB%85%BC%EC%9F%81%EC%9E%90%28%EC%9D%B4%EC%8A%88"}, {"text": "사회복지 정책의제 형성과정모형 중 형성과정을 주도하는 집단의 규명 및 그들의 행태에 대한 설명에 초점을 둔다고 보기 어려운 것은?", "passage": "", "plabel": "", "opts": ["내부접근형", "흐름모형", "외부주도형", "동원모형"], "ans": 1, "exp": "흐름모형 [6 강 정책의제형성과정모형]\n- 흐름모형(킹던): 문제, 해결책, 참여자, 기회의 흐름이 결합 → 주도집단의 규명에 초점을 두지 않음\n- 외부주도, 동원, 내부접근 모형은 주도 집단에 따라 구분", "no": 7, "note": "#n=l6~0~%EC%A0%95%EC%B1%85%EC%9D%98%EC%A0%9C%ED%98%95%EC%84%B1%EA%B3%BC%EC%A0%95"}, {"text": "사회복지 정책의제 형성과정을 설명하는 모형과 그 핵심 내용이 타당하게 연결되지 못한 것은?", "passage": "", "plabel": "", "opts": ["내부접근형 - 음모론적 시각에 기초하며, 내부자가 의제형성과정을 주도한다.", "외부주도형 - 고도로 분화되고 민주화된 사회를 전제로 한 다원주의적 모형이다.", "흐름모형 - 문제, 해결책, 참여자, 기회가 갑자기 결합해 정책의제를 형성한다.", "동원모형 - 엘리트 중심론보다는 상징 및 대중매체의 활용 측면을 강조한다."], "ans": 3, "exp": "동원모형 - 엘리트 중심론보다는 상징 및 대중매체의 활용 측면을 강조한다. [6 강 정책의제형성과정모형]\n- 동원모형: 정부 내 결정권자 주도, 엘리트론 기반, 상징과 대중매체 활용\n- '엘리트 중심론보다는'이라는 표현이 틀림", "no": 8, "note": "#n=l6~0~%EB%8F%99%EC%9B%90%EB%AA%A8%ED%98%95%28mob"}, {"text": "사회복지 정책의제 형성과정을 설명하는 모형 중, 소위 '강요된 정책문제'를 생산하는 것은?", "passage": "", "plabel": "", "opts": ["외부주도형", "흐름모형", "내부접근형", "동원모형"], "ans": 0, "exp": "외부주도형 [6 강 정책의제형성과정모형]\n- 외부주도모형: 정부 밖 집단 주도, '강요된 정책 문제', 다원주의, 민주화된 사회", "no": 9, "note": "#n=l6~0~%EC%99%B8%EB%B6%80%EC%A3%BC%EB%8F%84%ED%98%95%28ou"}]}, {"n": 7, "t": "사회복지정책의 결정, 집행 및 평가", "qs": [{"text": "사회복지정책의 거시적 결정모형 중, 경제학적 분석기법을 정책결정과정의 설명에 도입하는 것은?", "passage": "", "plabel": "", "opts": ["엘리트이론", "공공선택이론", "체계이론", "신제도이론"], "ans": 1, "exp": "공공선택이론 [7 강 거시적 정책결정모형]\n- 공공선택이론: 경제학적 기법을 집단 결정 설명에 도입\n- 체계이론: 요구, 지지 투입 → 전환 → 정책 산출, 환류\n- 엘리트이론: 엘리트 선호 반영 / 신제도이론: 환경 변화, 인간 선택 고려\n- 변형 정답: ② 체계이론", "no": 10, "cnt": 2, "note": "#n=l7~0~%EA%B1%B0%EC%8B%9C%EC%A0%81%EC%8B%9C%EA%B0%81%EC%97%90%EC%84%9C%EC%A0%95"}, {"text": "집단적 사회복지 정책결정모형에 관한 설명으로 적절하지 않은 것은?", "passage": "", "plabel": "", "opts": ["조직모형은 최적모형의 기본골격을 집단 내 의사결정에 유추 적용한 것이다.", "쓰레기통모형은 조직화된 무정부상태에서의 정책결정 형태 설명에 적합하다.", "회사모형은 환경에 대한 적응을 위한 조직의 학습활동을 강조한다.", "엘리슨모형은 국가적 위기상황에서의 대응적 정책결정 과정을 설명한다."], "ans": 0, "exp": "조직모형은 최적모형의 기본골격을 집단 내 의사결정에 유추 적용한 것이다. [7 강 집단적 정책결정모형]\n- 조직모형: 최적모형이 아니라 만족모형을 집단에 유추, 설득, 흥정, 연합 강조\n- 회사모형: 조직모형 발전, 환경 적응을 위한 조직 학습\n- 앨리슨모형: 세 모형을 종합(상호배타적 아님), 국가 위기 상황\n- 쓰레기통모형: 조직화된 무정부상태\n- 변형 정답: ② 회사모형 - 조직모형을 더욱 발전시켜 환경에 대한 적응을 위한 회사의 학습을 강조한다.", "no": 11, "cnt": 2, "note": "#n=l7~0~%EA%B8%B0%EB%B3%B8%EA%B3%A8%EA%B2%A9%E2%80%94%27%EB%A7%8C%EC%A1%B1"}, {"text": "사회복지 정책집행을 위한 접근방법과 그 특성에 관한 설명이 타당하게 연결된 것은?", "passage": "", "plabel": "", "opts": ["정책영향(policy impact)의 결정요인에 대한 자세한 분석에 치중한다 - 하향식 접근", "후방향적 접근이라고 하며 정책순응분석 및 내용수정분석을 포함한다 - 상향식 접근", "정책의도보다는 현장 참여자들의 인지된 요인분석에만 치중한다 - 하향식 접근", "정책현장을 과소평가하고 반대자들의 전략 및 행동분석에 무관심하다 - 상향식 접근"], "ans": 0, "exp": "정책영향(policy impact)의 결정요인에 대한 자세한 분석에 치중한다 - 하향식 접근 [7 강 집행연구 접근방법]\n- 하향식(전방향적): 목표 달성, 정책의도 일치, 정책순응 분석, 정책영향 결정요인 체계적 파악\n- 하향식 단점: 반대자 전략 무관심, 현장 과소평가\n- 상향식(후방향적): 일선집행요원에서 출발, 현장의 부수효과 파악에 유리\n- 변형 정답: ④ 상향식 접근은 후방향적 접근이라고도 불리며, 반대자들의 행동에 무관심", "no": 12, "cnt": 2, "note": "#n=l7~0~%EC%B4%88%EC%A0%90%E2%91%A1%E2%80%94%EC%A0%95%EC%B1%85%EB%AA%A9%ED%91%9C"}, {"text": "사회복지정책 평가의 실효성을 높이기 위한 핵심 개념들에 관한 설명으로 타당하지 않은 것은?", "passage": "", "plabel": "", "opts": ["구성 타당성이란 효과와 처리(사회복지정책)간의 인과관계를 증명하는 것이다.", "커버리지는 과정평가로서 시행되는 모니터링(활동점검)의 초점중 하나라고 할 수 있다.", "공공보육시설 이용자가 일하는 부모가 아니라 전업주부라면 바이어스가 발생한 것이다.", "경쟁적 설명요인으로는 허위변수 및 혼란변수가 있으며 모두 타당성 저해요인이다."], "ans": 0, "exp": "구성 타당성이란 효과와 처리(사회복지정책)간의 인과관계를 증명하는 것이다. [7 강 평가 타당성, 커버리지, 바이어스]\n- 구성 타당성: 이론적 개념의 성공적 조작화 정도\n- 내적 타당성: 효과와 처리 간 인과관계 증명\n- 커버리지: 의도한 대상 집단의 실제 참여 정도 / 바이어스: 다른 집단의 참여 정도\n- 경쟁적 설명요인(허위변수, 혼란변수)은 타당성 저해요인\n- 변형 정답: ① 경쟁적 설명요인 - 평가타당성을 저해하며, 허위변수, 혼란변수 등이 해당", "no": 13, "cnt": 2, "note": "#n=l7~0~%EB%82%B4%EC%A0%81%ED%83%80%EB%8B%B9%EC%84%B1%E2%80%94%ED%9A%A8%EA%B3%BC"}, {"text": "사회복지 정책평가의 전략설계 중, 인과관계의 파악을 위해 통계적 분석기법을 동원하며 허위적 관계 소거가 검증의 관건이 되는 것은?", "passage": "", "plabel": "", "opts": ["사례 연구", "비실험적 설계", "진실험 설계", "준실험 설계"], "ans": 1, "exp": "비실험적 설계 [7 강 평가설계 유형]\n- 비실험적 설계: 통계적 분석으로 인과 검증, 허위적 관계 소거가 관건\n- 준실험: 비동질적 통제집단을 비교집단으로 활용\n- 진실험: 무작위 배정으로 동질성 확보 / 사례연구: 질적 방법\n- 변형 정답: ① 준실험설계", "no": 14, "cnt": 2, "note": "#n=l7~0~%EC%9C%A0%ED%98%952.%EB%B9%84%EC%8B%A4%ED%97%98%EC%A0%81"}, {"text": "사회복지 정책집행을 위한 접근방법 중, 상향적 접근의 특성에 관한 설명으로 타당한 것은?", "passage": "", "plabel": "", "opts": ["목표의 달성정도 분석과 정책의도와의 일치여부를 분석한다.", "일선집행요원에서 출발한 실제 정책집행 내용에 무관심하다.", "성공적 정책집행을 위한 현장의 부수효과 파악에 유리하다.", "정책순응분석 및 내용수정분석을 하며 후방향적 접근이라고 한다."], "ans": 2, "exp": "성공적 정책집행을 위한 현장의 부수효과 파악에 유리하다. [7 강 집행연구 접근방법]\n- 상향식 접근: 일선집행요원에서 출발, 성공적 집행을 위한 현장의 부수효과 파악에 유리\n- 목표 달성도 분석, 정책순응 분석은 하향식(전방향적)", "no": 15, "note": "#n=l7~0~%EC%83%81%ED%96%A5%EC%8B%9D%EC%A0%91%EA%B7%BC%EB%B0%A9%EB%B2%95%EC%9D%BC"}, {"text": "사회복지정책 평가의 실효성을 높이기 위한 핵심 개념들 중, 커버리지(coverage)에 관한 설명으로 타당한 것은?", "passage": "", "plabel": "", "opts": ["허위변수, 혼란변수, 선발효과, 역사와 사건 등이 원인이다.", "공공보육시설 이용자가 일하는 부모가 아니라 전업주부인 경우이다.", "효과와 처리(사회복지정책)간의 인과관계를 증명하는 것이다.", "과정평가로서 시행되는 모니터링(활동점검)의 초점중 하나이다."], "ans": 3, "exp": "과정평가로서 시행되는 모니터링(활동점검)의 초점중 하나이다. [7 강 평가 타당성, 커버리지, 바이어스]\n- 커버리지: 의도한 대상 집단의 실제 참여 정도, 모니터링(과정평가)의 초점\n- ①은 경쟁적 설명요인, 내적 타당성 저해요인 / ②는 바이어스 / ③은 내적 타당성", "no": 16, "note": "#n=l7~0~%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80%28cov"}, {"text": "집행절차의 구체적 내용과 이들 간의 시간적 선후관계 규명이 필요한 사회복지 정책집행의 단계는?", "passage": "", "plabel": "", "opts": ["자원의 확보 및 배분", "정책지침의 개발 및 작성", "집행의 감독 및 통제", "정책실현 활동"], "ans": 1, "exp": "정책지침의 개발 및 작성 [7강 정책 집행]\n- 정책지침(표준운영절차) 개발: 집행절차의 구체적 내용과 선후관계를 정함.", "no": 17, "note": "#n=l7~0~1%29%EC%A0%95%EC%B1%85%EC%A7%80%EC%B9%A8%28p"}, {"text": "평가시기에 따른 분류에 해당하는 사회복지 정책평가의 유형은?", "passage": "", "plabel": "", "opts": ["과정평가", "정책영향평가", "메타평가", "형성평가"], "ans": 3, "exp": "형성평가 [7강 정책 평가]\n- 평가시기 기준: 형성평가(초기, 도중) vs 총괄평가(집행 후).\n- 과정평가는 평가대상 기준, 메타평가는 조망적 종합.", "no": 18, "note": "#n=l7~0~%EB%B3%B5%EC%A7%80%EC%A0%95%EC%B1%85%ED%8F%89%EA%B0%80%EC%9D%98%EC%9C%A0"}, {"text": "사회복지 정책평가의 유형 중, 사업전략평가와 메타평가 또는 평가결산을 실시하여 평가에서 발견된 사실에 대한 해석에 초점을 두는 것은?", "passage": "", "plabel": "", "opts": ["조망적 평가종합", "정책성과평가", "정책산출평가", "정책영향평가"], "ans": 0, "exp": "조망적 평가종합 [7강 정책 평가]\n- 조망적 종합: 사업전략평가, 메타평가, 평가 결산('무엇을 배웠는가').", "no": 19, "note": "#n=l7~0~%EC%A1%B0%EB%A7%9D%EC%A0%81%ED%8F%89%EA%B0%80%EC%A2%85%ED%95%A9-"}]}, {"n": 8, "t": "사회복지정책의 재원 및 경제적 효과", "qs": [{"text": "사회복지정책의 경제적 효과 및 그 원인에 관한 설명이 적절하게 연결되지 못한 것은?", "passage": "", "plabel": "", "opts": ["가치재로서의 사회복지정책 - 온정적 간섭주의", "공적 사회복지체계의 실패 - X-비능률성", "실업보험의 실업함정 - 도덕적 해이", "부과식 사회보장 연금 - 자동안정장치 기능"], "ans": 3, "exp": "부과식 사회보장 연금 - 자동안정장치 기능 [8 강 경제적 효과]\n- 가치재(공교육 등) → 온정적 간섭주의\n- 공적 사회복지체계의 실패 → X-비능률성\n- 실업함정, 빈곤함정 → 도덕적 해이\n- 자동안정장치는 부과식 연금이 아니라 실업급여의 기능\n- 부과식 연금은 개인저축 감소, 적립식 연금은 인플레이션 억제 효과 가능\n- 변형 정답: ④ 공적 사회복지체계는 온정적 간섭주의와 X-비능률성 때문에 실패할 수 있다.\n- 변형 정답: ④ 공교육 복지체계 - 가치재로서 온정적 간섭주의를 배제", "no": 20, "cnt": 3, "note": "#n=l8~0~%EA%B3%B5%EC%A0%81%EC%82%AC%ED%9A%8C%EB%B3%B5%EC%A7%80%EC%B2%B4%EA%B3%84"}, {"text": "사회복지정책 유형별로 보유한 소득재분배기능과 그 내용이 서로 타당하게 연결된 것은?", "passage": "", "plabel": "", "opts": ["공공부조 - 세대 간 재분배 - 후손세대에서 조상세대로 재분배", "부과식연금 - 단기적 재분배 - 현재의 자원으로 재분배", "누진소득세 - 수직적 재분배 - 고소득층에서 저소득층으로 재분배", "건강보험 - 수평적 재분배 - 생애에 걸친 비용의 재분배"], "ans": 2, "exp": "누진소득세 - 수직적 재분배 - 고소득층에서 저소득층으로 재분배 [8 강 소득재분배 유형]\n- 누진소득세: 수직적 재분배(고소득층 → 저소득층)\n- 건강보험: 수평적 재분배(건강한 사람 → 아픈 사람)\n- 부과식 연금: 세대 간 재분배 / 적립식 연금: 장기적(생애) 재분배\n- 공공부조: 단기적, 수직적 재분배(현재의 자원으로)\n- 변형 정답: ② 적립식연금은 세대 간 재분배 기능이 있다.\n- 변형 정답: ② 부과식연금은 세대 간 재분배기능을 수행", "no": 21, "cnt": 3, "note": "#n=l8~0~%EC%8B%9C%EA%B0%84%EB%8B%A8%EA%B8%B0%EC%A0%81%EC%9E%AC%EB%B6%84%EB%B0%B0"}, {"text": "사회복지 재원의 유형과 그 특성에 관한 설명이 타당하게 연결된 것은?", "passage": "", "plabel": "", "opts": ["사회보험료 - 제 3 의 방법으로 다양한 집단간 욕구충족 갈등 해결에 효과적이다.", "기업복지 - 산업재해 대책과 결부되어 최근 민간재원 차원을 넘어 중시되고 있다.", "조세지출 - 특히 저소득층에게 유리하고 조세부담 전가 방지에 효과적이다.", "사용자 부담 - 비물질적, 사회문화적 측면에서 질 높은 서비스 제공이 가능하다."], "ans": 1, "exp": "기업복지 - 산업재해 대책과 결부되어 최근 민간재원 차원을 넘어 중시되고 있다. [8 강 재원 유형별 특징]\n- 기업복지: 산업재해 대책과 결부, 공공부문 보충 기능으로 중시\n- 자발적 기여: 시장실패, 국가실패를 해결하는 제 3 의 방법\n- 조세지출: 저소득층은 과세 대상 제외로 혜택 없음, 고소득층 유리\n- 사회보험료: 목적세 성격으로 거부감 축소에 유리\n- 변형 정답: ③ 사회보험료는 목적세적 성격 때문에 납세자들의 거부감을 축소하는 데 한계가 있다.", "no": 22, "cnt": 2, "note": "#n=l8~0~%ED%98%84%EC%9E%AC%EC%9D%98%EA%B8%B0%EB%8A%A5%E2%80%94%EA%B3%B5%EA%B3%B5"}, {"text": "사회복지정책의 경제적 효과 중, X-비능률성에 관한 설명으로 타당한 것은?", "passage": "", "plabel": "", "opts": ["공적 사회복지체계의 거대독점기구가 초래하는 비능률을 말한다.", "부과식 사회보장연금의 차세대(X-세대)에 대한 불이익을 말한다.", "실업급여제도의 도덕적 해이에 따른 비능률을 특별히 지칭한다.", "사회복지체계의 근로의욕 감소에 따른 경제 비능률을 말한다."], "ans": 0, "exp": "공적 사회복지체계의 거대독점기구가 초래하는 비능률을 말한다. [8 강 경제적 효과]\n- X-비능률성: 공적 체계가 독점적 관리기구를 당연시해 경쟁, 성과평가 필요성을 못 느낄 때 발생하는 비능률", "no": 23, "note": "#n=l8~0~%EA%B3%B5%EC%A0%81%EC%82%AC%ED%9A%8C%EB%B3%B5%EC%A7%80%EC%B2%B4%EA%B3%84"}, {"text": "공공부문 사회복지재원의 유형별 특성에 관한 설명으로 올바르지 못한 것은?", "passage": "", "plabel": "", "opts": ["사용자 부담은 도덕적 해이문제 해결 및 자기존중 의식 제고에 기여", "정부일반예산은 일반적으로 사회복지가 발달할수록 그 비중이 증가", "사회보장성조세는 정부일반예산에 비해 평등 목표 추구에 한계를 보임", "인적 공제, 소득 공제, 근로장려세제(EITC)가 조세지출의 대표적 사례"], "ans": 0, "exp": "사용자 부담은 도덕적 해이문제 해결 및 자기존중 의식 제고에 기여 [8 강 공공부문 재원]\n- 사용자 부담은 공공부문이 아니라 민간부문 재원\n- 정부 일반예산 비중은 복지 발달할수록 증가, 사회보장성 조세는 평등 추구에 한계, 조세지출 사례는 인적공제, 소득공제, EITC", "no": 24, "note": "#n=l8~0~%EA%B3%B5%EA%B3%B5%EB%B6%80%EB%AC%B8%EC%9E%AC%EC%9B%90%EC%A0%95%EB%B6%80"}, {"text": "사회복지 재원의 유형 중, 조세지출의 특성에 관한 설명으로 타당하지 않은 것은?", "passage": "", "plabel": "", "opts": ["사회복지의 목적 달성에 기여하는 공공부문 재원의 하나이다.", "직접 금액으로 표시되지 않으나 사실상 잠재적 정부지출예산이다.", "특히 저소득층에게 유리하고 조세부담 전가 방지에 효과적이다.", "부의 소득세 또는 근로장려세제(EITC)가 대표적인 사례이다."], "ans": 2, "exp": "특히 저소득층에게 유리하고 조세부담 전가 방지에 효과적이다. [8 강 공공부문 재원(조세지출)]\n- 조세지출: 예산에 표시되지 않는 잠재적 지출, 공공부문 재원\n- 저소득층은 과세 대상에서 제외되어 혜택이 없고 누진 구조에서 고소득층에 유리", "no": 25, "note": "#n=l8~0~%EC%A0%80%EC%86%8C%EB%93%9D%EC%B8%B5%EB%B0%B0%EC%A0%9C%E2%80%94%EC%A0%80"}, {"text": "사회복지정책의 노동공급효과에 관한 일반적 설명으로 가장 타당한 것은?", "passage": "", "plabel": "", "opts": ["근로장려세제는 소득보장이 없으면 모든 소득계층의 근로의욕을 감소시킨다.", "적립식 사회보장연금은 근로의욕을 약화하거나 조기퇴직을 조장할 수 있다.", "공교육체계, 보건의료사업은 인적자본론에 따라 노동력 확대에 기여한다.", "'all or nothing' 방식의 공공부조는 노동공급의 확대를 가져올 수 있다."], "ans": 2, "exp": "공교육체계, 보건의료사업은 인적자본론에 따라 노동력 확대에 기여한다. [8 강 노동공급 효과]\n- 인적자본론: 공교육, 보건의료가 양질의 노동력 확대 재생산\n- 부의 소득세, EITC: 소득보장액 설정 시 근로의욕 감소 가능\n- 근로의욕 약화, 조기퇴직 조장은 부과식 연금\n- all or nothing 공공부조: 재취업 노력 저하", "no": 26, "note": "#n=l8~0~%EA%B8%8D%EC%A0%95%EC%A0%81%ED%8F%89%EA%B0%80%EC%9D%B8%EC%A0%81%EC%9E%90"}, {"text": "사회복지정책의 수행을 위한 재원 중, 민간부문 사회복지재원이라고 할 수 없는 것은?", "passage": "", "plabel": "", "opts": ["사용자 부담", "자발적 기여", "사회보험료", "비공식부문 재원"], "ans": 2, "exp": "사회보험료 [8 강 민간부문 재원]\n- 사회보험료(사회보장성 조세)는 공공부문 재원\n- 민간부문: 사용자 부담, 자발적 기여, 기업복지, 비공식부문", "no": 27, "note": "#n=l8~0~%EB%AF%BC%EA%B0%84%EB%B6%80%EB%AC%B8%EC%9E%AC%EC%9B%90%EC%82%AC%EC%9A%A9"}, {"text": "사회복지정책 재원 중, 비공식부문의 재원의 중요성에 관한 설명으로 올바르지 않은 것은?", "passage": "", "plabel": "", "opts": ["사회문화적 관습이나 규범에 의해 비공식부문의 역할이 잔존", "국가복지에 비해 수급자 및 기여자의 선택의 폭을 확대", "국가복지보다 물질적 측면에서 질 높은 서비스 제공이 가능", "시간적, 공간적으로 신속한 복지욕구의 해소가 가능"], "ans": 2, "exp": "국가복지보다 물질적 측면에서 질 높은 서비스 제공이 가능 [8강 재원의 의의 및 유형]\n- 비공식부문은 비물질적, 정신적 측면에서 더 효과적(물질적 X).", "no": 28, "note": "#n=l8~0~4%29%EA%B5%AD%EA%B0%80%EB%B3%B5%EC%A7%80%EB%B3%B4%EB%8B%A4"}]}, {"n": 9, "t": "사회복지정책의 설계: 할당 및 급여", "qs": [{"text": "사회복지 급여 형태별 특성에 관한 설명으로 타당하지 않은 것은?", "passage": "", "plabel": "", "opts": ["현물급여는 수혜자 소비행위 통제가 가능하고 정치적 측면에서 선호된다.", "기회의 제공은 기득권층의 이익독점 관행에 대한 합리화에 악용될 수 있다.", "정책과정에의 참여는 일반적으로 복지후진국에서 더 강조된다.", "현금급여는 특히 소비단계에서 수급자의 인간존엄성 유지에 효과적이다."], "ans": 2, "exp": "정책과정에의 참여는 일반적으로 복지후진국에서 더 강조된다. [9 강 급여 형태]\n- 정책과정 참여는 복지 선진국에서 강조(현실은 명목적 수준)\n- 현물급여: 소비 통제, 목적달성, 정치적 선호\n- 현금급여: 소비자주권, 인간존엄성 유지\n- 사회적 특혜, 기회: 기득권 이익독점 합리화로 악용 가능 / 증서: 공급자 경쟁으로 질 향상\n- 변형 정답: ④ 증서, 상환권 - 공급자 간 경쟁을 유발시켜 서비스 질 향상이 가능", "no": 29, "cnt": 2, "note": "#l9"}, {"text": "수혜자 선정의 기본원칙 중, 보편주의에 관한 설명으로 타당한 것은?", "passage": "", "plabel": "", "opts": ["도움이 절실한 사람에 집중함으로써 불평등 해소에 기여한다.", "행정관리비 절약 등 장기적으로 경제성 확보가 가능하다.", "잔여주의와 일치되며 사회적 낙인과 차별을 방지한다.", "자원의 유한성문제 해결 및 도덕적 해이문제 차단에 유리하다."], "ans": 1, "exp": "행정관리비 절약 등 장기적으로 경제성 확보가 가능하다. [9 강 보편주의 vs 선택주의]\n- 보편주의: 예방적 효과로 장기적 복지 총비용 축소, 행정관리비 절약, 낙인 최소화, 제도적 관점\n- 선별주의: 필요한 사람에 집중, 자원 유한성, 도덕적 해이 차단, 잔여적 관점\n- 변형 정답: ① 장기적 복지 총비용이 축소되고 행정관리비가 저렴하여 경제성이 크다.", "no": 30, "cnt": 2, "note": "#n=l9~0~1.%EC%88%98%ED%98%9C%EC%9E%90%EC%84%A0%EC%A0%95%EC%9D%98"}, {"text": "사회복지 수혜의 자격조건 중 가장 기본적인 것으로서, 사회복지 수급에 보편적 권리(사회권)를 인정했다고 할 수 있는 것은?", "passage": "", "plabel": "", "opts": ["소득 및 자산조사", "전문적, 행정적 판단", "인구학적 조건", "거주여부, 거주기간"], "ans": 3, "exp": "거주여부, 거주기간 [9 강 수혜 자격조건]\n- 거주 여부, 거주기간, 시민권: 가장 기본 조건, 보편적 권리(사회권) 인정\n- 근로능력: 역사적으로 가장 먼저, 가장 보편적 기준\n- 변형 정답: ② 근로 능력", "no": 31, "cnt": 2, "note": "#n=l9~0~%EA%B1%B0%EC%A3%BC%EC%97%AC%EB%B6%80%EB%A7%8C%EC%A0%81%EC%9A%A9%ED%95%A0"}, {"text": "사회복지 급여의 형태 중, 현금주의에 관한 설명으로 적절하지 않은 것은?", "passage": "", "plabel": "", "opts": ["현실 시장에서 사회복지 수혜자의 이익을 잘 보호한다.", "소비자 주권에 기초하여 수혜자의 효용을 제고한다.", "현대 복지국가 사회복지 급여 형태의 대세이다.", "인간 존엄성의 관점에서 현물주의보다 유리하다."], "ans": 0, "exp": "현실 시장에서 사회복지 수혜자의 이익을 잘 보호한다. [9 강 현금급여 vs 현물급여]\n- 현금급여: 소비자주권, 효용 제고, 인간존엄성, 현대 복지국가의 대세\n- 현실 시장(정보 부족, 독과점)에서는 수혜자 이익 보호에 취약\n- 현물급여: 복지국가 이전 중시, 소비 통제로 목적달성 제고, 정치적 선호 / 표준화된 획일적 공급은 바람직하다고 보기 어려움\n- 변형 정답: ③ 대량생산 및 표준화를 통해 운영경비의 절약을 도모하는 것이 바람직하다.", "no": 32, "cnt": 2, "note": "#n=l9~0~%EC%9D%98%EB%AF%B8%E2%80%94%ED%98%84%EB%8C%80%EB%B3%B5%EC%A7%80%EA%B5%AD"}, {"text": "사회복지 급여형태 중, 정책과정에의 참여의 특성에 관한 설명으로 가장 타당한 것은?", "passage": "", "plabel": "", "opts": ["소극적으로는 여론조사, 적극적으로는 프로그램 결정권 행사가 있다.", "특히 수급자의 소비단계에서의 인간존엄성 유지에 효과적이다.", "정부의 관료적 운영으로 실제 운영경비가 과다 지출될 수 있다.", "기득권층의 이익독점 관행에 대한 합리화에 악용될 가능성이 있다."], "ans": 0, "exp": "소극적으로는 여론조사, 적극적으로는 프로그램 결정권 행사가 있다. [9 강 급여 형태]\n- 정책과정 참여: 소극적(여론조사, 공청회), 적극적(결정권 행사)\n- ②는 현금급여, ③은 현물급여, ④는 사회적 특혜, 기회의 특성", "no": 33, "note": "#n=l9~0~%EC%86%8C%EA%B7%B9%EC%A0%81%EB%B0%A9%EB%B2%95%EC%97%AC%EB%A1%A0%EC%A1%B0"}, {"text": "수혜자 선정의 기본원칙에 대한 설명으로 올바른 것은?", "passage": "", "plabel": "", "opts": ["보편주의는 자원의 유한성 및 도덕적 해이 문제 해결에 유리", "보편주의는 사회적 낙인감을 최소화하며 잔여적 관점과 일치", "선별(선택)주의는 1 차적 기준을 경제적 효과성에 두고 수혜 자격을 한정", "선별(선택)주의를 통해 예방적 치료가 가능해 장기적으로 경제성을 획득"], "ans": 2, "exp": "선별(선택)주의는 1 차적 기준을 경제적 효과성에 두고 수혜 자격을 한정 [9 강 보편주의 vs 선택주의]\n- 선별주의: 1 차적 기준을 경제적 효율성에 두고 수혜 자격 한정\n- 보편주의: 낙인 최소화, 제도적 관점, 예방적 효과로 장기적 경제성\n- 자원 유한성, 도덕적 해이 해결은 선별주의의 장점", "no": 34, "note": "#n=l9~0~1.%EC%88%98%ED%98%9C%EC%9E%90%EC%84%A0%EC%A0%95%EC%9D%98"}, {"text": "사회복지 수혜자 선정원칙 중, 선별주의(선택주의)자들의 주장에 관한 설명으로 적절한 것은?", "passage": "", "plabel": "", "opts": ["국민 간 반목의 초래나 사회적 결속력 약화의 우려가 없다.", "장기적 복지 총비용이 축소되고 행정관리비가 저렴하다.", "사회복지정책의 제도적 관점(제도주의)과 일치한다.", "광범위한 도덕적 해이의 만연을 차단하는 데 유리하다."], "ans": 3, "exp": "광범위한 도덕적 해이의 만연을 차단하는 데 유리하다. [9 강 보편주의 vs 선택주의]\n- 선별주의 주장: 자원의 효율적 사용, 광범위한 도덕적 해이 차단\n- 반목, 결속력 약화 우려 없음, 장기적 총비용 축소, 제도적 관점은 보편주의", "no": 35, "note": "#l9"}, {"text": "수혜자 선정의 기본원칙과 관련 주장에 대한 기술이 타당하게 연결되지 못한 것은?", "passage": "", "plabel": "", "opts": ["예방적 치료가 가능하여 장기적으로 복지총비용이 축소된다 - 보편주의", "동일한 혜택부여는 불평등 해소라는 복지 본연의 목적에 위반된다 - 선별(선택)주의", "복지정책은 사회적, 정치적 통합 달성이 더 중요한 목표이다 - 보편주의", "잔여주의와 일치되며 사회적 낙인과 차별을 방지한다 - 선별(선택)주의"], "ans": 3, "exp": "잔여주의와 일치되며 사회적 낙인과 차별을 방지한다 - 선별(선택)주의 [9 강 보편주의 vs 선택주의]\n- 잔여주의와 일치하는 것은 선별주의이나, 낙인과 차별 방지는 보편주의의 장점 → 연결 틀림", "no": 36, "note": "#n=l9~0~%EB%B3%84%28%EC%84%A0%ED%83%9D%29%EC%A3%BC%EC%9D%98%EB%B9%84"}]}, {"n": 10, "t": "사회적 위험과 사회보장", "qs": [{"text": "다음 중 사회보장제도의 위기와 관련하여 옳은 것은?", "passage": "", "plabel": "", "opts": ["사회보장의 위기는 정치인들의 부패 때문에 주로 발생한다.", "민영화는 사회보장제도의 위기를 해소하는데 기여한다.", "사회보장제도의 위기는 어느 나라에서나 동일하게 나타나고 있다.", "사회보장의 위기는 복합적인 원인에 따르며 그 중에 권력관계 변화도 한 요인이다."], "ans": 3, "exp": "사회보장의 위기는 복합적인 원인에 따르며 그 중에 권력관계 변화도 한 요인이다. [10 강 사회보장의 위기]\n- 사회보장 위기는 재원보다 급여가 많을 때 발생하나, 본질은 철학과 권력관계의 위기, 즉 정치의 문제\n- 원인은 복합적이며 국가마다 대응이 다름(영국은 시장 해결, 스웨덴은 중산층 지지로 유지)\n- 민영화는 위기를 해소하기보다 심화시키는 쪽과 연관\n- 변형 정답: ④ 사회보장의 위기는 복합적인 원인에 따르며 그 중에 권력관계 변화도 중요한 요인이다.\n- 변형 정답: ② 민영화는 사회보장제도의 위기를 심화시키는 것과 연관성이 있다.\n- 변형 정답: ④ 사회보장의 위기는 복합적인 원인에 따르며 그 중에 권력관계 변화도 한 요인이다.", "no": 37, "cnt": 4, "note": "#n=l10~0~3.%EC%82%AC%ED%9A%8C%EB%B3%B4%EC%9E%A5%EC%9D%98%EC%9C%84"}, {"text": "다음 중 사회적 위험에 대한 설명으로 가장 타당한 것은?", "passage": "", "plabel": "", "opts": ["사회적 위험에 대한 규정 자체가 탈정치적인 성격을 띤다.", "울리히 벡은 근대적 사회적 위험은 책임소재가 분명하다고 주장했다.", "베버리지가 규정한 사회적 위험에 주택문제가 포함되어 있다.", "저출산의 문제는 개인적 책임이고 양육의 문제는 사회적 책임이다."], "ans": 2, "exp": "베버리지가 규정한 사회적 위험에 주택문제가 포함되어 있다. [10 강 사회적 위험]\n- 베버리지 5 대 악: 궁핍, 질병, 무지, 불결(주거), 나태 → 빈곤과 주택문제 포함\n- 사회적 위험의 규정 자체는 중립적이지 않고 정치적\n- 울리히 벡: 근대적 위험은 책임소재가 불분명하며 영향은 계급적\n- 저출산과 양육 모두 사회적 책임의 영역\n- 변형 정답: ③ 베버리지가 규정한 사회적 위험에 빈곤은 포함되어 있다.\n- 변형 정답: ① 사회적 위험에 대한 규정 자체가 정치적인 성격을 띤다.\n- 변형 정답: ③ 베버리지가 규정한 사회적 위험에 빈곤이 포함되어 있다.", "no": 38, "cnt": 4, "note": "#n=l10~0~%EB%B2%A0%EB%B2%84%EB%A6%AC%EC%A7%805%EB%8C%80%EC%95%85%E2%80%94"}, {"text": "시장임금과 사회임금에 대한 설명으로 타당한 것은?", "passage": "", "plabel": "", "opts": ["노동력을 판매하여 받는 월급은 시장임금으로 볼 수 있다.", "승차할 때 요금을 할인받는 것은 시장임금의 일종이라고 할 수 있다.", "한국과 스웨덴의 사회임금과 시장임금의 비율에서 스웨덴은 취업률이 높아 한국보다 시장임금이 사회임금보다 높다.", "시장임금의 수준은 사회보장제도의 대표적인 지표이다."], "ans": 0, "exp": "노동력을 판매하여 받는 월급은 시장임금으로 볼 수 있다. [10 강 시장임금과 사회임금]\n- 시장임금: 노동력을 판매하여 받는 월급\n- 사회임금: 국가가 제공하는 의료, 교육, 주거 지원, 교통요금 할인 등\n- 스웨덴은 한국보다 사회임금 비중이 높음\n- 사회보장 수준의 대표 지표는 시장임금이 아니라 사회임금\n- 변형 정답: ② 승차할 때 요금을 할인받는 것은 사회임금의 일종이라고 할 수 있다.\n- 변형 정답: ② 승차할 때 요금을 할인받는 것은 사회임금의 일종이라고 할 수 있다.\n- 변형 정답: ② 승차할 때 요금을 할인받는 것도 시장임금의 일종이라고 할 수 있다.", "no": 39, "cnt": 4, "note": "#l10"}, {"text": "다음의 언급 중 사회복지에 대한 비판으로 볼 수 없는 것은?", "passage": "", "plabel": "", "opts": ["사회보장은 성장을 저해한다.", "사회보장은 일종의 낭비이다.", "사회보장은 의존성과 복지병을 낳는다.", "사회를 관리해야 한다."], "ans": 3, "exp": "사회를 관리해야 한다. [10 강 사회보장에 대한 비판]\n- 사회복지 비판론: 성장 저해, 낭비, 의존성과 복지병, 개인 노력 우선(자조)\n- 사회보장을 사회적 투자로 보거나 사회를 관리해야 한다는 주장은 비판이 아님\n- 변형 정답: ② 사회보장은 일종의 사회적 투자이다.\n- 변형 정답: ② 사회보장은 일종의 사회적 투자이다.", "no": 40, "cnt": 3, "note": "#l10"}, {"text": "베버리지의 거인들과 복지기둥의 짝이 잘못된 것은?", "passage": "", "plabel": "", "opts": ["궁핍 - 사회보장", "무위 - 고용", "무지 - 주거", "질병 - 의료"], "ans": 2, "exp": "무지 - 주거 [10 강 베버리지 5 대 악]\n- 베버리지 5 대 악과 대응: 궁핍 → 사회보장(소득), 질병 → 의료, 무지 → 교육, 불결 → 주거, 나태(무위) → 고용\n- 변형 정답: ④ 질병 - 주거", "no": 41, "cnt": 2, "note": "#n=l10~0~%EB%B2%A0%EB%B2%84%EB%A6%AC%EC%A7%805%EB%8C%80%EC%95%85%E2%80%94"}, {"text": "복지국가와 권능부여국가의 특징을 서술한 것이다. 다른 하나는?", "passage": "", "plabel": "", "opts": ["사회적 지원", "낙인방지", "직접 지출에 중점", "노동력의 재상품화"], "ans": 3, "exp": "노동력의 재상품화 [10 강 복지국가 위기와 권능부여국가]\n- 복지국가: 사회적 지원, 낙인 방지, 직접 지출 중점, 무조건적 급여\n- 권능부여국가(길버트): 노동력의 재상품화, 간접지출(조세지출) 증가, 사회적 형평성 회복, 조건부 급여\n- 변형 정답: ② 무조건적인 급여", "no": 42, "cnt": 2, "note": "#l10"}, {"text": "다음 중 사회보장의 기능에 대한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["사회보장은 일하지 않아도 주는 것이기 때문에 경제적 기능은 매우 약하다.", "사회보장은 사회임금을 통해 소득재분배의 기능을 갖는다.", "사회보장은 사회통합보다는 경제통합을 지향한다.", "사회보장은 정치적 합의보다는 대통령의 판단에 따라 결정되는 것이 바람직하다."], "ans": 1, "exp": "사회보장은 사회임금을 통해 소득재분배의 기능을 갖는다. [10 강 사회보장의 기능]\n- 사회보장: 사회임금을 통한 소득재분배, 사회통합에 기여, 경제적 기능(자동안정장치 등)\n- 대통령 판단이 아닌 정치적 합의로 결정\n- 변형 정답: ③ 사회보장은 사회통합에 기여한다.", "no": 43, "cnt": 2, "note": "#l10"}, {"text": "다음 중 사회적 위험과 관련된 설명이다. 가장 타당한 것은?", "passage": "", "plabel": "", "opts": ["베버리지는 열 개의 사회악을 열거하고 이에 대한 대안을 제시했다.", "사회복지는 주로 민간의 역할을 강조한다.", "사회적 위험은 동서고금을 막론하고 동일했다.", "사회적 위험에 대한 공적인 대응이 사회복지라 할 수 있다."], "ans": 3, "exp": "사회적 위험에 대한 공적인 대응이 사회복지라 할 수 있다. [10 강 사회적 위험]\n- 사회복지 = 사회적 위험에 대한 공적 대응(사적 대응 아님)\n- 베버리지는 열 개가 아닌 5 대 악\n- 사회적 위험은 고정불변이 아니라 시대에 따라 재규정\n- 변형 정답: ④ 사회적 위험은 고정불변한 것이 아니라 지속적으로 규정되고 재정의된다.", "no": 44, "cnt": 2, "note": "#n=l10~0~%EC%82%AC%ED%9A%8C%EB%B3%B4%EC%9E%A5%E2%80%94%EC%82%AC%ED%9A%8C%EC%A0%81"}, {"text": "복지국가의 위기와 관련된 설명이다. 가장 타당한 것은?", "passage": "", "plabel": "", "opts": ["권능부여국가는 보편적 복지국가를 강화한다.", "복지국가의 위기 이후 탈상품화의 정도가 오히려 증가했다.", "1970 년대 복지국가 위기 이후 보편주의가 후퇴하고 권능부여국가로 변화하고 있다.", "복지국가의 위기는 보편주의의 강화를 통해 극복되고 있다."], "ans": 2, "exp": "1970 년대 복지국가 위기 이후 보편주의가 후퇴하고 권능부여국가로 변화하고 있다. [10 강 복지국가 위기와 권능부여국가]\n- 1970 년대 복지국가 위기 이후 보편주의 후퇴, 권능부여국가로 변화\n- 탈상품화 감소, 재상품화 진행", "no": 45, "note": "#n=l10~0~1970%EB%85%84%EB%8C%80%EB%B3%B5%EC%A7%80"}, {"text": "다음 중 복지국가의 위기에 대한 설명으로 거리가 가장 먼 것은?", "passage": "", "plabel": "", "opts": ["1970 년대의 경제위기를 배경으로 하고 있다.", "탈상품화보다는 상품화, 재상품화의 방향으로 나아갔다.", "사회통합이 강화되었다.", "자산조사를 통한 사회복지를 선호했다."], "ans": 2, "exp": "사회통합이 강화되었다. [10 강 복지국가(사회보장)의 위기]\n- 복지국가 위기: 1970 년대 경제위기 배경, 상품화와 재상품화, 자산조사 선호\n- 사회통합은 강화가 아니라 약화(노조 약화, 중산층 지지 철회)", "no": 46, "note": "#n=l10~0~1970%EB%85%84%EB%8C%80%EB%B3%B5%EC%A7%80"}, {"text": "사회복지의 관점에서 세월호 사건에 대한 설명이다. 다음의 설명 중 나머지 세 개와 관점이 다른 것은?", "passage": "", "plabel": "", "opts": ["세월호 사건은 정부의 규제완화 때문이다.", "세월호 사건은 개개인에 대한 안전교육의 필요성을 생각하게 만든다.", "세월호 사건은 사회적 위험에 대한 공적인 대응의 중요성을 새삼 일깨워 준다.", "울리히 벡은 자본주의의 이윤을 위한 무한질주에서 위험의 원인을 찾았는데, 세월호 사건도 이와 연관이 있다."], "ans": 1, "exp": "세월호 사건은 개개인에 대한 안전교육의 필요성을 생각하게 만든다. [10 강 사회적 위험]\n- ②는 개인의 안전교육(개인 책임) 관점\n- 나머지는 규제완화, 공적 대응, 울리히 벡의 위험사회 등 사회구조적 관점", "no": 47, "note": "#l10"}, {"text": "사회복지가 안전과 연관성을 갖는 이유를 설명한 것으로 가장 거리가 먼 것은?", "passage": "", "plabel": "", "opts": ["사회복지는 시민들의 안녕과 관련된 일에 개입하기 때문이다.", "사회적 위험에 대한 범위가 정해져 있지 않기 때문에 어떤 사회적 위험도 사회복지와 관련될 수 있다.", "사회복지는 시민들의 불안과 관련하여 개입해야 하는 실천학문이기 때문이다.", "사회복지는 모든 학문의 왕이기 때문에 모든 문제에 개입해야 하기 때문이다."], "ans": 3, "exp": "사회복지는 모든 학문의 왕이기 때문에 모든 문제에 개입해야 하기 때문이다. [10 강 사회적 위험]\n- 사회복지는 시민의 안녕, 불안과 관련된 사회적 위험에 개입하는 실천학문\n- '모든 학문의 왕'이라는 이유는 거리가 멂", "no": 48, "note": "#l10"}, {"text": "사회임금에 대한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["의료, 교육, 주거 등에 대한 국가의 지원과 깊은 연관이 있다.", "회사가 주는 월급을 의미한다.", "탈상품화가 높은 사회는, 사회임금이 낮은 사회를 의미한다.", "한국은 스웨덴 보다 사회임금이 높다."], "ans": 0, "exp": "의료, 교육, 주거 등에 대한 국가의 지원과 깊은 연관이 있다. [10 강 시장임금과 사회임금]\n- 사회임금: 의료, 교육, 주거 등 국가 지원과 깊은 연관\n- 탈상품화가 높을수록 사회임금 높음, 스웨덴이 한국보다 높음", "no": 49, "note": "#l10"}, {"text": "다음 중 베버리지 사회보험원칙의 원칙이 아닌 것은?", "passage": "", "plabel": "", "opts": ["정액급여의 원칙", "정액기여의 원칙", "행정책임의 분산화의 원칙", "적용범위의 포괄성의 원칙"], "ans": 2, "exp": "행정책임의 분산화의 원칙 [10강 사회보장]\n- 베버리지 6원칙: 정액급여, 정액기여, 행정책임 통합, 급여 적절성, 포괄성, 피보험자 분류.\n- 분산화가 아니라 통합(단일화).", "no": 50, "note": "#l10"}]}, {"n": 11, "t": "빈곤과 사회보장", "qs": [{"text": "다음 중 빈곤에 대한 관점으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["빈곤을 운명으로 보는 태도는 사회민주주의에서 나타난다.", "가난은 나라가 책임져야 한다는 입장은 자유민주주의의 입장으로 분류된다.", "가난의 원인이 나태와 부도덕으로 보는 관점은 빈곤의 책임이 사회라고 주장하는 경향이 있다.", "사회민주주의는 빈곤에 대한 공적인 책임성을 자유주의보다 강조한다."], "ans": 3, "exp": "사회민주주의는 빈곤에 대한 공적인 책임성을 자유주의보다 강조한다. [11 강 빈곤에 대한 세 가지 태도]\n- 가난은 운명: 봉건사회, 숙명론\n- 가난은 죄악(나태, 부도덕): 자유주의, 개인 책임 강조\n- 가난은 나라 책임: 사회민주주의, 공적 책임 강조\n- 같은 지문의 다른 변형 문제는 옳은 지문이 없어 전항 정답 처리됨\n- 변형 정답: ② 가난은 나라가 책임져야 한다는 입장은 사회민주주의의 입장으로 분류된다.\n- 변형 정답: ④ 빈곤은 나라도 구하지 못한다는 태도는 자유주의의 입장으로 분류된다.\n- 변형 정답: 전항 정답", "no": 51, "cnt": 4, "note": "#n=l11~0~%EA%B5%AC%EB%B6%84%EA%B0%80%EB%82%9C%EC%9D%80%EC%9A%B4%EB%AA%85%EC%9D%B4"}, {"text": "다음 중 빈곤현상에 대한 설명으로 가장 거리가 먼 것은?", "passage": "", "plabel": "", "opts": ["가난한 사람이 더 빨리 죽는 경향이 있다.", "가난한 사람은 힘 있는 친구가 상대적으로 적을 가능성이 크다.", "가난은 장애와 마찬가지로 사회생활을 어렵게 하는 요인이 된다.", "개천에서 용난다는 속담처럼 가난한 사람은 오히려 더 열심히 공부해서 성공하는 경향이 높다."], "ans": 3, "exp": "개천에서 용난다는 속담처럼 가난한 사람은 오히려 더 열심히 공부해서 성공하는 경향이 높다. [11 강 빈곤의 정의와 박탈]\n- 빈곤은 건강, 관계, 사회생활 참여를 제약(박탈, 사회적 배제)\n- 가난한 사람이 더 열심히 해 성공하는 경향이 높다는 것은 현실과 거리가 멂(계층이동 어려움)\n- 변형 정답: ④ 개천에서 용난다는 속담처럼 가난한 사람은 오히려 더 열심히 공부해서 성공하는 경향이 높다.", "no": 52, "cnt": 2, "note": "#l11"}, {"text": "다음 중 연민과 공감의 대비에서 연민에 대한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["개인의 슬픔", "연대에 주목", "권력관계에 초점", "구조에 대한 자각"], "ans": 0, "exp": "개인의 슬픔 [11 강 자선, 시혜 vs 권리 관점]\n- 연민: 개인의 슬픔, 동정, 시혜적 관점\n- 공감: 연대에 주목, 권력관계에 초점, 구조에 대한 자각, 사회적 분노\n- 변형 정답: ① 개인의 슬픔", "no": 53, "cnt": 2, "note": "#l11"}, {"text": "연민의 집에 대한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["이 집에서는 불평등의 문제가 나타난다.", "이 집에서는 양극화 문제가 전혀 없다.", "이 집은 정부의 적극적 시장 개입과 노사타협을 통해 노동시장유연화를 추구한다.", "어느 집에 태어났든지 간에 출발선을 같게 해야 한다는 철학을 기반으로 한다."], "ans": 0, "exp": "이 집에서는 불평등의 문제가 나타난다. [11 강 자선, 시혜 vs 권리 관점]\n- 연민의 집: 불평등을 자연스러운 것으로 인정, 시혜적 → 불평등 문제가 나타남\n- 출발선을 같게 하자는 철학은 공감(연대)의 집\n- 변형 정답: ④ 불평등을 자연스러운 것으로 인정한다.", "no": 54, "cnt": 2, "note": "#l11"}, {"text": "다음 중 권리의 관점에서 사회복지를 바라보는 시각으로 가장 타당한 것은?", "passage": "", "plabel": "", "opts": ["위험은 개인책임이므로 시민은 국가에 위험으로부터 안전을 요구할 수 없다.", "국가는 빈곤, 의료, 교육 등의 불평등에 책임이 없다.", "사회복지는 소득결핍, 무지, 질병, 불결 등으로부터 시민들을 보호해야 한다.", "사회복지는 불쌍한 사람들에 대한 시혜적 성격을 갖는다."], "ans": 2, "exp": "사회복지는 소득결핍, 무지, 질병, 불결 등으로부터 시민들을 보호해야 한다. [11 강 자선, 시혜 vs 권리 관점]\n- 권리 관점: 시민은 국가에 위험으로부터 안전 요구 가능, 국가가 불평등에 책임\n- 사회복지는 소득결핍, 무지, 질병, 불결 등으로부터 시민을 보호\n- 개인 책임, 시혜적 성격은 자선 관점\n- 변형 정답: ② 불평등은 기본적으로 개인의 책임이다.", "no": 55, "cnt": 2, "note": "#n=l11~0~%EC%84%B1%EA%B2%A9%EC%8B%9C%ED%98%9C%EC%A0%81%EB%B3%B4%ED%98%B8%EA%B5%AD"}, {"text": "다음 중 자선조직협회와 인보관에 대한 설명으로 가장 타당한 것은?", "passage": "", "plabel": "", "opts": ["자선조직협회가 인보관보다 사회권을 더 강조하는 경향이 있다.", "자선조직협회는 빈곤의 원인을 구조와 권력관계에서 찾는 경향이 있다.", "인보관 운동은 빈민지역에 들어가 빈민들 스스로 지역사회의 문제를 해결할 수 있도록 도왔다.", "인보관운동을 펼쳤던 토인비 홀은 실제로는 자선조직협회의 이념을 갖고 있었다."], "ans": 2, "exp": "인보관 운동은 빈민지역에 들어가 빈민들 스스로 지역사회의 문제를 해결할 수 있도록 도왔다. [11 강 자선조직협회와 인보관]\n- COS(자선조직협회): 빈곤 원인을 개인의 자립, 자조정신 취약성에서 찾음, 자선 강조, 우애방문\n- 인보관: 빈민지역 정착, 빈민 스스로 지역문제 해결, 토인비 홀은 사회과학 실험실\n- 사회권, 연대성 강조는 인보관 쪽\n- 변형 정답: ① 자선조직협회는 사회권과 연대성을 강조하는 경향이 있다.", "no": 56, "cnt": 2, "note": "#n=l11~0~%EC%9E%90%EC%84%A0%EC%A1%B0%EC%A7%81%ED%98%91%ED%9A%8C%28C"}, {"text": "긴급(복지)지원의 기본원칙이 아닌 것은?", "passage": "", "plabel": "", "opts": ["선지원 후처리 원칙", "단기지원 원칙", "열등 처우의 원칙", "타법률 지원 우선의 원칙"], "ans": 2, "exp": "열등 처우의 원칙 [11강 국민기초생활보장제도]\n- 긴급지원 원칙: 선지원 후처리, 단기지원, 타법률 지원 우선, 가구단위 지원.\n- 변형 정답: 같은 문제에서 ③이 '무과실책임주의 원칙'(산재보험 원칙)으로 출제.", "no": 57, "cnt": 2, "note": "#n=l11~0~3.%EA%B5%AD%EB%AF%BC%EA%B8%B0%EC%B4%88%EC%83%9D%ED%99%9C"}, {"text": "오늘날의 빈곤현상을 설명한 것으로 타당한 것은?", "passage": "", "plabel": "", "opts": ["경쟁에 대한 관념이 복지국가의 등장과 함께 오늘날 대부분의 사회에서 사라졌다.", "한국에서 불평등은 거의 사라졌다.", "빈곤이 개인의 책임이라는 주장은 자유주의 관점이다.", "노동자들은 착하기 때문에 자신의 권리를 주장하지 못하는 경향이 있다."], "ans": 2, "exp": "빈곤이 개인의 책임이라는 주장은 자유주의 관점이다. [11 강 빈곤에 대한 세 가지 태도]\n- 빈곤을 개인 책임으로 보는 것은 자유주의 관점\n- 경쟁 관념과 불평등은 사라지지 않음", "no": 58, "note": "#n=l11~0~%EB%B9%88%EA%B3%A4%EC%97%90%EB%8C%80%ED%95%9C%EA%B4%80%EC%A0%90%2C"}, {"text": "공감과 거리가 먼 태도는?", "passage": "", "plabel": "", "opts": ["동정", "연대", "사회적 분노", "권력관계에 주목"], "ans": 0, "exp": "동정 [11 강 자선, 시혜 vs 권리 관점]\n- 동정은 연민 쪽 태도\n- 공감: 연대, 사회적 분노, 권력관계에 주목", "no": 59, "note": "#l11"}, {"text": "다음 중 자선에 대한 설명으로 가장 타당한 것은?", "passage": "", "plabel": "", "opts": ["자선조직협회가 인보관보다 자선을 더 강조하는 경향이 있다.", "자선은 시민들의 권리이다.", "자선은 빈민들 스스로 지역사회의 문제를 해결할 수 있도록 도왔다.", "자선은 구조적 불평등을 해결하는 본질적인 수단이다."], "ans": 0, "exp": "자선조직협회가 인보관보다 자선을 더 강조하는 경향이 있다. [11 강 자선, 시혜 관점]\n- 자선조직협회가 인보관보다 자선을 더 강조\n- 자선은 권리가 아니며 구조적 불평등 해결 수단이 아님, 빈민 스스로 해결은 인보관", "no": 60, "note": "#l11"}, {"text": "기초보장의 의미를 갖는 '국민최저수준'이라는 개념을 제기한 최초의 사람은 누구인가?", "passage": "", "plabel": "", "opts": ["베버리지", "웹", "비스마르크", "대처"], "ans": 1, "exp": "웹 [11강 빈곤과 공공부조]\n- 국가최저선(national minimum)은 웹 부부가 처음 제기, 비어트리스 웹은 소수파 보고서.", "no": 61, "note": "#n=l11~0~%EC%9B%B9%EB%B6%80%EB%B6%80%28%EB%B9%84%EC%96%B4%ED%8A%B8%EB%A6%AC"}, {"text": "선별주의 관점에서 빈곤의 원인으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["빈곤을 주로 개인과 가족의 책임으로 본다.", "빈곤은 주로 정부의 책임 때문에 발생한다.", "빈곤의 원인은 주로 저임금정책에 있다.", "빈곤은 근면, 성실, 자립, 자조 등의 정신과 관련이 없다."], "ans": 0, "exp": "빈곤을 주로 개인과 가족의 책임으로 본다. [11강 상이한 인식과 대응]\n- 선별(잔여)주의: 빈곤은 개인과 가족 책임.", "no": 62, "note": "#n=l11~0~2.%EC%83%81%EC%9D%B4%ED%95%9C%EC%9D%B8%EC%8B%9D%EA%B3%BC"}, {"text": "다음 중 국민기초생활보장 제도와 관련이 없는 소득보장 제도는?", "passage": "", "plabel": "", "opts": ["의료급여", "생계급여", "주거급여", "실업급여"], "ans": 3, "exp": "실업급여 [11강 국민기초생활보장제도]\n- 기초보장 급여: 생계, 주거, 교육, 해산, 장제, 자활, 의료.\n- 실업급여는 고용보험.", "no": 63, "note": "#n=l11~0~%EA%B8%89%EC%97%AC%E2%80%94%EC%83%9D%EA%B3%84%EA%B8%89%EC%97%AC%2C"}, {"text": "한국의 국민기초생활보장제도의 특징이라고 할 수 없는 것은?", "passage": "", "plabel": "", "opts": ["생활보호제도를 대체한 제도이다.", "소득과 재산 기준을 일원화하였다.", "근로능력자의 경우 조건부수급자가 될 수 있다.", "수급자의 수혜성을 인정한다."], "ans": 3, "exp": "수급자의 수혜성을 인정한다. [11강 국민기초생활보장제도]\n- 시혜적 보호 → 국가 의무, 국민 권리('피보호자' → '수급자').\n- 수혜성이 아니라 권리성 인정.", "no": 64, "note": "#n=l11~0~%EC%84%B1%EA%B2%A9%EC%8B%9C%ED%98%9C%EC%A0%81%EB%B3%B4%ED%98%B8%EA%B5%AD"}, {"text": "긴급(복지)지원 제도의 급여가 아닌 것은?", "passage": "", "plabel": "", "opts": ["생계지원", "직업능력개발수당", "사회복지시설 이용지원", "의료지원"], "ans": 1, "exp": "직업능력개발수당 [11강 국민기초생활보장제도]\n- 긴급지원: 생계, 의료, 주거, 사회복지시설 이용, 교육, 그 밖의 지원.", "no": 65, "note": "#n=l11~0~%EC%B4%88%EC%83%9D%ED%99%9C%EB%B3%B4%EC%9E%A5%EC%A0%9C%EB%8F%84%EC%9D%98"}]}, {"n": 12, "t": "사회보험", "qs": [{"text": "산업재해와 관련된 내용으로 가장 타당한 것은?", "passage": "", "plabel": "", "opts": ["산업재해에 대한 공적인 대응인 산재보험제도는 대체적으로 사회보험제도 중에서 가장 먼저 도입되었다.", "산재보험은 정치와 무관하게 도입되었다.", "산업혁명이후 산재가 급증했지만, 노동조합은 철저하게 산업재해에 무관심했다.", "진폐증은 개인의 안전관리로 충분히 예방 가능했기 때문에 개인이 책임져야 한다."], "ans": 0, "exp": "산업재해에 대한 공적인 대응인 산재보험제도는 대체적으로 사회보험제도 중에서 가장 먼저 도입되었다. [12 강 산업재해보상보험]\n- 산재보험은 대체로 사회보험 중 가장 먼저 도입(한국도 1964 년 최초 사회보험)\n- 노동운동과 정치의 결과로 도입, 무과실책임주의\n- 진폐증 등 직업병은 사회적 책임\n- 변형 정답: ① 산업재해에 대한 공적인 대응인 산재보험제도는 대체적으로 사회보험제도 중에서 가장 먼저 도입되었다.", "no": 66, "cnt": 2, "note": "#n=l12~0~%EC%82%B0%EC%9E%AC%EB%B3%B4%ED%97%98%EC%9D%98%EB%AA%A9%EC%A0%81%28"}, {"text": "다음은 우리나라 산재보험에 대해 설명하고 있다. 이에 대한 설명으로 틀린 것은?", "passage": "", "plabel": "", "opts": ["자진신고, 자진납부를 원칙으로 한다.", "요양급여, 장해급여, 간병급여 등을 제공하고 있다.", "직업재활급여도 산재보험급여에 포함된다.", "산재보험 급여를 받은 근로자는 사업주를 상대로 민사소송을 제기할 수 없다."], "ans": 3, "exp": "산재보험 급여를 받은 근로자는 사업주를 상대로 민사소송을 제기할 수 없다. [12강 산업재해보상보험]\n- 산재급여를 받아도 손해가 더 크면 민사상 손해배상 청구 가능.\n- 변형 정답: 보기에 '무과실책임주의에 기반' 포함, 같은 정답(민사소송 불가).", "no": 67, "cnt": 2, "note": "#n=l12~0~%EC%82%B0%EC%9E%AC%EB%B3%B4%ED%97%98%EC%9D%98%EB%AA%A9%EC%A0%81%28"}, {"text": "다음은 우리나라 노인장기요양보험제도에 대한 설명이다. 틀린 것은?", "passage": "", "plabel": "", "opts": ["사회보험제도의 하나이다.", "재정은 가입자의 보험료 수입으로만 충당한다.", "65세 이상의 노인을 대상으로 한다.", "보험료는 건강보험료액에 장기요양보험료율을 곱해 산정한다."], "ans": 1, "exp": "재정은 가입자의 보험료 수입으로만 충당한다. [12강 노인장기요양보험]\n- 재원: 보험료 + 국고지원 + 본인부담(사회보험방식 + 국고지원).\n- 변형 정답: '재정은 정부의 지원없이 가입자의 보험료 수입으로만 충당' 문장이 같은 정답.", "no": 68, "cnt": 2, "note": "#n=l12~0~6.%EB%85%B8%EC%9D%B8%EC%9E%A5%EA%B8%B0%EC%9A%94%EC%96%91"}, {"text": "다음은 사회보험과 공적부조를 비교한 것이다. 타당하지 않은 것은? (비교항목: 사회보험 / 공적부조)", "passage": "", "plabel": "", "opts": ["급여의 양: 예상가능 / 예상불가", "욕구조사, 자산조사: 필요 / 불필요", "재원: 지정된 조세, 기여금 / 일반조세", "주체: 국가 / 국가 및 지방자치단체"], "ans": 1, "exp": "욕구조사, 자산조사: 필요 / 불필요 [12 강 사회보험 vs 공공부조]\n- 욕구조사, 자산조사는 사회보험이 불필요, 공적부조가 필요 → 반대로 연결됨\n- 사회보험: 급여량 예상 가능, 기여금 / 공공부조: 예상 불가, 일반조세, 국가와 지자체", "no": 69, "note": "#n=l12~0~%EC%82%AC%ED%9A%8C%EB%B3%B4%ED%97%98%EA%B3%BC%EA%B3%B5%EA%B3%B5%EB%B6%80"}, {"text": "다음 중 민간보험과 사회보험에 대한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["민간보험은 영리가 주로 목적이라면 사회보험은 기본적으로 연대의 정신에 기반한다.", "민간보험 가입은 강제적인 경우가 많지만, 사회보험의 가입은 능력의 원칙에 따른다.", "민간보험은 개인이 보험료를 내는데 비해 사회보험은 정부가 전액 부담한다.", "민간보험과 사회보험의 공통점은 전혀 없다."], "ans": 0, "exp": "민간보험은 영리가 주로 목적이라면 사회보험은 기본적으로 연대의 정신에 기반한다. [12 강 사회보험 vs 민간보험]\n- 사회보험: 연대 정신, 강제 가입, 비영리, 최소한의 삶 보장\n- 민간보험: 영리 목적, 임의 가입, 지불한 만큼 보장\n- 둘 다 보험 원리(위험 분산)라는 공통점 존재", "no": 70, "note": "#l12"}, {"text": "한국의 사회보험제도의 특징이 아닌 것은?", "passage": "", "plabel": "", "opts": ["기초노령연금은 65세이상의 노인 모두에게 제공되는 보편적인 연금이다.", "자영업종사자의 소득파악과 관리문제에 어려움을 겪고 있다.", "저출산, 고령화로 인해 노후소득보장을 위한 재정부담문제가 부각되고 있다.", "광범위한 사회보험의 사각지대 문제가 부각되고 있다."], "ans": 0, "exp": "기초노령연금은 65세이상의 노인 모두에게 제공되는 보편적인 연금이다. [12강 사회보험의 개요]\n- 기초(노령)연금은 소득 하위 70% 노인 대상(모두 X).", "no": 71, "note": "#l12"}, {"text": "다음 중 가장 나중에 도입된 한국의 사회보험제도는?", "passage": "", "plabel": "", "opts": ["국민연금", "국민건강보험", "고용보험", "산업재해보상보험"], "ans": 2, "exp": "고용보험 [12강 사회보험의 개요]\n- 산재 1964 → 의료보험 1977 → 국민연금 1988 → 고용보험 1995 (노인장기요양 2008이 5대 보험 중 가장 늦음).", "no": 72, "note": "#n=l12~0~%EC%9E%A5%EA%B8%B0%EC%9A%94%EC%96%91%EB%B3%B4%ED%97%98%EC%9D%98%ED%8A%B9"}, {"text": "다음 설명 중 맞지 않는 것은?", "passage": "", "plabel": "", "opts": ["완전노령연금의 수급권은 25년 이상이다.", "2010년부터 60세에 달해야 수급권을 행사할 수 있다.", "국민연금 지역가입자는 1995년 7월 1일부터 시행되었다.", "조기노령연금은 10년 이상 가입해야 한다."], "ans": 0, "exp": "완전노령연금의 수급권은 25년 이상이다. [12강 연금]\n- (당시 기준) 완전노령연금은 20년 이상 가입.", "no": 73, "note": "#l12"}, {"text": "다음 중 제정순서가 올바르게 연결된 것은?", "passage": "", "plabel": "", "opts": ["군인연금 - 사립학교 교원 - 공무원연금 - 국민연금", "국민연금 - 공무원연금 - 사립학교 교원 - 군인연금", "사립학교 교원 - 군인연금 - 공무원연금 - 국민연금", "공무원연금 - 군인연금 - 사립학교 교원 - 국민연금"], "ans": 3, "exp": "공무원연금 - 군인연금 - 사립학교 교원 - 국민연금 [12강 연금]\n- 공무원연금 1960 → 군인연금 1963 → 사학연금 1973 → 국민연금(1973 국민복지연금법, 1988 시행).", "no": 74, "note": "#l12"}, {"text": "다음은 우리나라 의료보장제도를 설명한 것이다. 내용 중 실제와 틀린 설명은?", "passage": "", "plabel": "", "opts": ["국민건강보험의 재정은 가입자 부담을 원칙으로 한다.", "국민건강보험은 현금급여위주의 건강보험제도로서 소득상실을 보상한다.", "국민건강보험은 단기보험으로 보험료율이 매해 조정된다.", "국민건강보험의 가입자는 직장가입자와 지역가입자로 구분한다."], "ans": 1, "exp": "국민건강보험은 현금급여위주의 건강보험제도로서 소득상실을 보상한다. [12강 건강보험]\n- 국민건강보험은 현물급여(요양급여) 위주.", "no": 75, "note": "#n=l12~0~%EC%9A%B0%EB%A6%AC%EB%82%98%EB%9D%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98"}, {"text": "질병군으로 사례를 분류하여 질병군에 따라 정액의 수가를 지급하는 방식으로 진료비 절감효과가 큰 건강보험의 수가체계는?", "passage": "", "plabel": "", "opts": ["총액계약제", "포괄수가제", "행위별수가제", "인두제"], "ans": 1, "exp": "포괄수가제 [12강 건강보험]\n- 포괄수가제(DRG): 질병군별 정액. 행위별수가제는 진료행위마다 지급.", "no": 76, "note": "#l12"}, {"text": "다음 중 산재보험의 무과실책임주의 원칙과 연관되어 있는 것은?", "passage": "", "plabel": "", "opts": ["노동자의 보상을 까다롭게 만든다.", "사용자책임주의 보다 노동자들에게 불리하다.", "산재노동자가 사용자의 과실을 입증해야 한다.", "노동자의 업무상재해에 대해 사용자의 고의, 과실 여부와 상관없이 책임져야 한다."], "ans": 3, "exp": "노동자의 업무상재해에 대해 사용자의 고의, 과실 여부와 상관없이 책임져야 한다. [12강 산업재해보상보험]\n- 무과실책임주의: 사용자의 고의, 과실과 무관하게 보상 책임.", "no": 77, "note": "#n=l12~0~%EC%82%B0%EC%9E%AC%EB%B3%B4%ED%97%98%EC%9D%98%EB%AA%A9%EC%A0%81%28"}, {"text": "다음 중 실업과 관련된 설명으로 가장 타당한 것은?", "passage": "", "plabel": "", "opts": ["실업은 장애로 인한 소득상실에 대한 대응이다.", "실업에 대한 사회보험적 대응이 실업보험과 고용보험이다.", "실업은 고용과 관련되기 때문에 질병과 자살의 방지효과와 전혀 무관하다.", "고용보험은 잔여주의의 한 방편으로 평가된다."], "ans": 1, "exp": "실업에 대한 사회보험적 대응이 실업보험과 고용보험이다. [12강 고용보험]\n- 실업보험(사후 보장) → 고용보험(적극적 노동시장정책 포함).", "no": 78, "note": "#n=l12~0~%EC%8B%A4%EC%97%85%EB%B3%B4%ED%97%98%E2%80%94%EC%82%AC%ED%9B%84%EC%A0%81"}, {"text": "다음은 고용보험에 대한 설명이다. 적절한 것을 고르시오.", "passage": "", "plabel": "", "opts": ["구직급여의 급여수준은 실직전 평균임금의 60%를 지급한다.", "산전후휴가급여는 대규모 기업의 경우에는 모두 사업주가 지급한다.", "훈련연장급여는 최대 3년 동안 받을 수 있다.", "고용보험의 구직급여는 보험가입기간과 연령에 따라 달라진다."], "ans": 3, "exp": "고용보험의 구직급여는 보험가입기간과 연령에 따라 달라진다. [12강 고용보험]\n- 소정급여일수는 가입기간과 연령에 따라 다름.\n- (출제 당시) 구직급여 50%, 대규모 기업도 마지막 30일은 고용보험 지급, 훈련연장급여 최대 2년.", "no": 79, "note": "#l12"}, {"text": "고용보험의 필요성과 가장 거리가 먼 것은?", "passage": "", "plabel": "", "opts": ["실직근로자의 생활안정", "실직자 재취업", "소득재분배", "직업능력 개발 강화"], "ans": 2, "exp": "소득재분배 [12강 고용보험]\n- 고용보험 목적: 생활안정, 재취업(고용안정), 직업능력개발.", "no": 80, "note": "#n=l12~0~%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%E2%80%94%EC%8B%A4%EC%97%85%EB%B3%B4"}, {"text": "우리나라 노인장기요양보험의 급여로 볼 수 없는 것은?", "passage": "", "plabel": "", "opts": ["방문요양", "건강검진", "시설급여", "특별현금급여"], "ans": 1, "exp": "건강검진 [12강 노인장기요양보험]\n- 급여: 재가급여(방문요양 등), 시설급여, 특별현금급여. 건강검진은 건강보험.", "no": 81, "note": "#n=l12~0~%EC%9E%A5%EA%B8%B0%EC%9A%94%EC%96%91%EB%B3%B4%ED%97%98%EC%9D%98%ED%8A%B9"}]}, {"n": 13, "t": "사회서비스", "qs": [{"text": "다음 중 한국의 사회복지서비스의 문제점이 아닌 것은?", "passage": "", "plabel": "", "opts": ["사건중심이다.", "시설 및 기관 중심이다.", "단기적인 치료 중심으로 구성되어 있다.", "단기적 사업 중심이다."], "ans": 0, "exp": "사건중심이다. [13 강 한국 사회서비스의 특성]\n- 한국 사회서비스의 문제점: 대상 중심, 시설 및 기관 중심, 사후 구호적, 단기 이벤트성 사업 중심\n- 사건 중심, 예방, 지역사회 중심, 중장기 사업은 문제점이 아니라 앞으로의 대안(개선 방향)\n- 변형 정답: ③ 예방적 서비스로 구성되어 있다.\n- 변형 정답: ② 거버넌스로 운영된다.\n- 변형 정답: ④ 사전예방 → 사후구호\n- 변형 정답: ① 사후적으로 대처하기 보다는 예방적 서비스를 중심으로 구성되어 있다.", "no": 82, "cnt": 5, "note": "#n=l13~0~%EC%82%AC%ED%9A%8C%EC%84%9C%EB%B9%84%EC%8A%A4%EC%9D%98%EB%8C%80%EC%83%81"}, {"text": "마서스 비니어드 섬과 닉 부이치치에 대한 설명으로 틀린 것은?", "passage": "", "plabel": "", "opts": ["닉 부이치치는 잔여적 복지를 설명할 때 하나의 사례가 사용될 수 있다.", "마서스 비니어드 섬은 보편적 복지를 설명할 때 하나의 사례로 사용될 수 있다.", "닉 부이치치는 경쟁을, 마서스 비니어드 섬은 연대를 상징한다.", "닉 부이치치는 문제의 원인을 사회에서 찾는 경향이 있는 반면, 마서스 비니어드 섬에서는 개인적인 것으로 본다."], "ans": 3, "exp": "닉 부이치치는 문제의 원인을 사회에서 찾는 경향이 있는 반면, 마서스 비니어드 섬에서는 개인적인 것으로 본다. [13 강 장애 관점]\n- 마서스 비니어드 섬: 유전성 청각장애가 많아 주민 모두 수화 사용 → 청각손상이 장애가 되지 않음\n- 문제의 원인을 사회에서 찾음 → 연대, 보편적 복지의 사례\n- 닉 부이치치: 개인의 극복을 강조 → 경쟁, 잔여적 복지의 사례, 원인을 개인에서 찾음\n- 변형 정답: ④ 닉 부이치치는 문제의 원인을 개인에서 찾는 경향이 있는 반면, 마서스 비니어드 섬에서는 사회적인 것으로 본다.\n- 변형 정답: ③ 닉 부이치치는 경쟁을, 마서스 비니어드 섬은 연대를 상징한다.\n- 변형 정답: ④ 마서스 비니어드 섬에서 청각손상은 장애가 되지 않는다.", "no": 83, "cnt": 4, "note": "#l13"}, {"text": "다음 중 사회복지서비스 대상에 대한 설명으로 틀린 것은?", "passage": "", "plabel": "", "opts": ["아동복지는 가족의 양육 기능을 국가가 지지, 보완, 대리하는 것이다.", "청소년복지는 주로 청소년들의 취업에 초점을 맞추어 취업과 관련된 교육을 중심으로 해야 한다.", "노인복지는 노인에게 발생하는 사회문제를 예방하고 해결하려는 것이다.", "장애인복지는 장애인의 존엄과 권리를 위해 노력하는 것이다."], "ans": 1, "exp": "청소년복지는 주로 청소년들의 취업에 초점을 맞추어 취업과 관련된 교육을 중심으로 해야 한다. [13 강 사회서비스 대상]\n- 청소년복지는 취업 교육 중심이 아니라 청소년의 전인적 성장과 권리 보장\n- 아동복지: 가족 양육 기능을 국가가 지지, 보완, 대리\n- 노인복지: 노인 문제 예방, 해결 / 장애인복지: 존엄과 권리\n- 변형 정답: ② 청소년복지는 청소년들의 취업에 초점을 맞추어 실업교육을 하는 것이다.\n- 변형 정답: ② 청소년복지는 주로 청소년들의 취업에 초점을 맞추어 취업과 관련된 교육을 중심으로 해야 한다.", "no": 84, "cnt": 3, "note": "#l13"}, {"text": "다음 중 사회복지서비스에 대한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["세월호 침몰은 여객 회사가 책임을 져야 하기 때문에 사회복지서비스는 어떤 지원도 해서는 안된다.", "사회복지서비스는 취약계층에게만 해당되는 공적부조이다.", "사회복지서비스는 문제를 예방하기보다는 문제가 발생한 이후에 부여되는 서비스이다.", "사회복지서비스는 사회보험, 공적부조와 함께 사회보장정책의 중심을 이루는 영역이다."], "ans": 3, "exp": "사회복지서비스는 사회보험, 공적부조와 함께 사회보장정책의 중심을 이루는 영역이다. [13 강 사회서비스의 개념]\n- 사회서비스는 사회보험, 공공부조와 함께 사회보장의 3 대 축(사회보장기본법)\n- 취약계층만이 아닌 모든 국민 대상, 예방적 기능도 포함\n- 변형 정답: ④ 사회복지서비스는 사회보험, 공적부조와 함께 사회보장정책의 중심을 이루는 영역이다.", "no": 85, "cnt": 2, "note": "#n=l13~0~%EC%82%AC%ED%9A%8C%EC%84%9C%EB%B9%84%EC%8A%A4%EC%9D%98%EB%B2%95%EC%A0%81"}, {"text": "다음 중 사회복지서비스전달체계에 대한 설명으로 거리가 먼 것은?", "passage": "", "plabel": "", "opts": ["사회복지서비스들이 기획되어 최종적으로 클라이언트에게 이르는 구조와 과정을 의미한다.", "토인비 홀은 잔여적 사회복지를 지향했던 사회복지서비스전달체계의 일종이다.", "사회복지기관은 사회복지서비스전달체계의 하나이다.", "행정체계는 간접적 사회복지서비스전달체계이다."], "ans": 1, "exp": "토인비 홀은 잔여적 사회복지를 지향했던 사회복지서비스전달체계의 일종이다. [13 강 사회서비스 전달체계]\n- 토인비 홀은 잔여적 복지가 아니라 지역사회 개혁, 빈민 스스로 해결을 지향한 인보관", "no": 86, "note": "#n=l13~0~%EC%84%9C%EB%B9%84%EC%8A%A4%EC%A0%84%EB%8B%AC%EC%B2%B4%EA%B3%84%EC%9D%98"}, {"text": "사회적 장애이론과 거리가 먼 것은?", "passage": "", "plabel": "", "opts": ["의사와 전문가의 결정에 전적으로 따른다.", "장애는 사회의 문제이다.", "손상과 장애는 구분되어야 한다.", "장애를 역사적, 사회적, 정치적 맥락에서 이해해야 한다."], "ans": 0, "exp": "의사와 전문가의 결정에 전적으로 따른다. [13 강 장애 관점]\n- 사회적 장애이론: 장애는 사회의 문제, 손상과 장애 구분, 역사적, 사회적, 정치적 맥락에서 이해\n- 의사와 전문가 결정에 전적으로 따르는 것은 의료적 모델", "no": 87, "note": "#l13"}, {"text": "마서스 비니어드 섬에 관한 설명이다. 거리가 가장 먼 것은?", "passage": "", "plabel": "", "opts": ["연대의 상징이다.", "문제의 원인을 사회로 본다.", "수화가 공용어이다.", "이 섬에선 문제의 원인을 개인으로 보는 경향이 있다."], "ans": 3, "exp": "이 섬에선 문제의 원인을 개인으로 보는 경향이 있다. [13 강 장애 관점]\n- 마서스 비니어드 섬: 연대의 상징, 수화가 공용어, 문제의 원인을 사회로 봄", "no": 88, "note": "#l13"}, {"text": "다음 중 사회복지서비스에 대한 설명으로 틀린 것은?", "passage": "", "plabel": "", "opts": ["사회복지서비스 대상에서 모부자는 제외된다.", "사회복지서비스는 물질적 서비스와 비물질적 서비스로 구분된다.", "사회복지서비스는 사회보험과 공공부조제도와 함께 사회보장정책의 중심적인 영역이다.", "사회복지서비스의 요소로 재정, 급부, 할당, 전달체계 등이 있다."], "ans": 0, "exp": "사회복지서비스 대상에서 모부자는 제외된다. [13강 개념과 대상]\n- 한부모(모부자) 가족도 사회복지서비스 대상.", "no": 89, "note": "#n=l13~0~1.%EC%82%AC%ED%9A%8C%EC%84%9C%EB%B9%84%EC%8A%A4%EA%B0%9C"}, {"text": "보편주의 복지를 지향하는 사회복지서비스 제도의 발전방향이 아닌 것은?", "passage": "", "plabel": "", "opts": ["시민대상에서 취약계층 중심으로", "사후치료에서 예방서비스로", "분절적인 서비스 전달에서 체계적인 서비스 전달로", "단기적 사업에서 중장기적 사업으로"], "ans": 0, "exp": "시민대상에서 취약계층 중심으로 [13강 한국 사회서비스 동향과 과제]\n- 방향은 취약계층 중심 → 모든 시민 대상(거꾸로 서술).", "no": 90, "note": "#n=l13~0~%EB%B3%80%ED%99%94%EC%9D%98%EB%B0%A9%ED%96%A5%E2%80%94%EC%82%AC%ED%9A%8C"}]}, {"n": 14, "t": "한국 사회복지정책의 역사, 현황과 쟁점", "qs": [{"text": "다음 중 한국을 설명한 것 중에 거리가 가장 먼 것은?", "passage": "", "plabel": "", "opts": ["개인의 소득 비중에서 시장임금이 사회임금보다 높다.", "한국의 대기업은 한 재벌 회장이 '내 눈에 흙이 들어가기 전에는 노동조합은 없다'고 외칠 정도로 노동조합에 대해 거부감을 갖고 있다.", "한국의 노동운동은 서유럽과 비교하여 사회복지정책에 큰 영향력을 갖고 있다.", "한국의 사회보장제도는 서유럽에 비교해서 사각지대가 넓다."], "ans": 2, "exp": "한국의 노동운동은 서유럽과 비교하여 사회복지정책에 큰 영향력을 갖고 있다. [14 강 한국 사회복지정책의 특징]\n- 한국 노동운동은 서유럽에 비해 사회복지정책에 미친 영향력이 약함\n- 한국: 시장임금 비중 높음, 노조 거부감, 사회보장 사각지대 넓음\n- 변형 정답: ③ 한국의 노동운동이 사회복지정책에 큰 영향력을 갖고 있다.\n- 변형 정답: ③ 한국의 노동운동은 사회복지정책에 큰 영향력을 갖고 있다.", "no": 91, "cnt": 3, "note": "#l14"}, {"text": "보편적 복지를 지지하는 사람입장에서 사회복지정책을 기대하는 것으로 거리가 먼 것은?", "passage": "", "plabel": "", "opts": ["노동시장유연화를 통해 경제활성화를 도모해야 한다.", "사회권을 강화하는 방향으로 사회복지정책이 만들어져야 한다.", "노동운동과 시민운동의 조직화가 용이하도록 법제가 정비되어야 한다.", "사회권을 위한 시민교육을 강화해야 한다."], "ans": 0, "exp": "노동시장유연화를 통해 경제활성화를 도모해야 한다. [14 강 보편주의 논쟁]\n- 보편적 복지 지지자: 사회권 강화, 노동운동과 시민운동 조직화 법제 정비, 시민교육 강화\n- 노동시장 유연화는 신자유주의적 요구\n- 변형 정답: ① 노동시장유연화를 통해 경제활성화를 도모해야 한다.", "no": 92, "cnt": 2, "note": "#l14"}, {"text": "다음 중 한국의 사회복지정책의 쟁점과 거리가 먼 것은?", "passage": "", "plabel": "", "opts": ["의료 민영화", "생활보호법", "공무원 연금", "무상급식"], "ans": 1, "exp": "생활보호법 [14 강 한국 사회복지정책의 쟁점]\n- 생활보호법은 2000 년 국민기초생활보장법으로 대체된 과거 법 → 현재 쟁점 아님\n- 쟁점: 의료 민영화, 공무원 연금 개혁, 무상급식(보편주의 논쟁)\n- 변형 정답: ② 생활보호법", "no": 93, "cnt": 2, "note": "#l14"}, {"text": "다음 중 한국의 사회복지정책에 대한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["사회복지정책이 노사정이 힘의 균형에 기반하여 참여하는 사회적 조합주의로 형성되었다.", "사회복지정책은 사회민주주의와 자유주의가 경합하면서 형성되었다.", "현재 취약계층을 위한 법은 생활보호법이다.", "보편적 복지보다는 잔여적 복지에 기반하고 있다."], "ans": 3, "exp": "보편적 복지보다는 잔여적 복지에 기반하고 있다. [14 강 한국 사회복지정책의 특징]\n- 한국: 보편적 복지보다 잔여적 복지 기반, 정부 주도(노사정 조합주의 아님)\n- 발전주의, 반공주의, 가족주의, 신자유주의 이념 기반(사회민주주의 아님)\n- 생활보호법 폐지 → 국민기초생활보장법 도입\n- 변형 정답: ③ 생활보호법이 폐지되고 국민기초생활보장법이 도입되었다.", "no": 94, "cnt": 2, "note": "#n=l14~0~%EC%9D%B4%EB%85%90%EC%A0%81%EB%B0%94%ED%83%95%E2%80%94%EC%9D%B4%EB%9F%AC"}, {"text": "다음 중 한국의 사회현상을 묘사한 것으로 거리가 가장 먼 것은?", "passage": "", "plabel": "", "opts": ["빈곤층에서 중산층으로 계층이동이 점점 어려워지고 있다.", "사회복지서비스가 선별주의에서 제도주의로 완전히 바뀌었다.", "비정규직의 낮은 사회보험 가입이나 세모녀 자살사건은 사회적인 문제에서 비롯된 것이다.", "사회복지정책 결정은 점차 관주도에서 거버넌스로 바뀌어 왔다."], "ans": 1, "exp": "사회복지서비스가 선별주의에서 제도주의로 완전히 바뀌었다. [14 강 한국 사회복지정책의 특징]\n- 계층이동은 점점 어려워짐, 비정규직의 낮은 사회보험 가입은 사회적 문제\n- 사회복지서비스가 제도주의로 완전히 바뀌지 않음\n- 정책 결정은 관주도에서 거버넌스로 변화하는 추세\n- 변형 정답: ① 계층이동이 점점 더 어려워지고 있다.", "no": 95, "cnt": 2, "note": "#l14"}, {"text": "기존 한국의 사회복지정책의 특징에 대한 설명으로 잘못된 것은?", "passage": "", "plabel": "", "opts": ["국가역할이 상대적으로 적고, 시장과 가족의 역할이 상대적으로 과중한 특징을 가지고 있었다.", "진보정당과 조직된 시민들이 복지국가 형성에 주도적 역할을 하지 못했다.", "탈상품화 정도가 높고 계층화가 진전되었다.", "국가는 보편적 복지국가 수준으로 재정부담을 지지 않았다."], "ans": 2, "exp": "탈상품화 정도가 높고 계층화가 진전되었다. [14 강 한국 사회복지정책의 특징]\n- 기존 한국: 국가역할 적고 시장, 가족 역할 과중\n- 진보정당과 조직된 시민이 복지국가 형성을 주도하지 못함\n- 탈상품화 정도 낮음, 국가는 보편적 복지국가 수준의 재정부담을 지지 않음\n- 변형 정답: ① 국가역할이 상대적으로 적고, 시장과 가족의 역할이 상대적으로 과중한 특징을 가지고 있었다.", "no": 96, "cnt": 2, "note": "#l14"}, {"text": "해방 이후 우리나라 사회복지정책 변천사에 대한 정리 중, 적절하지 못한 것은?", "passage": "", "plabel": "", "opts": ["노무현정부는 '생산적 복지'를 처음 도입해 산적한 복지과제의 해결을 위해 노력", "1960년대와 70년대에 걸쳐 복지입법이 활발하였으나 실질적인 개선은 미약", "정부수립 이후 1950년대는 사회보험보다는 공공부조 중심의 복지정책에 초점", "미군정 3년간 미국의 영향으로 선진적 사회복지 이념이 국내에 소개"], "ans": 0, "exp": "노무현정부는 '생산적 복지'를 처음 도입해 산적한 복지과제의 해결을 위해 노력 [14강 한국 사회복지정책의 역사]\n- '생산적 복지'는 김대중정부, 노무현정부는 '참여복지'(사회투자).\n- 변형 정답: '타당한 것' → 정답 '제4~5공화국에 걸쳐 복지입법 활발, 실질적 개선 미약'.\n- 오답: 미군정 적극 추진(X, 응급구호 수준), 1950년대 사회보험 중심(X), 김대중정부 사회투자(X, 노무현).", "no": 97, "cnt": 2, "note": "#l14"}, {"text": "의료민영화 이후의 현상으로 가장 타당한 것은?", "passage": "", "plabel": "", "opts": ["모든 시민들에게 서비스 질이 높아졌다.", "의료보험에 더 많은 사람들이 가입하기 시작했다.", "보험 종류에 따라 보험회사가 앰뷸런스 요금을 공제해 주지 않는다.", "기존에 비해 1 인당 의료보험 지출이 낮아질 수도 있다."], "ans": 2, "exp": "보험 종류에 따라 보험회사가 앰뷸런스 요금을 공제해 주지 않는다. [14 강 민영화]\n- 의료민영화 이후: 보험 종류에 따라 보장 차등(앰뷸런스 요금 공제 안 됨)\n- 서비스 질 양극화, 1 인당 의료비 지출 증가, 가입자 감소", "no": 98, "note": "#l14"}, {"text": "선별복지에서 보편복지로 갈 때 권력과 기회의 다리(bridge)와 거리가 먼 것은?", "passage": "", "plabel": "", "opts": ["개인경쟁력의 강화", "보편적 복지의 아젠다 개발", "연대와 협동을 강조한 주민의식 고양", "시민참여의 활성화"], "ans": 0, "exp": "개인경쟁력의 강화 [14 강 보편주의 논쟁]\n- 선별복지 → 보편복지로 가는 다리: 보편적 복지 아젠다 개발, 연대와 협동의 주민의식, 시민참여 활성화\n- 개인경쟁력 강화는 거리가 멂", "no": 99, "note": "#l14"}, {"text": "다음 중 한국의 복지현상을 설명한 것 중에 가장 타당한 것은?", "passage": "", "plabel": "", "opts": ["시장임금과 사회임금이 완전히 균형을 이룬다.", "사회복지정책은 사회주의지향 위에 성립되었다.", "사회복지정책이 사회세력과 무관하게 중립적인 입장에서 도입되었다.", "보편적복지로 가기에는 아직 사회권에 대한 인식이 부족하다."], "ans": 3, "exp": "보편적복지로 가기에는 아직 사회권에 대한 인식이 부족하다. [14 강 한국 사회복지정책의 특징]\n- 한국은 아직 보편적 복지로 가기에 사회권 인식이 부족\n- 시장임금 비중이 압도적, 정책은 사회세력과 무관하지 않음", "no": 100, "note": "#l14"}]}, {"n": 15, "t": "사회복지정책 실천과 사회운동", "qs": [{"text": "사회복지정책과 거리가 가장 먼 것은?", "passage": "", "plabel": "", "opts": ["사회적 위험에 대한 공적인 대응과 연관이 있다.", "사회권이 권리라는 것을 인식하는 것과 깊은 연관이 있다.", "사회권을 관철하는 권력을 갖는 것과 깊이 연관되어 있다.", "중립적인 입장을 취하는 것이 제 1 의 원칙이다."], "ans": 3, "exp": "중립적인 입장을 취하는 것이 제 1 의 원칙이다. [15 강 사회복지정책과 시민, 사회권]\n- 사회복지정책은 사회적 위험에 대한 공적 대응\n- 사회권 인식, 사회권을 관철하는 권력, 민주주의와 깊이 연관\n- 중립적 입장, 시민참여 배제는 거리가 멂\n- 변형 정답: ④ 중립적인 입장을 취하는 것이 제 1 의 원칙이다.\n- 변형 정답: ① 시민들의 참여를 배제하고 관료들의 합리적 판단을 중시해야 한다.", "no": 101, "cnt": 3, "note": "#l15"}, {"text": "정치의 삼각형을 참조하여 다음의 문제에 답하라. 학교는 청소년 노동인권교육을 실시하였다. 아르바이트를 할 때, 노동시간, 최저임금, 근로계약서 작성 등을 작성해야 한다는 것을 알려주었다. 하지만 대부분의 청소년들은 근로계약서를 작성하지 않았다. 그 이유로 가장 타당한 것은?", "passage": "", "plabel": "", "opts": ["청소년들이 청소년 노동인권을 충분히 숙지하지 않았기 때문이다.", "노동인권교육을 잘 받았지만, 회사가 근로계약서 작성을 꺼렸기 때문이다.", "청소년과 회사가 신뢰관계가 깊어 근로계약서가 필요 없었기 때문이다.", "청소년들이 이론과 현실은 다르기 때문에 근로계약서가 불필요하다고 생각했기 때문이다."], "ans": 1, "exp": "노동인권교육을 잘 받았지만, 회사가 근로계약서 작성을 꺼렸기 때문이다. [15 강 정책 실천(정치의 삼각형)]\n- 정치의 삼각형: 이념, 세력, 정책\n- 교육(이념)만으로는 정책이 실현되지 않고 세력관계가 작용\n- 청소년보다 우위에 있는 회사가 근로계약서 작성을 꺼림\n- 변형 정답: ② 노동인권교육을 잘 받았지만, 회사가 근로계약서를 작성을 꺼렸기 때문이다.\n- 변형 정답: ② 회사가 근로계약서를 작성을 꺼렸기 때문이다.", "no": 102, "cnt": 3, "note": "#l15"}, {"text": "지역복지계획을 만들 때 고려해야 할 것으로 가장 타당한 것은?", "passage": "", "plabel": "", "opts": ["지리적 위치", "사람들의 출신지역", "사회복지의 방향과 실천의 로드맵", "사회복지의 역사적 과오"], "ans": 2, "exp": "사회복지의 방향과 실천의 로드맵 [15 강 지역복지계획과 시민 참여]\n- 지역복지계획 고려사항: 무엇을 나눌 것인가(물질인가 권력인가), 사회복지의 방향과 실천의 로드맵, 구체적 설계도면\n- 출신지역, 심리적 정서와 취향, 지리적 위치는 거리가 멂\n- 변형 정답: ② 사람들의 출신지역\n- 변형 정답: ② 사람들의 심리적 정서와 취향", "no": 103, "cnt": 3, "note": "#l15"}, {"text": "다음의 네모 칸에 들어갈 말로 타당한 것은? (케어센터: 대상 ㉠, 역할 서비스전달자 / 커뮤니티 센터: 대상 시민, 역할 ㉡)", "passage": "", "plabel": "", "opts": ["㉠ 취약계층, ㉡ 토론과 권리의 자각과 실천", "㉠ 여성, ㉡ 전문가로 자각", "㉠ 클라이언트, ㉡ 나눔의 자각", "㉠ 노동자, ㉡ 잔여적 복지의 실천"], "ans": 0, "exp": "㉠ 취약계층, ㉡ 토론과 권리의 자각과 실천 [15 강 사회복지사와 프락시스]\n- 케어센터: 대상은 취약계층(클라이언트), 역할은 서비스 전달자\n- 커뮤니티센터: 대상은 시민, 역할은 토론과 권리의 자각과 실천\n- 클라이언트를 시민으로 전환, 사회복지사는 매개자 / 단순 서비스 전달, 도시락 배달은 케어센터\n- 변형 정답: ① 단순 서비스 전달자와 도시락 배달", "no": 104, "cnt": 2, "note": "#l15"}, {"text": "사회정책에 대한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["사회정책은 사회권과 깊이 연관되어 있다.", "사회정책에 대한 개념은 누구나 동의하는 이론체계를 갖고 있다.", "사회정책은 계급문제와 관계없이 중립주의의 영역에 속한다.", "사회정책은 노동의 시민권과는 상관이 없다."], "ans": 0, "exp": "사회정책은 사회권과 깊이 연관되어 있다. [15 강 사회복지정책과 시민, 사회권]\n- 사회정책은 사회권, 노동의 시민권과 깊이 연관\n- 개념은 학자마다 상이, 계급문제와 무관한 중립 영역이 아님\n- 변형 정답: ③ 사회정책은 계급문제와 관계없이 중립주의의 영역에 속한다.", "no": 105, "cnt": 2, "note": "#l15"}, {"text": "다음 중 사회권에 대한 설명으로 거리가 먼 것은?", "passage": "", "plabel": "", "opts": ["사회권은 인권을 보장하는데, 자유권과 상호보완적이다.", "사회권은 먹고 사는 문제이기 때문에 인권과 상관이 없다.", "사회권은 실질적 민주주의와 연관되어 있다.", "사회권은 노동조합과 시민들의 연대전략으로 가능했다."], "ans": 1, "exp": "사회권은 먹고 사는 문제이기 때문에 인권과 상관이 없다. [15 강 시민권, 사회권]\n- 사회권: 인권 보장, 자유권과 상호보완, 실질적 민주주의와 연관\n- 노동조합과 시민의 연대전략으로 획득(마셜: 자유권 → 정치권 → 사회권)\n- 변형 정답: ③ 사회권은 실질적 민주주의와 연관되어 있다.", "no": 106, "cnt": 2, "note": "#l15"}, {"text": "다음 중 정치의 삼각형에 대한 설명으로 타당한 것은?", "passage": "", "plabel": "", "opts": ["삼각형의 세 요소는 이념, 정책, 이익이다.", "정책에 이면에는 이념과 협동이 있다.", "정책의 방향을 이해하려면 이념을 참조해야 한다.", "사회복지는 중립적이기 때문에 정치의 삼각형은 사회복지와 무관하다."], "ans": 2, "exp": "정책의 방향을 이해하려면 이념을 참조해야 한다. [15 강 정책 실천(정치의 삼각형)]\n- 정치의 삼각형: 이념, 세력, 정책\n- 정책의 방향을 이해하려면 이념(과 세력)을 참조\n- 사회복지는 중립적이지 않으며 정치와 무관하지 않음\n- 변형 정답: ① 삼각형의 세 요소는 이념, 정책, 세력이다.", "no": 107, "cnt": 2, "note": "#n=l15~0~1.%EC%A0%95%EC%B9%98%EC%9D%98%EC%82%BC%EA%B0%81%ED%98%95"}, {"text": "다음 중 정책평론의 태도와 관련이 없는 것은?", "passage": "", "plabel": "", "opts": ["정책이면을 봐야 한다.", "정책은 객관적인 관점에서 접근해야 하기 때문에 현실의 세력관계와 무관하게 접근해야 한다.", "평론은 토론을 통해 심화될 수 있다.", "평론을 통해 나와 나를 둘러싼 공동체를 깊이 이해할 수 있다."], "ans": 1, "exp": "정책은 객관적인 관점에서 접근해야 하기 때문에 현실의 세력관계와 무관하게 접근해야 한다. [15 강 정책 평론의 눈]\n- 정책 평론: 정책 이면의 의도, 이념, 세력, 권력관계 파악\n- 토론으로 심화, 나와 공동체를 깊이 이해\n- 현실의 세력관계와 무관한 객관적 접근은 평론의 태도가 아님\n- 변형 정답: ② 정책은 객관적인 관점에서 접근해야하기 때문에 현실의 세력관계와 무관하게 접근해야 한다.", "no": 108, "cnt": 2, "note": "#l15"}, {"text": "사회복지정책을 만들고 실천한 사람과 관련하여 옳은 것은?", "passage": "", "plabel": "", "opts": ["토인비는 자선조직협회의 회원이었다.", "베버리지의 정책보고서는 잔여적 복지국가의 구상을 완성한 것으로 평가된다.", "애틀리는 전후 총선에서 노동당 당수가 되었고 자선조직협회의 이상을 복지국가의 일상으로 실현시킨 인물이다.", "인보관운동은 토인비 홀을 통해 실천되었다."], "ans": 3, "exp": "인보관운동은 토인비 홀을 통해 실천되었다. [15 강 프락시스를 실천한 사람들]\n- 인보관 운동은 토인비 홀을 통해 실천(바네트가 토인비를 기념해 설립)\n- 토인비는 인보관운동 쪽 인물(COS 아님)\n- 베버리지 보고서는 보편적 복지국가 구상 / 애틀리 노동당 정부가 베버리지의 이상을 실현\n- 베아트리체 웹은 소수파 보고서, 페이비언(COS 창립 아님)\n- 변형 정답: ① 토인비는 인보관운동의 회원이었다.", "no": 109, "cnt": 2, "note": "#n=l15~0~%ED%86%A0%EC%9D%B8%EB%B9%84%E2%80%94%EC%9D%B8%EB%B3%B4%EA%B4%80%EC%9A%B4"}, {"text": "다음 중 사회복지사를 설명한 것 중 거리가 가장 먼 것은?", "passage": "", "plabel": "", "opts": ["마리다형 사회복지사는 종교를 통해 사회복지를 실천한다.", "케어러(carer)형 사회복지사는 사례관리에 힘쓴다.", "매개자(mediator)형 사회복지사는 토론을 통한 주민조직화에 관심이 많다.", "마리다형 사회복지사는 교육, 정책, 조직과 깊은 연관이 있다."], "ans": 0, "exp": "마리다형 사회복지사는 종교를 통해 사회복지를 실천한다. [15 강 사회복지사와 프락시스]\n- 마리다형 사회복지사: 교육가, 정책가, 조직가(종교 실천 아님)\n- 케어러형: 사례관리 / 매개자형: 토론을 통한 주민조직화", "no": 110, "note": "#l15"}, {"text": "인권에 대한 설명으로 거리가 먼 것은?", "passage": "", "plabel": "", "opts": ["민주주의의 목표는 인권의 실현이다.", "모든 나라에서 사회권은 민주주의가 진전되면 자연스럽게 이루어졌다.", "보편적 복지국가는 사회권을 권리로 인식하고 이것을 관철하는 사회적 행동이 있었기에 가능했다.", "자유권만으로 구성된 민주주의를 형식적 민주주의라고 한다."], "ans": 1, "exp": "모든 나라에서 사회권은 민주주의가 진전되면 자연스럽게 이루어졌다. [15 강 시민권, 사회권]\n- 사회권은 민주주의 진전으로 자연스럽게 이루어지지 않음 → 사회적 행동(투쟁)으로 관철\n- 자유권만의 민주주의 = 형식적 민주주의", "no": 111, "note": "#l15"}, {"text": "민주주의와 사회복지에 대한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["사회복지는 실질적 민주주의와 관련이 있다.", "사회복지는 경제성장과 전혀 관련이 없다.", "사회복지는 정치참여와 전혀 관련이 없다.", "자유권은 절차적 민주주의와 깊이 연관되어 있다."], "ans": 0, "exp": "복수정답 [15 강 시민권, 사회권]\n- ①, ④ 복수정답\n- 사회복지는 실질적 민주주의와 관련, 자유권은 절차적 민주주의와 연관\n- 사회복지는 경제성장, 정치참여와 관련 있음", "no": 112, "alt": [3], "note": "#l15"}, {"text": "복지국가를 학습조직의 맥락에서 설명한 것과 거리가 가장 먼 것은?", "passage": "", "plabel": "", "opts": ["지배의 정치문화를 해방의 대화를 통해 극복하려 한다.", "스웨덴의 책동아리 민주주의는 복지국가형성과 깊은 연관이 있다.", "생각의 조직화를 통한 사람의 조직화 방법이다.", "국가의 이념을 학습함으로써 애국심을 고취한다."], "ans": 3, "exp": "국가의 이념을 학습함으로써 애국심을 고취한다. [15 강 조직과 연대(학습조직)]\n- 학습조직: 해방의 대화로 지배의 정치문화 극복, 스웨덴 책동아리 민주주의, 생각의 조직화를 통한 사람의 조직화\n- 국가 이념 학습으로 애국심 고취는 거리가 멂", "no": 113, "note": "#l15"}, {"text": "다음 중 지역복지계획의 전략목표와 거리가 먼 것은?", "passage": "", "plabel": "", "opts": ["소통을 통한 복지인식의 변화", "참여를 통한 주민조직화", "유능한 정치가를 통한 안전과 복지의 분리", "돌봄을 위한 제도적 복지 강화"], "ans": 2, "exp": "유능한 정치가를 통한 안전과 복지의 분리 [15 강 지역복지계획과 시민 참여]\n- 지역복지계획 전략목표: 소통을 통한 복지인식 변화, 참여를 통한 주민조직화, 돌봄을 위한 제도적 복지 강화\n- 안전과 복지의 분리는 거리가 멂", "no": 114, "note": "#l15"}, {"text": "15 강 강의에서 소개된 마리다(마르다+마리아)와 관련된 설명 중 가장 타당한 것은?", "passage": "", "plabel": "", "opts": ["마리다는 마리아와 가롯유다의 합성어다.", "마리다는 조직가, 교육가, 정책가의 특성을 갖는다.", "마르다는 의미만 아는 사람이고 마리아는 일만 하는 사람이다.", "마리다는 감성에 기반한 실천을 하는 사람이다."], "ans": 1, "exp": "마리다는 조직가, 교육가, 정책가의 특성을 갖는다. [15 강 프락시스(마리다)]\n- 마리다 = 마르다(일, 실천) + 마리아(의미, 성찰) → 프락시스(의미를 물으면서 실천)\n- 조직가, 교육가, 정책가의 특성", "no": 115, "note": "#l15"}, {"text": "15 강의 마디가 된 사람들과 거리가 먼 것은?", "passage": "", "plabel": "", "opts": ["악마의 옹호자와 등에", "페이비안들", "어버이연합", "설계도면과 그것을 알아본 시민들"], "ans": 2, "exp": "어버이연합 [15 강 프락시스를 실천한 사람들]\n- 15 강의 마디가 된 사람들: 악마의 옹호자와 등에, 페이비안들, 설계도면과 그것을 알아본 시민들\n- 어버이연합은 해당하지 않음", "no": 116, "note": "#l15"}]}];
+const CIRC = ['①','②','③','④'];
+const KEY = 'policy-past-2026-v1', TKEY = 'policy-past-theme';
+const okA = (q,a) => a === q.ans || (q.alt || []).includes(a);
+const ansTxt = q => [q.ans, ...(q.alt || [])].sort().map(i => CIRC[i]).join(', ');
+const $ = s => document.querySelector(s);
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const all = []; const byNo = {};
+DATA.forEach(L => L.qs.forEach(q => { q.lec = L.n; all.push(q); byNo[q.no] = q; }));
+
+// 상태
+let S = {ans:{}, graded:false, sid:'', name:''};
+try{ const o = JSON.parse(store.get(KEY) || '{}') || {}; S.ans = o.ans || {}; S.graded = !!o.graded; S.sid = o.sid || ''; S.name = o.name || ''; S.pos = o.pos || null; }catch(e){}
+const save = () => store.set(KEY, JSON.stringify(S));
+
+/* 테마 */
+function curTheme(){ return document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+function paintThemeBtn(){ $('#themeBtn').textContent = curTheme() === 'dark' ? '라이트' : '다크'; }
+(function(){ const t = store.get(TKEY); if(t) document.documentElement.setAttribute('data-theme', t); paintThemeBtn(); })();
+$('#themeBtn').onclick = () => { const n = curTheme() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); store.set(TKEY, n); paintThemeBtn(); };
+
+/* 바로가기 */
+const sel = $('#scope');
+sel.innerHTML = `<option value="">강의 선택</option>` +
+  DATA.map(L => `<option value="lec${L.n}">${L.n}강 · ${esc(L.t)} (${L.qs[0].no}~${L.qs[L.qs.length-1].no}번)</option>`).join('') +
+  `<option value="answers">정답 및 해설</option>`;
+sel.onchange = () => { const id = sel.value; if(id){ go(id); } sel.value = ''; };
+function go(id){
+  const el = document.getElementById(id); if(!el) return;
+  const y = el.getBoundingClientRect().top + window.scrollY - $('.bar').getBoundingClientRect().bottom - 10;
+  window.scrollTo({top: Math.max(0, y), behavior: 'auto'});
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if(!a) return;
+  const id = a.getAttribute('href').slice(1); if(!document.getElementById(id)) return;
+  e.preventDefault(); go(id);
+});
+
+/* 렌더링 (한 번) */
+function build(){
+  $('#iTotal').textContent = all.length;
+  let html = '', last = null;
+  all.forEach(q => {
+    if(q.lec !== last){
+      const L = DATA.find(x => x.n === q.lec);
+      html += `<div class="lh" id="lec${L.n}">【${L.n}강】 ${esc(L.t)}<span>${L.qs[0].no}~${L.qs[L.qs.length-1].no}번</span></div>`;
+      last = q.lec;
+    }
+    html += `<div class="q" id="q${q.no}">` +
+      `<p class="qt"><span class="no">${q.no}.</span>${esc(q.text)}${q.cnt ? `<span class="cnt">${q.cnt}회 출제</span>` : ''}</p>` +
+      (q.passage ? `<div class="box"><span class="lb">&lt;${q.plabel === '보기' ? '보 기' : q.plabel === '사례' ? '사 례' : '자 료'}&gt;</span>${esc(q.passage)}</div>` : '') +
+      `<ul class="ops">` + q.opts.map((o,i) => `<li><button class="op" data-no="${q.no}" data-i="${i}"><span class="c">${i+1}</span><span class="tx">${esc(o)}</span></button></li>`).join('') + `</ul>` +
+      `<a class="tolink" href="#a${q.no}">${q.no}번 정답·해설 ↓</a>` + (q.note ? `<a class="tolink nlink" href="사회복지정책론_강의노트.html${q.note}" target="knou-note">강의노트 보기 ↗</a>` : '') +
+      `</div>`;
+  });
+  $('#qs').innerHTML = html;
+
+  // 정답 및 해설 챕터
+  const rows = [];
+  for(let i = 0; i < all.length; i += 10) rows.push(all.slice(i, i + 10));
+  let a = `<div class="ch-h"><span class="ch-t">정답 및 해설</span><span class="ch-s">1~${all.length}번</span></div>` +
+    `<div class="keyw"><table class="keyt" id="keyt"><tbody>` +
+    rows.map(r => `<tr class="kn">${r.map(q => `<th><a href="#a${q.no}">${q.no}</a></th>`).join('')}</tr><tr class="kv">${r.map(q => `<td id="k${q.no}">${ansTxt(q)}</td>`).join('')}</tr>`).join('') +
+    `</tbody></table></div><div class="alist">`;
+  last = null;
+  all.forEach(q => {
+    if(q.lec !== last){
+      const L = DATA.find(x => x.n === q.lec);
+      a += `<div class="lh">【${L.n}강】 ${esc(L.t)}<span>${L.qs[0].no}~${L.qs[L.qs.length-1].no}번</span></div>`;
+      last = q.lec;
+    }
+    a += `<div class="ai" id="a${q.no}"><p class="ah"><b>${q.no}.</b> 정답 <span class="key">${ansTxt(q)}</span><span class="mine" id="m${q.no}"></span><a class="back" href="#q${q.no}">↑ 문제</a>${q.note ? `<a class="back nlink" href="사회복지정책론_강의노트.html${q.note}" target="knou-note">강의노트 ↗</a>` : ''}</p>` +
+      `<p class="ax">${esc(q.exp)}</p></div>`;
+  });
+  a += `</div>`;
+  $('#answers').innerHTML = a;
+
+  $('#omrBody').innerHTML = all.map(q => `<div class="orow" id="o${q.no}"><button class="n" data-jump="${q.no}" title="${q.no}번으로 이동">${q.no}</button>` +
+    [0,1,2,3].map(i => `<button class="bub" data-no="${q.no}" data-i="${i}" aria-label="${q.no}번 ${i+1}번 표기">${i+1}</button>`).join('') + `</div>`).join('');
+}
+
+function paint(){
+  const g = S.graded;
+  all.forEach(q => {
+    const a = S.ans[q.no], card = $('#q' + q.no), row = $('#o' + q.no);
+    card.classList.toggle('graded', g);
+    card.classList.remove('res-o','res-x');
+    card.querySelectorAll('.nores').forEach(e => e.remove());
+    card.querySelectorAll('.op').forEach(b => {
+      const i = +b.dataset.i;
+      b.classList.toggle('on', a === i);
+      b.classList.toggle('key', g && a !== undefined && okA(q, i));
+      b.classList.toggle('wrong', g && a === i && !okA(q, i));
+      b.disabled = g;
+      b.setAttribute('aria-pressed', String(a === i));
+    });
+    row.classList.remove('ok','ng');
+    row.querySelectorAll('.bub').forEach(b => {
+      const i = +b.dataset.i;
+      b.classList.toggle('on', a === i);
+      b.classList.toggle('key', g && a !== undefined && okA(q, i));
+      b.disabled = g;
+    });
+    const m = $('#m' + q.no), k = $('#k' + q.no), ai = $('#a' + q.no);
+    ai.classList.remove('ok','ng'); k.classList.remove('ng');
+    if(g){
+      if(a === undefined){ card.querySelector('.qt').insertAdjacentHTML('beforeend','<span class="nores">미응답 · 채점 제외</span>'); m.textContent = '내 답 없음 (채점 제외)'; }
+      else if(okA(q, a)){ card.classList.add('res-o'); row.classList.add('ok'); m.textContent = `내 답 ${CIRC[a]} ○`; ai.classList.add('ok'); }
+      else { card.classList.add('res-x'); row.classList.add('ng'); m.textContent = `내 답 ${CIRC[a]} ✕`; ai.classList.add('ng'); k.classList.add('ng'); }
+    } else m.textContent = '';
+  });
+  const done = all.filter(q => S.ans[q.no] !== undefined).length;
+  $('#cnt').textContent = `${done}/${all.length}`;
+  $('#cntPct').textContent = Math.round(done / all.length * 100) + '%';
+  $('#progI').style.width = (done / all.length * 100) + '%';
+  disarm();
+  $('#submitBtn').textContent = g ? '채점 결과' : '제출·채점';
+  const wn = g ? wrongList().length : 0, rb = $('#retryBtn');
+  rb.hidden = !wn; rb.textContent = `오답만 다시 (${wn})`;
+  $('#ungradeBtn').hidden = !g;
+  resetDisarm();
+  $('#sid').value = S.sid || ''; $('#sname').value = S.name || '';
+  report();
+}
+
+function answered(){ return all.filter(q => S.ans[q.no] !== undefined); }
+function wrongList(){ return all.filter(q => S.ans[q.no] !== undefined && !okA(q, S.ans[q.no])); }
+
+function report(){
+  const r = $('#report');
+  if(!S.graded){ r.hidden = true; r.innerHTML = ''; return; }
+  const wrong = wrongList(), an = answered().length, skip = all.length - an;
+  const ok = an - wrong.length;
+  const sc = an ? Math.round(ok / an * 1000) / 10 : 0;
+  const lecs = DATA.map(L => {
+    const la = L.qs.filter(q => S.ans[q.no] !== undefined).length, lo = L.qs.filter(q => okA(q, S.ans[q.no])).length;
+    if(!la) return `<a href="#lec${L.n}" class="skip" title="푼 문항 없음">${L.n}강<b>–</b></a>`;
+    return `<a href="#lec${L.n}" class="${lo < la ? 'bad' : ''}">${L.n}강<b>${lo}/${la}</b></a>`;
+  }).join('');
+  r.innerHTML = `<div class="score"><span class="v">${sc}</span><span class="u">점</span><span class="s">${ok}/${an}문항 정답${skip ? ` · 미응답 ${skip}문항 제외` : ''}</span></div>` +
+    `<div class="rep-r"><div class="lecs">${lecs}</div><div class="rep-btns">` +
+    (wrong.length ? `<button class="b main" id="retryWrong">틀린 ${wrong.length}문항 다시 풀기</button><button class="b" id="goWrong">첫 오답으로 이동</button>` : `<strong>푼 문항은 모두 맞혔습니다.</strong>`) +
+    (S.pos ? `<button class="b" id="goPos">풀던 곳으로 ↓ (${S.pos}번)</button>` : '') + `<button class="b" id="ungrade">채점 전으로 (답 유지)</button>` +
+    `<button class="b ghost" id="goAns">정답 및 해설 보기</button><button class="b ghost" id="again">처음부터 다시</button></div></div>`;
+  r.hidden = false;
+  const rw = $('#retryWrong');
+  if(rw) rw.onclick = retryWrong;
+  const gw = $('#goWrong'); if(gw) gw.onclick = () => go('q' + wrong[0].no);
+  $('#goAns').onclick = () => go('answers');
+  $('#again').onclick = restart;
+  $('#ungrade').onclick = ungrade;
+  const gp = $('#goPos'); if(gp) gp.onclick = () => go('q' + S.pos);
+}
+
+function curQ(){ const top = $('.bar').getBoundingClientRect().bottom + 10; let n = null; for(const el of document.querySelectorAll('.q[id^="q"]')){ if(el.getBoundingClientRect().bottom > top){ n = el.id.slice(1); break; } } return n; }
+function ungrade(){ if(!S.graded) return; S.graded = false; save(); paint(); if(S.pos) go('q' + S.pos); toast('채점 전 상태로 돌아왔습니다. 표기한 답은 그대로입니다'); }
+$('#ungradeBtn').onclick = ungrade;
+
+function retryWrong(){
+  const wrong = wrongList(); if(!S.graded || !wrong.length) return;
+  const first = wrong[0].no;
+  wrong.forEach(q => delete S.ans[q.no]); S.graded = false; save(); paint();
+  toast(`틀린 ${wrong.length}문항의 답만 지웠습니다. 맞힌 답은 그대로 둡니다`); go('q' + first);
+}
+$('#retryBtn').onclick = retryWrong;
+
+/* 초기화 (두 번 눌러 확인) */
+let rsT = null;
+function resetDisarm(){ clearTimeout(rsT); rsT = null; const b = $('#resetBtn'); b.classList.remove('warn'); b.textContent = '초기화'; }
+$('#resetBtn').onclick = () => {
+  const b = $('#resetBtn');
+  if(!Object.keys(S.ans).length && !S.graded){ toast('지울 답안이 없습니다'); return; }
+  if(!b.classList.contains('warn')){
+    b.classList.add('warn'); b.textContent = '한 번 더 누르면 모두 지움';
+    clearTimeout(rsT); rsT = setTimeout(resetDisarm, 4000);
+    return;
+  }
+  restart();
+};
+
+function restart(){ S.ans = {}; S.graded = false; S.pos = null; save(); paint(); window.scrollTo({top:0}); toast('답안을 모두 지웠습니다'); }
+
+/* 답 표기 */
+function mark(no, i){
+  if(S.graded) return;
+  no = +no; i = +i;
+  if(S.ans[no] === i) delete S.ans[no]; else S.ans[no] = i;
+  save(); paint();
+}
+$('#qs').addEventListener('click', e => { const b = e.target.closest('.op'); if(b && !b.disabled) mark(b.dataset.no, b.dataset.i); });
+$('#omrBody').addEventListener('click', e => {
+  const j = e.target.closest('[data-jump]');
+  if(j){ closeOmr(); go('q' + j.dataset.jump); return; }
+  const b = e.target.closest('.bub'); if(b && !b.disabled) mark(b.dataset.no, b.dataset.i);
+});
+
+/* 제출 */
+let armT = null;
+function disarm(){ clearTimeout(armT); armT = null; $('#submitBtn').classList.remove('warn'); }
+$('#submitBtn').onclick = () => {
+  const sb = $('#submitBtn');
+  if(S.graded){ go('report'); return; }
+  const left = all.filter(q => S.ans[q.no] === undefined).length;
+  if(left === all.length){ toast('표기한 답이 없습니다'); return; }
+  if(left && !sb.classList.contains('warn')){
+    sb.classList.add('warn'); sb.textContent = `미응답 ${left}문항은 빼고 채점 · 한 번 더 누르면 제출`;
+    clearTimeout(armT); armT = setTimeout(() => { sb.classList.remove('warn'); sb.textContent = '제출·채점'; }, 4000);
+    return;
+  }
+  if(!S.graded) S.pos = curQ(); disarm(); S.graded = true; save(); closeOmr(); paint(); go('report');
+};
+
+/* 학번·성명 */
+$('#sid').oninput = e => { S.sid = e.target.value; save(); };
+$('#sname').oninput = e => { S.name = e.target.value; save(); };
+
+/* OMR 서랍 */
+function openOmr(){ $('#omr').classList.add('open'); $('#scrim').classList.add('on'); $('#omrBtn').setAttribute('aria-expanded','true'); }
+function closeOmr(){ $('#omr').classList.remove('open'); $('#scrim').classList.remove('on'); $('#omrBtn').setAttribute('aria-expanded','false'); }
+$('#omrBtn').onclick = () => $('#omr').classList.contains('open') ? closeOmr() : openOmr();
+$('#omrClose').onclick = closeOmr; $('#scrim').onclick = closeOmr;
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeOmr(); });
+
+/* 글자 크기 */
+const ZKEY = 'policy-past-zoom', ZL = [0.85, 0.92, 1, 1.1, 1.2, 1.32, 1.45, 1.6];
+let zi = ZL.indexOf(parseFloat(store.get(ZKEY)));
+if(zi < 0) zi = 2;
+function setZoom(){
+  document.documentElement.style.setProperty('--zoom', ZL[zi]);
+  $('#fsVal').textContent = Math.round(ZL[zi] * 100) + '%';
+  $('#fsDown').disabled = zi === 0; $('#fsUp').disabled = zi === ZL.length - 1;
+  store.set(ZKEY, String(ZL[zi]));
+}
+$('#fsDown').onclick = () => { if(zi > 0){ zi--; setZoom(); } };
+$('#fsUp').onclick = () => { if(zi < ZL.length - 1){ zi++; setZoom(); } };
+setZoom();
+
+let tt; function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2200); }
+
+build(); paint();
+</script>
+
+<script>
+/* 문제 기록 동기화: 형광펜과 같은 GitHub Gist에 답·채점 상태를 저장 */
+(function(){
+  const TOK='study-gist-token', GID='study-gist-id', GDESC='study 공부방 형광펜 (자동 저장)';
+  const FILE='quiz-'+KEY+'.json', UKEY=KEY+'-sync-u', API='https://api.github.com';
+  const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+  const chip=document.createElement('button');chip.type='button';chip.id='qsyncChip';
+  chip.style.cssText='position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;font:12px/1.4 inherit;padding:4px 9px;border-radius:999px;border:1px solid rgba(127,127,127,.35);background:rgba(127,127,127,.12);color:inherit;opacity:.75;cursor:pointer;backdrop-filter:blur(4px)';
+  chip.title='문제 기록을 다른 기기와 맞춥니다 (누르면 바로 맞추기)';
+  document.body.appendChild(chip);
+  const st=(t)=>{chip.textContent='☁ '+t;let bg=getComputedStyle(document.body).backgroundColor;if(!bg||bg==='rgba(0, 0, 0, 0)')bg=getComputedStyle(document.documentElement).backgroundColor;chip.style.background=bg;chip.style.opacity='.92';};
+  const on=()=>!!ls.get(TOK);
+  function show(){chip.hidden=!on();}
+  async function gh(path,opt={}){
+    const r=await fetch(API+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+ls.get(TOK),'X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+    if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e;}
+    return r.status===204?null:r.json();
+  }
+  async function findGist(){
+    let id=ls.get(GID);
+    if(id){try{return await gh('/gists/'+id);}catch(e){if(e.status!==404)throw e;}}
+    for(let p=1;p<=10;p++){const list=await gh('/gists?per_page=100&page='+p);const g=list.find(g=>g.description===GDESC);if(g){ls.set(GID,g.id);return await gh('/gists/'+g.id);}if(list.length<100)break;}
+    const g=await gh('/gists',{method:'POST',body:JSON.stringify({description:GDESC,public:false,files:{'highlights.json':{content:'[]'}}})});
+    ls.set(GID,g.id);return g;
+  }
+  async function readRemote(g){
+    const f=g.files&&g.files[FILE];if(!f)return null;
+    let t=f.content;if(f.truncated)t=await (await fetch(f.raw_url)).text();
+    try{return JSON.parse(t)}catch(e){return null}
+  }
+  let applying=false;
+  function apply(sJson){
+    let o;try{o=JSON.parse(sJson)}catch(e){return}
+    if(!o||typeof o!=='object')return;
+    applying=true;
+    try{
+      Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,o);
+      store.set(KEY,JSON.stringify(S));
+      if(typeof paint==='function')paint();
+      else{if(typeof all!=='undefined'&&typeof paintQ==='function')all.forEach(paintQ);if(typeof update==='function')update();}
+    }finally{applying=false;}
+  }
+  const hhmm=()=>{const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');};
+  let busy=false,again=false,dirty=false,gidCache=null;
+  async function sync(){
+    if(!on())return;
+    if(busy){again=true;return;}busy=true;
+    try{
+      st('맞추는 중…');
+      const g=await findGist();gidCache=g.id;
+      const rem=await readRemote(g);
+      const lu=+(ls.get(UKEY)||0), cur=store.get(KEY)||'{}';
+      let push=dirty;
+      if(rem&&rem.s){
+        if(!lu){ // 이 기기에서 처음 맞출 때: 기록이 더 많은 쪽을 남김
+          if(rem.s.length>=cur.length){apply(rem.s);ls.set(UKEY,String(rem.u||Date.now()));push=false;}
+          else{ls.set(UKEY,String(Date.now()));push=true;}
+        }else if((rem.u||0)>lu&&!dirty){apply(rem.s);ls.set(UKEY,String(rem.u));push=false;}
+        else if((rem.u||0)<lu)push=true;
+      }else{if(!lu)ls.set(UKEY,String(Date.now()));push=true;}
+      if(push){
+        const u=+(ls.get(UKEY)||Date.now());
+        await gh('/gists/'+g.id,{method:'PATCH',body:JSON.stringify({files:{[FILE]:{content:JSON.stringify({u,s:store.get(KEY)||'{}'})}}})});
+        dirty=false;
+      }
+      st('기록 저장됨 '+hhmm());
+    }catch(e){
+      st(e.status===401||e.status===403?'연결 확인 필요':'오프라인 — 이 기기에 저장됨');
+    }finally{busy=false;if(again){again=false;sync();}}
+  }
+  let pt;
+  const _set=store.set;
+  store.set=function(k,v){_set.call(store,k,v);if(k===KEY&&!applying&&on()){ls.set(UKEY,String(Date.now()));dirty=true;st('저장 대기…');clearTimeout(pt);pt=setTimeout(sync,2500);}};
+  chip.onclick=()=>{clearTimeout(pt);sync();};
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible'){if(on())sync();}
+    else if(dirty&&gidCache&&on()){
+      clearTimeout(pt);
+      try{fetch(API+'/gists/'+gidCache,{method:'PATCH',keepalive:true,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+ls.get(TOK),'Content-Type':'application/json'},body:JSON.stringify({files:{[FILE]:{content:JSON.stringify({u:+ls.get(UKEY),s:store.get(KEY)||'{}'})}}})});dirty=false;}catch(e){}
+    }
+  });
+  show();if(on())sync();
+})();
+</script>
+</body>
+</html>
