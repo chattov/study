@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<script>document.documentElement.setAttribute("data-theme","light")</script>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="keep-scroll.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사회복지조사론 2021 하계계절 연습문제</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 회색 책상 위에 놓인 A4 시험지 한 장. 머리말 표 → 2단 문항 → 끝. 상단에는 얇은 감독 바, 오른쪽에는 OMR 답안지 서랍 */
+:root{
+  --desk:#e6dfcf; --paper:#f8f3e6; --ink:#2f2a23; --sub:#6b6457; --rule:#3a3329; --hair:#d6cbb4;
+  --soft:#efe7d5; --mark:#2f2a23; --mark-ink:#f8f3e6;
+  --red:#d0221b; --red-soft:#fdecea; --blue:#1d4fa3; --blue-soft:#e9eff9;
+  --bar:#f3ecdc;
+  --f-q:"Noto Serif KR","Batang","AppleMyungjo",serif;
+  --f-ui:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --desk:#101216; --paper:#1b1e23; --ink:#e8e9ec; --sub:#a2a7b0; --rule:#cfd2d8; --hair:#3a3f47;
+  --soft:#242830; --mark:#e8e9ec; --mark-ink:#16181c;
+  --red:#ff6b62; --red-soft:#3a1f1e; --blue:#8fb3f5; --blue-soft:#1f2a3d; --bar:#16181c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#101216; --paper:#1b1e23; --ink:#e8e9ec; --sub:#a2a7b0; --rule:#cfd2d8; --hair:#3a3f47;
+  --soft:#242830; --mark:#e8e9ec; --mark-ink:#16181c;
+  --red:#ff6b62; --red-soft:#3a1f1e; --blue:#8fb3f5; --blue-soft:#1f2a3d; --bar:#16181c; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* 감독 바 */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--bar)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bar);border-bottom:1px solid var(--hair)}
+.bar-in{max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-block:8px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar label{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.bar select{max-width:min(250px,52vw);border:1px solid var(--hair);background:var(--paper);border-radius:6px;padding:4px 8px;font-size:14px}
+.count{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.count small{font-weight:500;color:var(--sub)}
+.prog{flex:1 1 120px;min-width:80px;height:5px;background:var(--hair);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
+.sp{display:flex;gap:6px;margin-left:auto}
+.b{border:1px solid var(--rule);background:var(--paper);border-radius:6px;padding:5px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.b:hover{background:var(--soft)}
+.b.main{background:var(--ink);color:var(--paper)}
+.b.main:hover{opacity:.88}
+.b.warn{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+.b.ghost{border-color:var(--hair);font-weight:500}
+.fs{display:inline-flex;align-items:center;border:1px solid var(--hair);border-radius:6px;overflow:hidden;background:var(--paper)}
+.fs button{border:0;background:transparent;padding:4px 9px;white-space:nowrap;font-size:14px;font-weight:700;line-height:1.4}
+.fs button:hover:not(:disabled){background:var(--soft)}
+.fs button:disabled{opacity:.35;cursor:default}
+.fs output{min-width:3.2em;text-align:center;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;border-inline:1px solid var(--hair);padding:5px 2px;line-height:1.4}
+.sheet{zoom:var(--zoom,1)}
+
+/* 시험지 */
+.desk{padding-block:20px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet{max-width:1000px;margin:0 auto;background:var(--paper);border:1px solid var(--hair);box-shadow:0 2px 0 var(--hair),0 10px 30px rgba(0,0,0,.06);padding:34px 40px 48px}
+.ht{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--sub);border-bottom:1px solid var(--rule);padding-bottom:6px}
+.title{text-align:center;margin:18px 0 6px}
+.title .t1{font-family:var(--f-q);font-size:15px;font-weight:600;letter-spacing:.06em}
+.title h1{font-family:var(--f-q);font-weight:900;font-size:34px;letter-spacing:.18em;margin:2px 0 0;text-wrap:balance}
+.title .t2{font-size:13px;color:var(--sub);margin-top:2px}
+.info{width:100%;border-collapse:collapse;margin:16px 0 8px;font-size:14px;table-layout:fixed}
+.info th,.info td{border:1px solid var(--rule);padding:6px 8px;text-align:center}
+.info th{background:var(--soft);font-weight:700;width:12%}
+.info input{width:100%;border:0;background:transparent;text-align:center;padding:2px;min-width:0}
+.info td.num{font-variant-numeric:tabular-nums;font-weight:700}
+.notice{font-size:13px;color:var(--sub);border:1px solid var(--hair);padding:8px 12px;margin:0 0 6px;line-height:1.55}
+.notice b{color:var(--ink)}
+
+/* 성적표 */
+.report{border:2px solid var(--red);margin:14px 0 4px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:14px 20px;align-items:center}
+.score{font-family:var(--f-q);color:var(--red);text-align:center;line-height:1.1;min-width:120px}
+.score .v{font-size:52px;font-weight:900;font-variant-numeric:tabular-nums}
+.score .u{font-size:16px;font-weight:700}
+.score .s{display:block;font-family:var(--f-ui);font-size:13px;color:var(--sub);margin-top:4px}
+.rep-r{min-width:0}
+.lecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px;margin-bottom:10px}
+.lecs a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--hair);padding:3px 4px;text-align:center;font-size:12px;line-height:1.35;font-variant-numeric:tabular-nums}
+.lecs a b{display:block;font-size:13px}
+.lecs a.bad b{color:var(--red)}
+.rep-btns{display:flex;flex-wrap:wrap;gap:6px}
+
+/* 문항 2단 */
+.qs{column-count:2;column-gap:36px;column-rule:1px solid var(--rule);margin-top:18px}
+.lh{column-span:all;font-family:var(--f-q);font-weight:700;font-size:16px;border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:5px 2px;margin:20px 0 14px;display:flex;justify-content:space-between;gap:10px}
+.lh:first-child{margin-top:0}
+.lh span{font-family:var(--f-ui);font-size:12px;font-weight:500;color:var(--sub);white-space:nowrap;align-self:center}
+.q{break-inside:avoid;margin:0 0 22px;position:relative;font-family:var(--f-q);font-size:15.5px;line-height:1.7}
+.qt{margin:0 0 8px;font-weight:600;padding-left:2.1em;text-indent:-2.1em}
+.qt .no{font-weight:900;display:inline-block;min-width:2.1em;text-indent:0}
+.box{border:1px solid var(--rule);padding:14px 12px 8px;margin:4px 0 10px 1.2em;position:relative;white-space:pre-line;font-size:14.5px}
+.box .lb{position:absolute;top:-.8em;left:50%;transform:translateX(-50%);background:var(--paper);padding:0 8px;font-size:13px;font-weight:700;white-space:nowrap}
+.ops{list-style:none;margin:0;padding:0 0 0 1.2em;display:grid;gap:2px}
+.op{width:100%;display:flex;gap:6px;align-items:flex-start;text-align:left;border:0;background:transparent;padding:3px 6px;border-radius:4px;font-family:var(--f-q);font-size:15px;line-height:1.6}
+.op:hover:not(:disabled){background:var(--soft)}
+.op .c{flex:none;width:1.5em;height:1.5em;border:1.5px solid var(--ink);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--f-ui);font-size:12px;font-weight:700;margin-top:.1em;transition:background .12s,color .12s}
+.op .tx{min-width:0}
+.op.on .c{background:var(--mark);color:var(--mark-ink);border-color:var(--mark)}
+.op.on .tx{font-weight:600}
+.op:disabled{cursor:default}
+/* 채점 표시 */
+.graded .op.key .c{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--red)}
+.graded .op.key .tx{color:var(--red);font-weight:700}
+.graded .op.on.wrong .tx{text-decoration:line-through;text-decoration-color:var(--red)}
+.qt .no{position:relative}
+.res-o .qt .no::after,.res-x .qt .no::after{content:"";position:absolute;left:-.35em;top:50%;width:1.9em;height:1.9em;transform:translateY(-50%);pointer-events:none}
+.res-o .qt .no::after{border:2.5px solid var(--red);border-radius:50%;opacity:.85}
+.res-x .qt .no::after{background:linear-gradient(to top right,transparent calc(50% - 1.5px),var(--red) calc(50% - 1.5px),var(--red) calc(50% + 1.5px),transparent calc(50% + 1.5px));opacity:.85;height:2.2em}
+.nores{display:inline-block;text-indent:0;font-family:var(--f-ui);font-size:11px;font-weight:700;color:var(--mute,#888);border:1px solid currentColor;border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:2px;line-height:1.5}
+.exp{margin:8px 0 0 1.2em;border-left:3px solid var(--red);background:var(--red-soft);padding:7px 10px;font-family:var(--f-ui);font-size:13.5px;line-height:1.6}
+.exp b{color:var(--red);margin-right:4px}
+.tolink{display:inline-block;margin:6px 0 0 1.2em;font-family:var(--f-ui);font-size:12px;color:var(--sub);text-decoration:none;border-bottom:1px dotted currentColor;line-height:1.3}
+.tolink:hover{color:var(--red)}
+.graded .tolink{color:var(--red);border-bottom-style:solid}
+.answers{margin-top:48px;border-top:3px double var(--rule);padding-top:22px}
+.ch-h{text-align:center;margin-bottom:16px}
+.ch-t{display:block;font-family:var(--f-q);font-weight:900;font-size:26px;letter-spacing:.2em}
+.ch-s{font-size:13px;color:var(--sub)}
+.keyw{overflow-x:auto;margin-bottom:20px}
+.keyt{border-collapse:collapse;width:100%;min-width:420px;table-layout:fixed;font-variant-numeric:tabular-nums}
+.keyt th,.keyt td{border:1px solid var(--rule);text-align:center;padding:3px 2px;font-size:13px}
+.keyt th{background:var(--soft);font-weight:700;font-size:12px}
+.keyt th a{color:inherit;text-decoration:none;display:block}
+.keyt td{font-family:var(--f-q);font-weight:700;font-size:15px}
+.keyt td.ng{color:var(--red);background:var(--red-soft)}
+.alist{column-count:2;column-gap:36px;column-rule:1px solid var(--rule)}
+.ai{break-inside:avoid;margin:0 0 14px;font-size:14px;line-height:1.65}
+.ah{margin:0 0 3px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-family:var(--f-q)}
+.ah b{font-weight:900}
+.ah .key{font-weight:900;color:var(--red)}
+.ah .mine{font-family:var(--f-ui);font-size:12px;font-weight:700;color:var(--sub)}
+.ai.ok .mine{color:var(--blue)}
+.ai.ng .mine{color:var(--red)}
+.ah .back{margin-left:auto;font-family:var(--f-ui);font-size:12px;color:var(--sub);text-decoration:none}
+.ah .back:hover{color:var(--ink);text-decoration:underline}
+.ax{margin:0;padding-left:1.4em;color:var(--ink)}
+.ai.ng{border-left:3px solid var(--red);padding-left:8px;margin-left:-11px}
+.end{text-align:center;font-family:var(--f-q);font-weight:700;letter-spacing:.3em;margin-top:26px;border-top:1px solid var(--rule);padding-top:12px}
+.empty{text-align:center;color:var(--sub);padding:40px 0;font-size:15px}
+
+/* OMR 답안지 */
+.omr{position:fixed;top:0;right:0;bottom:0;width:min(330px,92vw);background:var(--paper);border-left:2px solid var(--blue);z-index:40;
+  transform:translateX(102%);transition:transform .22s;display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.omr.open{transform:none;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
+.omr-h{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--blue);color:#fff}
+.omr-h strong{font-size:15px;letter-spacing:.08em}
+.omr-h button{border:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:5px;padding:2px 10px;font-size:13px}
+:root[data-theme="dark"] .omr-h,:root[data-theme="dark"] .omr-h button{color:#0f1420;border-color:#0f1420}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .omr-h,:root:not([data-theme="light"]) .omr-h button{color:#0f1420;border-color:#0f1420}}
+.omr-b{overflow:auto;padding:10px 12px 20px}
+.orow{display:grid;grid-template-columns:2.6em repeat(4,1fr);align-items:center;gap:4px;padding:2px 0;border-bottom:1px dashed var(--hair);font-variant-numeric:tabular-nums}
+.orow:nth-child(5n){border-bottom:1px solid var(--blue)}
+.orow .n{font-size:12px;font-weight:700;color:var(--blue);text-align:right;padding-right:6px;background:none;border:0}
+.bub{width:22px;height:28px;justify-self:center;border:1.5px solid var(--blue);border-radius:11px;background:transparent;font-size:11px;color:var(--blue);padding:0;font-weight:700}
+.bub.on{background:var(--mark);border-color:var(--mark);color:transparent}
+.orow.ok .n{color:var(--blue)}
+.lecs a.skip{opacity:.5}
+.orow.ng .n{color:var(--red);text-decoration:underline}
+.orow .bub.key{box-shadow:0 0 0 2px var(--red)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:39;display:none}
+.scrim.on{display:block}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);
+  padding:8px 16px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.toast.show{opacity:.95}
+
+@media (max-width:820px){
+  .qs,.alist{column-count:1;column-rule:none}
+  .sheet{padding:22px 16px 36px}
+  .title h1{font-size:26px;letter-spacing:.1em}
+  .info th{width:auto}
+}
+@media (max-width:560px){
+  .info{font-size:13px}
+  .info tr{display:grid;grid-template-columns:auto 1fr auto 1fr}
+  .info th,.info td{display:block;padding:5px 6px;margin:-1px 0 0 -1px}
+  .info th{white-space:nowrap}
+  .report{grid-template-columns:1fr}
+  .prog{order:5;flex-basis:100%}
+  .sp{margin-left:0}
+}
+.tolink.nlink{margin-left:12px;color:var(--blue)}
+.back.nlink{margin-left:10px}
+.q.dim{opacity:.55}.q.dim:hover,.q.dim:focus-within{opacity:.85}.nonote{display:block;width:fit-content;margin-top:4px;text-indent:0;white-space:nowrap;letter-spacing:0;font-size:11.5px;font-weight:600;padding:1px 6px;border:1px dashed currentColor;border-radius:4px;vertical-align:1px;opacity:.8}
+</style>
+
+</head>
+<body>
+<div class="bar" role="region" aria-label="시험 진행">
+  <div class="bar-in">
+    <label for="scope">바로가기
+      <select id="scope"></select>
+    </label>
+    <span class="count">답안 <span id="cnt">0/0</span> <small id="cntPct"></small></span>
+    <div class="prog" aria-hidden="true"><i id="progI"></i></div>
+    <div class="sp">
+      <div class="fs" role="group" aria-label="글자 크기">
+        <button id="fsDown" title="글자 작게" aria-label="글자 작게">가<small>−</small></button>
+        <output id="fsVal">100%</output>
+        <button id="fsUp" title="글자 크게" aria-label="글자 크게">가<small>+</small></button>
+      </div>
+      <button class="b ghost" id="omrBtn" aria-controls="omr" aria-expanded="false">OMR 답안지</button>
+      <button class="b ghost" id="themeBtn" title="화면 밝기 전환">다크</button>
+      <button class="b ghost" id="resetBtn" title="표기한 답을 모두 지움">초기화</button>
+      <button class="b" id="retryBtn" hidden>오답만 다시</button>
+      <button class="b ghost" id="ungradeBtn" hidden title="표기한 답은 그대로 두고 채점 전 상태로 돌아갑니다">채점 전으로</button>
+      <button class="b main" id="submitBtn">제출·채점</button>
+    </div>
+  </div>
+</div>
+
+<main class="desk">
+  <article class="sheet">
+    <div class="ht"><span>2026학년도 2학기 기말시험 대비</span><span>사회복지학과 3학년</span></div>
+    <header class="title">
+      <div class="t1">연 습 문 제</div>
+      <h1>사회복지조사론</h1>
+      <div class="t2" id="scopeLabel">2021 하계계절 연습문제 · 45문항</div>
+    </header>
+    <table class="info">
+      <tr>
+        <th scope="row">문항 수</th><td class="num" id="iTotal">0</td>
+        <th scope="row">배점</th><td class="num">100점</td>
+        <th scope="row">학번</th><td><input id="sid" aria-label="학번" autocomplete="off"></td>
+        <th scope="row">성명</th><td><input id="sname" aria-label="성명" autocomplete="off"></td>
+      </tr>
+    </table>
+    <p class="notice">※ 각 문항에서 답을 하나 골라 번호를 누르세요. 오른쪽 위 <b>OMR 답안지</b>에서도 표기할 수 있습니다.
+      다 풀었으면 <b>제출·채점</b>을 누르세요. 채점 결과는 문항 번호에 ○, ╱로 표시되고, 정답과 해설은 시험지 맨 뒤 <b>정답 및 해설</b>에 모여 있습니다. 위쪽 <b>바로가기</b>에서 강의를 고르면 그 문항으로 이동합니다. 표기한 답은 이 기기의 브라우저에 저장됩니다.</p>
+    <section id="report" class="report" hidden aria-live="polite"></section>
+    <div class="qs" id="qs"></div>
+    <div class="end">― 문제 끝 ―</div>
+    <section class="answers" id="answers" aria-label="정답 및 해설"></section>
+  </article>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="omr" id="omr" aria-label="OMR 답안지">
+  <div class="omr-h"><strong>답 안 지</strong><button id="omrClose">닫기</button></div>
+  <div class="omr-b" id="omrBody"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const DATA = [{"n": 1, "lab": "1~10번", "t": "1강 · 2강 · 3강 · 4강 · 5강", "qs": [{"text": "사회복지조사에 대한 설명으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["사회복지조사는 실천현장에서만 중요하다.", "사회복지조사는 해도 되고 안해도 되는 선택의 과정이다.", "사회복지조사는 이론만 중요하다.", "사회복지조사에서 관점과 이론은 중요하다."], "ans": 3, "exp": "조사는 실천 현장 전 과정에서 일상적으로 필요하며, 조사자의 관점과 이론에 따라 결과가 달라지므로 관점과 이론이 중요함.", "no": 1, "note": "#n=l1~1~%EC%9D%98%EB%AF%B8%20%EC%9E%88%EB%8A%94%20%EC%A1%B0%EC%82%AC%EB%8A%94%20%27%EC%A2%8B%EC%9D%80%20%EC%A7%88%EB%AC%B8%27%EA%B3%BC%20%27%EB%B9%84%ED%8C%90%EC%A0%81%20%ED%83%9C%EB%8F%84%27%EC%97%90%EC%84%9C%20%EC%8B%9C%EC%9E%91%ED%95%A8", "nlec": 1}, {"text": "찰스부스의 조사에 대한 설명으로 옳지 않은 것은?", "passage": null, "plabel": "사례", "opts": ["런던 인구의 30% 이상이 빈곤층임을 밝혀냈다.", "부스의 조사는 이후 소수파보고서에 영향을 미쳤다.", "빈곤조사 결과 5개의 계급으로 시민들을 분류하였다.", "빈곤의 주요한 원인이 사회구조의 문제임을 밝혀내었다."], "ans": 2, "exp": "부스는 런던 시민을 A~H의 8개 계급으로 나누었음(5개가 아님). A~D를 합한 30.7%가 빈곤층이며, 원인은 저임금·부정기적 소득이라는 구조적 문제임.", "no": 2, "note": "#n=l1~1~%EA%B3%84%EA%B8%89%20A~D%EB%A5%BC%20%ED%95%A9%ED%95%B4%20%EB%9F%B0%EB%8D%98%20%EC%9D%B8%EA%B5%AC%EC%9D%98%2030.7%25%EA%B0%80%20%EB%B9%88%EA%B3%A4%EC%B8%B5%EC%9E%84", "nlec": 1}, {"text": "다수파 보고서에 대한 설명으로 옳지 않은 것은?", "passage": null, "plabel": "사례", "opts": ["다수파는 열등처우의 원칙을 지지했다.", "다수파는 14명의 페이비언주의자들이었다.", "다수파는 구빈제도를 존속해야 한다고 보았다.", "다수파는 빈곤의 원인을 개인의 책임으로 보았다."], "ans": 1, "exp": "페이비언주의자는 소수파 보고서의 주장 집단임. 다수파는 영국의 전통적 빈곤관을 유지하여 빈곤을 개인의 책임으로 보았음.", "no": 3, "note": "#n=l1~1~%EB%8B%A4%EC%88%98%ED%8C%8C%20%EB%B3%B4%EA%B3%A0%EC%84%9C%20vs%20%EC%86%8C%EC%88%98%ED%8C%8C%20%EB%B3%B4%EA%B3%A0%EC%84%9C", "nlec": 1}, {"text": "사회조사의 익명성과 비밀성에 대한 설명으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["익명성과 비밀성은 조사의 응답률과는 상관없다.", "응답자가 신원을 밝히지 않고 응답하도록 하는 것이 비밀성이다.", "익명성과 비밀성은 사회조사의 윤리적 측면에서 중요하다.", "익명성 보다는 비밀성이 더 중요하다."], "ans": 2, "exp": "익명성과 비밀보장은 조사의 윤리적 측면에서 중요함. 신원을 밝히지 않고 응답하게 하는 것은 익명성이고, 비밀보장은 알고 있는 정보를 공개하지 않는 것임.", "no": 4, "note": "#n=l4~1~%EC%9D%B5%EB%AA%85%EC%84%B1%3A%20%EC%B0%B8%EC%97%AC%EC%9E%90%EC%9D%98%20%EC%8B%A0%EC%9B%90%EC%9D%84%20%EB%B0%9D%ED%9E%88%EC%A7%80%20%EC%95%8A%EA%B3%A0", "nlec": 4}, {"text": "사회조사의 정치성과 관련된 설명으로 옳지 않은 것은?", "passage": null, "plabel": "사례", "opts": ["연구참여자의 개별적 권리와 밀접하게 관련되어 있다.", "사회조사가 특정집단을 차별하고 있는지에 대한 민감성이 필요하다.", "조사의 정치성 측면에서 볼 때 올바르거나 정당하지 않은 것이 무엇인지 분명하지 않은 경우가 많다.", "연구주제는 과학적 문제라기 보다 이데올로기의 문제이다."], "ans": 0, "exp": "연구참여자의 개별적 권리(동의, 비밀보장 등)는 윤리성의 문제임. 정치성은 누구의 관점에서 문제를 보는지, 어떤 이해관계를 반영하는지를 묻는 것임.", "no": 5, "note": "#n=l4~1~%EC%A0%95%EC%B9%98%EC%84%B1%EC%9D%98%20%EB%AA%A8%ED%98%B8%ED%95%A8", "nlec": 4}, {"text": "조사 과정에서 연구윤리상 문제가 있는 것은?", "passage": null, "plabel": "사례", "opts": ["중학생을 대상으로 설문조사를 실시하기위해 사전동의서를 받는다.", "고등학생을 대상으로 하는 설문을 진행하기 위해 IRB 심의를 받는다.", "수업내용에 대한 학생들의 평가는 선생님이 참관하지 않은 상황에서 이루어진다.", "연구보고서를 통해 설문 응답자가 누구인지 파악할 수 있다."], "ans": 3, "exp": "연구보고서를 통해 응답자가 누구인지 파악할 수 있다면 익명성·비밀보장 원칙을 어긴 것임.", "no": 6, "note": "#n=l4~1~%EC%9D%B5%EB%AA%85%EC%84%B1%3A%20%EC%B0%B8%EC%97%AC%EC%9E%90%EC%9D%98%20%EC%8B%A0%EC%9B%90%EC%9D%84%20%EB%B0%9D%ED%9E%88%EC%A7%80%20%EC%95%8A%EA%B3%A0", "nlec": 4}, {"text": "증거기반실천에 대한 설명으로 옳지 않은 것은?", "passage": null, "plabel": "사례", "opts": ["증거기반실천은 실천이 증거를 기반으로 해야 한다는 입장이다.", "증거기반실천의 세 요소는 실천가의 전문성, 최선의 연구증거, 클라이언트의 특성이다.", "증거기반실천에 대한 비판적 시각은 없다.", "증거기반을 실천하는 사회복지사의 태도가 무엇보다도 중요하다."], "ans": 2, "exp": "증거기반실천에는 적용 가능성, 증거의 충분성, 전문성 훼손 등의 비판이 있음.", "no": 7, "note": "#n=l3~1~%EC%A6%9D%EA%B1%B0%EA%B8%B0%EB%B0%98%EC%8B%A4%EC%B2%9C%EC%97%90%20%EB%8C%80%ED%95%9C%20%EB%B9%84%ED%8C%90", "nlec": 3}, {"text": "연역적 방법과 귀납적 방법에 대한 설명으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["이론에서 출발하여 검증을 위해 가설을 도출하는 것은 귀납적 방법이다.", "귀납적 방법으로 얻은 잠정적 결론으로부터 가설을 도출하여 연역적 방법을 통해 검증할 수 있다.", "연역적 방법은 탐색적 성격이 강하다.", "귀납적 방법을 활용하기 위해서는 이론적 배경이 반드시 필요하다."], "ans": 1, "exp": "연역과 귀납은 순환 관계로, 귀납으로 얻은 잠정적 결론에서 가설을 도출해 연역으로 검증할 수 있음. 이론에서 가설을 도출하는 것은 연역, 탐색적 성격·이론적 배경이 없어도 가능한 것은 귀납임.", "no": 8, "note": "#n=l2~1~%EC%88%9C%ED%99%98%20%EA%B4%80%EA%B3%84%20%E2%80%94%20%EC%97%B0%EC%97%AD%EC%9D%80%20%EC%9D%B4%EB%A1%A0%EC%9D%84%20%EA%B2%80%EC%A6%9D%ED%95%98%EA%B3%A0", "nlec": 2}, {"text": "사회복지조사의 첫 단계로서 연구의 필요성 및 연구문제를 제기하는 과정은?", "passage": null, "plabel": "사례", "opts": ["문제제기", "자료수집", "조사설계", "자료분석"], "ans": 0, "exp": "조사연구 과정의 시작은 문제 제기(연구문제 설정)임.", "no": 9, "note": "#n=l5~1~%EC%9D%98%EB%AF%B8%20%E2%80%94%20%EC%A1%B0%EC%82%AC%EC%97%B0%EA%B5%AC%20%EA%B3%BC%EC%A0%95%EC%9D%98%20%EC%8B%9C%EC%9E%91%EC%9D%80%20%EB%AC%B8%EC%A0%9C%20%EC%A0%9C%EA%B8%B0%EC%9D%B4%EB%A9%B0", "nlec": 5}, {"text": "연구문제 설정시 고려해야 할 내용으로 옳지 않은 것은?", "passage": null, "plabel": "사례", "opts": ["개인적 경험도 연구문제로 선정할 수 있다.", "연구문제는 의문을 가지고 질문을 던지는 것부터 시작된다.", "연구질문에 대한 개념화가 필요하다.", "구체적 질문보다는 일반적 질문을 해야 한다."], "ans": 3, "exp": "막연한 의문은 구체적인 질문이 되어야 하며, 연구질문을 구체화하는 과정이 중요함.", "no": 10, "note": "#n=l5~1~%EC%97%B0%EA%B5%AC%EC%A7%88%EB%AC%B8%20%E2%80%94%20%EC%97%B0%EA%B5%AC%EC%A7%88%EB%AC%B8%EC%9D%84%20%EA%B5%AC%EC%B2%B4%ED%99%94%ED%95%98%EB%8A%94%20%EA%B3%BC%EC%A0%95%EC%9D%B4%20%EB%AC%B4%EC%97%87%EB%B3%B4%EB%8B%A4%20%EC%A4%91%EC%9A%94%ED%95%A8.", "nlec": 5}]}, {"n": 2, "lab": "11~20번", "t": "6강 · 7강 · 8강 · 9강", "qs": [{"text": "조사설계에서 인과관계의 요건에 해당하는 것은?", "passage": null, "plabel": "사례", "opts": ["우연성", "윤리성", "공변성", "조작적 정의"], "ans": 2, "exp": "인과관계의 성립 요건은 공변성, 시간적 우선성, 외부 설명의 통제임.", "no": 11, "note": "#n=l6~1~%EC%9D%B8%EA%B3%BC%EA%B4%80%EA%B3%84%EC%9D%98%20%EC%84%B1%EB%A6%BD%20%EC%9A%94%EA%B1%B4%203%EA%B0%80%EC%A7%80", "nlec": 6}, {"text": "측정수준에 관한 설명으로 옳지 않은 것은?", "passage": null, "plabel": "사례", "opts": ["서열수준에서 서열간의 간격은 반드시 동일하지 않다.", "명목수준은 등간수준에 절대영점의 정보가 추가된 개념이다.", "명목수준 변수의 속성에 부여된 값들은 수적인 의미를 가지지 않는다.", "등간수준의 측정 예로는 온도와 지능지수가 있다."], "ans": 1, "exp": "등간수준에 절대영점이 추가된 것은 비율수준임. 명목수준은 가장 기본적인 수준임.", "no": 12, "note": "#n=l8~1~%EB%93%B1%EA%B0%84%EC%88%98%EC%A4%80%20%2B%20%EC%A0%88%EB%8C%80%EC%98%81%EC%A0%90.%20%EA%B0%80%EC%9E%A5%20%EB%86%92%EC%9D%80%20%EC%88%98%EC%A4%80%EC%9D%98%20%EC%B8%A1%EC%A0%95", "nlec": 8}, {"text": "척도에 대한 설명으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["명목척도에서 상호배타성은 고려할 필요가 없다.", "리커트 척도에서 중요한 것은 응답의 일관성이다.", "거트만척도는 각 항목의 단순 합산을 통해 서열성을 산출하는 것을 말한다.", "서열척도에는 리커트 척도와 거트만 척도가 있다."], "ans": 3, "exp": "서열척도에는 리커트 척도와 거트만 척도가 있음. 응답의 일관성이 중요한 것은 거트만 척도, 단순 합산은 리커트 척도이며, 명목척도는 상호배타성과 포괄성을 바탕으로 함.", "no": 13, "note": "#n=l8~1~2.%20%EC%84%9C%EC%97%B4%EC%B2%99%EB%8F%84%3A%20%EB%A6%AC%EC%BB%A4%ED%8A%B8%20%EC%B2%99%EB%8F%84%EC%99%80%20%EA%B1%B0%ED%8A%B8%EB%A7%8C%20%EC%B2%99%EB%8F%84", "nlec": 8}, {"text": "측정오류를 피하기 위한 방법으로 적절한 것은?", "passage": null, "plabel": "사례", "opts": ["소음이 있는 응답환경 조성", "응답의 정확성 확보", "복잡하고 지루한 절차", "유도성 질문"], "ans": 1, "exp": "측정오류를 피하려면 응답의 정확성을 확보해야 함. 유도성 질문, 소음 등 응답 환경, 복잡한 절차는 오류의 원인이 됨.", "no": 14, "note": "#n=l7~1~%EC%A0%95%EC%9D%98%20%E2%80%94%20%EB%B3%80%EC%88%98%EB%A5%BC%20%EC%B8%A1%EC%A0%95%ED%95%98%EB%8A%94%20%EA%B3%BC%EC%A0%95%EC%97%90%EC%84%9C%20%EB%B0%9C%EC%83%9D%ED%95%98%EB%8A%94%20%EC%98%A4%EB%A5%98%EB%A1%9C", "nlec": 7}, {"text": "리커트척도에 대한 설명으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["각 항목의 단순 합산을 통해 서열성을 산출한다.", "거의 사용하지 않는 척도이다.", "응답의 일관성이 가장 중요하다.", "보통 2개의 범주로 구성한다."], "ans": 0, "exp": "리커트 척도는 여러 문항의 점수를 합산하며, 사회조사에서 가장 많이 쓰이고 보통 4~5개 범주로 구성함. 응답의 일관성이 가장 중요한 것은 거트만 척도임.", "no": 15, "note": "#n=l8~1~%EC%97%AC%EB%9F%AC%20%EB%AC%B8%ED%95%AD%EC%9D%98%20%EC%9D%91%EB%8B%B5%EC%A0%90%EC%88%98%EB%A5%BC%20%ED%95%A9%EC%82%B0%ED%95%B4%20%EC%9D%91%EB%8B%B5%EC%9E%90%EC%9D%98%20%ED%83%9C%EB%8F%84%EB%82%98%20%EC%9D%B8%EC%8B%9D%20%EC%88%98%EC%A4%80%EC%9D%84", "nlec": 8}, {"text": "전문가 한사람이 인식할 때 확보되는 가장 낮은 수준의 타당도는 무엇인가?", "passage": null, "plabel": "사례", "opts": ["기준타당도", "액면타당도", "내용타당도", "개념구성 타당도"], "ans": 1, "exp": "액면타당도는 표면적으로 개념을 측정하는지 확인하는 가장 낮은 수준의 타당도임.", "no": 16, "note": "#n=l7~1~%EC%89%AC%EC%9A%B4%20%EB%B0%A9%EB%B2%95%EC%9D%B4%EC%A7%80%EB%A7%8C%20%EA%B0%80%EC%9E%A5%20%EB%82%AE%EC%9D%80%20%EC%88%98%EC%A4%80%EC%9D%98%20%EA%B2%80%EC%A6%9D%EB%B0%A9%EB%B2%95", "nlec": 7}, {"text": "측정도구의 신뢰도에 대한 설명으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["재검사법을 사용하여 신뢰도를 평가할 경우 측정대상은 달라야 한다.", "측정하고자 의도한 것을 측정하는 것을 말한다.", "신뢰도는 체계적오류와 관련이 있다.", "측정결과가 일관된 정도를 말한다."], "ans": 3, "exp": "신뢰도는 측정결과가 일관된 정도임. 재검사법은 동일한 대상을 두 번 측정하며, 의도한 것을 측정하는 것은 타당도임.", "no": 17, "note": "#n=l7~1~%EB%8F%99%EC%9D%BC%ED%95%9C%20%EC%B8%A1%EC%A0%95%EB%8F%84%EA%B5%AC%EB%A1%9C%20%EB%8F%99%EC%9D%BC%ED%95%9C%20%EB%8C%80%EC%83%81%EC%9D%84%20%EC%8B%9C%EC%A0%90%EC%9D%84%20%EB%8B%AC%EB%A6%AC%ED%95%B4%20%EB%91%90%20%EB%B2%88%20%EC%B8%A1%EC%A0%95%ED%95%9C%20%EB%92%A4", "nlec": 7}, {"text": "신뢰도를 높이는 방법으로 적절한 것은?", "passage": null, "plabel": "사례", "opts": ["척도를 구성하는 문항의 수를 최소화한다.", "개념적 정의를 하지 않아야 한다.", "지시문을 명확히 이해할 수 있도록 서술한다.", "같은 개념을 측정하는 신뢰도가 검증된 기존 척도가 있더라도 이를 활용하면 안된다."], "ans": 2, "exp": "신뢰도를 높이려면 측정도구의 모호성을 없애고(지시문을 명확히), 문항 수를 늘리며, 신뢰도가 검증된 기존 척도를 활용할 수 있음.", "no": 18, "note": "#n=l7~1~%EB%AA%A8%ED%98%B8%ED%95%9C%20%EB%AC%B8%ED%95%AD%EC%9D%B4%20%EC%97%86%EB%8F%84%EB%A1%9D%20%ED%95%A8", "nlec": 7}, {"text": "눈덩이표집에 대한 설명으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["표본을 구하기 어려운 경우 유용하게 사용 가능하다.", "최초의 표본은 무작위로 추출한다.", "양적조사에서 많이 사용한다.", "대규모 설문조사시 유용하다."], "ans": 0, "exp": "눈덩이 표집은 표본을 구하기 어려울 때 유용하며, 현장연구와 질적 연구에서 주로 사용함.", "no": 19, "note": "#n=l9~1~%EC%B5%9C%EC%B4%88%EC%9D%98%20%EC%86%8C%EC%88%98%20%ED%91%9C%EB%B3%B8%EC%97%90%EC%84%9C%20%EC%8B%9C%EC%9E%91%ED%95%B4%20%EC%A1%B0%EC%82%AC%EB%A5%BC%20%EC%8B%A4%EC%8B%9C%ED%95%9C%20%EB%8B%A4%EC%9D%8C", "nlec": 9}, {"text": "다음에서 사용된 표집방법은?", "passage": "이주노동자 인권에 대한 사람들의 인식을 연구하기 위해 오후 2시경 수도권에 있는 버스 터미널에 조사원을 배치하여 버스를 이용하는 시민들 중에서 조사에 협조하는 100명을 조사하였다", "plabel": "사례", "opts": ["체계적 표집", "할당표집", "편의표집", "단순무작위표집"], "ans": 2, "exp": "쉽게 접근할 수 있는 사람(터미널에서 협조하는 시민)을 표본으로 삼았으므로 편의표집임.", "no": 20, "note": "#n=l9~1~%EC%97%B0%EA%B5%AC%EC%9E%90%EA%B0%80%20%EC%89%BD%EA%B2%8C%20%EC%A0%91%EA%B7%BC%ED%95%A0%20%EC%88%98%20%EC%9E%88%EA%B3%A0%20%EC%9D%B4%EC%9A%A9%20%EA%B0%80%EB%8A%A5%ED%95%9C%20%EB%8C%80%EC%83%81%EB%93%A4%EC%9D%84%20%ED%91%9C%EB%B3%B8%EC%9C%BC%EB%A1%9C%20%EC%84%A0%EC%A0%95%ED%95%A8", "nlec": 9}]}, {"n": 3, "lab": "21~30번", "t": "6강 · 9강 · 10강", "qs": [{"text": "체계적 표본추출 방법에 대한 설명으로 옳지 않은 것은?", "passage": null, "plabel": "사례", "opts": ["처음 한 사람만 무작위로 선출하고 출석부 등재 순서에 따라 매 3번째 해당하는 사람을 표집한다.", "20명의 학생중 선착순으로 5명을 모집한다.", "표집이 용이하다.", "모집단의 배열이 주기성을 가지는 경우 일정한 번호에 해당하는 표본만 뽑게 되는 단점이 있다."], "ans": 1, "exp": "체계적 표집은 첫 사례만 무작위로 뽑고 표집간격만큼 더해 추출함. 선착순 모집은 체계적 표집이 아님.", "no": 21, "note": "#n=l9~1~%EC%9D%BC%EC%A0%95%ED%95%9C%20%EC%88%9C%EC%84%9C%EC%97%90%20%EB%94%B0%EB%9D%BC%20%EC%A0%84%EC%B2%B4%20%EB%AA%A9%EB%A1%9D%EC%97%90%EC%84%9C%20%EB%A7%A4%20k%EB%B2%88%EC%A7%B8%20%EC%82%AC%EB%A1%80%EB%A5%BC", "nlec": 9}, {"text": "집락 표본추출에 대한 설명으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["비확률표집에 해당한다.", "모집단에 대한 표본의 대표성이 확보된다.", "집단 간 이질성, 집단 내 동질성을 특징으로 한다.", "집단 간 동질성, 집단 내 이질성을 특징으로 한다."], "ans": 3, "exp": "집락 표집은 확률표집이며 집락 간 동질, 집락 내 이질을 특징으로 함.", "no": 22, "note": "#n=l9~1~%EB%AA%A8%EC%A7%91%EB%8B%A8%EC%9D%84%20%EB%8B%A4%EC%88%98%EC%9D%98%20%EC%A7%91%EB%9D%BD%EC%9C%BC%EB%A1%9C%20%EB%82%98%EB%88%84%EA%B3%A0%20%EC%A7%91%EB%9D%BD%EB%93%A4%20%EA%B0%80%EC%9A%B4%EB%8D%B0%EC%84%9C", "nlec": 9}, {"text": "확률표집에 대한 설명으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["표본추출에 확률 이론을 적용한 방법이다.", "대표적 방법은 편의표집이다.", "층화표집은 확률표집이 아니다.", "무작위 방법이 아니다."], "ans": 0, "exp": "확률표집은 확률적 방법(무작위)을 사용하는 표본추출이며 층화표집도 확률표집임. 편의표집은 비확률표집임.", "no": 23, "note": "#n=l9~1~%EC%A0%95%EC%9D%98%20%E2%80%94%20%EB%AA%A8%EC%A7%91%EB%8B%A8%EC%9D%98%20%EA%B0%81%20%EA%B5%AC%EC%84%B1%EC%9B%90%EC%9D%B4%20%ED%91%9C%EB%B3%B8%EC%9C%BC%EB%A1%9C%20%EC%84%A0%ED%83%9D%EB%90%A0%20%ED%99%95%EB%A5%A0%EC%9D%84%20%EC%95%8C%20%EC%88%98%20%EC%9E%88%EB%8F%84%EB%A1%9D", "nlec": 9}, {"text": "자료수집 방법에 대한 설명으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["우편조사는 인터넷조사에 비해 비용이 적게 든다.", "면접조사는 다른 조사에 비해 라포 형성이 용이하다.", "면접조사는 전화조사에 비해 시간이 적게 소요된다.", "면접조사는 우편조사에 비해 응답률이 높다."], "ans": 1, "exp": "면접(대면)조사는 응답률이 높고 응답자와 직접 만나 관계를 형성하기 쉬우나 시간과 비용이 많이 듦.", "no": 24, "note": "#n=l10~1~%EC%9D%91%EB%8B%B5%EB%A5%A0%EC%9D%B4%20%EB%86%92%EC%9D%8C.%20%EC%A1%B0%EC%82%AC%20%EA%B3%BC%EC%A0%95%EC%97%90%20%EC%9C%A0%EC%97%B0%EC%84%B1%EC%9D%B4%20%EC%9E%88%EC%9D%8C.%20%EC%B6%94%EA%B0%80%20%EC%A0%95%EB%B3%B4%EB%A5%BC%20%EC%96%BB%EC%9D%84%20%EC%88%98%20%EC%9E%88%EC%9D%8C", "nlec": 10}, {"text": "2차 자료수집에 관한 설명으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["우편설문을 통해 수집할 수 있다.", "항상 연구자의 목적에 맞는 자료를 찾을 수 있다.", "검색을 통해 자료를 수집할 수 있다.", "가장 비용이 많이 드는 자료수집 방법이다."], "ans": 2, "exp": "2차 자료는 이미 조사된 자료를 검색해 재분석하는 것으로, 연구자의 목적에 맞는 변수가 없을 수도 있음.", "no": 25, "note": "#n=l10~1~%EC%A0%95%EB%B6%80%2C%20%EC%97%B0%EA%B5%AC%EA%B8%B0%EA%B4%80%2C%20%ED%95%99%EC%88%A0%EB%8B%A8%EC%B2%B4%20%EB%93%B1%EC%9D%B4%20%EC%9D%B4%EB%AF%B8%20%EC%A1%B0%EC%82%AC%ED%95%B4%20%EB%86%93%EC%9D%80%20%ED%86%B5%EA%B3%84%EC%9E%90%EB%A3%8C%EC%99%80", "nlec": 10}, {"text": "비표준화면접에 관한 설명으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["융통성이 높다.", "신뢰도가 높다.", "면접자의 재량이 거의 없다.", "면접방법 중 가장 많이 활용하는 방법이다."], "ans": 0, "exp": "비표준화 면접은 융통성이 높고 숙련된 면접자가 필요함.", "no": 26, "note": "#n=l10~1~%EB%AF%B8%EB%A6%AC%20%EC%A0%95%ED%95%9C%20%EC%A7%88%EB%AC%B8%20%EC%97%86%EC%9D%B4%20%EC%83%81%ED%99%A9%EC%97%90%20%EB%94%B0%EB%9D%BC%20%EC%9C%B5%ED%86%B5%EC%84%B1%20%EC%9E%88%EA%B2%8C%20%EC%A7%88%EB%AC%B8%EC%9D%84%20%EB%A7%8C%EB%93%A4%EC%96%B4%20%EA%B0%90", "nlec": 10}, {"text": "단일사례조사설계에 관한 설명으로 옳지 않은 것은?", "passage": null, "plabel": "사례", "opts": ["기초선은 일반적으로 ‘A’로 표시한다.", "조사설계의 첫 과정은 표적행동을 선정하는 것이다.", "사회복지사의 개입 전후 효과성을 평가하는데 주로 활용된다.", "가장 기본적 유형은 ‘B조사’이다."], "ans": 3, "exp": "단일사례설계의 가장 기본적인 유형은 AB 설계임. A는 기초선, B는 개입 단계임.", "no": 27, "note": "#n=l6~1~%EA%B0%80%EC%9E%A5%20%EA%B8%B0%EB%B3%B8%EC%A0%81%EC%9D%B8%20%EC%9C%A0%ED%98%95%EC%9E%84.%20A%EB%8A%94%20%EA%B0%9C%EC%9E%85%EC%9D%B4%20%EC%97%86%EB%8A%94%20%EC%9B%90%EB%9E%98%20%EC%83%81%ED%83%9C", "nlec": 6}, {"text": "단일사례조사설계 과정을 순서대로 나열한 것은?", "passage": null, "plabel": "사례", "opts": ["표적문제 확인-기초선 관찰-개입계획 수립-개입단계 관찰-구체적 설계유형 결정", "표적문제 확인-개입계획 수립-기초선 관찰-개입단계 관찰-구체적 설계유형 결정", "개입계획 수립-개입단계 관찰-표적문제 확인-기초선관찰-구체적 설계유형 결정", "개입단계 관찰-개입계획 수립-기초선 관찰-표적문제 확인-구체적 설계유형 결정"], "ans": 1, "exp": "표적문제를 확인한 뒤 개입계획(목표·설계)을 세우고 기초선을 관찰한 다음 개입단계를 관찰함.", "no": 28, "note": "#n=l6~1~%EC%A7%84%ED%96%89%20%EC%88%9C%EC%84%9C%20%E2%80%94%20%EA%B0%9C%EC%9D%B8%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8%EC%9D%98%20%EB%AC%B8%EC%A0%9C%20%ED%99%95%EC%9D%B8%C2%B7%EA%B7%9C%EB%AA%85", "nlec": 6}, {"text": "단일사례조사설계의 장‧단점에 대한 설명으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["개입이 중단되어도 윤리적 문제는 발생하지 않는다.", "개입과정에서 클라이언트와의 지속적인 피드백이 어렵다.", "통제집단 설정이 필요하지 않다.", "일반화하기 용이한 장점이 있다."], "ans": 2, "exp": "단일사례설계는 한 사례(N=1)를 반복측정하므로 통제집단이 필요 없음. 개입 중단(ABAB)은 윤리 문제가 있고, 한 사례라 일반화가 어려움.", "no": 29, "note": "#n=l6~1~%EB%8B%A8%EC%9D%BC%EC%82%AC%EB%A1%80%EC%A1%B0%EC%82%AC%EC%84%A4%EA%B3%84%20vs%20%EC%8B%A4%ED%97%98%EC%A1%B0%EC%82%AC%EC%84%A4%EA%B3%84", "nlec": 6}, {"text": "인과관계를 검증하는 데 가장 적합한 조사설계는?", "passage": null, "plabel": "사례", "opts": ["솔로몬 4집단 비교조사", "시계열조사", "비동일 통제집단 사전사후조사", "단일집단 사전사후조사"], "ans": 0, "exp": "솔로몬 4집단 설계는 순수실험설계로 개입 효과와 사전검사 효과까지 구별할 수 있어 인과관계 검증에 가장 적합함.", "no": 30, "note": "#n=l6~1~%EC%95%9E%EC%9D%98%20%EB%91%90%20%EC%84%A4%EA%B3%84%EB%A5%BC%20%EC%84%9E%EC%9D%80%20%EA%B2%83%EC%9C%BC%EB%A1%9C%204%EA%B0%9C%20%EC%A7%91%EB%8B%A8%EC%9D%84%20%EC%82%AC%EC%9A%A9%ED%95%A8", "nlec": 6}]}, {"n": 4, "lab": "31~40번", "t": "6강 · 8강 · 12강", "qs": [{"text": "다음 중 순수실험조사설계 유형은 무엇인가?", "passage": null, "plabel": "사례", "opts": ["시계열조사", "통제집단 사후조사", "비동일통제집단 사전사후조사", "패널조사"], "ans": 1, "exp": "순수실험설계는 통제집단 사전-사후, 통제집단 사후, 솔로몬 4집단 설계임. 시계열·비동일 통제집단은 유사실험설계임.", "no": 31, "note": "#n=l6~1~%ED%86%B5%EC%A0%9C%EC%A7%91%EB%8B%A8%20%EC%82%AC%EC%A0%84-%EC%82%AC%ED%9B%84%EA%B2%80%EC%82%AC%20%EC%84%A4%EA%B3%84%2C%20%ED%86%B5%EC%A0%9C%EC%A7%91%EB%8B%A8%20%EC%82%AC%ED%9B%84%EA%B2%80%EC%82%AC%20%EC%84%A4%EA%B3%84%2C%20%EC%86%94%EB%A1%9C%EB%AA%AC%204%EC%A7%91%EB%8B%A8%20%EC%84%A4%EA%B3%84", "nlec": 6}, {"text": "사전검사와 사후검사를 조사하는 주체가 다른 경우 발생할 수 있는 내적타당도 저해요인은 무엇인가?", "passage": null, "plabel": "사례", "opts": ["측정도구의 오류", "대상자 선정의 오류", "상실", "선정편향"], "ans": 0, "exp": "사전·사후 검사자나 도구가 달라지는 것은 도구화(측정도구의 오류)임.", "no": 32, "note": "#n=l6~1~%EC%82%AC%EC%A0%84%C2%B7%EC%82%AC%ED%9B%84%20%EA%B2%80%EC%82%AC%EC%9E%90%EB%82%98%20%EB%8F%84%EA%B5%AC%28%EC%B8%A1%EC%A0%95%EB%B0%A9%EB%B2%95%29%EA%B0%80%20%EB%8B%AC%EB%9D%BC%EC%A7%90", "nlec": 6}, {"text": "조사설계의 타당도에 관한 설명으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["내적 타당도와 외적 타당도는 서로 필요조건의 관계에 있다.", "동일 프로그램의 효과성이 서로 다른 지역에서 같지 않은 것은 내적 타당도의 문제이다.", "조사대상의 성숙은 내적 타당도에 영향을 미치는 요인이다.", "다중치료 효과는 내적 타당도의 위협요인이 된다."], "ans": 2, "exp": "성숙은 내적타당도 저해요인임. 다른 지역에서 효과가 다른 것과 다중개입 간섭은 외적타당도의 문제임.", "no": 33, "note": "#n=l6~1~%EC%8B%9C%EA%B0%84%EC%9D%B4%20%ED%9D%90%EB%A5%B4%EB%A9%B4%EC%84%9C%20%EC%9E%90%EC%97%B0%EC%8A%A4%EB%9F%BD%EA%B2%8C%20%EB%82%98%ED%83%80%EB%82%98%EB%8A%94%20%EB%B3%80%ED%99%94", "nlec": 6}, {"text": "통제집단이 있고 무작위 배정이 함께 이루어지는 조사설계는?", "passage": null, "plabel": "사례", "opts": ["시계열조사", "단일집단 사후조사", "비동일 통제집단 사전사후조사", "통제집단 사전사후조사"], "ans": 3, "exp": "통제집단과 무작위 할당이 모두 있는 것은 순수실험설계인 통제집단 사전사후조사임.", "no": 34, "note": "#n=l6~1~1.%20%EC%88%9C%EC%88%98%EC%8B%A4%ED%97%98%EC%84%A4%EA%B3%84%3A%20%EC%9D%B8%EA%B3%BC%EA%B4%80%EA%B3%84%EB%A5%BC%20%ED%99%95%EC%9D%B8%ED%95%A0%20%EC%88%98%20%EC%9E%88%EB%8A%94%20%EA%B0%80%EC%9E%A5%20%EC%9D%B4%EC%83%81%EC%A0%81%EC%9D%B8%20%EB%B0%A9%EB%B2%95", "nlec": 6}, {"text": "시계열조사에 관한 설명으로 옳지 않은 것은?", "passage": null, "plabel": "사례", "opts": ["실험효과 파악을 위해 개입 이후 여러 차례 관찰이 이루어진다.", "전실험조사설계 유형에 속한다.", "종속변수의 변화를 추적‧비교할 수 있다.", "통제집단 설정에 어려움이 없다."], "ans": 1, "exp": "시계열 설계는 유사실험설계에 속함(전실험설계가 아님).", "no": 35, "note": "#n=l6~1~%ED%95%98%EB%82%98%EC%9D%98%20%EC%A7%91%EB%8B%A8%EC%9D%84%20%EA%B0%9C%EC%9E%85%20%EC%A0%84%ED%9B%84%20%EC%97%AC%EB%9F%AC%20%EB%B2%88%20%EB%B0%98%EB%B3%B5%20%EC%B8%A1%EC%A0%95%ED%95%A8", "nlec": 6}, {"text": "욕구조사가 필요한 이유에 대한 설명으로 가장 적절한 것은?", "passage": null, "plabel": "사례", "opts": ["지역사회내 현재 필요한 서비스가 존재하는지 파악", "프로그램의 효과성과 효율성 파악", "프로그램의 예산을 파악", "프로그램 예산 확보"], "ans": 0, "exp": "욕구조사는 무슨 문제가 있는지, 필요한 서비스가 있는지 파악하여 우선순위를 정하기 위해 함.", "no": 36, "note": "#n=l12~1~%EB%8B%A4%EC%9D%8C%20%EB%82%B4%EC%9A%A9%EC%9D%84%20%EA%B2%B0%EC%A0%95%ED%95%98%EA%B8%B0%20%EC%9C%84%ED%95%B4%20%EC%9A%95%EA%B5%AC%EC%A1%B0%EC%82%AC%EB%A5%BC%20%ED%95%A8", "nlec": 12}, {"text": "유사한 목표를 가진 프로그램들을 각각에 드는 비용에 대비시켜보고 최소비용으로 최대효과를 내는 프로그램을 가장 효율적이라고 판단하는 프로그램 평가방법은 무엇인가?", "passage": null, "plabel": "사례", "opts": ["비용편익분석", "프로그램 모니터링", "비용성과분석", "투입평가"], "ans": 2, "exp": "강의노트·핵심정리에 없는 내용(프로그램 평가). 비용성과분석은 목표가 비슷한 프로그램들을 비용 대비 성과로 비교하는 방법임.", "no": 37, "dim": 1}, {"text": "프로그램 효율성 평가에 관한 설명으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["프로그램이 본래 의도하였던 목적을 달성하였는지를 살펴보는 것이 주 목적이다.", "프로그램의 결과를 비용적인 측면에서 평가하는 것이다.", "효율성 평가 방법은 비용성과분석이 유일하다.", "비용성과분석은 비용대비 편익이 클수록 프로그램의 효율성이 높은 것으로 간주하는 것이다."], "ans": 1, "exp": "강의노트·핵심정리에 없는 내용(프로그램 평가). 효율성 평가는 프로그램 결과를 비용 측면에서 평가하는 것임.", "no": 38, "dim": 1}, {"text": "다음 설문 문항들 중 가장 적절하게 구성된 것은?", "passage": null, "plabel": "사례", "opts": ["당신은 야구나 축구를 좋아하십니까?", "대부분의 한국인들처럼 당신도 매일 밥을 주식으로 드십니까?", "당신의 고향은 어디입니까?", "당신은 진로 문제를 가지고 있습니까?"], "ans": 2, "exp": "①은 이중질문, ②는 유도성 질문, ④는 추상적인 질문이라 부적절함. ③이 가장 적절함.", "no": 39, "note": "#n=l8~1~%EC%B6%94%EC%83%81%EC%A0%81%EC%9D%B8%20%ED%91%9C%ED%98%84%EC%9D%84%20%ED%94%BC%ED%95%98%EA%B3%A0%20%EC%9D%B4%EC%A4%91%EC%A7%88%EB%AC%B8%EC%9D%84%20%ED%94%BC%ED%95%A8", "nlec": 8}, {"text": "설문 문항 배치에 관한 내용으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["응답하기 쉬운 질문을 먼저 배치한다.", "민감한 질문은 앞쪽에, 일반적인 것은 뒤에 배치한다.", "특수하고 세부적인 질문은 앞에 배치한다.", "고정반응이 생길 수 있도록 배치한다."], "ans": 0, "exp": "설문은 쉽고 흥미로운 문항으로 시작하고, 어렵고 구체적인 문항은 뒤쪽에 배치함.", "no": 40, "note": "#n=l8~1~%EC%8B%9C%EC%9E%91%EB%AC%B8%ED%95%AD%20%E2%80%94%20%EC%8B%9C%EC%9E%91%EB%B6%80%ED%84%B0%20%EA%B8%B8%EA%B3%A0%20%EC%96%B4%EB%A0%A4%EC%9A%B0%EB%A9%B4%20%EC%84%A4%EB%AC%B8%EC%9D%84%20%EB%81%9D%EA%B9%8C%EC%A7%80%20%ED%95%98%EA%B8%B0%20%EC%8B%AB%EC%96%B4%EC%A7%80%EB%AF%80%EB%A1%9C", "nlec": 8}]}, {"n": 5, "lab": "41~45번", "t": "5강 · 13강", "qs": [{"text": "질적조사와 양적조사를 비교한 내용의 설명으로 옳지 않은 것은?", "passage": null, "plabel": "사례", "opts": ["양적조사는 일반화 가능성이 높으나 질적조사는 일반화 가능성이 낮다.", "양적조사는 객관적 세계, 질적조사는 주관적 세계에 관심이 있다.", "양적조사는 표준적 절차를 강조하며, 질적조사는 절차의 유연성을 강조한다.", "양적조사는 상황을 반영하고자 하며, 질적조사는 상황을 통제하고자 한다."], "ans": 3, "exp": "양적조사는 상황을 통제하고, 질적조사는 자연스러운 상황을 그대로 반영하려 함. 진술이 거꾸로 되어 있음.", "no": 41, "note": "#n=l13~1~%EC%9D%BC%EB%B0%98%ED%99%94%20%E2%80%94%20%EC%96%91%EC%A0%81%20%EC%97%B0%EA%B5%AC%EB%8F%84%20%EC%A0%84%EC%B2%B4%20%EC%9D%B8%EA%B5%AC%EB%A5%BC%20%EC%A1%B0%EC%82%AC%ED%95%98%EB%8A%94%20%EA%B2%83%EC%9D%80%20%EC%95%84%EB%8B%88%EB%AF%80%EB%A1%9C", "nlec": 13}, {"text": "사례연구에 대한 설명으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["현상에 대한 대략적인 이해가 목적이다.", "사례연구는 반드시 질적자료들만 활용해야 한다.", "사회복지에서 가장 많이 활용되는 질적조사 방법이다.", "사례연구의 연구질문은 ‘왜’, ‘어떻게’ 보다 ‘무엇’을 파악하는데 더 적합하다."], "ans": 2, "exp": "사례연구는 소수 사례를 깊이 있게 조사하는 방법으로 사회복지에서 가장 많이 활용됨.", "no": 42, "note": "#n=l13~1~%EC%A0%95%EC%9D%98%20%E2%80%94%20%EA%B0%9C%EC%9D%B8%2C%20%EC%A7%91%EB%8B%A8%2C%20%EC%A1%B0%EC%A7%81%20%EB%93%B1%20%EC%86%8C%EC%88%98%20%EC%82%AC%EB%A1%80%EB%A5%BC%20%EA%B9%8A%EC%9D%B4%20%EC%9E%88%EA%B2%8C%20%EC%A1%B0%EC%82%AC%ED%95%98%EB%8A%94%20%EB%B0%A9%EB%B2%95%EC%9E%84.", "nlec": 13}, {"text": "질적조사의 자료수집에 관한 설명으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["조사 도중에 표본을 절대로 교체할 수 없다.", "표집 대상자와의 라포 형성은 그리 중요하지 않다.", "양적조사와 비교했을 때 질적조사 표본의 크기는 상대적으로 작다.", "표본은 무작위로 선정한다."], "ans": 2, "exp": "질적조사의 표본은 양적조사보다 작고, 무작위가 아니라 풍부한 경험을 가진 참여자를 선정함.", "no": 43, "note": "#n=l13~1~%EC%A0%81%EC%9D%80%20%EC%88%98%EC%9D%98%20%ED%91%9C%EB%B3%B8%28%EB%8C%80%EA%B0%9C%2010%EB%AA%85%20%EC%9D%B4%ED%95%98%29", "nlec": 13}, {"text": "질적조사 특성에 관한 설명으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["조사자는 조사도구가 될 수 없다.", "작은 규모의 표본이 가능하다.", "의도적인 조작된 환경이 연구 대상이 된다.", "자료의 수집과 분석은 동시에 이루어질 수 없다."], "ans": 1, "exp": "질적조사는 연구자가 연구도구이며 작은 규모의 표본으로도 가능함.", "no": 44, "note": "#n=l13~1~%EC%97%B0%EA%B5%AC%EC%9E%90%20%EC%9E%90%EC%8B%A0%EC%9D%B4%20%EC%A4%91%EC%9A%94%ED%95%9C%20%EC%97%B0%EA%B5%AC%EB%8F%84%EA%B5%AC%EC%9E%84", "nlec": 13}, {"text": "연구보고서 작성과 관련된 설명으로 옳은 것은?", "passage": null, "plabel": "사례", "opts": ["결론 및 제언은 생략해도 상관 없다.", "연구방법에는 연구가 필요한 목적을 기술한다.", "서론에서는 과거 관련된 내용으로 진행된 연구들만을 설명한다.", "참고문헌은 국내문헌, 해외문헌 순으로 작성한다."], "ans": 3, "exp": "보고서는 서론(문제 제기·목적·필요성) → 이론적 배경 → 연구방법 → 연구결과 → 결론 및 논의 순이며 결론은 생략할 수 없음. 참고문헌은 국내문헌, 해외문헌 순으로 씀(15강 범위로 노트에는 일부만 있음).", "no": 45, "note": "#n=l5~1~%EC%9D%BC%EB%B0%98%EC%A0%81%EC%9D%B8%20%EC%A1%B0%EC%82%AC%EC%97%B0%EA%B5%AC%EB%B3%B4%EA%B3%A0%EC%84%9C%20%ED%98%95%EC%8B%9D", "nlec": 5}]}];
+const CIRC = ['①','②','③','④'];
+const KEY = 'researchm-2021summer-v1', TKEY = 'researchm-exam-theme';
+const $ = s => document.querySelector(s);
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const all = []; const byNo = {};
+DATA.forEach(L => L.qs.forEach(q => { q.lec = L.n; all.push(q); byNo[q.no] = q; }));
+
+// 상태
+let S = {ans:{}, graded:false, sid:'', name:''};
+try{ const o = JSON.parse(store.get(KEY) || '{}') || {}; S.ans = o.ans || {}; S.graded = !!o.graded; S.sid = o.sid || ''; S.name = o.name || ''; S.pos = o.pos || null; }catch(e){}
+const save = () => store.set(KEY, JSON.stringify(S));
+
+/* 테마 */
+function curTheme(){ return document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+function paintThemeBtn(){ $('#themeBtn').textContent = curTheme() === 'dark' ? '라이트' : '다크'; }
+(function(){ const t = store.get(TKEY); if(t) document.documentElement.setAttribute('data-theme', t); paintThemeBtn(); })();
+$('#themeBtn').onclick = () => { const n = curTheme() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); store.set(TKEY, n); paintThemeBtn(); };
+
+/* 바로가기 */
+const sel = $('#scope');
+sel.innerHTML = `<option value="">강의 선택</option>` +
+  DATA.map(L => `<option value="lec${L.n}">${L.lab} · ${esc(L.t)}</option>`).join('') +
+  `<option value="answers">정답 및 해설</option>`;
+sel.onchange = () => { const id = sel.value; if(id){ go(id); } sel.value = ''; };
+function go(id){
+  const el = document.getElementById(id); if(!el) return;
+  const y = el.getBoundingClientRect().top + window.scrollY - $('.bar').getBoundingClientRect().bottom - 10;
+  window.scrollTo({top: Math.max(0, y), behavior: 'auto'});
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if(!a) return;
+  const id = a.getAttribute('href').slice(1); if(!document.getElementById(id)) return;
+  e.preventDefault(); go(id);
+});
+
+/* 렌더링 (한 번) */
+function build(){
+  $('#iTotal').textContent = all.length;
+  let html = '', last = null;
+  all.forEach(q => {
+    if(q.lec !== last){
+      const L = DATA.find(x => x.n === q.lec);
+      html += `<div class="lh" id="lec${L.n}">【${L.lab}】<span>${esc(L.t)}</span></div>`;
+      last = q.lec;
+    }
+    html += `<div class="q${q.dim ? ' dim' : ''}" id="q${q.no}">` +
+      `<p class="qt"><span class="no">${q.no}.</span>${esc(q.text)}${q.dim ? '<span class="nonote">강의노트에 없음</span>' : ''}</p>` +
+      (q.passage ? `<div class="box"><span class="lb">&lt;${q.plabel === '보기' ? '보 기' : q.plabel === '사례' ? '사 례' : '자 료'}&gt;</span>${esc(q.passage)}</div>` : '') +
+      `<ul class="ops">` + q.opts.map((o,i) => `<li><button class="op" data-no="${q.no}" data-i="${i}"><span class="c">${i+1}</span><span class="tx">${esc(o)}</span></button></li>`).join('') + `</ul>` +
+      `<a class="tolink" href="#a${q.no}">${q.no}번 정답·해설 ↓</a>` + (q.note ? `<a class="tolink nlink" href="사회복지조사론_강의노트.html${q.note}" target="knou-note">강의노트 ${q.nlec}강 보기 ↗</a>` : '') +
+      `</div>`;
+  });
+  $('#qs').innerHTML = html;
+
+  // 정답 및 해설 챕터
+  const rows = [];
+  for(let i = 0; i < all.length; i += 10) rows.push(all.slice(i, i + 10));
+  let a = `<div class="ch-h"><span class="ch-t">정답 및 해설</span><span class="ch-s">1~${all.length}번</span></div>` +
+    `<div class="keyw"><table class="keyt" id="keyt"><tbody>` +
+    rows.map(r => `<tr class="kn">${r.map(q => `<th><a href="#a${q.no}">${q.no}</a></th>`).join('')}</tr><tr class="kv">${r.map(q => `<td id="k${q.no}">${CIRC[q.ans]}</td>`).join('')}</tr>`).join('') +
+    `</tbody></table></div><div class="alist">`;
+  last = null;
+  all.forEach(q => {
+    if(q.lec !== last){
+      const L = DATA.find(x => x.n === q.lec);
+      a += `<div class="lh">【${L.lab}】<span>${esc(L.t)}</span></div>`;
+      last = q.lec;
+    }
+    a += `<div class="ai" id="a${q.no}"><p class="ah"><b>${q.no}.</b> 정답 <span class="key">${CIRC[q.ans]}</span><span class="mine" id="m${q.no}"></span><a class="back" href="#q${q.no}">↑ 문제</a>${q.note ? `<a class="back nlink" href="사회복지조사론_강의노트.html${q.note}" target="knou-note">강의노트 ↗</a>` : ''}</p>` +
+      `<p class="ax">${esc(q.exp)}</p></div>`;
+  });
+  a += `</div>`;
+  $('#answers').innerHTML = a;
+
+  $('#omrBody').innerHTML = all.map(q => `<div class="orow" id="o${q.no}"><button class="n" data-jump="${q.no}" title="${q.no}번으로 이동">${q.no}</button>` +
+    [0,1,2,3].map(i => `<button class="bub" data-no="${q.no}" data-i="${i}" aria-label="${q.no}번 ${i+1}번 표기">${i+1}</button>`).join('') + `</div>`).join('');
+}
+
+function paint(){
+  const g = S.graded;
+  all.forEach(q => {
+    const a = S.ans[q.no], card = $('#q' + q.no), row = $('#o' + q.no);
+    card.classList.toggle('graded', g);
+    card.classList.remove('res-o','res-x');
+    card.querySelectorAll('.nores').forEach(e => e.remove());
+    card.querySelectorAll('.op').forEach(b => {
+      const i = +b.dataset.i;
+      b.classList.toggle('on', a === i);
+      b.classList.toggle('key', g && a !== undefined && i === q.ans);
+      b.classList.toggle('wrong', g && a === i && i !== q.ans);
+      b.disabled = g;
+      b.setAttribute('aria-pressed', String(a === i));
+    });
+    row.classList.remove('ok','ng');
+    row.querySelectorAll('.bub').forEach(b => {
+      const i = +b.dataset.i;
+      b.classList.toggle('on', a === i);
+      b.classList.toggle('key', g && a !== undefined && i === q.ans);
+      b.disabled = g;
+    });
+    const m = $('#m' + q.no), k = $('#k' + q.no), ai = $('#a' + q.no);
+    ai.classList.remove('ok','ng'); k.classList.remove('ng');
+    if(g){
+      if(a === undefined){ card.querySelector('.qt').insertAdjacentHTML('beforeend','<span class="nores">미응답 · 채점 제외</span>'); m.textContent = '내 답 없음 (채점 제외)'; }
+      else if(a === q.ans){ card.classList.add('res-o'); row.classList.add('ok'); m.textContent = `내 답 ${CIRC[a]} ○`; ai.classList.add('ok'); }
+      else { card.classList.add('res-x'); row.classList.add('ng'); m.textContent = `내 답 ${CIRC[a]} ✕`; ai.classList.add('ng'); k.classList.add('ng'); }
+    } else m.textContent = '';
+  });
+  const done = all.filter(q => S.ans[q.no] !== undefined).length;
+  $('#cnt').textContent = `${done}/${all.length}`;
+  $('#cntPct').textContent = Math.round(done / all.length * 100) + '%';
+  $('#progI').style.width = (done / all.length * 100) + '%';
+  disarm();
+  $('#submitBtn').textContent = g ? '채점 결과' : '제출·채점';
+  const wn = g ? wrongList().length : 0, rb = $('#retryBtn');
+  rb.hidden = !wn; rb.textContent = `오답만 다시 (${wn})`;
+  $('#ungradeBtn').hidden = !g;
+  resetDisarm();
+  $('#sid').value = S.sid || ''; $('#sname').value = S.name || '';
+  report();
+}
+
+function answered(){ return all.filter(q => S.ans[q.no] !== undefined); }
+function wrongList(){ return all.filter(q => S.ans[q.no] !== undefined && S.ans[q.no] !== q.ans); }
+
+function report(){
+  const r = $('#report');
+  if(!S.graded){ r.hidden = true; r.innerHTML = ''; return; }
+  const wrong = wrongList(), an = answered().length, skip = all.length - an;
+  const ok = an - wrong.length;
+  const sc = an ? Math.round(ok / an * 1000) / 10 : 0;
+  const lecs = DATA.map(L => {
+    const la = L.qs.filter(q => S.ans[q.no] !== undefined).length, lo = L.qs.filter(q => S.ans[q.no] === q.ans).length;
+    if(!la) return `<a href="#lec${L.n}" class="skip" title="푼 문항 없음">${L.lab}<b>–</b></a>`;
+    return `<a href="#lec${L.n}" class="${lo < la ? 'bad' : ''}">${L.lab}<b>${lo}/${la}</b></a>`;
+  }).join('');
+  r.innerHTML = `<div class="score"><span class="v">${sc}</span><span class="u">점</span><span class="s">${ok}/${an}문항 정답${skip ? ` · 미응답 ${skip}문항 제외` : ''}</span></div>` +
+    `<div class="rep-r"><div class="lecs">${lecs}</div><div class="rep-btns">` +
+    (wrong.length ? `<button class="b main" id="retryWrong">틀린 ${wrong.length}문항 다시 풀기</button><button class="b" id="goWrong">첫 오답으로 이동</button>` : `<strong>푼 문항은 모두 맞혔습니다.</strong>`) +
+    (S.pos ? `<button class="b" id="goPos">풀던 곳으로 ↓ (${S.pos}번)</button>` : '') + `<button class="b" id="ungrade">채점 전으로 (답 유지)</button>` +
+    `<button class="b ghost" id="goAns">정답 및 해설 보기</button><button class="b ghost" id="again">처음부터 다시</button></div></div>`;
+  r.hidden = false;
+  const rw = $('#retryWrong');
+  if(rw) rw.onclick = retryWrong;
+  const gw = $('#goWrong'); if(gw) gw.onclick = () => go('q' + wrong[0].no);
+  $('#goAns').onclick = () => go('answers');
+  $('#again').onclick = restart;
+  $('#ungrade').onclick = ungrade;
+  const gp = $('#goPos'); if(gp) gp.onclick = () => go('q' + S.pos);
+}
+
+function curQ(){ const top = $('.bar').getBoundingClientRect().bottom + 10; let n = null; for(const el of document.querySelectorAll('.q[id^="q"]')){ if(el.getBoundingClientRect().bottom > top){ n = el.id.slice(1); break; } } return n; }
+function ungrade(){ if(!S.graded) return; S.graded = false; save(); paint(); if(S.pos) go('q' + S.pos); toast('채점 전 상태로 돌아왔습니다. 표기한 답은 그대로입니다'); }
+$('#ungradeBtn').onclick = ungrade;
+
+function retryWrong(){
+  const wrong = wrongList(); if(!S.graded || !wrong.length) return;
+  const first = wrong[0].no;
+  wrong.forEach(q => delete S.ans[q.no]); S.graded = false; save(); paint();
+  toast(`틀린 ${wrong.length}문항의 답만 지웠습니다. 맞힌 답은 그대로 둡니다`); go('q' + first);
+}
+$('#retryBtn').onclick = retryWrong;
+
+/* 초기화 (두 번 눌러 확인) */
+let rsT = null;
+function resetDisarm(){ clearTimeout(rsT); rsT = null; const b = $('#resetBtn'); b.classList.remove('warn'); b.textContent = '초기화'; }
+$('#resetBtn').onclick = () => {
+  const b = $('#resetBtn');
+  if(!Object.keys(S.ans).length && !S.graded){ toast('지울 답안이 없습니다'); return; }
+  if(!b.classList.contains('warn')){
+    b.classList.add('warn'); b.textContent = '한 번 더 누르면 모두 지움';
+    clearTimeout(rsT); rsT = setTimeout(resetDisarm, 4000);
+    return;
+  }
+  restart();
+};
+
+function restart(){ S.ans = {}; S.graded = false; S.pos = null; save(); paint(); window.scrollTo({top:0}); toast('답안을 모두 지웠습니다'); }
+
+/* 답 표기 */
+function mark(no, i){
+  if(S.graded) return;
+  no = +no; i = +i;
+  if(S.ans[no] === i) delete S.ans[no]; else S.ans[no] = i;
+  save(); paint();
+}
+$('#qs').addEventListener('click', e => { const b = e.target.closest('.op'); if(b && !b.disabled) mark(b.dataset.no, b.dataset.i); });
+$('#omrBody').addEventListener('click', e => {
+  const j = e.target.closest('[data-jump]');
+  if(j){ closeOmr(); go('q' + j.dataset.jump); return; }
+  const b = e.target.closest('.bub'); if(b && !b.disabled) mark(b.dataset.no, b.dataset.i);
+});
+
+/* 제출 */
+let armT = null;
+function disarm(){ clearTimeout(armT); armT = null; $('#submitBtn').classList.remove('warn'); }
+$('#submitBtn').onclick = () => {
+  const sb = $('#submitBtn');
+  if(S.graded){ go('report'); return; }
+  const left = all.filter(q => S.ans[q.no] === undefined).length;
+  if(left === all.length){ toast('표기한 답이 없습니다'); return; }
+  if(left && !sb.classList.contains('warn')){
+    sb.classList.add('warn'); sb.textContent = `미응답 ${left}문항은 빼고 채점 · 한 번 더 누르면 제출`;
+    clearTimeout(armT); armT = setTimeout(() => { sb.classList.remove('warn'); sb.textContent = '제출·채점'; }, 4000);
+    return;
+  }
+  if(!S.graded) S.pos = curQ(); disarm(); S.graded = true; save(); closeOmr(); paint(); go('report');
+};
+
+/* 학번·성명 */
+$('#sid').oninput = e => { S.sid = e.target.value; save(); };
+$('#sname').oninput = e => { S.name = e.target.value; save(); };
+
+/* OMR 서랍 */
+function openOmr(){ $('#omr').classList.add('open'); $('#scrim').classList.add('on'); $('#omrBtn').setAttribute('aria-expanded','true'); }
+function closeOmr(){ $('#omr').classList.remove('open'); $('#scrim').classList.remove('on'); $('#omrBtn').setAttribute('aria-expanded','false'); }
+$('#omrBtn').onclick = () => $('#omr').classList.contains('open') ? closeOmr() : openOmr();
+$('#omrClose').onclick = closeOmr; $('#scrim').onclick = closeOmr;
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeOmr(); });
+
+/* 글자 크기 */
+const ZKEY = 'researchm-exam-zoom', ZL = [0.85, 0.92, 1, 1.1, 1.2, 1.32, 1.45, 1.6];
+let zi = ZL.indexOf(parseFloat(store.get(ZKEY)));
+if(zi < 0) zi = 2;
+function setZoom(){
+  document.documentElement.style.setProperty('--zoom', ZL[zi]);
+  $('#fsVal').textContent = Math.round(ZL[zi] * 100) + '%';
+  $('#fsDown').disabled = zi === 0; $('#fsUp').disabled = zi === ZL.length - 1;
+  store.set(ZKEY, String(ZL[zi]));
+}
+$('#fsDown').onclick = () => { if(zi > 0){ zi--; setZoom(); } };
+$('#fsUp').onclick = () => { if(zi < ZL.length - 1){ zi++; setZoom(); } };
+setZoom();
+
+let tt; function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2200); }
+
+build(); paint();
+</script>
+
+<script>
+/* 문제 기록 동기화: 형광펜과 같은 GitHub Gist에 답·채점 상태를 저장 */
+(function(){
+  const TOK='study-gist-token', GID='study-gist-id', GDESC='study 공부방 형광펜 (자동 저장)';
+  const FILE='quiz-'+KEY+'.json', UKEY=KEY+'-sync-u', API='https://api.github.com';
+  const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+  const chip=document.createElement('button');chip.type='button';chip.id='qsyncChip';
+  chip.style.cssText='position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;font:12px/1.4 inherit;padding:4px 9px;border-radius:999px;border:1px solid rgba(127,127,127,.35);background:rgba(127,127,127,.12);color:inherit;opacity:.75;cursor:pointer;backdrop-filter:blur(4px)';
+  chip.title='문제 기록을 다른 기기와 맞춥니다 (누르면 바로 맞추기)';
+  document.body.appendChild(chip);
+  const st=(t)=>{chip.textContent='☁ '+t;let bg=getComputedStyle(document.body).backgroundColor;if(!bg||bg==='rgba(0, 0, 0, 0)')bg=getComputedStyle(document.documentElement).backgroundColor;chip.style.background=bg;chip.style.opacity='.92';};
+  const on=()=>!!ls.get(TOK);
+  function show(){chip.hidden=!on();}
+  async function gh(path,opt={}){
+    const r=await fetch(API+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+ls.get(TOK),'X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+    if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e;}
+    return r.status===204?null:r.json();
+  }
+  async function findGist(){
+    let id=ls.get(GID);
+    if(id){try{return await gh('/gists/'+id);}catch(e){if(e.status!==404)throw e;}}
+    for(let p=1;p<=10;p++){const list=await gh('/gists?per_page=100&page='+p);const g=list.find(g=>g.description===GDESC);if(g){ls.set(GID,g.id);return await gh('/gists/'+g.id);}if(list.length<100)break;}
+    const g=await gh('/gists',{method:'POST',body:JSON.stringify({description:GDESC,public:false,files:{'highlights.json':{content:'[]'}}})});
+    ls.set(GID,g.id);return g;
+  }
+  async function readRemote(g){
+    const f=g.files&&g.files[FILE];if(!f)return null;
+    let t=f.content;if(f.truncated)t=await (await fetch(f.raw_url)).text();
+    try{return JSON.parse(t)}catch(e){return null}
+  }
+  let applying=false;
+  function apply(sJson){
+    let o;try{o=JSON.parse(sJson)}catch(e){return}
+    if(!o||typeof o!=='object')return;
+    applying=true;
+    try{
+      Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,o);
+      store.set(KEY,JSON.stringify(S));
+      if(typeof paint==='function')paint();
+      else{if(typeof all!=='undefined'&&typeof paintQ==='function')all.forEach(paintQ);if(typeof update==='function')update();}
+    }finally{applying=false;}
+  }
+  const hhmm=()=>{const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');};
+  let busy=false,again=false,dirty=false,gidCache=null;
+  async function sync(){
+    if(!on())return;
+    if(busy){again=true;return;}busy=true;
+    try{
+      st('맞추는 중…');
+      const g=await findGist();gidCache=g.id;
+      const rem=await readRemote(g);
+      const lu=+(ls.get(UKEY)||0), cur=store.get(KEY)||'{}';
+      let push=dirty;
+      if(rem&&rem.s){
+        if(!lu){ // 이 기기에서 처음 맞출 때: 기록이 더 많은 쪽을 남김
+          if(rem.s.length>=cur.length){apply(rem.s);ls.set(UKEY,String(rem.u||Date.now()));push=false;}
+          else{ls.set(UKEY,String(Date.now()));push=true;}
+        }else if((rem.u||0)>lu&&!dirty){apply(rem.s);ls.set(UKEY,String(rem.u));push=false;}
+        else if((rem.u||0)<lu)push=true;
+      }else{if(!lu)ls.set(UKEY,String(Date.now()));push=true;}
+      if(push){
+        const u=+(ls.get(UKEY)||Date.now());
+        await gh('/gists/'+g.id,{method:'PATCH',body:JSON.stringify({files:{[FILE]:{content:JSON.stringify({u,s:store.get(KEY)||'{}'})}}})});
+        dirty=false;
+      }
+      st('기록 저장됨 '+hhmm());
+    }catch(e){
+      st(e.status===401||e.status===403?'연결 확인 필요':'오프라인 — 이 기기에 저장됨');
+    }finally{busy=false;if(again){again=false;sync();}}
+  }
+  let pt;
+  const _set=store.set;
+  store.set=function(k,v){_set.call(store,k,v);if(k===KEY&&!applying&&on()){ls.set(UKEY,String(Date.now()));dirty=true;st('저장 대기…');clearTimeout(pt);pt=setTimeout(sync,2500);}};
+  chip.onclick=()=>{clearTimeout(pt);sync();};
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible'){if(on())sync();}
+    else if(dirty&&gidCache&&on()){
+      clearTimeout(pt);
+      try{fetch(API+'/gists/'+gidCache,{method:'PATCH',keepalive:true,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+ls.get(TOK),'Content-Type':'application/json'},body:JSON.stringify({files:{[FILE]:{content:JSON.stringify({u:+ls.get(UKEY),s:store.get(KEY)||'{}'})}}})});dirty=false;}catch(e){}
+    }
+  });
+  show();if(on())sync();
+})();
+</script>
+</body>
+</html>
