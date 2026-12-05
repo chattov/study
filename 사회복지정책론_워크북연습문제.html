@@ -609,13 +609,13 @@ st.textContent='mark.qhl{color:inherit;border-radius:2px;padding:0 1px;cursor:po
 'mark.qhl-y{background:#fde68a}mark.qhl-g{background:#bbf7d0}mark.qhl-p{background:#fbcfe8}mark.qhl-b{background:#bfdbfe}mark.qhl-o{background:#fed7aa}mark.qhl-r{background:#fecaca}mark.qhl-v{background:#ddd6fe}mark.qhl-t{background:#99f6e4}mark.qhl-q{background:#d9f99d}'+
 ':root[data-theme="dark"] mark.qhl{filter:brightness(.55) saturate(1.3);color:#fff}'+
 '.qhlbar{position:fixed;z-index:80;display:flex;flex-wrap:wrap;max-width:calc(100vw - 20px);align-items:center;gap:6px;padding:6px 8px;background:var(--card,var(--paper,#fff));border:1px solid var(--line,var(--rule,#ddd));border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.18)}'+
-'.qhlbar[hidden]{display:none}.qhlbar button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.12);padding:0;cursor:pointer}'+
-'.qhlbar button.y{background:#fde68a}.qhlbar button.g{background:#bbf7d0}.qhlbar button.p{background:#fbcfe8}.qhlbar button.b{background:#bfdbfe}.qhlbar button.o{background:#fed7aa}.qhlbar button.r{background:#fecaca}.qhlbar button.v{background:#ddd6fe}.qhlbar button.t{background:#99f6e4}.qhlbar button.q{background:#d9f99d}'+
-'.qhlbar button.x{width:auto;border-radius:8px;padding:0 10px;background:#f3f4f6;color:#111;font:inherit;font-size:13px;border:1px solid #ddd}'+
+'.qhlbar[hidden]{display:none}.qhlbar button{all:unset;box-sizing:border-box;display:inline-block;margin:0;width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.12);padding:0;cursor:pointer}'+
+'.qhlbar button.qc-y{background:#fde68a}.qhlbar button.qc-g{background:#bbf7d0}.qhlbar button.qc-p{background:#fbcfe8}.qhlbar button.qc-b{background:#bfdbfe}.qhlbar button.qc-o{background:#fed7aa}.qhlbar button.qc-r{background:#fecaca}.qhlbar button.qc-v{background:#ddd6fe}.qhlbar button.qc-t{background:#99f6e4}.qhlbar button.qc-q{background:#d9f99d}'+
+'.qhlbar button.x{display:inline-flex;align-items:center;width:auto;border-radius:8px;padding:0 10px;background:#f3f4f6;color:#111;font:inherit;font-size:13px;border:1px solid #ddd}'+
 '@media (max-width:640px),(pointer:coarse){.qhlbar button{width:34px;height:34px}.qhlbar button.x{height:36px}}';
 document.head.appendChild(st);
 const bar=document.createElement('div');bar.className='qhlbar';bar.hidden=true;bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','형광펜');
-bar.innerHTML=C.map(([c,n])=>'<button class="'+c+'" data-c="'+c+'" title="'+n+'" aria-label="'+n+' 형광펜"></button>').join('')+'<button class="x" hidden>지우기</button>';
+bar.innerHTML=C.map(([c,n])=>'<button class="qc-'+c+'" data-c="'+c+'" title="'+n+'" aria-label="'+n+' 형광펜"></button>').join('')+'<button class="x" hidden>지우기</button>';
 document.body.appendChild(bar);const del=bar.querySelector('.x');
 let curRange=null,curId=null;
 function texts(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest(SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const a=[];let n;while(n=w.nextNode())a.push(n);return a;}
