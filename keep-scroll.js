@@ -26,3 +26,6 @@
   setTimeout(go, 400);
   setTimeout(stop, 1500);
 })();
+
+/* 앱처럼 설치(PWA)·오프라인 지원 */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }

@@ -90,6 +90,12 @@ footer b{color:var(--ink)}
 @media (max-width:520px){h1{font-size:24px}.grid{grid-template-columns:1fr}}
 .yb{display:inline-block;font:700 11px/1.55 -apple-system,"Segoe UI",sans-serif;color:#fff;border-radius:4px;padding:0 4px;margin:0 1px;vertical-align:1px}.y5{background:#2563eb}.y4{background:#7c3aed}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffd166">
+<script>
+/* 앱처럼 설치(PWA)·오프라인 지원 */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+</script>
 </head>
 <body>
 
