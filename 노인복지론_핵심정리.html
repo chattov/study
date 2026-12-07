@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<script>document.documentElement.setAttribute("data-theme","light")</script>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="keep-scroll.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>노인복지론 핵심정리</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap">
+<style>
+/* 레이아웃: 공부방과 같은 색·글꼴. 위에 얇은 도구 막대, 넓은 화면에선 왼쪽에 강의 목차, 오른쪽에 강의별 카드 */
+:root{
+  --bg:#e6dfcf; --card:#f8f3e6; --ink:#2f2a23; --sub:#6b6457; --line:#dcd2bd; --soft:#f0e9d8;
+  --accent:#2a5bd7; --accent-soft:#e8e0ca; --note:#1f7a55; --note-soft:#e4f4ec;
+  --m6:#b4471c; --m6-soft:#fcebe3; --m5:#7a4fc2; --m5-soft:#efe8fb; --th:#efe6d1;
+  --f-ui:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --f-head:"Noto Serif KR","Batang",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111418; --card:#1a1f25; --ink:#e6e9ed; --sub:#9ba5b1; --line:#2c343d; --soft:#20262d;
+  --accent:#86a8f5; --accent-soft:#1f2a40; --note:#6fd3a4; --note-soft:#16302a;
+  --m6:#f0a07c; --m6-soft:#3a2219; --m5:#c3a6f5; --m5-soft:#2a2140; --th:#212833; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111418; --card:#1a1f25; --ink:#e6e9ed; --sub:#9ba5b1; --line:#2c343d; --soft:#20262d;
+  --accent:#86a8f5; --accent-soft:#1f2a40; --note:#6fd3a4; --note-soft:#16302a;
+  --m6:#f0a07c; --m6-soft:#3a2219; --m5:#c3a6f5; --m5-soft:#2a2140; --th:#212833; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* 도구 막대 */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--card)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--card);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-block:8px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar .home{font-size:13px;font-weight:700;text-decoration:none;color:var(--accent);white-space:nowrap}
+.bar .ttl{font-family:var(--f-head);font-weight:900;font-size:16px;white-space:nowrap}
+.bar select{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 8px;max-width:min(260px,60vw)}
+.sp{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.btn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"]{background:var(--m6-soft);border-color:var(--m6);color:var(--m6)}
+
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;padding-block:22px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav.toc{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto}
+nav.toc h2{font-size:12px;letter-spacing:.12em;color:var(--sub);margin:0 0 8px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav.toc a{display:flex;gap:8px;align-items:baseline;text-decoration:none;padding:5px 8px;border-radius:8px;font-size:13.5px;line-height:1.4}
+nav.toc a b{flex:none;min-width:1.6em;color:var(--accent);font-variant-numeric:tabular-nums}
+nav.toc a:hover,nav.toc a.on{background:var(--accent-soft)}
+
+.intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.intro h1{font-family:var(--f-head);font-weight:900;font-size:28px;margin:0 0 4px;text-wrap:balance}
+.intro p{margin:4px 0;color:var(--sub);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+
+.lec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 22px 18px;margin-bottom:18px;scroll-margin-top:70px;min-width:0}
+.lh{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding:14px 0 8px;margin-bottom:6px}
+.lh .no{font-weight:900;color:var(--accent);font-size:15px;white-space:nowrap}
+.lh h2{margin:0;font-family:var(--f-head);font-weight:900;font-size:22px;text-wrap:balance}
+.ct > blockquote{margin:4px 0 12px;padding:0;color:var(--sub);font-size:13.5px;border:0}
+.ct > blockquote p{margin:0}
+.ct h3{font-size:17px;margin:22px 0 8px;padding-left:10px;border-left:4px solid var(--accent);line-height:1.4}
+.ct p{margin:8px 0}
+.ct ul,.ct ol{margin:6px 0;padding-left:1.3em}
+.ct li{margin:3px 0}
+.ct strong{font-weight:700}
+.ct em{font-style:normal;background:linear-gradient(transparent 62%,var(--accent-soft) 62%)}
+.tw{overflow-x:auto;margin:10px 0 12px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--th);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.mk{display:inline-block;font-size:14px;line-height:1;margin-right:3px;vertical-align:-1px;cursor:help}
+.totop{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--sub);text-decoration:none}
+.totop:hover{color:var(--accent)}
+footer{font-size:12.5px;color:var(--sub);margin-top:8px}
+
+/* 출제 표시만 강조 */
+body.focus .ct p:not(:has(.mk)), body.focus .ct li:not(:has(.mk)),
+body.focus .ct .tw:not(:has(.mk)), body.focus .ct tr:not(:has(.mk)), body.focus .ct > blockquote{opacity:.28}
+body.focus .ct h3:has(.mk) ~ .tw, body.focus .ct h3:has(.mk) + p, body.focus .ct h3:has(.mk) + ul, body.focus .ct h3:has(.mk) + ol{opacity:1}
+body.focus .ct p:has(.mk) + .tw, body.focus .ct p:has(.mk) + ul, body.focus .ct p:has(.mk) + ol{opacity:1}
+body.focus .ct p:has(.mk) + .tw tr, body.focus .ct p:has(.mk) + ul li, body.focus .ct p:has(.mk) + ol li{opacity:1}
+
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr}
+  nav.toc{display:none}
+  .lec{padding:4px 14px 14px}
+  .intro{padding:16px}
+  .intro h1{font-size:23px}
+  .lh h2{font-size:19px}
+  table{font-size:13.5px}
+  th{white-space:normal}
+}
+
+.ct p.sh{font-size:15.5px;margin:22px 0 6px;padding:4px 10px;background:var(--accent-soft);border-radius:6px;line-height:1.5}
+.ct h3 + p.sh{margin-top:10px}
+.ct h3{font-size:18px;margin-top:30px}
+.ct p.tt{margin:16px 0 6px;color:var(--accent)}
+.ct li.sub{list-style:circle;margin-left:18px}
+main{min-width:0}
+.ct{overflow-wrap:anywhere}
+
+/* 표: 남색 머리행, 첫 열 강조, 세로 구분선, 줄무늬 */
+:root{--thd:#e2d4b2;--thd-ink:#2f2a23;--c1:#efe6d1;--zebra:rgba(120,100,60,.06);--cell:#fffdf7}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--thd:#2c3542;--thd-ink:#e6e9ed;--c1:#222a35;--zebra:rgba(255,255,255,.035);--cell:#1d2229}}
+:root[data-theme="dark"]{--thd:#2c3542;--thd-ink:#e6e9ed;--c1:#222a35;--zebra:rgba(255,255,255,.035);--cell:#1d2229}
+.ct .tw{border:1px solid var(--line);border-radius:8px;background:var(--cell);-webkit-overflow-scrolling:touch}
+.ct table{font-size:14px;line-height:1.55}
+.ct th,.ct td{padding:8px 11px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.ct th:last-child,.ct td:last-child{border-right:0}
+.ct thead th{background:var(--thd);color:var(--thd-ink);text-align:center;font-weight:700;border-bottom:1px solid var(--line)}
+.ct tbody tr:nth-child(even) td{background:var(--zebra)}
+.ct tbody td:first-child{background:var(--c1);font-weight:700;white-space:nowrap;width:1%}
+.ct p.tt{margin:20px 0 6px}
+@media (max-width:640px){
+  .ct table{font-size:13.5px}
+  .ct th,.ct td{padding:7px 9px;min-width:7.5em}
+  .ct tbody td:first-child{white-space:normal;min-width:5.5em}
+}
+
+/* 글 많은 표: 행마다 카드 — 첫 칸은 머리띠, 나머지는 열 이름을 붙여 나란히(좁은 화면은 위아래) */
+.ct .tw:has(table.long){overflow:visible;border:0;background:none;border-radius:0}
+.ct table.long, .ct table.long tbody{display:block;width:100%}
+.ct table.long thead{display:none}
+.ct table.long tr{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));margin:0 0 12px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--cell)}
+.ct table.long.c2{--cols:1}.ct table.long.c3{--cols:2}.ct table.long.c4{--cols:3}
+.ct table.long td{display:block;border:0;border-right:1px solid var(--line);padding:10px 14px;line-height:1.75;font-size:14.5px;background:none!important;white-space:normal;width:auto}
+.ct table.long td:last-child{border-right:0}
+.ct table.long td:first-child{grid-column:1/-1;background:var(--thd)!important;color:var(--thd-ink);font-weight:700;padding:7px 14px;border-right:0;line-height:1.5}
+.ct table.long td:first-child .mk{filter:none}
+.ct table.long:not(.c2) td:not(:first-child)::before{content:attr(data-label);display:block;font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:3px;letter-spacing:.01em}
+@media (max-width:640px){
+  .ct table.long tr{grid-template-columns:1fr}
+  .ct table.long td{border-right:0;border-top:1px solid var(--line);min-width:0}
+  .ct table.long td:first-child{border-top:0}
+}
+
+/* 가로 스크롤 없음 */
+.ct .tw{overflow:visible}
+.ct th,.ct td{white-space:normal;word-break:keep-all;overflow-wrap:anywhere} .ct thead th{overflow-wrap:normal}
+.ct table.c5 tbody td:first-child,.ct table.c6 tbody td:first-child{min-width:6.5em}
+.ct table.c5 tbody td:first-child,.ct table.c6 tbody td:first-child{white-space:normal;width:auto}
+.ct table.c5,.ct table.c6{font-size:13px}
+@media (max-width:640px){
+  .ct .tw{border:0;background:none;border-radius:0}
+  .ct .tw table, .ct .tw tbody{display:block;width:100%}
+  .ct .tw thead{display:none}
+  .ct .tw tr{display:block;margin:0 0 10px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--cell)}
+  .ct .tw td{display:block;border:0;border-top:1px solid var(--line);padding:8px 12px;background:none!important;min-width:0;width:auto;white-space:normal}
+  .ct .tw td:first-child{border-top:0;background:var(--thd)!important;color:var(--thd-ink);font-weight:700;padding:7px 12px}
+  .ct .tw td:not(:first-child)::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:2px}
+  .ct .tw table.c2 td:not(:first-child)::before{content:none}
+}
+
+/* 색 정리: 머리행은 옅은 청회색, 첫 열은 더 옅은 청회색, 본문은 흰색. 비교표는 열(세로) 단위로 구분 */
+:root{--thd2:#cfd9e8;--tbd:#c9d3e1;--thd:#dbe3ef;--thd-ink:#1f3864;--c1:#eef2f8;--cell:#fffefb;--colt:#f3f6fa;--zebra:transparent}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--thd2:#313d50;--tbd:#2c343d;--thd:#2a3546;--thd-ink:#dfe7f5;--c1:#222a35;--cell:#1d2229;--colt:#232a33;--zebra:transparent}}
+:root[data-theme="dark"]{--thd2:#313d50;--tbd:#2c343d;--thd:#2a3546;--thd-ink:#dfe7f5;--c1:#222a35;--cell:#1d2229;--colt:#232a33;--zebra:transparent}
+.ct .tw{border-color:var(--tbd)}
+.ct tbody tr:nth-child(even) td{background:none}
+.ct tbody td:first-child{background:var(--c1);color:var(--thd-ink)}
+.ct table.c3 tbody td:nth-child(3),.ct table.c4 tbody td:nth-child(3),.ct table.c5 tbody td:nth-child(3),.ct table.c5 tbody td:nth-child(5),.ct table.c6 tbody td:nth-child(3),.ct table.c6 tbody td:nth-child(5){background:var(--colt)}
+.ct table.c3 thead th:nth-child(3),.ct table.c4 thead th:nth-child(3),.ct table.c5 thead th:nth-child(3),.ct table.c5 thead th:nth-child(5),.ct table.c6 thead th:nth-child(3),.ct table.c6 thead th:nth-child(5){background:var(--thd2)}
+.ct table.long tr{border-color:var(--tbd)}
+.ct table.long td:nth-child(3){background:var(--colt)!important}
+.ct table.long td:first-child{color:var(--thd-ink)}
+@media (max-width:640px){ .ct .tw td:nth-child(3){background:none!important} .ct .tw tr{border-color:var(--tbd)} }
+
+/* 최종 표 디자인: 제목줄은 진회색 바탕+흰 글씨(B안), 비교 열은 하나 건너 옅게(C안), 나머지는 흰 바탕+가는 가로줄 */
+:root{--tb-head:#4a5568;--tb-head-ink:#ffffff;--tb-bg:#fffdf8;--tb-line:#e4dccb;--tb-col:#f3efe6;--tb-ink:#2f2a23}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--tb-head:#3a4352;--tb-head-ink:#eef1f5;--tb-bg:#1d2229;--tb-line:#2f3741;--tb-col:#232a32;--tb-ink:#e6e9ed}}
+:root[data-theme="dark"]{--tb-head:#3a4352;--tb-head-ink:#eef1f5;--tb-bg:#1d2229;--tb-line:#2f3741;--tb-col:#232a32;--tb-ink:#e6e9ed}
+.ct .tw{border:0!important;border-radius:6px;overflow:hidden;background:var(--tb-bg)!important}
+.ct .tw:has(table.long){background:none!important;border-radius:0;overflow:visible}
+.ct th,.ct td{border-right:0!important;border-bottom:1px solid var(--tb-line)!important;background:none!important;color:var(--tb-ink)}
+.ct thead th{background:var(--tb-head)!important;color:var(--tb-head-ink)!important;text-align:left!important;border-bottom:0!important}
+.ct tbody td:first-child{background:none!important;color:var(--tb-ink)!important;font-weight:700}
+.ct table.c3 tbody td:nth-child(3),.ct table.c4 tbody td:nth-child(3),.ct table.c5 tbody td:nth-child(3),.ct table.c5 tbody td:nth-child(5),.ct table.c6 tbody td:nth-child(3),.ct table.c6 tbody td:nth-child(5){background:var(--tb-col)!important}
+.ct table.long tr{background:var(--tb-bg)!important;border:1px solid var(--tb-line)!important;border-radius:6px}
+.ct table.long td{border-bottom:0!important;border-right:0!important}
+.ct table.long td:first-child{background:var(--tb-head)!important;color:var(--tb-head-ink)!important}
+.ct table.long td:nth-child(3){background:var(--tb-col)!important}
+@media (max-width:640px){
+  .ct .tw{background:none!important;border-radius:0;overflow:visible}
+  .ct .tw tr{background:var(--tb-bg)!important;border:1px solid var(--tb-line)!important;border-radius:6px}
+  .ct .tw td{border-bottom:0!important;border-top:1px solid var(--tb-line)!important;background:none!important}
+  .ct .tw td:first-child{border-top:0!important;background:var(--tb-head)!important;color:var(--tb-head-ink)!important}
+  .ct .tw table tbody td{width:auto!important;white-space:normal!important}
+  .ct .tw table tbody td:not(:first-child){background:none!important}
+}
+
+/* 카드 뉴스: 사정·목표를 별도 카드로 */
+.cn{display:grid;gap:14px;margin:10px 0 14px}
+.cn-card{background:var(--tb-bg);border:1px solid var(--tb-line);border-radius:10px;overflow:hidden}
+.cn-top{background:var(--tb-head);color:var(--tb-head-ink);padding:10px 16px}
+.cn-tag{font-size:18px;font-weight:800;letter-spacing:.08em}
+.cn-cols,.cn-row{display:grid;grid-template-columns:1fr 1fr}
+.cn-h{padding:8px 16px;font-size:12.5px;font-weight:700;color:var(--accent);border-bottom:1px solid var(--tb-line)}
+.cn-h:nth-child(2),.cn-row>div:nth-child(2){background:var(--tb-col)}
+.cn-row>div{padding:9px 16px;line-height:1.65;font-size:14.5px;border-bottom:1px solid var(--tb-line);word-break:keep-all;overflow-wrap:anywhere}
+.cn-row:last-child>div{border-bottom:0}
+.cn-lead>div{font-weight:700;font-size:15.5px}
+.cn-end>div{font-weight:700;color:var(--accent);border-top:2px solid var(--tb-line)}
+@media (max-width:640px){
+  .cn-cols{display:none}
+  .cn-row{grid-template-columns:1fr}
+  .cn-row>div:nth-child(2){border-bottom:2px solid var(--tb-line)}
+  .cn-row>div::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:2px}
+  .cn-end>div{border-top:0}
+}
+
+/* 세로 구분 순서: 첫 번째 내용 열부터 옅은 색(2·4·6번째 열) */
+.ct table.c3 tbody td:nth-child(3),.ct table.c4 tbody td:nth-child(3),.ct table.c5 tbody td:nth-child(3),.ct table.c5 tbody td:nth-child(5),.ct table.c6 tbody td:nth-child(3),.ct table.c6 tbody td:nth-child(5){background:none!important}
+.ct table.c3 tbody td:nth-child(2),.ct table.c4 tbody td:nth-child(2),.ct table.c4 tbody td:nth-child(4),.ct table.c5 tbody td:nth-child(2),.ct table.c5 tbody td:nth-child(4),.ct table.c6 tbody td:nth-child(2),.ct table.c6 tbody td:nth-child(4),.ct table.c6 tbody td:nth-child(6){background:var(--tb-col)!important}
+.ct table.long td:nth-child(3){background:none!important}
+.ct table.long.c3 td:nth-child(2),.ct table.long.c4 td:nth-child(2),.ct table.long.c4 td:nth-child(4){background:var(--tb-col)!important}
+.cn-h:nth-child(2),.cn-row>div:nth-child(2){background:none}
+.cn-h:nth-child(1),.cn-row>div:nth-child(1){background:var(--tb-col)}
+@media (max-width:640px){
+  .ct .tw table tbody td:not(:first-child){background:none!important}
+  .cn-row>div:nth-child(1){background:none}
+}
+
+/* 강의 끝 핵심 정리 제목 바: 녹색 바탕 + 흰 글씨 */
+:root{--sum-bg:#2f7a57}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sum-bg:#2d6a4f}}
+:root[data-theme="dark"]{--sum-bg:#2d6a4f}
+.ct p.sh.sum{background:var(--sum-bg);color:#fff;border-left:0;margin-top:28px}
+.ct p.sh.sum strong{color:#fff}
+#focusBtn{display:none}
+.ct p.more{margin:14px 0 0;text-align:right;font-size:.92em}
+.ct p.more a{color:var(--accent);text-decoration:none;border-bottom:1px dotted currentColor}
+.mk.y6{display:inline-block;vertical-align:middle;line-height:0}.mk.y6::before{content:"6";display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:auto;height:auto;padding:0 10px 0 5px;background:#dc2626;color:#fff;font:700 11px/1.55 -apple-system,"Segoe UI",sans-serif;border-radius:3px 0 0 3px;clip-path:polygon(0 0,100% 0,76% 50%,100% 100%,0 100%);vertical-align:middle;margin-right:3px}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffd166">
+</head>
+<body id="top">
+<div class="bar">
+  <div class="bar-in">
+    <a class="home" href="./">← 공부방</a>
+    <span class="ttl">노인복지론 핵심정리</span>
+    <label for="jump" style="position:absolute;left:-9999px">강의 바로가기</label>
+    <select id="jump"><option value="">강의 바로가기</option><option value="l1">1강 · 노인에 대한 이해</option><option value="l2">2강 · 노화 관련 이론</option><option value="l3">3강 · 노인과 가족</option><option value="l4">4강 · 노인문제</option><option value="l5">5강 · 노년기 여가활동과 노인교육</option><option value="l6">6강 · 노인복지정책의 이해</option><option value="l7">7강 · 노인소득보장정책</option><option value="l8">8강 · 노인의료보장정책</option><option value="l9">9강 · 노인장기요양보험제도</option><option value="l10">10강 · 노인주거보장정책</option><option value="l11">11강 · 노인복지서비스</option><option value="l12">12강 · 노인복지실천</option><option value="l13">13강 · 노인상담</option><option value="l14">14강 · 고령친화산업</option><option value="l15">15강 · 베이비붐 세대와 새로운 대응</option></select>
+    <div class="sp">
+      <button class="btn" id="focusBtn" aria-pressed="false" title="출제 표시가 있는 부분만 진하게">출제 부분만 보기</button>
+      <button class="btn" id="fsDown" title="글자 작게" aria-label="글자 작게">가−</button>
+      <button class="btn" id="fsUp" title="글자 크게" aria-label="글자 크게">가+</button>
+      <button class="btn" id="themeBtn">다크</button>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+  <nav class="toc" aria-label="강의 목차"><h2>목차</h2><ol><li><a href="#l1"><b>1</b><span>노인에 대한 이해</span></a></li><li><a href="#l2"><b>2</b><span>노화 관련 이론</span></a></li><li><a href="#l3"><b>3</b><span>노인과 가족</span></a></li><li><a href="#l4"><b>4</b><span>노인문제</span></a></li><li><a href="#l5"><b>5</b><span>노년기 여가활동과 노인교육</span></a></li><li><a href="#l6"><b>6</b><span>노인복지정책의 이해</span></a></li><li><a href="#l7"><b>7</b><span>노인소득보장정책</span></a></li><li><a href="#l8"><b>8</b><span>노인의료보장정책</span></a></li><li><a href="#l9"><b>9</b><span>노인장기요양보험제도</span></a></li><li><a href="#l10"><b>10</b><span>노인주거보장정책</span></a></li><li><a href="#l11"><b>11</b><span>노인복지서비스</span></a></li><li><a href="#l12"><b>12</b><span>노인복지실천</span></a></li><li><a href="#l13"><b>13</b><span>노인상담</span></a></li><li><a href="#l14"><b>14</b><span>고령친화산업</span></a></li><li><a href="#l15"><b>15</b><span>베이비붐 세대와 새로운 대응</span></a></li></ol></nav>
+  <main>
+    <section class="intro">
+      <h1>노인복지론 핵심정리 1~15강</h1>
+      <p>「노인복지론 핵심 요약 &amp; 예상문제 150제」의 강좌별 핵심 요약을 주제별로 나눈 페이지입니다. 문제는 <a href="노인복지론_150제.html">노인복지론 150제</a>에서 풀 수 있습니다.</p>
+    </section>
+    <section class="lec" id="l1"><header class="lh"><span class="no">1강</span><h2>노인에 대한 이해</h2></header><div class="ct">
+<h3>노화의 5대 특성 및 학자·역사적 관점</h3><ul><li>① 보편성(누구에게나 일어남),</li><li>② 고유성/개별성(유전·환경·생활습관에 따라 속도 차이),</li><li>③ 점진성(서서히 진행),</li><li>④ 유해성(기능 저하·질병·사망),</li><li>⑤ 불가역성(되돌릴 수 없음; '특수성'은 해당 안 됨). 애칠리(Atchley)는 노화가 단일 과정이 아닌 다양한 과정이며 양면성이 있다고 보았고, 로마시대에는 노인이 '쾌락이 사라지기 때문에' 불행하다고 여겼으며, 현대에는 노화 부담감을 마케팅 전략으로 부각한 안티에이징(Anti-aging) 용어가 등장함.</li></ul>
+<h3>노인 개념 및 연령 기준</h3><ul><li>『노인복지법』 제2조 기본이념은 노인을 '후손의 양육과 국가 및 사회의 발전에 기여하여 온 자'로 규정하며 경로우대(만 65세 이상)의 근거가 됨.</li><li>2020년 노인실태조사에서는 노인의 기준을 70~74세로 본 응답이 과반수였고, 학술적으로 전기(65~74세)·중기(75~84세)·후기(85세 이상)로 세분화함.</li></ul>
+<h3>노인의 4가지 연령</h3><ul><li>생활연령(달력상 나이), 생물학적 연령(신체·생리적 기능), 심리적 연령(인지·정서·적응 능력), 사회적 연령(사회적 역할·규범). 현대 사회는 연령에 따라 교육·일·여가를 분리하는 연령분절사회에서 전 생애가 어우러지는 연령통합사회로의 전환이 요구됨.</li></ul>
+<h3>노년기 신체·인지·성격 변화</h3><ul><li>외적 변화(피부 탄력 감소·주름 증가·신장 감소·치아 손실·면역기관 기능 저하 등).</li><li>지능은 유동성 지능(새로운 문제·속도)은 쇠퇴하나 결정성 지능(경험·어휘·지혜)은 유지·증가함.</li><li>기억은 의미적 점화·암묵기억·미래기억은 비교적 유지됨.</li><li>성격은 내양성·수동성·경직성·우울성·보수성·조심성·친숙한 사물 애착 증가, 성역할의 양성성(융의 아니마·아니무스) 경향이 나타나며 전반적 안정성 모델이 우세함.</li></ul>
+<h3>죽음과 임종 및 인구·학문 동향</h3><ul><li>퀴블러-로스(Kübler-Ross)는 불치병 환자 200명 심층면접을 통해 죽음 수용 5단계(부정 → 분노 → 협상 → 우울 → 수용, 순서 고정 아님·혼재 가능)를 제시함.</li><li>노인 가구는 1인 가구·부부 가구 중심으로 재편되었고, 100세 시대(호모 헌드레드)가 뉴노멀로 자리 잡았으며, 노년학(Gerontology)·노인복지학은 다학제적·응용·실천적 학문임.</li></ul>
+<p class="more"><a href="노인복지론_강의노트.html#l1">1강 강의노트 전체 보기 →</a> · <a href="노인복지론_150제.html">150제 문제 풀기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l2"><header class="lh"><span class="no">2강</span><h2>노화 관련 이론</h2></header><div class="ct">
+<h3>적극적·건강한·성공적·성숙한 노화</h3><ul><li>① 발테스의 SOC 모델(선택·최적화·보상), ② 로웨와 칸의 3요소(질병·장애 회피, 높은 인지·신체 기능 유지, 적극적 삶의 참여) 외에, 한국 사회에서 '잘 늙어간다는 것은 개인의 안녕과 행복을 넘어 가족과 젊은 세대에 대한 배려가 있어야 한다'고 보는 성숙한 노화(Mature Aging)가 제시됨.</li></ul>
+<h3>노화이론의 분류</h3><ul><li>헨드릭스(정·반·합), 뱅슨(1세대·2세대·3세대), 그리고 미시적 이론(개인·상호작용 중심)과 거시적 이론(사회구조·제도 중심)으로 구분됨.</li></ul>
+<h3>미시적 노화이론 (7가지)</h3><ul><li>① 활동이론(해비거스트·레먼, 사회적 활동 유지가 만족도↑),</li><li>② 은퇴/유리이론(커밍과 헨리, 개인과 사회의 상호 이탈이 자연스러움),</li><li>③ 연속이론(이전 생애의 성격·습관·생활방식 유지),</li><li>④ 교환이론(공리주의, 보상 최대·비용 최소, 자원 약화 시 노인 지위 하락),</li><li>⑤ 사회적 와해이론(낙인이론 연장, 부정적 평가가 자기낙인·무능으로 악순환),</li><li>⑥ 사회구성주의(현실은 상호작용 속에서 구성, 가족 개념의 재구성 등),</li><li>⑦ 제3기 인생론(피터 래슬렛 1~4기 구분, 제3기 자기성취 기간 연장·제4기 의존기 단축).</li></ul>
+<h3>거시적 노화이론 (5가지)</h3><ul><li>① 현대화이론(카우길과 홈즈 등, 근대화·산업화로 노인 지위 하락; 노인을 단일 범주로 본 점 비판, 역U자형/팬이론 반론),</li><li>② 연령계층이론(라일리 등, 연령을 계층화 기제로 분석·연령분절 vs 연령통합),</li><li>③ 생애과정이론(개인의 노화를 역사적·사회적 맥락과 코호트 속에서 조망, 대공황기 아동 연구),</li><li>④ 비판이론(프랑크푸르트학파 영향, 자본주의·공공정책의 노인 소외 비판·대안 미제시 한계),</li><li>⑤ 여성주의이론(젠더 감수성·여성 노인의 이중 차별 분석, 자유주의·급진·마르크스·사회주의 여성주의).</li></ul>
+<p class="more"><a href="노인복지론_강의노트.html#l2">2강 강의노트 전체 보기 →</a> · <a href="노인복지론_150제.html">150제 문제 풀기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l3"><header class="lh"><span class="no">3강</span><h2>노인과 가족</h2></header><div class="ct">
+<h3>노년기 부부관계와 황혼이혼·동거·성</h3><ul><li>부부관계 만족도는 자녀 독립 후 다시 상승하는 U자형 곡선을 보이며, 일반적으로 남성이 여성보다 만족도가 높고 건강·소득이 양호할수록 높음.</li><li>결혼지속년수 20년 이상인 황혼이혼은 가부장적 권위, 외도·실업, 가치관 변화, 가정폭력특별법, 분할연금제도(1999년 도입, 혼인기간 5년 이상·60세 이상) 등의 영향으로 증가함.</li><li>프랑스 PACS(시민연대계약)와 유사한 노년기 동거·계약결혼 논의도 확대됨.</li><li>노년기 성은 친밀감이 핵심이나 유교 문화·이중잣대 등으로 억압되기 쉬움.</li></ul>
+<h3>배우자 사별</h3><ul><li>홈즈와 라헤(Holmes &amp; Rahe)의 스트레스 척도에서 결혼(50점)보다 훨씬 높은 100점(최고점)에 해당함.</li><li>사별 후 적응 유형은 젠더와 무관하게 자포자기형과 현실수용형 등으로 나뉨.</li></ul>
+<h3>세대 간 관계와 돌봄의 사회화</h3><ul><li>노부모와 성인자녀는 자아분화와 '느슨한 유대'가 바람직함.</li><li>에바 키테이의 둘리아 원칙(돌봄자도 돌봄받아야 함)과 돌봄의 사회화가 중요하며, 대표 사례로 농아인도 수어를 모두가 사용하여 장애가 되지 않았던 마서스 비니어드 섬(Martha's Vineyard)이 꼽힘.</li></ul>
+<h3>노인 부양 유형과 제도적 가족주의</h3><ul><li>생활유지적 부양(일차적·동일체적·생계공동: 부부·미성년 자녀 간)과 생활부조적 부양(여력 범위 내 자발적·부차적: 생계를 같이하지 않는 성인자녀·노부모·형제자매 간)으로 구분됨.</li><li>한국은 기초생활보장법 제3조 등에 근거한 제도적 가족주의로 인해 사적이전 의존도가 높고 공적이전이 낮아 OECD 최고 수준의 노인빈곤율을 보임(2021년 생계급여 부양의무자 기준 폐지, 단 연소득 1.3억·재산 12억 초과 고소득·고재산 가구 예외).</li></ul>
+<h3>독거노인</h3><ul><li>여성 독거노인 비율이 높고 주관적 건강 상태가 낮으며 우울 수준이 높음(우울이 자살생각을 완전 매개함). 농촌 지역 공동체 생활 등은 독거노인의 삶의 질 향상에 긍정적 역할을 함.</li></ul>
+<p class="more"><a href="노인복지론_강의노트.html#l3">3강 강의노트 전체 보기 →</a> · <a href="노인복지론_150제.html">150제 문제 풀기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l4"><header class="lh"><span class="no">4강</span><h2>노인문제</h2></header><div class="ct">
+<h3>노인성 치매</h3><ul><li>후천적 뇌 병변으로 기억력 등 인지기능과 고등정신기능이 감퇴하는 임상 증후군(2023년 기준 치매 유병률 9.25%, 경도인지장애 28.42%). 가역성 치매(5~10%, 우울증으로 인한 가성치매·알코올성 등 원인 치료 시 회복 가능)와 비가역성 치매(알츠하이머성 치매 55~70% 점진적 퇴화, 뇌혈관성 치매 뇌경색·뇌출혈로 계단식 악화)로 구분됨.</li></ul>
+<h3>치매 가족 돌봄과 원칙</h3><ul><li>시설 입소 전 평균 돌봄 기간은 약 27.3개월이며, 치매 환자 1인당 연간 관리비용은 지역사회 약 1,700만 원·시설 약 3,100만 원 수준으로 경제적 지원이 최우선 욕구임.</li><li>돌봄 원칙: 논쟁·다툼 피하기, 친밀 관계 유지, 잘못 지적하지 않기, 가족 간 책임 분담, 규칙적 생활 유지, 한 번에 한 가지씩 간략히 말하기.</li></ul>
+<h3>노인학대 개념 및 유형 구분</h3><ul><li>『노인복지법』 제1조의2는 신체적·정신적·정서적·성적 폭력, 경제적 착취·가혹행위, 유기·방임을 학대로 규정함.</li><li>신체적 학대에는 폭행뿐 아니라 '제한된 공간에 강제로 가두거나 거주지 출입을 제한하는 행위'도 포함되며, 유기는 '가족이나 보호자 가운데 누구와도 연락이 되지 않는 상태', 방임은 부양의무자의 보호·부양 소홀을 뜻함.</li></ul>
+<h3>노인학대 설명 이론</h3><ul><li>① 사회학습이론(반두라·스타인메츠, 폭력의 세대 간 전이),</li><li>② 심리병리학적 이론(가해자의 알코올·정신질환 등 개인 문제),</li><li>③ 상황모델(부양 스트레스로 학대 위험 5배↑),</li><li>④ 교환이론(상호호혜성 상실·손해 없음 판단),</li><li>⑤ 상징적 상호작용론,</li><li>⑥ 사회구조론(연령차별주의),</li><li>⑦ 생태체계이론(브론펜브레너, 미시·중간·외·거시·시간 체계의 다층적 상호작용).</li></ul>
+<h3>노인빈곤</h3><ul><li>중위소득 50% 미만 기준 상대적 빈곤율이 OECD 1위(여성·초고령·저학력·건강취약·단독가구일수록 심각). 주된 일자리 평균 퇴직연령(49.4세)과 기대수명(남 79.9세·여 85.6세) 간 큰 격차가 존재하며, 근로희망 비율(69.4%)이 높아 양질의 노인일자리와 공적이전(차등 지원) 확대가 필수적임.</li></ul>
+<p class="more"><a href="노인복지론_강의노트.html#l4">4강 강의노트 전체 보기 →</a> · <a href="노인복지론_150제.html">150제 문제 풀기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l5"><header class="lh"><span class="no">5강</span><h2>노년기 여가활동과 노인교육</h2></header><div class="ct">
+<h3>생활시간과 여가의 개념</h3><ul><li>하루 24시간 중 필수시간(수면·식사 약 12h), 의무시간(가사·돌봄 등 약 5h, 여성이 남성보다 가사노동 2시간 이상 많음), 여가시간(약 7h)으로 구분됨.</li><li>여가는 라틴어 licere(구속받지 않음)와 그리스어 schole(일에서의 해방·자기계발)에서 유래. 2005년 제정된 『저출산·고령사회기본법』은 여가·문화·평생교육에 대한 국가·지자체 책임을 명시함.</li></ul>
+<h3>노인의 여가 유형 및 실태</h3><ul><li>여가는 휴식·미디어 시청·놀이·대화 같은 수동적 소비적 여가와 생산적·자기개발적·참여적 여가로 나뉘며, 관계적 형태(지역사회봉사·정치단체·동창회·향우회 등 사회참여활동)와 긴장해소·발전적·창의적 활동으로 분류됨.</li><li>한국 노인은 TV 시청 등 소비적·소극적 여가 비중이 매우 높고 디지털 격차가 큼.</li></ul>
+<h3>노인 자원봉사</h3><ul><li>개인적으로는 삶의 만족도·유능감을 높이고, 사회적으로는 세대 간 네트워크·사회통합·생산성을 제고함.</li><li>그러나 한국 60세 이상 자원봉사 참여율(8.6%)과 노인실태조사(2.5%)는 저조하며 단순 노력봉사 위주임.</li><li>권위주의·가족주의와 사회적 인식·지원 부족을 극복해 전문·준전문 자원봉사 영역을 개발해야 함.</li></ul>
+<h3>노인교육의 패러다임 전환</h3><ul><li>교육(청소년)·노동(성인)·여가(노인)를 분리하는 연령분리적 인식에서 전 생애에 걸쳐 학습·노동·여가가 공존하는 연령통합적 인식으로 전환해야 하며, 평생교육은 시민의 기본권임.</li></ul>
+<h3>노인교육 실태와 활성화 방안</h3><ul><li>2023년 노인실태조사 기준 평생교육 참여율은 10%대(여성 약 15%·남성 약 10%).</li></ul>
+<h3>로 스포츠·건강·문화예술에 치우침. 활성화 방안</h3><ul><li>① 교육 대상 세분화·맞춤형 제공,</li><li>② 역량강화·시민참여 프로그램 다양화,</li><li>③ 기관 접근성 확대,</li><li>④ 대학 등 고등교육기관의 적극적 활용,</li><li>⑤ 다양한 분야의 전문가·리더 육성.</li></ul>
+<p class="more"><a href="노인복지론_강의노트.html#l5">5강 강의노트 전체 보기 →</a> · <a href="노인복지론_150제.html">150제 문제 풀기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l6"><header class="lh"><span class="no">6강</span><h2>노인복지정책의 이해</h2></header><div class="ct">
+<h3>복지·정책·관점과 분석 틀</h3><ul><li>길버트와 테렐은 '사회복지의 관점에 따라 대상(할당)·급여형태·전달체계·재원이 달라진다'고 보았음.</li><li>에스핑 앤더슨은 세력관계에 따라 복지국가 유형이 달라지면 탈상품화 수준도 달라지며, 사민주의 복지유형이 탈상품화와 탈가족화가 모두 높다고 분석함.</li><li>E. H. 카는 '역사는 현재와 과거의 끊임없는 대화'라 하였으며, 센필드(Shenfield)는 노인복지정책 내용으로 직업대책·수용보호 및 재가서비스·연금제도 등을 제시함.</li></ul>
+<h3>선별주의(대상) vs 보편주의(시민)</h3><ul><li>① 선별주의(잔여주의)는 노인을 '늘그러니/늙은이'·돌봄 대상·가족 책임으로 보며 자산조사·낙인효과·간접세·낮은 탈상품화(사회진화론·신자유주의) 특징을 보임.</li><li>② 보편주의(제도주의)는 노인을 '선배시민'·돌봄 주체·사회권 보유자로 보며 직접세 중심·높은 탈상품화(에스핑 앤더슨)·연대와 사민주의 (스웨덴 3자 협상주의)를 지향함.</li></ul>
+<h3>기본원칙과 국제 선언</h3><ul><li>베버리지 5대 거인(결핍-소득보장, 무지-의무교육, 질병-보건의료, 불결-공공주택, 무위-완전고용), UN 노인원칙(1991.12.16, '빵과 장미의 선언') 5원칙(자립·참여·돌봄·자아실현·존엄), 마드리드 국제고령화행동계획(MIPAA) 11개 서문 원칙이 핵심임.</li></ul>
+<h3>역사·행정체계·재정</h3><ul><li>구호사업기(1945~50년대) → 태동기(60~70년대) → 도입기(1981년 노인복지법 제정) → 확대기(기초연금·장기요양보험·2017 국가치매책임제·노인맞춤돌봄서비스). 현재 중앙 부서는 보건복지부 인구사회서비스정책실 노인정책관(기초연금은 연금정책관, 국민연금공단은 국민·기초연금, 건보공단은 건강·장기요양보험 운영). 재정은 공공재원(국세·지방세·사회보험료)과 민간재원(자발적 기여금·이용자 부담금·기업복지)으로 나뉘며, 사회보험료와 이용자 부담금은 소득역진적 성격이 있음.</li><li>전체 국가예산 중 노인복지 예산은 약 3.9% (약 27조) 수준임.</li></ul>
+<p class="more"><a href="노인복지론_강의노트.html#l6">6강 강의노트 전체 보기 →</a> · <a href="노인복지론_150제.html">150제 문제 풀기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l7"><header class="lh"><span class="no">7강</span><h2>노인소득보장정책</h2></header><div class="ct">
+<h3>빈곤 인식의 역사와 영국 초기 제도</h3><ul><li>1601년 엘리자베스 구빈법은 빈곤한 자를 노동교화 대상으로 보고 구빈원에 가두어 강제노동을 시키며 굴욕감과 수치심을 느끼게 함(1909년 웹 부부의 소수파 보고서와 빈곤 관점이 상이함). 1908년 로이드 조지 노령연금법과 1942년 베버리지 보고서 사회보험 6대 원칙(정액급여·정액기여·행정단일화·급여적절성·포괄성·대상별 분류; 차등기여는 해당 안 됨)이 핵심임.</li></ul>
+<h3>시장임금 vs 사회임금 &amp; 보장 유형</h3><ul><li>시장임금(노동 대가)과 달리 사회임금은 국가 연금·수당 등으로 보장받는 소득으로 복지국가 척도임(독일 평균가입 36년·약 280만 원, 스웨덴 45년·구닐라 할머니 사례). 유형은 ① 노동 기여형(노인일자리),</li><li>② 자산조사형(생계급여·기초연금),</li><li>③ 기여형(국민·직역·개인연금),</li><li>④ 사회수당(데모그란트)으로 구분됨.</li></ul>
+<h3>한국 다층 노후소득보장체계</h3><ul><li>1층(공공부조): 국민기초생활보장 생계급여(신청주의, 중위소득 32% 차액 지급, 부양의무자 기준 완화·폐지 추세—연소득 1.3억/일반재산 12억 초과 시 예외 적용) · 기초연금(65세 이상 소득하위 70%, 특수직역연금 제외). 2층(공적연금): 국민연금(1988년 10인 이상 시행→전국민 확대, 18~60세 미만, 노령·장애·유족·사망일시금·반환일시금·분할연금) · 특수직역연금(공무원·군인·사학·별정우체국). 3층(사적·준공적): 퇴직연금(DB·DC·IRP) · 개인연금 · 주택연금(역모기지). 간접보장으로 경로우대제·세제감면·노인일자리가 있음.</li></ul>
+<h3>노인일자리 유형과 한국 노후소득 현실</h3><ul><li>노인일자리는 공공형(공익활동)·사회서비스형·사회서비스형 선도모델·시장형 사업단·취업알선형·시니어인턴십·고령자친화기업으로 운영됨.</li><li>2023년 기준 노후 최소생활비(개인 136만/부부 217만)·적정생활비(개인 192만/부부 296만) 대비 노령연금 평균은 월 62만 원에 불과해 한국은 공적이전소득이 낮고 근로소득 비중이 OECD 최고임.</li><li>다만 2014년 기초연금 도입 이후 노인자살률은 하락 추세를 보임.</li></ul>
+<p class="more"><a href="노인복지론_강의노트.html#l7">7강 강의노트 전체 보기 →</a> · <a href="노인복지론_150제.html">150제 문제 풀기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l8"><header class="lh"><span class="no">8강</span><h2>노인의료보장정책</h2></header><div class="ct">
+<h3>의료보장 4대 유형과 법체계</h3><ul><li>① SHI(다수보험자): 독일·프랑스,</li><li>② NHI(단일보험자): 한국·대만,</li><li>③ NHS(조세 기반 무상): 영국(1948)·스웨덴,</li><li>④ PHI(민간보험 중심): 미국(영화 『식코』). 한국은 헌법 제34조 1·2항과 국민건강보험법 제1조에 근거해 과거 사후치료 중심(의료보험)에서 예방·진단·치료·재활·건강증진까지 포괄함.</li></ul>
+<h3>건강보험 역사와 원칙·급여</h3><ul><li>1963년 제정 → 1977년 500인 이상 시행 → 1989년 전국민 확대 → 1998~2003년 단일보험자 통합 → 2011년 4대보험 징수통합·포괄수가제·간호간병통합·2019년 외국인 의무가입. 3대 기능은 의료보장·사회연대·소득재분배이며, 강제가입(보편성)·능력 비례 차등부과·필요 비례 균등수혜·단기보험 특징을 지님. 급여는 현물급여(요양급여·건강검진)와 현금급여(요양비·본인부담액 상한제·장애인보장구 급여비 등)로 나뉨.</li></ul>
+<h3>의료급여 및 노인특화 건강지원</h3><ul><li>의료급여(1961 생활보호법→1976 무료급여→의료보호→의료급여)는 1종(근로 무능력·희귀난치·중증 등, 입원 무료)과 2종(입원 10% 부담)으로 구분되며 365일 제한·선택의료급여기관·본인 부담 차등제 논란이 있음.</li><li>노인특화 지원으로 건강진단(65세 이상 일반/66세 생애전환기), 안질환·무릎관절증(60세 이상 저소득), 치아 임플란트·틀니(65세 이상), 치매검진(60세 이상 2년 주기)이 있음.</li></ul>
+<h3>질환(Disease) vs 질병(Illness)과 질병권</h3><ul><li>아서 프랭크(『아픈 몸을 살다』)는 의사 중심·진단·고쳐야 할 문제인 질환(Disease)과 환자 주관적 경험·성찰 기회인 질병(Illness)을 구분함.</li><li>조한진희(『아파도 미안하지 않습니다』)는 '정상 몸' 중심 사회를 비판하며 질병권을 강조함.</li><li>한국은 상·하위 20% 간 건강수명 11년 격차, 65세 이상 1인당 연 진료비 500만 원 이상 및 경제·건강 문제로 OECD 노인자살률 1위 문제를 안고 있음.</li></ul>
+<p class="more"><a href="노인복지론_강의노트.html#l8">8강 강의노트 전체 보기 →</a> · <a href="노인복지론_150제.html">150제 문제 풀기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l9"><header class="lh"><span class="no">9강</span><h2>노인장기요양보험제도</h2></header><div class="ct">
+<h3>개념·용어와 도입 배경·효과</h3><ul><li>장기요양은 영국(Long-term care)·일본(개호)·독일(수발)·한국(장기요양보호)으로 불림. 노인성 질환 증가, 가족 부양 부담 심화, 노인의료비 상승이 국가 개입 배경이며, 도입 효과로 삶의 질 향상, 부양부담 완화, 의료비 감소, 일자리 증가가 나타남. 재원 3유형은 조세 방식(스코틀랜드), 사회보험 방식(독일·네덜란드·일본·한국), 민간보험(미국)임.</li></ul>
+<h3>한국 제도의 역사와 판정 절차</h3><ul><li>2007년 제정 → 2008년 7월 시행 → 2014년 5등급 확대 → 2018년 치매국가책임제 및 인지지원등급(인정점수 45점 미만 경증 치매환자) 신설. 대상은 65세 이상 및 65세 미만 노인성 질환자(의료급여 수급자는 국가·지자체 부담). 절차는 신청 → 방문조사(장기요양인정조사표: 신체·인지·행동변화·간호처치·재활) → 의사소견서 → 등급판정위원회 순임.</li></ul>
+<h3>급여 유형·재원 및 현장 문제점</h3><ul><li>급여는 재가급여(방문요양·목욕·간호·주야간보호·단기보호·복지용구), 시설급여(노인요양시설·공동생활가정), 특별현금급여(가족요양비: 도서·벽지 등)로 구성됨.</li><li>재원은 장기요양보험료(건보료 대비 12.95%) + 국가지원(예상수입 20%) + 본인일부부담(시설 20%·재가 15%, 기초수급자 무상)임.</li><li>현장 문제로 요양보호사 1인 방문 위험(영국 2인 1조 대비), 1일 1회 4시간 장시간 방문(스웨덴 다회 대비), 다인실 위주(약 93%, 스웨덴 1인 1실 대비)로 인한 잔존능력 저하가 지적됨.</li></ul>
+<h3>치매 돌봄 모델과 가족·영케어러</h3><ul><li>65세 이상 10명 중 1명(유병률 10.29%)이 치매이며 평균 수발자 연령이 69세에 달해 노노케어·간병살인 문제가 심각함.</li><li>모델은 의료적 모델 → 사회적 모델(마이크 올리버) → 사람중심 케어 모델로 전환 중이며, 스코틀랜드 치매국가전략(5개 기둥→8개 기둥 모델, 링크워커 등), 영국 케어러스 가족수발수당, 조기현 『아빠의 아빠가 됐다』(영케어러, '나는 효자가 아니라 시민이다')가 중요 사례로 다뤄짐.</li></ul>
+<p class="more"><a href="노인복지론_강의노트.html#l9">9강 강의노트 전체 보기 →</a> · <a href="노인복지론_150제.html">150제 문제 풀기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l10"><header class="lh"><span class="no">10강</span><h2>노인주거보장정책</h2></header><div class="ct">
+<h3>주거(Home) vs 주택(House)과 필요성</h3><ul><li>주택이 물리적 공간이라면 주거(Home)는 안전·건강·사회적 관계를 포괄함.</li><li>노인인구 증가, 동거부양의식 쇠퇴, 주거불편(스웨덴 노인연금자협회 '엘리베이터는 자유다' 피켓), 소득감소로 인한 주거불안정, 낙상 등 안전사고로 인한 의료비 지출 때문에 국가 개입이 필요함.</li><li>UN MIPAA(2002)는 제5항(선호·적응환경)과 제6항(Aging in Place)을 천명했으며, 적절한 주거 4원칙은 연속성·안정성·건강성·요양 및 재활성임.</li></ul>
+<h3>주거권 법령과 정책</h3><ul><li>세계인권선언 제22조(사회권), 헌법 제34조 1항·제35조 1·3항(헌재 판례 인공환경 포함), 주거기본법 제2조, 노인복지법 제8조에 근거함.</li><li>주거복지로드맵 2.0(고령자주택 확대·쪽방/노후고시원 정비)과 2012년 『장애인·고령자 등 주거약자 지원에 관한 법률』이 제정되었으나, 주거약자 지원법은 구체적 재원 조달 명시가 미비한 한계가 있음.</li></ul>
+<h3>노인주거복지시설 3유형과 양극화</h3><ul><li>『노인복지법』상 노인주거복지시설은 ① 양로시설,</li><li>② 노인공동생활가정,</li><li>③ 노인복지주택(무료·실비·유료·고급유료 구분; 저소득 공공임대와 고소득 실버타운으로 양극화되어 중산층 공공형 모델이 필요함). 재가 노인 지원은 주거급여(임차료·수선유지비 현금지원)와 주택개조(현물지원), 공공임대주택(고령자전용 국민임대·공공실버주택·공공원룸형)으로 운영됨.</li></ul>
+<h3>방향성(리빙 vs 바잉)</h3><ul><li>주거를 투기·소유 상품인 바잉(Buying)이 아니라 살아가는 권리인 리빙(Living, 탈상품화)으로 전환하고, 하드웨어(무장애 설계)와 소프트웨어(돌봄)를 결합한 Aging in Place를 구현해야 함.</li><li>추천도서 『힐튼호텔 옆 쪽방촌 이야기』(홈리스행동 생애사기록팀)는 높은 평당 월세·고독사·주거빈곤 현실을 고발함.</li></ul>
+<p class="more"><a href="노인복지론_강의노트.html#l10">10강 강의노트 전체 보기 →</a> · <a href="노인복지론_150제.html">150제 문제 풀기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l11"><header class="lh"><span class="no">11강</span><h2>노인복지서비스</h2></header><div class="ct">
+<h3>개념·욕구 분류와 관점 비교</h3><ul><li>매슬로우 욕구에 따라 돌봄·보호(생리·안전)와 사회참여·평생교육·여가문화(애정·존경·자아실현)로 나뉨. 관점은 잔여적(선별·시혜·가족책임·시장화) vs 제도적(보편·권리·탈가족화·사회화)으로 대비되며, 『노인복지법』 제4장 기준 제공주체(공식/비공식)·장소(재가/시설)·기간(단기/중장기)으로 분류됨.</li></ul>
+<h3>노인복지시설과 역사적 변천</h3><ul><li>시설은 ① 의료복지시설(요양시설·공동생활가정),</li><li>② 여가복지시설(노인복지관[60세+]·경로당[65세+]·노인교실[60세+]),</li><li>③ 재가노인복지시설(방문요양·주야간·단기보호·방문목욕·복지용구),</li><li>④ 노인보호전문기관·학대피해노인 전용쉼터·독거노인 공동생활홈(카네이션하우스 등)이 있음.</li><li>역사는 1981 양로원 → 1989 여가·재가 → 2004 노인보호전문기관 → 2007 바우처 → 2008 장기요양 → 2020 노인맞춤돌봄서비스로 이어짐.</li></ul>
+<h3>노인맞춤돌봄서비스 (2020년 시행)</h3><ul><li>기존 6개 돌봄사업(기본·종합·단기가사·초기독거·사회관계·자원연계)을 통합함.</li><li>65세 이상 기초수급·차상위·기초연금 수급자 중 돌봄 필요 노인이 대상이며, 중점돌봄군(월 20~40시간)·일반돌봄군(월 16시간 미만)·특화서비스·사후관리로 운영됨(직접·연계·특화 서비스). 생활지원사 처우 개선과 운영지침 통일이 과제임.</li></ul>
+<h3>새로운 방향과 복지관의 전환</h3><ul><li>베이비부머 유입에 맞춰 중원노인복지관 6대 권리형 재구성(정보접근·돌봄·건강·교육·연대협력·사회참여권)이 제시됨.</li><li>복지관은 '케어센터'에서 시민문해교육의 장인 '커뮤니티센터'('이상이 일상이 되게 상상하라': 이상=철학, 일상=정책, 상상=세력화)로, 사회복지사는 '마리다'(마리아의 의미+마르타의 실천=프락시스)로, 노인은 '선배시민'으로 전환되어야 함.</li><li>오쿠마 유키코 『노인복지혁명』의 Normalization(정상화) 원리가 강조됨.</li></ul>
+<p class="more"><a href="노인복지론_강의노트.html#l11">11강 강의노트 전체 보기 →</a> · <a href="노인복지론_150제.html">150제 문제 풀기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l12"><header class="lh"><span class="no">12강</span><h2>노인복지실천</h2></header><div class="ct">
+<h3>역사적 기원과 관점 비교</h3><ul><li>사회복지실천은 자선조직협회(COS)(우애방문원, 개인책임→공동모금회)와 인보관 운동(토인비홀/세틀먼트하우스, 사회구조 원인·주민교육→종합사회복지관)에서 기원함.</li><li>잔여적 실천은 인접환경·개인 역기능 사정·적응 원조에, 제도적 실천은 사회경제구조·구조적 모순 사정·구조 변화 전략에 초점을 둠.</li></ul>
+<h3>잔여적 노인복지실천 5원칙·3수준·사례관리 6단계</h3><ul><li>5원칙은 존중·강점·독립성·신체노화 고려·학대/방임 주의임.</li><li>3수준은 1차(예방·문제해결, 자문·중개·옹호) → 2차(조기진단, 발굴자·임상가·가능자) → 3차(장기보호·재활, 사례관리자·동원자)임.</li><li>사례관리는 ① 초기접수(인테이크·라포) →</li><li>② 자료수집 →</li><li>③ 사정 →</li><li>④ 계획(계약) →</li><li>⑤ 종결·평가(효과성·효율성·책임성·책무성) →</li><li>⑥ 사후관리(3·6·12개월) 순으로 진행됨.</li></ul>
+<h3>제도적 노인복지실천과 시민의 권리형 실천 3유형</h3><ul><li>사례관리를 넘어 구조에 참여하는 '사회관리'가 강조됨.</li><li>권리형 실천 3유형은 ① 소크라테스 유형(학습·토론),</li><li>② 헬렌 켈러 유형(조사·연구),</li><li>③ 로자 파크스 유형(참여·조직화, 버스 승차 거부 운동)임.</li></ul>
+<h3>현장 사례와 추천도서</h3><ul><li>초등학생 나눔샘 프로젝트('우리 학교는 소리에게 친절한가'), 제주도 김민석 사회복지사 무장애 관광('모두가 바라는 바다'), 성남 중원노인복지관('힘내라 청춘', 세대통합 '소리통')이 대표 사례임.</li><li>추천도서 김훈 『연필로 쓰기』는 '늙기는 동사의 세계라기보다 형용사의 세계… 본다가 아니라 보인다의 세계'라는 통찰을 전함.</li></ul>
+<p class="more"><a href="노인복지론_강의노트.html#l12">12강 강의노트 전체 보기 →</a> · <a href="노인복지론_150제.html">150제 문제 풀기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l13"><header class="lh"><span class="no">13강</span><h2>노인상담</h2></header><div class="ct">
+<h3>노인상담의 개념·목적과 차이점</h3><ul><li>협력관계·목적지향·클라이언트 중심 과정으로 노인·가족·전문가가 모두 대상임.</li><li>중요성이 저평가된 이유는 ① 2차적 문제 인식,</li><li>② 감정표현 꺼림,</li><li>③ 해결 난이도 편견 때문임.</li><li>벌링게임의 발달과업 기반 목적(지원 동원, 강점 강화, 보호·주거 충족, 새 역할, 관계 수정, 상실 적응, 은퇴·재정 대처, 삶의 통제)을 지니며, 일반상담과 달리 실생활 적용·체면 존중·종결 중시가 특징임.</li><li>영향요인은 연령, 저항(강한 신념), 인생경험 폭이며, 집단상담은 갈랜드 4유형(회복/통찰, 지지/안정화, 성장/교육, 과제/활동)으로 나뉨.</li></ul>
+<h3>원칙과 기본 기술</h3><ul><li>바이스텍 7대 원칙(개별화·의도적 감정표현·통제된 정서적 관여·수용·비심판적 태도·자기결정·비밀보장) + 죽음에 대한 대비(총 8원칙). 비언어적 기술(목소리 톤·표정), 경청 1-2-3 원칙(1분 말·2분 경청·3분 의미 숙고), 언어적 기술(지지적 반응·재구성·성찰적 반응·명료화·도전·자기노출)을 활용함.</li></ul>
+<h3>특수 상담기법</h3><ul><li>① 단기치료 질문기술(초점·해결중심·순환·기적·대처 질문),</li><li>② 인지행동수정기법(마호니의 인지적 재구조화, 자기과시, 심상기법—내파·홍수기법),</li><li>③ 회상요법(최현숙 『할배의 탄생』 양장점 사례, 생애곡선 그리기),</li><li>④ 인정(정당화)요법(집중·반복·모방),</li><li>⑤ 존엄치료(초치노프, 9가지 질문·녹음·문서화·낭독·전달).</li></ul>
+<h3>상담 과정과 활성화 과제</h3><ul><li>과정은 사정(강점/취약점·신체/심리/사회 기능) → 개입(지침 5가지: 약간 높은 기대치, 최소개입 등) → 종결(분리감정 탐색·타기관 의뢰·추후지도) 순임.</li><li>상담 영역 4가지는 정서·경제·건강·사회참여이며, 모델 개발·전문가 확대·낙인/비용 장벽 해소가 과제임.</li></ul>
+<p class="more"><a href="노인복지론_강의노트.html#l13">13강 강의노트 전체 보기 →</a> · <a href="노인복지론_150제.html">150제 문제 풀기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l14"><header class="lh"><span class="no">14강</span><h2>고령친화산업</h2></header><div class="ct">
+<h3>명칭·범위와 등장 배경·특징</h3><ul><li>2006년 『고령친화산업진흥법』으로 '실버산업'에서 고령친화산업으로 정식화됨 (일본: 실버비즈니스, 영어권: Elderly/Senior Market). 광의(소비·자산·고용·생활설계 전반)와 협의(민간 영리 상품·서비스)로 나뉨. 고령인구 증가, 소비주체화, 부양의식 변화, 욕구 다양화로 등장했으며, 5대 특징은 복지형(공공성+수익성)·연계형·중소기업형·여성중심형·노동집약형임.</li></ul>
+<h3>관련 법령과 한국보건산업진흥원 8대 분류</h3><ul><li>핵심 3대 법률은 『저출산·고령사회기본법』『· 고령친화산업진흥법』 (제2조 8대 범주)·『노인장기요양보험법』임.</li><li>한국보건산업진흥원 8대 분류는 요양·식품·의약품·화장품(안티에이징)·의료기기·용품·금융(장수·건강·재무 리스크)·주거·여가(슬로우 축구 등) 산업임.</li></ul>
+<h3>시장 규모·한계와 육성 정책</h3><ul><li>2012~2020년 연평균 13% 성장했으나, 전체 고령인구 대비 실버산업 비중은 한국(50% 미만)이 독일·일본(85.2%)보다 낮음(요양·화장품 비중 확대 vs 용품 상대 축소). 사회적 공감대 부족, 복지용구 편중, 대표 기업 부재, 내수 안주가 한계이며, 진흥법 개정·전주기 지원·사용성 평가·전시체험관·해외진출·전문인력 양성이 추진됨.</li></ul>
+<h3>디지털 에이징과 미래 방향</h3><ul><li>디지털 에이징은 스마트 노인복지와 디지털 포용(예: 슬로우 키오스크), 생산적 노화(선도사용자 강사)를 결합함.</li><li>ICT/AI 마을돌봄(AI 돌봄 로봇: 투약·일정·두뇌체조·말벗)과 빅데이터 기반 맞춤형 산업이 유망함.</li><li>추천도서 『돌봄이 돌보는 세계』는 '자립은 의존하지 않는 것이 아니라 의존할 것을 선택할 수 있는 상태'라고 정의함.</li></ul>
+<p class="more"><a href="노인복지론_강의노트.html#l14">14강 강의노트 전체 보기 →</a> · <a href="노인복지론_150제.html">150제 문제 풀기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+<section class="lec" id="l15"><header class="lh"><span class="no">15강</span><h2>베이비붐 세대와 새로운 대응</h2></header><div class="ct">
+<h3>베이비붐 세대 구분과 현황</h3><ul><li>한국은 1차(1955~1963년생, 이미 65세 진입)·2차(1968~1974년생)·3차 에코세대(1979~1992년생)로 나뉘며, 미국(1946~65)·일본 단카이 세대(1947~49, 2차 71~74)와 구분됨.</li><li>부모·자녀 이중부양 샌드위치 세대이며 중산층 자의식·건강관심은 높으나 국민연금 미성숙·은퇴 크레바스(60세 퇴직 vs 65세 연금)·부동산 편중으로 생활비 부족을 가장 걱정함.</li></ul>
+<h3>노인상의 전환과 한나 아렌트·선배시민 롤모델</h3><ul><li>① 늙은이(늘그러니)(돌봄 대상, 체념·순응),</li><li>② 액티브 시니어/성공한 노인(신자유주의 자기계발, 실패한 노인 배제),</li><li>③ 선배시민(공동체 성찰·실천, Know人[지혜로운 존재]이지 무기력한 No人이 아님). 선배시민 롤모델은 소크라테스·파울로 프레이리·미켈란젤로 부오나로티 등이며 사유하지 않은 아돌프 아이히만은 해당 안 됨.</li><li>한나 아렌트 『인간의 조건』 3활동 중 작업(Work)은 '인간 실존의 비자연적인 것에 상응하는 활동으로 인공적 세계의 사물을 제공하는 것'임.</li></ul>
+<h3>중원노인복지관(신명희 관장)의 직원·조직 혁신</h3><ul><li>초기에는 '어르신과 같이 하면 비효율적'이라는 갈등이 있었으나, 직원 학습동아리 6개(너목들·상상상·마리다·목요클럽·인권다방·생각봄 등, 책 『나이듦을 배우다』 활용)를 통해 직원이 실적지향 → 과정·가치지향, 케어러 → 매개자·중재자로 변화함.</li></ul>
+<h3>선배시민과 세대연대 현장 사례</h3><ul><li>① 선배시민대학 및 동아리 21개,</li><li>② 중원농부(중1과 다육이 가꾸며 인성·공동체 대화),</li><li>③ 그루터기(고교 사회봉사명령 학생 멘토링·수능 응원 엽서),</li><li>④ 호랑이마을 vs 너구리마을(국자·수저·티스푼 뻥튀기 담기 놀이로 복지와 돌봄 토론),</li><li>⑤ 디딤돌(담배꽁초 리빙랩·빗물받이 고래 그림 '바다의 시작'),</li><li>⑥ JWBC 기자단·방송반(청년 초청 저출산·주거 공감).</li></ul>
+<p class="more"><a href="노인복지론_강의노트.html#l15">15강 강의노트 전체 보기 →</a> · <a href="노인복지론_150제.html">150제 문제 풀기 →</a></p></div><a class="totop" href="#top">↑ 맨 위로</a></section>
+  </main>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const sget = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+const sset = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} };
+function go(id){
+  const el = document.getElementById(id); if(!el) return;
+  const y = el.getBoundingClientRect().top + window.scrollY - $('.bar').getBoundingClientRect().bottom - 8;
+  window.scrollTo({top: Math.max(0,y), behavior:'instant'});
+}
+$('#jump').onchange = e => { if(e.target.value) go(e.target.value); e.target.value=''; };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if(!a) return;
+  const id = a.getAttribute('href').slice(1);
+  if(id === 'top'){ e.preventDefault(); window.scrollTo({top:0}); return; }
+  if(document.getElementById(id)){ e.preventDefault(); go(id); }
+});
+/* 목차 현재 위치 */
+const links = [...document.querySelectorAll('nav.toc a')];
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if(en.isIntersecting){ links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#'+en.target.id)); }
+}), {rootMargin:'-80px 0px -70% 0px'});
+document.querySelectorAll('.lec').forEach(s => io.observe(s));
+/* 출제 부분만 */
+const FK='cm-note-focus';
+function setFocus(on){ document.body.classList.toggle('focus', on); $('#focusBtn').setAttribute('aria-pressed', String(on)); sset(FK, on?'1':'0'); }
+$('#focusBtn').onclick = () => setFocus(!document.body.classList.contains('focus'));
+setFocus(sget(FK) === '1');
+/* 글자 크기 */
+const ZK='cm-note-fs', ZL=[13,14,15,16.5,18,20]; let zi = ZL.indexOf(parseFloat(sget(ZK))); if(zi<0) zi=2;
+function setFs(){ document.body.style.fontSize = ZL[zi]+'px'; $('#fsDown').disabled = zi===0; $('#fsUp').disabled = zi===ZL.length-1; sset(ZK, String(ZL[zi])); }
+$('#fsDown').onclick = () => { if(zi>0){ zi--; setFs(); } };
+$('#fsUp').onclick = () => { if(zi<ZL.length-1){ zi++; setFs(); } };
+setFs();
+/* 테마 */
+const TK='cm-note-theme';
+const cur = () => document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const paint = () => { $('#themeBtn').textContent = cur()==='dark' ? '라이트' : '다크'; };
+(() => { const t = sget(TK); if(t) document.documentElement.setAttribute('data-theme', t); paint(); })();
+$('#themeBtn').onclick = () => { const n = cur()==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme', n); sset(TK, n); paint(); };
+</script>
+<!-- 형광펜: 글을 드래그(휴대폰은 길게 눌러 선택)하면 색 버튼이 뜸. 이 기기 브라우저에 저장 + (선택) 깃허브 Gist로 기기 간 연동 -->
+<style>
+mark.hl{color:inherit;border-radius:2px;padding:0 1px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.hl-y{background:#fde68a}
+mark.hl-g{background:#bbf7d0}
+mark.hl-p{background:#fbcfe8}
+mark.hl-b{background:#bfdbfe}
+mark.hl-o{background:#fed7aa}
+mark.hl-r{background:#fecaca}
+mark.hl-v{background:#ddd6fe}
+mark.hl-t{background:#99f6e4}
+:is(.ct th,.ct table.long td:first-child) mark.hl{color:#1f2937}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.ct th,.ct table.long td:first-child) mark.hl{color:inherit}}:root[data-theme="dark"] :is(.ct th,.ct table.long td:first-child) mark.hl{color:inherit}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) mark.hl-y{background:#6b5a14}:root:not([data-theme="light"]) mark.hl-g{background:#1f5135}:root:not([data-theme="light"]) mark.hl-p{background:#6a2a4c}:root:not([data-theme="light"]) mark.hl-b{background:#23416e}:root:not([data-theme="light"]) mark.hl-o{background:#7a4416}:root:not([data-theme="light"]) mark.hl-r{background:#7a2626}:root:not([data-theme="light"]) mark.hl-v{background:#43306f}:root:not([data-theme="light"]) mark.hl-t{background:#155e57}}
+:root[data-theme="dark"] mark.hl-y{background:#6b5a14}:root[data-theme="dark"] mark.hl-g{background:#1f5135}:root[data-theme="dark"] mark.hl-p{background:#6a2a4c}:root[data-theme="dark"] mark.hl-b{background:#23416e}:root[data-theme="dark"] mark.hl-o{background:#7a4416}:root[data-theme="dark"] mark.hl-r{background:#7a2626}:root[data-theme="dark"] mark.hl-v{background:#43306f}:root[data-theme="dark"] mark.hl-t{background:#155e57}
+.hlbar{position:fixed;z-index:60;display:flex;flex-wrap:wrap;max-width:calc(100vw - 20px);align-items:center;gap:6px;padding:6px 8px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.hlbar[hidden]{display:none}
+.hlbar button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.12);padding:0;cursor:pointer}
+.hlbar button.y{background:#fde68a}.hlbar button.g{background:#bbf7d0}.hlbar button.p{background:#fbcfe8}.hlbar button.b{background:#bfdbfe}.hlbar button.o{background:#fed7aa}.hlbar button.r{background:#fecaca}.hlbar button.v{background:#ddd6fe}.hlbar button.t{background:#99f6e4}
+.hlbar button.x{width:auto;height:30px;border-radius:8px;padding:0 10px;background:var(--soft);color:var(--ink);font:inherit;font-size:13px;border:1px solid var(--line)}
+@media (max-width:640px),(pointer:coarse){.hlbar button{width:34px;height:34px}.hlbar button.x{height:36px}}
+.hlsync{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;line-height:1.6}
+.hlsync summary{cursor:pointer;font-weight:700}
+.hlsync .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hlsync input{flex:1 1 220px;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+.hlsync .st{color:var(--sub);margin-top:6px}
+.hlsync .st.ok{color:var(--note)}.hlsync .st.err{color:var(--m6)}
+.hlsync [hidden]{display:none!important}
+.hltools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+</style>
+<div class="hlbar" id="hlbar" hidden role="toolbar" aria-label="형광펜">
+  <button class="y" data-c="y" title="노랑" aria-label="노랑 형광펜"></button>
+  <button class="g" data-c="g" title="연두" aria-label="연두 형광펜"></button>
+  <button class="p" data-c="p" title="분홍" aria-label="분홍 형광펜"></button>
+  <button class="b" data-c="b" title="하늘" aria-label="하늘 형광펜"></button>
+  <button class="o" data-c="o" title="주황" aria-label="주황 형광펜"></button>
+  <button class="r" data-c="r" title="빨강" aria-label="빨강 형광펜"></button>
+  <button class="v" data-c="v" title="보라" aria-label="보라 형광펜"></button>
+  <button class="t" data-c="t" title="민트" aria-label="민트 형광펜"></button>
+  <button class="x" id="hlDel" hidden>지우기</button>
+</div>
+<script>
+(function(){
+const PAGE='노인복지론_핵심정리';
+const KEY='eld-sum-hl-v1', TOK='study-gist-token', GID='study-gist-id', GDESC='study 공부방 형광펜 (자동 저장)';
+const FILE=PAGE+'.json';
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+// H: [{id,lec,s,e,c,t,u(수정시각),d(지움 표시)}]
+let H=[];try{H=JSON.parse(ls.get(KEY)||'[]')||[]}catch(e){H=[]}
+H.forEach(h=>{if(!h.u)h.u=1;});
+const live=()=>H.filter(h=>!h.d);
+const bar=document.getElementById('hlbar'), del=document.getElementById('hlDel');
+let curRange=null, curId=null;
+const box=sec=>sec.querySelector('.ct');
+function texts(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const a=[];let n;while(n=w.nextNode())a.push(n);return a;}
+function offsetOf(root,node,off){let s=0;for(const t of texts(root)){if(t===node)return s+off;s+=t.length;}const r=document.createRange();r.setStart(root,0);r.setEnd(node,off);return r.toString().length;}
+function wrap(root,start,end,c,id){
+  let pos=0;
+  for(const t of texts(root)){
+    const a=pos,b=pos+t.length;pos=b;
+    if(b<=start||a>=end)continue;
+    let node=t;const s=Math.max(start,a)-a,e=Math.min(end,b)-a;
+    if(!node.data.slice(s,e).trim())continue;
+    if(e<node.length)node.splitText(e);
+    if(s>0)node=node.splitText(s);
+    const m=document.createElement('mark');m.className='hl hl-'+c;m.dataset.id=id;
+    node.parentNode.insertBefore(m,node);m.appendChild(node);
+  }
+}
+function unwrap(id){document.querySelectorAll('mark.hl[data-id="'+id+'"]').forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize();});}
+function render(){
+  document.querySelectorAll('.ct mark.hl').forEach(m=>unwrap(m.dataset.id));
+  live().forEach(h=>{const sec=document.getElementById(h.lec);if(!sec)return;const root=box(sec);
+    const txt=texts(root).map(t=>t.data).join('');
+    if(txt.slice(h.s,h.e)!==h.t)return; wrap(root,h.s,h.e,h.c,h.id);});
+  paint();
+}
+function commit(){ls.set(KEY,JSON.stringify(H));paint();queuePush();}
+function hide(){bar.hidden=true;curRange=null;curId=null;del.hidden=true;}
+function place(rect){
+  bar.hidden=false;
+  const w=bar.offsetWidth,h=bar.offsetHeight;
+  const touch=matchMedia('(pointer:coarse)').matches||innerWidth<=640;
+  let x=rect.left+rect.width/2-w/2, y;
+  if(touch){y=rect.bottom+34; if(y+h>innerHeight-8)y=rect.top-h-72;}
+  else{y=rect.top-h-8; if(y<70)y=rect.bottom+8;}
+  x=Math.max(8,Math.min(x,innerWidth-w-8));
+  y=Math.max(64,Math.min(y,innerHeight-h-8));
+  bar.style.left=x+'px';bar.style.top=y+'px';
+}
+function check(){
+  const sel=getSelection();
+  if(!sel||sel.isCollapsed||!sel.rangeCount){ return; }
+  const r=sel.getRangeAt(0);
+  const el=r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement;
+  const sec=el.closest('section.lec');
+  if(!sec||!box(sec).contains(r.startContainer)||!box(sec).contains(r.endContainer)){hide();return;}
+  if(!r.toString().trim()){hide();return;}
+  curRange=r;curId=null;del.hidden=true;place(r.getBoundingClientRect());
+}
+let tm;
+document.addEventListener('selectionchange',()=>{clearTimeout(tm);tm=setTimeout(check,250);});
+document.addEventListener('mouseup',()=>setTimeout(check,10));
+document.addEventListener('click',e=>{
+  if(bar.contains(e.target))return;
+  const m=e.target.closest('mark.hl');
+  const sel=getSelection();
+  if(m&&(!sel||sel.isCollapsed)){curId=m.dataset.id;curRange=null;del.hidden=false;place(m.getClientRects()[0]||m.getBoundingClientRect());return;}
+  if(!sel||sel.isCollapsed)hide();
+});
+bar.addEventListener('mousedown',e=>e.preventDefault());
+bar.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const now=Date.now();
+  if(b===del){if(curId){unwrap(curId);const h=H.find(h=>h.id===curId);if(h){h.d=1;h.u=now;}commit();}hide();return;}
+  const c=b.dataset.c;
+  if(curId){
+    document.querySelectorAll('mark.hl[data-id="'+curId+'"]').forEach(m=>m.className='hl hl-'+c);
+    const h=H.find(h=>h.id===curId);if(h){h.c=c;h.u=now;}commit();hide();return;}
+  if(!curRange)return;
+  const r=curRange;const sec=(r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement).closest('section.lec');const root=box(sec);
+  let s=offsetOf(root,r.startContainer,r.startOffset), e2=offsetOf(root,r.endContainer,r.endOffset);
+  if(e2<=s){hide();return;}
+  const txt=texts(root).map(t=>t.data).join('');
+  live().filter(h=>h.lec===sec.id&&h.s<e2&&h.e>s).forEach(h=>{unwrap(h.id);h.d=1;h.u=now;});
+  const id=now.toString(36)+Math.random().toString(36).slice(2,6);
+  wrap(root,s,e2,c,id);
+  H.push({id,lec:sec.id,s,e:e2,c,t:txt.slice(s,e2),u:now});commit();
+  getSelection().removeAllRanges();hide();
+});
+addEventListener('scroll',()=>{if(bar.hidden)return;if(matchMedia('(pointer:coarse)').matches||innerWidth<=640){const m=curId&&document.querySelector('mark.hl[data-id="'+curId+'"]');if(curRange)place(curRange.getBoundingClientRect());else if(m)place(m.getClientRects()[0]||m.getBoundingClientRect());else hide();}else hide();},{passive:true});
+
+/* ---- 소개 칸: 모두 지우기 + 기기 간 연동 ---- */
+const intro=document.querySelector('section.intro');
+const tools=document.createElement('div');tools.className='hltools';
+const cb=document.createElement('button');cb.className='btn';cb.title='형광펜을 모두 지움(연동 중이면 다른 기기에서도 지워짐)';
+tools.appendChild(cb);
+const sync=document.createElement('details');sync.className='hlsync';
+sync.innerHTML='<summary>형광펜 PC·휴대폰 연동</summary>'+
+ '<div class="st" id="hlSt"></div>'+
+ '<div id="hlSetup"><div>깃허브에서 만든 <b>Gist 전용 토큰</b>을 붙여넣고 연결을 누르세요. 토큰은 이 기기 브라우저에만 보관됩니다.</div>'+
+ '<div class="row"><input id="hlTok" type="password" autocomplete="off" placeholder="ghp_ 로 시작하는 토큰"><button class="btn" id="hlConn">연결</button></div></div>'+
+ '<div class="row" id="hlOn" hidden><button class="btn" id="hlNow">지금 맞추기</button><button class="btn" id="hlOff">이 기기 연결 끊기</button></div>';
+intro.appendChild(tools);intro.appendChild(sync);
+const $=s=>sync.querySelector(s);
+let armed=false;
+function paint(){if(armed)return;const n=live().length;cb.textContent='형광펜 '+n+'개 지우기';cb.style.display=n?'':'none';}
+cb.onclick=()=>{if(!armed){armed=true;cb.textContent='한 번 더 누르면 모두 지움';setTimeout(()=>{armed=false;paint();},3000);return;}
+  const now=Date.now();live().forEach(h=>{unwrap(h.id);h.d=1;h.u=now;});armed=false;commit();};
+
+function status(msg,cls){const st=$('#hlSt');st.textContent=msg;st.className='st'+(cls?' '+cls:'');}
+function ui(){const on=!!ls.get(TOK);$('#hlSetup').hidden=on;$('#hlOn').hidden=!on;if(!on)status('연결 안 됨 — 형광펜은 이 기기에만 저장됩니다.');}
+const API='https://api.github.com';
+async function gh(path,opt={}){
+  const r=await fetch(API+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+ls.get(TOK),'X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+  if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e;}
+  return r.status===204?null:r.json();
+}
+function merge(remote){
+  const m=new Map();[...remote,...H].forEach(h=>{const o=m.get(h.id);if(!o||(h.u||0)>=(o.u||0))m.set(h.id,h);});
+  const month=30*864e5, now=Date.now();
+  H=[...m.values()].filter(h=>!(h.d&&now-h.u>month)); // 지운 표시는 30일 뒤 정리
+}
+async function findGist(){
+  let id=ls.get(GID);
+  if(id){try{return await gh('/gists/'+id);}catch(e){if(e.status!==404)throw e;}}
+  for(let page=1;page<=10;page++){
+    const list=await gh('/gists?per_page=100&page='+page);
+    const g=list.find(g=>g.description===GDESC);
+    if(g){ls.set(GID,g.id);return await gh('/gists/'+g.id);}
+    if(list.length<100)break;
+  }
+  const g=await gh('/gists',{method:'POST',body:JSON.stringify({description:GDESC,public:false,files:{[FILE]:{content:'[]'}}})});
+  ls.set(GID,g.id);return g;
+}
+async function readRemote(g){
+  const f=g.files&&g.files[FILE];if(!f)return [];
+  let txt=f.content;
+  if(f.truncated){txt=await (await fetch(f.raw_url)).text();}
+  try{return JSON.parse(txt)||[]}catch(e){return []}
+}
+let busy=false, again=false;
+async function syncNow(){
+  if(!ls.get(TOK))return;
+  if(busy){again=true;return;}busy=true;
+  try{
+    status('맞추는 중…');
+    const g=await findGist();
+    merge(await readRemote(g));
+    ls.set(KEY,JSON.stringify(H));render();
+    await gh('/gists/'+g.id,{method:'PATCH',body:JSON.stringify({files:{[FILE]:{content:JSON.stringify(H)}}})});
+    const d=new Date();status('연동됨 · '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')+' 저장','ok');
+  }catch(e){
+    if(e.status===401||e.status===403)status('토큰이 맞지 않거나 Gist 권한이 없습니다. 토큰을 확인해 주세요.','err');
+    else status('연동하지 못했습니다(인터넷 연결 확인). 형광펜은 이 기기에는 저장되어 있습니다.','err');
+  }finally{busy=false;if(again){again=false;syncNow();}}
+}
+let pt;function queuePush(){if(!ls.get(TOK))return;clearTimeout(pt);pt=setTimeout(syncNow,1500);}
+$('#hlConn').onclick=async()=>{const v=$('#hlTok').value.trim();if(!v){status('토큰을 붙여넣어 주세요.','err');return;}
+  ls.set(TOK,v);$('#hlTok').value='';ls.del(GID);ui();await syncNow();if(/토큰이 맞지/.test($('#hlSt').textContent)){ls.del(TOK);ui();status('토큰이 맞지 않거나 Gist 권한이 없습니다. 토큰을 확인해 주세요.','err');}};
+$('#hlNow').onclick=()=>syncNow();
+$('#hlOff').onclick=()=>{ls.del(TOK);ls.del(GID);ui();};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow();});
+render();ui();syncNow();
+})();
+</script>
+
+<!-- 목차 하위: 강의명 아래 소제목(h3)까지 보이고, 강의별로 접고 펼 수 있음 -->
+<style>
+nav.toc li.tl{position:relative}
+nav.toc li.tl>.tg{position:absolute;left:-4px;top:4px;width:20px;height:22px;border:0;background:none;color:var(--sub);cursor:pointer;font-size:11px;line-height:22px;padding:0;border-radius:4px;transition:transform .15s}
+nav.toc li.tl>.tg:hover{background:var(--accent-soft);color:var(--accent)}
+nav.toc li.tl.open>.tg{transform:rotate(90deg)}
+nav.toc li.tl>a{margin-left:14px}
+nav.toc ul.sub{list-style:none;margin:2px 0 6px 36px;padding:0 0 0 8px;border-left:1px solid var(--line);display:none}
+nav.toc li.tl.open>ul.sub{display:block}
+nav.toc ul.sub a{display:block;padding:3px 8px;font-size:12.5px;line-height:1.4;color:var(--sub);margin:0}
+nav.toc ul.sub a:hover{color:var(--ink)}
+nav.toc ul.sub a.on{color:var(--accent);background:var(--accent-soft);font-weight:700}
+nav.toc .tocall{float:right;border:0;background:none;color:var(--accent);font:inherit;font-size:11.5px;letter-spacing:0;cursor:pointer;padding:0 2px}
+</style>
+<script>
+(function(){
+const nav=document.querySelector('nav.toc');if(!nav)return;
+const SK='toc-open-'+location.pathname.split('/').pop();
+const get=()=>{try{return JSON.parse(localStorage.getItem(SK)||'null')}catch(e){return null}};
+const put=v=>{try{localStorage.setItem(SK,JSON.stringify(v))}catch(e){}};
+let open=new Set(get()||[]);
+const subLinks=[];
+nav.querySelectorAll(':scope > ol > li').forEach(li=>{
+  const a=li.querySelector('a');if(!a)return;const id=a.getAttribute('href').slice(1);
+  const sec=document.getElementById(id);if(!sec)return;
+  const hs=[...sec.querySelectorAll('.ct h3')];if(!hs.length)return;
+  li.classList.add('tl');
+  const ul=document.createElement('ul');ul.className='sub';
+  hs.forEach((h,i)=>{if(!h.id)h.id=id+'-h'+(i+1);
+    const t=h.textContent.replace(/[0-9]️?⃣/g,'').replace(/\s+/g,' ').trim();
+    const sa=document.createElement('a');sa.href='#'+h.id;sa.textContent=t;sa.title=t;
+    const sli=document.createElement('li');sli.appendChild(sa);ul.appendChild(sli);subLinks.push([sa,h]);});
+  li.appendChild(ul);
+  const b=document.createElement('button');b.className='tg';b.type='button';b.textContent='▶';b.setAttribute('aria-label',a.textContent.trim()+' 소제목 펼치기/접기');
+  li.insertBefore(b,a);
+  const set=(on)=>{li.classList.toggle('open',on);b.setAttribute('aria-expanded',String(on));};
+  set(open.has(id));
+  b.onclick=()=>{const on=!li.classList.contains('open');set(on);on?open.add(id):open.delete(id);if(autoLi===li)autoLi=null;put([...open]);paintAll();};
+  li._set=set;li._id=id;
+});
+const h2=nav.querySelector('h2');
+const all=document.createElement('button');all.className='tocall';all.type='button';
+const tls=[...nav.querySelectorAll('li.tl')];
+function paintAll(){all.textContent=tls.every(li=>li.classList.contains('open'))?'모두 접기':'모두 펼치기';}
+all.onclick=()=>{const on=!tls.every(li=>li.classList.contains('open'));tls.forEach(li=>{li._set(on);on?open.add(li._id):open.delete(li._id);});put([...open]);paintAll();};
+if(h2)h2.appendChild(all);paintAll();
+// 현재 보고 있는 소제목 표시 + 그 강의는 자동으로 펼침
+let last=null,autoLi=null;
+function mark(){
+  // 지금 보고 있는 강의(섹션)를 먼저 정하고, 그 강의 안에서만 소제목을 찾음
+  let sec=null;document.querySelectorAll('section.lec').forEach(s=>{if(s.getBoundingClientRect().top<140)sec=s;});
+  let cur=null;
+  if(sec)for(const [a,h] of subLinks){if(!sec.contains(h))continue;if(h.getBoundingClientRect().top<140)cur=a;else break;}
+  const key=(sec?sec.id:'')+'|'+(cur?cur.getAttribute('href'):'');
+  if(key===last)return;last=key;
+  subLinks.forEach(([a])=>a.classList.toggle('on',a===cur));
+  const li=sec?nav.querySelector('li.tl > a[href="#'+sec.id+'"]')?.parentElement:null;
+  // 스크롤로 자동으로 펼친 강의는 지나가면 다시 접음(직접 펼친 강의는 그대로 둠)
+  if(autoLi&&autoLi!==li&&!open.has(autoLi._id)){autoLi._set(false);autoLi=null;paintAll();}
+  if(li&&!li.classList.contains('open')){li._set(true);autoLi=li;paintAll();}
+  const tgt=cur||(li&&li.querySelector('a'));
+  if(tgt){const r=tgt.getBoundingClientRect(),nr=nav.getBoundingClientRect();
+    if(r.top<nr.top||r.bottom>nr.bottom)tgt.scrollIntoView({block:'nearest'});}
+}
+let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;mark();});}},{passive:true});
+setTimeout(mark,300);
+})();
+</script>
+
+<!-- 문제지 → 강의노트 바로가기: 주소 끝 #n=강id~출제표시~글조각 을 찾아 이동하고 잠깐 강조 -->
+<style>
+.dl-flash{animation:dlflash 2.6s ease-out 1;border-radius:6px}
+@keyframes dlflash{0%,35%{background:#ffe58a;box-shadow:0 0 0 4px #ffe58a}100%{background:transparent;box-shadow:0 0 0 4px transparent}}
+:root[data-theme="dark"] .dl-flash{animation-name:dlflashd}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dl-flash{animation-name:dlflashd}}
+@keyframes dlflashd{0%,35%{background:#5c4d12;box-shadow:0 0 0 4px #5c4d12}100%{background:transparent;box-shadow:0 0 0 4px transparent}}
+</style>
+<script>
+(function(){
+const norm=s=>s.replace(/[0-9]️?⃣/g,'').replace(/[\s​]+/g,'');
+function find(){
+  const h=decodeURIComponent(location.hash||'');
+  const m=h.match(/^#n=([^~]+)~([01])~(.+)$/);if(!m)return;
+  const sec=document.getElementById(m[1]);if(!sec)return;
+  const want=norm(m[3]);
+  const els=[...sec.querySelectorAll('.ct h3, .ct p, .ct li, .ct tr, .ct .cn-row')];
+  let hit=els.filter(e=>norm(e.textContent).includes(want));
+  if(m[2]==='1'){const mk=hit.filter(e=>e.querySelector('.mk'));if(mk.length)hit=mk;}
+  const el=hit[0]||sec;
+  const bar=document.querySelector('.bar');const off=(bar?bar.getBoundingClientRect().bottom:60)+24;
+  const go=()=>scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-off),behavior:'instant'});
+  go();setTimeout(go,350);setTimeout(go,900);
+  if(el!==sec){el.classList.remove('dl-flash');void el.offsetWidth;el.classList.add('dl-flash');}
+}
+addEventListener('hashchange',find);
+if(document.readyState==='complete')find();else addEventListener('load',find);
+})();
+</script>
+
+
+<!-- 핵심정리 전용 올리브 테마 -->
+<style>
+:root{--bg:#e4e2cf;--card:#f7f6ea;--ink:#2b2a1c;--sub:#66644c;--line:#d6d3b5;--soft:#eeecd9;--accent:#66762a;--accent-soft:#e3e5c4;--th:#eceacf;--thd:#dcdcb4;--thd-ink:#3a3f14;--c1:#eeedd6;--cell:#fdfcf4;--colt:#f3f2e2;--thd2:#cfd0a2;--tbd:#d3d1ae;--zebra:transparent;--tb-head:#5f6b2b;--tb-head-ink:#ffffff;--tb-bg:#fdfcf5;--tb-line:#dedbbf;--tb-col:#f1efdd;--tb-ink:#2b2a1c;--sum-bg:#66742c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14150e;--card:#1d1e15;--ink:#ebeadb;--sub:#aaa88c;--line:#34352a;--soft:#24251a;--accent:#c3cf7a;--accent-soft:#33361e;--th:#26281b;--thd:#33361f;--thd-ink:#eef0d6;--c1:#25271a;--cell:#1e1f16;--colt:#24261a;--thd2:#3d4126;--tbd:#36382a;--zebra:transparent;--tb-head:#4b5426;--tb-head-ink:#f3f4e6;--tb-bg:#1e1f16;--tb-line:#36382a;--tb-col:#25271a;--tb-ink:#ebeadb;--sum-bg:#59642a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14150e;--card:#1d1e15;--ink:#ebeadb;--sub:#aaa88c;--line:#34352a;--soft:#24251a;--accent:#c3cf7a;--accent-soft:#33361e;--th:#26281b;--thd:#33361f;--thd-ink:#eef0d6;--c1:#25271a;--cell:#1e1f16;--colt:#24261a;--thd2:#3d4126;--tbd:#36382a;--zebra:transparent;--tb-head:#4b5426;--tb-head-ink:#f3f4e6;--tb-bg:#1e1f16;--tb-line:#36382a;--tb-col:#25271a;--tb-ink:#ebeadb;--sum-bg:#59642a;color-scheme:dark}
+</style>
+</body>
+</html>
