@@ -60,6 +60,14 @@ ul{margin:2px 0 0;padding-left:18px}li{margin:1px 0}
 .k{font-weight:700}
 h2.sec{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:17px;margin:18px 0 8px;color:var(--h1)}
 .dg{font-family:ui-monospace,Menlo,Consolas,'Noto Sans KR',monospace;font-size:13px;line-height:1.5;margin:2px 0 4px;white-space:pre;overflow-x:auto}
+.mk{display:inline-block;font-size:14px;line-height:1;margin-right:3px;vertical-align:-1px;cursor:help}
+.mk.m5,.mk.m4{font-size:0!important;line-height:0;display:inline-block;vertical-align:middle}
+.mk.m5::before,.mk.m4::before{display:inline-block;font:700 11px/1.55 -apple-system,"Segoe UI",sans-serif;color:#fff;border-radius:4px;padding:0 4px;margin-right:3px;letter-spacing:0}
+.mk.m5::before{content:"5";background:#2563eb}
+.mk.m4::before{content:"4";background:#7c3aed}
+.mk.y6{display:inline-block;vertical-align:middle;line-height:0}
+.mk.y6::before{content:"6";display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:0 10px 0 5px;background:#dc2626;color:#fff;font:700 11px/1.55 -apple-system,"Segoe UI",sans-serif;border-radius:3px 0 0 3px;clip-path:polygon(0 0,100% 0,76% 50%,100% 100%,0 100%);vertical-align:middle;margin-right:3px}
+.mk{margin-right:4px}
 .qa{background:var(--qa);border-radius:3px;padding:0 2px}
 .legend{font-size:12.5px;color:var(--sub);margin:0 0 12px}
 
@@ -85,7 +93,7 @@ table.stk td[data-label]:not(:first-child){display:block}table.stk td[data-label
 <div class="bar"><a href="./">← 공부방</a><span>양적·질적 연구 유형 · 사회복지조사론</span><button id="themeBtn" type="button">다크</button></div>
 <div class="wrap"><div class="sheet">
 <div class="top"><span class="no">5·6·13강</span><h1>양적 연구와 질적 연구의 유형</h1><small>사회복지조사론 (2026)</small></div>
-<div class="body">
+<div class="body"><p class="legend">📕 연습문제 · 📗 2021 하계계절 연습문제에 출제된 부분 · 파란 <b>5</b>·보라 <b>4</b>·빨강 <b>6</b>은 2025·2024·2026 기말시험 후기에 나온 부분이에요.</p>
 <h2 class="sec"><span class="chip">5강</span>조사설계의 분류</h2>
 <div class="blk"><div class="hd">연구 시점과 기간</div><div class="cols c2">
 <div class="cell"><div class="t">횡단적 연구</div>한 시점에 자료를 수집함(예: 현재 독거노인의 고립감 수준)</div>
@@ -98,49 +106,49 @@ table.stk td[data-label]:not(:first-child){display:block}table.stk td[data-label
 <div class="cell"><div class="t">실험설계</div>실험집단과 통제집단을 두어 효과를 비교함</div>
 <div class="cell"><div class="t">비실험설계</div>실험집단과 통제집단을 나눌 수 없는 경우 사용함</div></div></div>
 
-<h2 class="sec"><span class="chip">6강</span>양적 연구의 유형 · 실험설계(집단수준 조사설계)</h2>
+<h2 class="sec"><span class="chip">6강</span><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>양적 연구의 유형 · 실험설계(집단수준 조사설계)</h2>
 <p class="note" style="margin:0 0 8px">분류 기준: ① 무작위 할당을 사용했는가 → 사용하면 순수실험설계 ② 사용하지 않았다면 통제집단 또는 다중측정이 있는가 → 있으면 유사실험설계, 없으면 전실험설계(비실험설계). &nbsp;기호: X 실험적 처리(개입) · R 무작위 할당 · Q 조사 또는 측정</p>
 
-<div class="blk"><div class="hd">순수실험설계 <span class="note" style="font-weight:400">무작위 할당 사용 · 통제집단 또는 다중측정 있음 · 인과관계를 확인할 수 있는 가장 이상적인 방법</span></div>
+<div class="blk"><div class="hd"><span class="mk ms" title="2021 하계계절 연습문제 31번에 출제된 부분">📗</span><span class="mk ms" title="2021 하계계절 연습문제 34번에 출제된 부분">📗</span>순수실험설계 <span class="note" style="font-weight:400">무작위 할당 사용 · 통제집단 또는 다중측정 있음 · 인과관계를 확인할 수 있는 가장 이상적인 방법</span></div>
 <div class="cols c3">
 <div class="cell"><div class="t">통제집단 사전-사후검사 설계</div><pre class="dg">실험집단  R  Q1  X  Q2
 통제집단  R  Q3      Q4</pre><div class="note">가장 대표적이고 전형적인 유형</div></div>
 <div class="cell"><div class="t">통제집단 사후검사 설계</div><pre class="dg">실험집단  R  X  Q1
 통제집단  R     Q2</pre><div class="note">사전검사를 하지 않아 '검사효과'를 방지함</div></div>
-<div class="cell"><div class="t">솔로몬 4집단 설계</div><pre class="dg">①  R  Q1  X  Q2
+<div class="cell"><div class="t"><span class="mk ms" title="2021 하계계절 연습문제 30번에 출제된 부분">📗</span>솔로몬 4집단 설계</div><pre class="dg">①  R  Q1  X  Q2
 ②  R  Q3      Q4
 ③  R      X  Q5
 ④  R         Q6</pre><div class="note">앞의 두 설계를 섞은 것으로 4개 집단을 사용함</div></div>
 </div></div>
 
-<div class="blk" style="margin-top:10px"><div class="hd">유사실험설계 <span class="note" style="font-weight:400">무작위 할당 미사용 · 통제집단 또는 다중측정 있음</span></div>
+<div class="blk" style="margin-top:10px"><div class="hd"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>유사실험설계 <span class="note" style="font-weight:400">무작위 할당 미사용 · 통제집단 또는 다중측정 있음</span></div>
 <div class="cols c2">
-<div class="cell"><div class="t">비동일 통제집단 설계</div><pre class="dg">실험집단  Q1  X  Q2
+<div class="cell"><div class="t"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="연습문제 34번에 출제된 부분">📕</span>비동일 통제집단 설계</div><pre class="dg">실험집단  Q1  X  Q2
 비교집단  Q3      Q4</pre><div class="note">사회복지실천현장에서 가장 많이 활용하는 조사설계</div></div>
-<div class="cell"><div class="t">시계열 설계</div><pre class="dg">Q1 Q2 Q3 Q4  X  Q5 Q6 Q7 Q8</pre><div class="note">하나의 집단을 개입 전후 여러 번 반복 측정함</div></div>
+<div class="cell"><div class="t"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk ms" title="2021 하계계절 연습문제 35번에 출제된 부분">📗</span>시계열 설계</div><pre class="dg">Q1 Q2 Q3 Q4  X  Q5 Q6 Q7 Q8</pre><div class="note">하나의 집단을 개입 전후 여러 번 반복 측정함</div></div>
 </div></div>
 
-<div class="blk" style="margin-top:10px"><div class="hd">전실험설계(비실험설계) <span class="note" style="font-weight:400">무작위 할당 미사용 · 통제집단 또는 다중측정 없음 · 인과관계를 강하게 주장하기에는 부족한 설계</span></div>
+<div class="blk" style="margin-top:10px"><div class="hd"><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span>전실험설계(비실험설계) <span class="note" style="font-weight:400">무작위 할당 미사용 · 통제집단 또는 다중측정 없음 · 인과관계를 강하게 주장하기에는 부족한 설계</span></div>
 <div class="cols c2">
 <div class="cell"><div class="t">단일집단 사전-사후검사 설계</div><pre class="dg">한 집단  Q1  X  Q2</pre><div class="note">통제집단이 없는 단일집단이며 개입 전후를 비교함</div></div>
 <div class="cell"><div class="t">단일집단 사후검사 설계</div><pre class="dg">한 집단  X  Q</pre><div class="note">사전검사도 없이 개입 후 조사만 함</div></div>
 </div></div>
 
-<h2 class="sec"><span class="chip">6강</span>양적 연구의 유형 · 단일사례 조사설계</h2>
+<h2 class="sec"><span class="chip">6강</span><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk ms" title="2021 하계계절 연습문제 29번에 출제된 부분">📗</span>양적 연구의 유형 · 단일사례 조사설계</h2>
 <div class="cols c4">
-<div class="cell"><div class="t">AB 설계</div>A(기초선 단계) → B(개입 단계)<div class="note">가장 기본적인 유형</div></div>
-<div class="cell"><div class="t">ABAB 설계</div>A → B → A → B<div class="note">개입 효과를 더 명확히 확인함. 개입을 중단하는 과정에서 윤리성 문제가 있음</div></div>
+<div class="cell"><div class="t"><span class="mk ms" title="2021 하계계절 연습문제 27번에 출제된 부분">📗</span>AB 설계</div>A(기초선 단계) → B(개입 단계)<div class="note">가장 기본적인 유형</div></div>
+<div class="cell"><div class="t"><span class="mk mw" title="연습문제 35번에 출제된 부분">📕</span>ABAB 설계</div>A → B → A → B<div class="note">개입 효과를 더 명확히 확인함. 개입을 중단하는 과정에서 윤리성 문제가 있음</div></div>
 <div class="cell"><div class="t">ABCD 설계</div>A(기초선) → B → C → D(서로 다른 개입)<div class="note">개입의 종류를 바꿔가며 효과를 비교함</div></div>
-<div class="cell"><div class="t">다중기초선 설계</div>여러 사례에 개입 시작 시점을 달리 적용<div class="note">개입 시점이 달라도 개입 후 모두 변화하면 효과를 더 명확히 확인할 수 있음</div></div>
+<div class="cell"><div class="t"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>다중기초선 설계</div>여러 사례에 개입 시작 시점을 달리 적용<div class="note">개입 시점이 달라도 개입 후 모두 변화하면 효과를 더 명확히 확인할 수 있음</div></div>
 </div>
 
-<h2 class="sec"><span class="chip">13강</span>질적 연구의 유형(다섯 가지)</h2>
+<h2 class="sec"><span class="chip">13강</span><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span>질적 연구의 유형(다섯 가지)</h2>
 <table class="stk"><colgroup><col style="width:30%"><col style="width:34%"><col style="width:36%"></colgroup>
 <thead><tr><th class="m">유형</th><th class="m">핵심 질문</th><th class="m">선택하는 경우</th></tr></thead><tbody>
-<tr><td class="lab" style="width:auto" data-label="유형">사례연구<br>(case study)</td><td data-label="핵심 질문">이 사례에서는 무슨 일이 일어나고 있는가, 그 일의 의미는 무엇인가</td><td data-label="선택하는 경우">단일 사례나 여러 사례에 대해 깊은 이해를 제공하려 할 때</td></tr>
-<tr><td class="lab" style="width:auto" data-label="유형">근거이론연구<br>(grounded theory study)</td><td data-label="핵심 질문">이 현상은 어떤 과정을 거쳐 일어나는가</td><td data-label="선택하는 경우">연구 참여자의 관점에서 현장 자료를 근거로 이론을 개발하려 할 때</td></tr>
-<tr><td class="lab" style="width:auto" data-label="유형">현상학적 연구<br>(phenomenology study)</td><td data-label="핵심 질문">이 경험의 본질과 의미는 무엇인가</td><td data-label="선택하는 경우">체험한 현상의 본질을 기술하려 할 때</td></tr>
-<tr><td class="lab" style="width:auto" data-label="유형">내러티브 연구<br>(narrative study)</td><td data-label="핵심 질문">한 사람의 삶은 어떤 이야기로 구성되어 있는가</td><td data-label="선택하는 경우">개인적 경험에 대한 이야기, 개인의 인생을 탐색할 때</td></tr>
+<tr><td class="lab" style="width:auto" data-label="유형"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk ms" title="2021 하계계절 연습문제 42번에 출제된 부분">📗</span>사례연구<br>(case study)</td><td data-label="핵심 질문">이 사례에서는 무슨 일이 일어나고 있는가, 그 일의 의미는 무엇인가</td><td data-label="선택하는 경우">단일 사례나 여러 사례에 대해 깊은 이해를 제공하려 할 때</td></tr>
+<tr><td class="lab" style="width:auto" data-label="유형"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk mw" title="연습문제 76번에 출제된 부분">📕</span>근거이론연구<br>(grounded theory study)</td><td data-label="핵심 질문">이 현상은 어떤 과정을 거쳐 일어나는가</td><td data-label="선택하는 경우">연구 참여자의 관점에서 현장 자료를 근거로 이론을 개발하려 할 때</td></tr>
+<tr><td class="lab" style="width:auto" data-label="유형"><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span><span class="mk mw" title="연습문제 77번에 출제된 부분">📕</span>현상학적 연구<br>(phenomenology study)</td><td data-label="핵심 질문">이 경험의 본질과 의미는 무엇인가</td><td data-label="선택하는 경우">체험한 현상의 본질을 기술하려 할 때</td></tr>
+<tr><td class="lab" style="width:auto" data-label="유형"><span class="mk mw" title="연습문제 78번에 출제된 부분">📕</span>내러티브 연구<br>(narrative study)</td><td data-label="핵심 질문">한 사람의 삶은 어떤 이야기로 구성되어 있는가</td><td data-label="선택하는 경우">개인적 경험에 대한 이야기, 개인의 인생을 탐색할 때</td></tr>
 <tr><td class="lab" style="width:auto" data-label="유형">문화기술지 연구<br>(민속지학 연구, ethnography study)</td><td data-label="핵심 질문">이 집단은 어떤 문화와 규칙을 공유하고 있는가</td><td data-label="선택하는 경우">공유된 문화의 패턴을 기술하고 해석하려 할 때</td></tr>
 </tbody></table>
 </div></div></div>

@@ -59,6 +59,15 @@ td.lab.pro{color:var(--p)}td.lab.con{color:var(--n)}
 ul{margin:2px 0 0;padding-left:18px}li{margin:1px 0}
 .k{font-weight:700}
 h2.sec{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:17px;margin:18px 0 8px;color:var(--h1)}
+.dg{font-family:ui-monospace,Menlo,Consolas,'Noto Sans KR',monospace;font-size:13px;line-height:1.5;margin:2px 0 4px;white-space:pre;overflow-x:auto}
+.mk{display:inline-block;font-size:14px;line-height:1;margin-right:3px;vertical-align:-1px;cursor:help}
+.mk.m5,.mk.m4{font-size:0!important;line-height:0;display:inline-block;vertical-align:middle}
+.mk.m5::before,.mk.m4::before{display:inline-block;font:700 11px/1.55 -apple-system,"Segoe UI",sans-serif;color:#fff;border-radius:4px;padding:0 4px;margin-right:3px;letter-spacing:0}
+.mk.m5::before{content:"5";background:#2563eb}
+.mk.m4::before{content:"4";background:#7c3aed}
+.mk.y6{display:inline-block;vertical-align:middle;line-height:0}
+.mk.y6::before{content:"6";display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:0 10px 0 5px;background:#dc2626;color:#fff;font:700 11px/1.55 -apple-system,"Segoe UI",sans-serif;border-radius:3px 0 0 3px;clip-path:polygon(0 0,100% 0,76% 50%,100% 100%,0 100%);vertical-align:middle;margin-right:3px}
+.mk{margin-right:4px}
 .qa{background:var(--qa);border-radius:3px;padding:0 2px}
 .legend{font-size:12.5px;color:var(--sub);margin:0 0 12px}
 
@@ -74,26 +83,30 @@ h2.sec{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:17px;mar
 .ml.pro{color:var(--p)}.ml.con{color:var(--n)}
 .mc .sub{grid-template-columns:1fr}
 @media (max-width:760px){table.samp{display:none}.mcards{display:grid;gap:10px;margin:10px 0 16px}.gd{margin-bottom:0}}
+@media (max-width:760px){table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:auto}table.stk colgroup,table.stk thead{display:none}
+table.stk tr{border:1px solid var(--line);margin-bottom:10px;background:var(--cell)}table.stk td{border:0;border-top:1px solid var(--line)}table.stk td:first-child{border-top:0;background:var(--h1bg);text-align:left}
+table.stk td[data-label]:not(:first-child)::before{content:attr(data-label);display:inline-block;font-weight:900;font-size:12px;border-radius:999px;padding:0 9px;margin:0 0 3px;background:var(--g);border:1px solid var(--line);color:var(--h1)}table.stk td:not(:first-child){padding-top:6px}
+table.stk td[data-label]:not(:first-child){display:block}table.stk td[data-label]:not(:first-child)::before{display:block;width:max-content}}
 @media (max-width:760px){.wrap{padding:8px}.row{grid-template-columns:1fr}.c2,.c3,.c4,.sub{grid-template-columns:1fr}.cols[style]{grid-template-columns:1fr!important}table{table-layout:auto}.tbl-scroll{overflow-x:auto}}
 </style>
 </head><body>
 <div class="bar"><a href="./">← 공부방</a><span>사회복지조사의 과정 표 · 사회복지조사론</span><button id="themeBtn" type="button">다크</button></div>
 <div class="wrap"><div class="sheet">
 <div class="top"><span class="no">5~13강</span><h1>사회복지조사의 과정 한눈에 보기</h1><small>사회복지조사론 (2026)</small></div>
-<div class="body">
+<div class="body"><p class="legend">📕 연습문제 · 📗 2021 하계계절 연습문제에 출제된 부분 · 파란 <b>5</b>·보라 <b>4</b>·빨강 <b>6</b>은 2025·2024·2026 기말시험 후기에 나온 부분이에요.</p>
 
 <div class="row"><div class="l"><div class="num">1</div><div class="nm">연구문제</div><span class="chip">5강</span><div class="note" style="margin-top:3px">사회복지조사의 과정과 연구문제</div></div>
-<div class="r"><div class="cell">연구의 필요성, 연구목적</div></div></div>
+<div class="r"><div class="cell"><span class="mk ms" title="2021 하계계절 연습문제 9번에 출제된 부분">📗</span>연구의 필요성, 연구목적</div></div></div>
 
 <div class="row"><div class="l"><div class="num">2</div><div class="nm">연구질문</div><span class="chip">5강</span><div class="note" style="margin-top:3px">사회복지조사의 과정과 연구문제</div></div>
 <div class="r"><div class="cols c2" style="grid-template-columns:2fr 1fr">
-<div class="cell">질문의 구체화 과정이 중요함<br>연구문제의 적절성 · 검증가능성 · 조사연구의 현실적 여건 · 효율성</div>
-<div class="cell h">문헌고찰(미리 알려져 있는 유사한 연구의 유무 확인), 구글학술검색(구글 스칼라)</div></div></div></div>
+<div class="cell"><span class="mk ms" title="2021 하계계절 연습문제 10번에 출제된 부분">📗</span>질문의 구체화 과정이 중요함<br>연구문제의 적절성 · 검증가능성 · <span class="mk mw" title="연습문제 28번에 출제된 부분">📕</span>조사연구의 현실적 여건 · 효율성</div>
+<div class="cell h"><span class="mk mw" title="연습문제 30번에 출제된 부분">📕</span><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span>문헌고찰(미리 알려져 있는 유사한 연구의 유무 확인), 구글학술검색(구글 스칼라)</div></div></div></div>
 
-<div class="row"><div class="l"><div class="num">3</div><div class="nm">가설</div><span class="chip">5강</span><div class="note" style="margin-top:3px">사회복지조사의 과정과 연구문제</div></div>
+<div class="row"><div class="l"><div class="num">3</div><div class="nm"><span class="mk mw" title="연습문제 26번에 출제된 부분">📕</span>가설</div><span class="chip">5강</span><div class="note" style="margin-top:3px">사회복지조사의 과정과 연구문제</div></div>
 <div class="r"><div class="cols c2">
-<div class="cell"><div class="t">대립가설</div>연구가설 - 연구자 주장이 담긴 이론으로부터 도출된 가설</div>
-<div class="cell"><div class="t">영가설</div>귀무가설 - 대립가설을 기각하기 위해 설정하는 가설</div></div>
+<div class="cell"><div class="t"><span class="mk mw" title="연습문제 29번에 출제된 부분">📕</span>대립가설</div>연구가설 - 연구자 주장이 담긴 이론으로부터 도출된 가설</div>
+<div class="cell"><div class="t"><span class="mk mw" title="연습문제 29번에 출제된 부분">📕</span>영가설</div>귀무가설 - 대립가설을 기각하기 위해 설정하는 가설</div></div>
 <div class="cell h">귀무가설이 기각되면 연구가설을 지지할 수 있음. 연구가설의 타당성과 신빙성을 높이기 위해 귀무가설을 활용하는 것임.</div></div></div>
 
 <div class="row"><div class="l"><div class="num">4</div><div class="nm">조사설계</div><span class="chip">5강</span> <span class="chip">6강</span><div class="note" style="margin-top:3px">조사설계<br>(인과관계 · 내적타당도 · 외적타당도 · 신뢰도)</div></div>
@@ -103,33 +116,33 @@ h2.sec{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:17px;mar
   <ul><li><span class="k">횡단적 연구</span> - 한 시점 자료수집</li><li><span class="k">종단적 연구</span> - 시계열분석(패널조사)</li></ul></div>
  <div class="blk"><div class="hd">연구자료의 특성에 따른 분류<span class="chip s">5강</span></div>양적 · 질적 · 복합 연구
   <ul><li><span class="k">양적연구</span>(많은 모집단) - 설문조사에서 참여자의 성별이나 상태에 따른 X결과</li><li><span class="k">질적연구</span>(소수의 사례) - 소수사례 심층면접</li><li><span class="k">복합연구</span> - 양적+질적</li></ul></div>
- <div class="blk"><div class="hd">연구방법에 따른 분류<span class="chip s">6강</span></div>
+ <div class="blk"><div class="hd"><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span>연구방법에 따른 분류<span class="chip s">6강</span></div>
   <div><span class="k">실험설계</span>(실험집단과 통제집단을 나눠서 실험), <span class="k">비실험설계</span>(실험집단과 통제집단을 나눌 수 없을 때 하는 실험)</div></div>
 </div>
 
-<div class="blk"><div class="hd">집단수준 조사설계 <span class="chip s">6강</span></div>
+<div class="blk"><div class="hd"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>집단수준 조사설계 <span class="chip s">6강</span></div>
  <div class="cols c3">
-  <div class="cell"><div class="t">순수실험설계</div>통제집단 O · 무작위할당 O<div class="note">인과관계를 확인 가능한 가장 이상적인 방법</div></div>
-  <div class="cell"><div class="t">유사실험설계</div>통제집단 O · 무작위할당 X<div class="note">비동일 통제집단 설계, 시계열 설계</div></div>
-  <div class="cell"><div class="t">전실험설계</div>통제집단 X · 무작위할당 X<div class="note">인과관계를 밝히기에는 가장 부족한 방법</div></div>
+  <div class="cell"><div class="t"><span class="mk ms" title="2021 하계계절 연습문제 31번에 출제된 부분">📗</span><span class="mk ms" title="2021 하계계절 연습문제 34번에 출제된 부분">📗</span>순수실험설계</div>통제집단 O · 무작위할당 O<div class="note">인과관계를 확인 가능한 가장 이상적인 방법</div></div>
+  <div class="cell"><div class="t"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>유사실험설계</div>통제집단 O · 무작위할당 X<div class="note">비동일 통제집단 설계, 시계열 설계</div></div>
+  <div class="cell"><div class="t"><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span>전실험설계</div>통제집단 X · 무작위할당 X<div class="note">인과관계를 밝히기에는 가장 부족한 방법</div></div>
  </div></div>
 
-<div class="blk"><div class="hd">단일사례 조사설계 <span class="chip s">6강</span></div>
+<div class="blk"><div class="hd"><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>단일사례 조사설계 <span class="chip s">6강</span></div>
  <div class="cols c4">
-  <div class="cell"><div class="t">AB</div>가장 기본적 유형<br>기초선 → 개입</div>
-  <div class="cell"><div class="t">ABAB</div>기초선 → 개입 → 기초선 → 개입</div>
+  <div class="cell"><div class="t"><span class="mk ms" title="2021 하계계절 연습문제 27번에 출제된 부분">📗</span>AB</div>가장 기본적 유형<br>기초선 → 개입</div>
+  <div class="cell"><div class="t"><span class="mk mw" title="연습문제 35번에 출제된 부분">📕</span>ABAB</div>기초선 → 개입 → 기초선 → 개입</div>
   <div class="cell"><div class="t">ABCD</div>기초선 → 개입 → 다른 개입 → 또 다른 개입</div>
-  <div class="cell"><div class="t">다중기초선</div>개입시기를 다르게 해서 조사함</div>
+  <div class="cell"><div class="t"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>다중기초선</div>개입시기를 다르게 해서 조사함</div>
  </div></div>
 
 <div class="blk"><div class="hd">측정척도 <span class="chip s">8강</span> <span class="note" style="font-weight:400">척도와 측정도구 개발</span></div>
  <div class="cols" style="grid-template-columns:1fr 1.7fr 1fr 1fr">
-  <div class="cell"><div class="t">명목척도</div>대상을 서로 다른 범주로 구분하기 위한 가장 기본적인 방식. 포괄성과 상호배타성을 바탕으로 측정</div>
-  <div class="cell"><div class="t">서열척도</div>
+  <div class="cell"><div class="t"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="연습문제 45번에 출제된 부분">📕</span>명목척도</div>대상을 서로 다른 범주로 구분하기 위한 가장 기본적인 방식. 포괄성과 상호배타성을 바탕으로 측정</div>
+  <div class="cell"><div class="t"><span class="mk ms" title="2021 하계계절 연습문제 13번에 출제된 부분">📗</span><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>서열척도</div>
     <div class="cols c2" style="gap:6px">
-     <div class="cell h"><div class="t">리커트척도</div>여러 문항의 응답점수를 합산하여 응답자의 태도나 인식수준을 하나의 점수로 나타냄</div>
-     <div class="cell h"><div class="t">거트만척도</div>질문을 약한 수준에서 강한 수준으로 순서대로 배열하여, 응답자가 어느 수준까지 동의하는지 측정</div></div></div>
-  <div class="cell"><div class="t">의미분화척도</div>사물이나 개념의 의미를 측정함. 양극단에 서로 상반되는 형용사를 배치하여 그 속성에 대해 평가함</div>
+     <div class="cell h"><div class="t"><span class="mk ms" title="2021 하계계절 연습문제 15번에 출제된 부분">📗</span><span class="mk mw" title="연습문제 46번에 출제된 부분">📕</span>리커트척도</div>여러 문항의 응답점수를 합산하여 응답자의 태도나 인식수준을 하나의 점수로 나타냄</div>
+     <div class="cell h"><div class="t"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>거트만척도</div>질문을 약한 수준에서 강한 수준으로 순서대로 배열하여, 응답자가 어느 수준까지 동의하는지 측정</div></div></div>
+  <div class="cell"><div class="t"><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>의미분화척도</div>사물이나 개념의 의미를 측정함. 양극단에 서로 상반되는 형용사를 배치하여 그 속성에 대해 평가함</div>
   <div class="cell"><div class="t">나눔 척도</div>8강 척도 개발 과정에서 다룬 사례(교수가 직접 개발한 척도)</div>
  </div></div>
 </div></div>
@@ -138,20 +151,20 @@ h2.sec{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:17px;mar
 <div class="r"><div class="cols" style="grid-template-columns:3fr 1fr">
  <div class="blk"><div class="hd">1차적 자료수집</div>
   <div class="cols c3">
-   <div class="cell"><div class="t">설문조사</div>우편설문, 전화설문, 대면설문, 전자(온라인)설문</div>
-   <div class="cell"><div class="t">면접</div>표준화면접, 반표준화면접, 비표준화면접</div>
-   <div class="cell"><div class="t">관찰</div>구조적관찰, 비구조적관찰, 참여관찰, 비참여관찰</div></div></div>
- <div class="blk"><div class="hd">2차적 자료수집</div><div class="cell">기존 데이터를 활용<div class="note">(정부기관 통계자료, 선행연구 자료, 통합자료 등)</div></div></div>
+   <div class="cell"><div class="t"><span class="mk mw" title="연습문제 55번에 출제된 부분">📕</span><span class="mk ms" title="2021 하계계절 연습문제 24번에 출제된 부분">📗</span>설문조사</div>우편설문, 전화설문, 대면설문, 전자(온라인)설문</div>
+   <div class="cell"><div class="t"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk mw" title="연습문제 57번에 출제된 부분">📕</span><span class="mk ms" title="2021 하계계절 연습문제 26번에 출제된 부분">📗</span>면접</div>표준화면접, 반표준화면접, 비표준화면접</div>
+   <div class="cell"><div class="t"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="연습문제 58번에 출제된 부분">📕</span><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span>관찰</div>구조적관찰, 비구조적관찰, 참여관찰, 비참여관찰</div></div></div>
+ <div class="blk"><div class="hd"><span class="mk mw" title="연습문제 59번에 출제된 부분">📕</span><span class="mk ms" title="2021 하계계절 연습문제 25번에 출제된 부분">📗</span>2차적 자료수집</div><div class="cell">기존 데이터를 활용<div class="note">(정부기관 통계자료, 선행연구 자료, 통합자료 등)</div></div></div>
 </div></div></div>
 
 <div class="row"><div class="l"><div class="num">6</div><div class="nm">자료분석</div><span class="chip">11강</span> <span class="chip">12강</span> <span class="chip">13강</span><div class="note" style="margin-top:3px">자료분석 · 욕구조사 · 질적 연구방법</div></div>
 <div class="r"><div class="cols c3">
- <div class="blk"><div class="hd">욕구조사 <span class="chip s">12강</span></div>
-  <ul><li>기존자료 활용</li><li>초점집단면접(FGI)</li><li>델파이기법</li><li>명목집단 기법</li><li>정보제공자의 자문</li><li>당사자 및 당사자 조직의 의견</li><li>공청회 및 지역사회 포럼 개최</li><li>설문조사</li></ul></div>
+ <div class="blk"><div class="hd"><span class="mk mw" title="연습문제 67번에 출제된 부분">📕</span><span class="mk ms" title="2021 하계계절 연습문제 36번에 출제된 부분">📗</span>욕구조사 <span class="chip s">12강</span></div>
+  <ul><li>기존자료 활용</li><li>초점집단면접(FGI)</li><li>델파이기법</li><li>명목집단 기법</li><li><span class="mk mw" title="연습문제 71번에 출제된 부분">📕</span>정보제공자의 자문</li><li>당사자 및 당사자 조직의 의견</li><li>공청회 및 지역사회 포럼 개최</li><li>설문조사</li></ul></div>
  <div class="blk"><div class="hd">양적자료분석 <span class="chip s">11강</span></div>
-  <ul><li>통계프로그램(SPSS, SAS, Stata)</li><li>통계기법(기술통계, 빈도분석, 차이분석, 관계분석)</li></ul></div>
+  <ul><li>통계프로그램(SPSS, SAS, Stata)</li><li><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="연습문제 64번에 출제된 부분">📕</span><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk mw" title="연습문제 65번에 출제된 부분">📕</span>통계기법(기술통계, 빈도분석, 차이분석, 관계분석)</li></ul></div>
  <div class="blk"><div class="hd">질적자료분석 <span class="chip s">13강</span></div>
-  <ul><li>사례연구</li><li>근거이론연구</li><li>현상학적연구</li><li>내러티브연구</li><li>문화기술지연구</li></ul></div>
+  <ul><li><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk ms" title="2021 하계계절 연습문제 42번에 출제된 부분">📗</span>사례연구</li><li><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk mw" title="연습문제 76번에 출제된 부분">📕</span>근거이론연구</li><li><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span><span class="mk mw" title="연습문제 77번에 출제된 부분">📕</span>현상학적연구</li><li><span class="mk mw" title="연습문제 78번에 출제된 부분">📕</span>내러티브연구</li><li>문화기술지연구</li></ul></div>
 </div></div></div>
 
 </div></div></div>
