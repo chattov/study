@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>양적 연구와 질적 연구 비교 · 사회복지조사론</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap">
+<style>
+:root{--bg:#e6dfcf;--card:#fffefb;--ink:#2f2a23;--sub:#6b6457;--line:#c9bfa8;--g:#f3f6fa;--cell:#fff;
+--h1:#1f3864;--h1bg:#dbe3ef;--p:#2f6f4f;--pbg:#e1f1e8;--n:#9a4a1b;--nbg:#fbe9dc;--chip:#1f3864;--qa:#d9f99d;--bar:#f8f3e6}
+@media (prefers-color-scheme:dark){:root{--bg:#111418;--card:#1a1f25;--ink:#e6e9ed;--sub:#9ba5b1;--line:#2c343d;--g:#20262d;--cell:#171c22;
+--h1:#9db8f0;--h1bg:#1f2a40;--p:#6fd3a4;--pbg:#16302a;--n:#f0a07c;--nbg:#3a2219;--chip:#2c4a85;--qa:#3f6212;--bar:#1a1f25;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--bar);border-bottom:1px solid var(--line)}
+.bar a{text-decoration:none;font-weight:700;color:var(--ink)}
+.bar span{color:var(--sub);font-size:13px}
+.wrap{padding:16px}
+.sheet{max-width:1180px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.top{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--chip);color:#fff;flex-wrap:wrap}
+.top .no{background:#fff;color:#1f3864;font-weight:900;border-radius:6px;padding:2px 10px;font-size:15px}
+.top h1{margin:0;font-size:20px;font-family:"Noto Serif KR",serif}
+.top small{margin-left:auto;opacity:.8}
+.body{padding:16px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 16px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{text-align:center;font-weight:700}
+.grp{font-size:16px;font-weight:900;text-align:center;padding:8px}
+.grp.p{background:var(--pbg);color:var(--p)}.grp.n{background:var(--nbg);color:var(--n)}
+.desc{background:var(--g);font-size:13px}
+thead th.m{background:var(--h1bg);color:var(--h1)}
+td.lab{background:var(--g);font-weight:700;text-align:center;color:var(--h1);width:64px}
+td.lab.pro{color:var(--p)}td.lab.con{color:var(--n)}
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.sub div{border:1px solid var(--line);background:var(--g);padding:6px 8px;font-size:13px}
+.sub b{display:block;color:var(--h1)}
+.ex{color:var(--sub)}
+.row{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);margin-bottom:10px}
+.row>.l{background:var(--h1bg);padding:10px 8px;text-align:center}
+.row>.l .num{font-size:22px;font-weight:900;color:var(--h1);line-height:1}
+.row>.l .nm{font-weight:900;color:var(--h1);margin:2px 0 8px}
+.chip{display:inline-block;background:var(--chip);color:#fff;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700;line-height:1.5}
+.chip.s{background:transparent;color:var(--h1);border:1px solid var(--h1)}
+.row>.r{padding:10px;display:grid;gap:8px;align-content:start}
+.cell{align-self:start;border:1px solid var(--line);background:var(--cell);padding:7px 10px}
+.cell.h{background:var(--g)}
+.cell>.t{font-weight:900;color:var(--h1);margin-bottom:3px}
+.cols{display:grid;gap:8px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.cols>.cell{align-self:stretch}
+.blk{border:1px solid var(--line);background:var(--g);padding:8px 10px}
+.blk>.hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;font-weight:900;color:var(--h1)}
+.note{font-size:13px;color:var(--sub)}
+ul{margin:2px 0 0;padding-left:18px}li{margin:1px 0}
+.k{font-weight:700}
+h2.sec{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:17px;margin:18px 0 8px;color:var(--h1)}
+.qa{background:var(--qa);border-radius:3px;padding:0 2px}
+.legend{font-size:12.5px;color:var(--sub);margin:0 0 12px}
+
+.gh{font-size:16px;font-weight:900;text-align:center;padding:8px;border:1px solid var(--line);border-bottom:0}
+.gh.p{background:var(--pbg);color:var(--p)}.gh.n{background:var(--nbg);color:var(--n)}
+.gd{background:var(--g);font-size:13px;border:1px solid var(--line);padding:8px 10px}
+.gd+table.samp{margin-top:-1px}
+.mcards{display:none}
+.mc{border:1px solid var(--line);background:var(--cell)}
+.mc h4{margin:0;padding:8px 10px;font-size:15px;color:var(--h1);background:var(--h1bg)}
+.mr{padding:8px 10px;border-top:1px solid var(--line)}
+.ml{display:inline-block;font-weight:900;font-size:12px;border-radius:999px;padding:0 9px;margin-bottom:3px;background:var(--g);border:1px solid var(--line);color:var(--h1)}
+.ml.pro{color:var(--p)}.ml.con{color:var(--n)}
+.mc .sub{grid-template-columns:1fr}
+@media (max-width:760px){table.samp{display:none}.mcards{display:grid;gap:10px;margin:10px 0 16px}.gd{margin-bottom:0}}
+@media (max-width:760px){.wrap{padding:8px}.row{grid-template-columns:1fr}.c2,.c3,.c4,.sub{grid-template-columns:1fr}.cols[style]{grid-template-columns:1fr!important}table{table-layout:auto}.tbl-scroll{overflow-x:auto}}
+</style>
+</head><body>
+<div class="bar"><a href="./">← 공부방</a><span>양적 연구와 질적 연구 비교 · 사회복지조사론</span></div>
+<div class="wrap"><div class="sheet">
+<div class="top"><span class="no">5·13강</span><h1>양적 연구와 질적 연구</h1><small>사회복지조사론 (2026)</small></div>
+<div class="body">
+<h2 class="sec"><span class="chip">5강</span>사회복지조사의 과정과 연구문제 · 연구자료의 특성에 따른 분류</h2>
+<table><colgroup><col style="width:16%"><col style="width:84%"></colgroup>
+<thead><tr><th class="m">유형</th><th class="m">내용</th></tr></thead><tbody>
+<tr><td class="lab">양적연구</td><td>모집단이 큰 경우 많은 인원을 대상으로 설문조사 등을 하여 비율 등으로 결과를 제시함</td></tr>
+<tr><td class="lab">질적연구</td><td>보통 5~6명 정도를 심층면접하여 경험과 이유를 깊이 파악함</td></tr>
+<tr><td class="lab">복합연구</td><td>양적연구와 질적연구를 함께 수행함(양적연구는 개별 경험을 알기 어렵고, 질적연구는 일반화가 어려운 한계를 보완)</td></tr>
+</tbody></table>
+
+<h2 class="sec"><span class="chip">13강</span>질적 연구방법 · 질적 연구와 양적 연구의 비교</h2>
+<p class="legend">📕 연습문제 출제 · 📗 2021 하계계절 연습문제 출제 · 4️⃣ 2024 기말시험 후기 · 연두색은 문제지 정답 문장</p>
+<table><colgroup><col style="width:18%"><col style="width:32%"><col style="width:50%"></colgroup>
+<thead><tr><th class="m">구분</th><th class="m">질적 연구</th><th class="m">양적 연구</th></tr></thead><tbody>
+<tr><td class="lab">연구 질문</td><td>어떻게 경험하는가, 왜 그렇게 되는가, 어떤 의미인가</td><td>얼마나 되는가, 서로 얼마나 다른가, 어떤 관계가 있는가</td></tr>
+<tr><td class="lab">인과관계</td><td>분석할 수는 있으나 변수 간 인과효과를 추정하는 것이 목적은 아님</td><td>원인이 결과에 시간적으로 선행하거나 동시에 일어나는 인과관계를 분명히 봄(영향요인, 변수 간 관계)</td></tr>
+<tr><td class="lab">연구 목적</td><td>특정 현상에 대한 이해</td><td>일반적인 원리나 법칙을 발견하고 인과관계·상관관계를 파악함</td></tr>
+<tr><td class="lab">📕 연구 대상</td><td>📗 <span class="qa">적은 수의 표본(대개 10명 이하)</span></td><td>대표성 있는 많은 수의 표본일수록 좋음</td></tr>
+<tr><td class="lab">연구자와 대상자의 관계</td><td>연구자의 위치와 해석을 명시적으로 성찰함</td><td>표준화된 절차로 연구자의 영향을 줄이려 함</td></tr>
+<tr><td class="lab">자료 수집</td><td>비구조화된 자료 수집(열린 질문)</td><td>구조화된 설문 문항</td></tr>
+<tr><td class="lab">자료 분석</td><td>질적 분석 기법 또는 기술통계</td><td>기술통계, 추리통계 등 통계적 분석(11강 내용)</td></tr>
+<tr><td class="lab">일반화</td><td>어려움(맥락적 이해가 더 중요함)</td><td>📗 제한적으로 가능함(표집을 하지만 질적 연구보다 가능성이 큼)</td></tr>
+</tbody></table>
+<ul>
+<li><b>일반화</b> — 양적 연구도 전체 인구를 조사하는 것은 아니므로 '제한적으로 가능하다'고 표현함. 일반화가 안 된다는 뜻은 아님.</li>
+<li>양적 연구와 질적 연구는 연구 질문의 차이이며 우열이 없음. 연구 질문에 따라 연구방법이 달라짐.</li>
+</ul>
+
+<h2 class="sec"><span class="chip">13강</span>질적 연구방법의 특성(세 가지)</h2>
+<div class="cols c3">
+<div class="cell"><div class="t">📗📕 연구자 자신이 중요한 연구도구임</div>설문지가 아니라 연구자가 직접 인터뷰함. 따라서 자신의 관점이 연구에 미치는 영향을 계속 성찰해야 함.</div>
+<div class="cell"><div class="t">표본 선정</div>통계적 대표성보다 연구주제에 적합하고 풍부한 경험을 가진 참여자를 표본으로 선정함: <span class="qa">보통 6~7명 정도로 인원이 많지 않아도 됨</span>.</div>
+<div class="cell"><div class="t">귀납적·해석적 접근</div>자료에서 의미와 패턴을 발견하는 귀납적·해석적 접근을 주로 사용함: 인터뷰를 녹음해 전사한 뒤, 말한 단어나 반복되는 문장의 의미를 연구자가 해석함.</div>
+</div>
+<p class="note" style="margin-top:6px">연구자가 도구이므로 주관적일 수 있고, 6명 정도의 이야기라서 모든 사람에게 적용되는지(일반화)는 한계가 됨.</p>
+
+<h2 class="sec"><span class="chip">13강</span>4️⃣ 질적 연구가 필요한 경우</h2>
+<ul>
+<li><b>잘 알려지지 않은 주제를 탐색할 때</b> — 예로 남동생이 발달장애인이고 누나가 주 양육자인 경우의 경험을 밝힌 박사논문이 있음. 양적 연구로는 이들의 심층적 경험을 알아내기 어려움.</li>
+<li><b>민감하거나 정서적 깊이가 있는 주제일 때</b> — 홈리스, 범죄집단, 마약 중독 등은 많은 표본이 필요한 양적 분석을 하기 어려움.</li>
+<li>살아 있는 경험을 이해하고 삶의 의미를 도출하려 할 때: 설문지로는 알 수 없는 생생한 경험을 다룸.</li>
+<li>프로그램, 정책, 기관의 내면을 탐구·평가하려 할 때: 만족도 같은 수치가 아니라 프로그램의 이면을 살핌.</li>
+<li>양적 조사로는 잘 보이지 않는 것을 발견하려 할 때(양적 연구 보완)</li>
+</ul>
+<div class="blk" style="margin-top:10px"><div class="hd">사례: 장애인활동지원서비스 만족도 조사</div>
+📕 5점 척도 설문 결과 평균 만족도가 4.1로 나왔다고 해도 그 4.1이 어떤 의미인지, 어떤 부분이 만족스럽고 불만족스럽고 힘들었는지는 알 수 없음. 이때 질적 연구가 필요해짐.</div>
+
+<h2 class="sec"><span class="chip">13강</span>혼합연구방법과 연구방법 선택</h2>
+<ul>
+<li>양적 연구와 질적 연구를 함께 하는 혼합연구방법이 있음. 기관 단위 연구에서는 많이 쓰이나 개인 연구자가 하기는 쉽지 않음. 둘을 함께 하면 결과를 풍부하게 도출할 수 있는 장점이 있음.</li>
+<li>어떤 방법이 더 좋거나 나쁜 것은 없음. 연구 질문에 따라 선택하며, 양적 연구와 질적 연구 모두 필요함.</li>
+</ul>
+</div></div></div>
+</body></html>

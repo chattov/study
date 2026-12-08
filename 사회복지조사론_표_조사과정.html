@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>사회복지조사의 과정 표 · 사회복지조사론</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap">
+<style>
+:root{--bg:#e6dfcf;--card:#fffefb;--ink:#2f2a23;--sub:#6b6457;--line:#c9bfa8;--g:#f3f6fa;--cell:#fff;
+--h1:#1f3864;--h1bg:#dbe3ef;--p:#2f6f4f;--pbg:#e1f1e8;--n:#9a4a1b;--nbg:#fbe9dc;--chip:#1f3864;--qa:#d9f99d;--bar:#f8f3e6}
+@media (prefers-color-scheme:dark){:root{--bg:#111418;--card:#1a1f25;--ink:#e6e9ed;--sub:#9ba5b1;--line:#2c343d;--g:#20262d;--cell:#171c22;
+--h1:#9db8f0;--h1bg:#1f2a40;--p:#6fd3a4;--pbg:#16302a;--n:#f0a07c;--nbg:#3a2219;--chip:#2c4a85;--qa:#3f6212;--bar:#1a1f25;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--bar);border-bottom:1px solid var(--line)}
+.bar a{text-decoration:none;font-weight:700;color:var(--ink)}
+.bar span{color:var(--sub);font-size:13px}
+.wrap{padding:16px}
+.sheet{max-width:1180px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.top{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--chip);color:#fff;flex-wrap:wrap}
+.top .no{background:#fff;color:#1f3864;font-weight:900;border-radius:6px;padding:2px 10px;font-size:15px}
+.top h1{margin:0;font-size:20px;font-family:"Noto Serif KR",serif}
+.top small{margin-left:auto;opacity:.8}
+.body{padding:16px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 16px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{text-align:center;font-weight:700}
+.grp{font-size:16px;font-weight:900;text-align:center;padding:8px}
+.grp.p{background:var(--pbg);color:var(--p)}.grp.n{background:var(--nbg);color:var(--n)}
+.desc{background:var(--g);font-size:13px}
+thead th.m{background:var(--h1bg);color:var(--h1)}
+td.lab{background:var(--g);font-weight:700;text-align:center;color:var(--h1);width:64px}
+td.lab.pro{color:var(--p)}td.lab.con{color:var(--n)}
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.sub div{border:1px solid var(--line);background:var(--g);padding:6px 8px;font-size:13px}
+.sub b{display:block;color:var(--h1)}
+.ex{color:var(--sub)}
+.row{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);margin-bottom:10px}
+.row>.l{background:var(--h1bg);padding:10px 8px;text-align:center}
+.row>.l .num{font-size:22px;font-weight:900;color:var(--h1);line-height:1}
+.row>.l .nm{font-weight:900;color:var(--h1);margin:2px 0 8px}
+.chip{display:inline-block;background:var(--chip);color:#fff;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700;line-height:1.5}
+.chip.s{background:transparent;color:var(--h1);border:1px solid var(--h1)}
+.row>.r{padding:10px;display:grid;gap:8px;align-content:start}
+.cell{align-self:start;border:1px solid var(--line);background:var(--cell);padding:7px 10px}
+.cell.h{background:var(--g)}
+.cell>.t{font-weight:900;color:var(--h1);margin-bottom:3px}
+.cols{display:grid;gap:8px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.cols>.cell{align-self:stretch}
+.blk{border:1px solid var(--line);background:var(--g);padding:8px 10px}
+.blk>.hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;font-weight:900;color:var(--h1)}
+.note{font-size:13px;color:var(--sub)}
+ul{margin:2px 0 0;padding-left:18px}li{margin:1px 0}
+.k{font-weight:700}
+h2.sec{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:17px;margin:18px 0 8px;color:var(--h1)}
+.qa{background:var(--qa);border-radius:3px;padding:0 2px}
+.legend{font-size:12.5px;color:var(--sub);margin:0 0 12px}
+
+.gh{font-size:16px;font-weight:900;text-align:center;padding:8px;border:1px solid var(--line);border-bottom:0}
+.gh.p{background:var(--pbg);color:var(--p)}.gh.n{background:var(--nbg);color:var(--n)}
+.gd{background:var(--g);font-size:13px;border:1px solid var(--line);padding:8px 10px}
+.gd+table.samp{margin-top:-1px}
+.mcards{display:none}
+.mc{border:1px solid var(--line);background:var(--cell)}
+.mc h4{margin:0;padding:8px 10px;font-size:15px;color:var(--h1);background:var(--h1bg)}
+.mr{padding:8px 10px;border-top:1px solid var(--line)}
+.ml{display:inline-block;font-weight:900;font-size:12px;border-radius:999px;padding:0 9px;margin-bottom:3px;background:var(--g);border:1px solid var(--line);color:var(--h1)}
+.ml.pro{color:var(--p)}.ml.con{color:var(--n)}
+.mc .sub{grid-template-columns:1fr}
+@media (max-width:760px){table.samp{display:none}.mcards{display:grid;gap:10px;margin:10px 0 16px}.gd{margin-bottom:0}}
+@media (max-width:760px){.wrap{padding:8px}.row{grid-template-columns:1fr}.c2,.c3,.c4,.sub{grid-template-columns:1fr}.cols[style]{grid-template-columns:1fr!important}table{table-layout:auto}.tbl-scroll{overflow-x:auto}}
+</style>
+</head><body>
+<div class="bar"><a href="./">← 공부방</a><span>사회복지조사의 과정 표 · 사회복지조사론</span></div>
+<div class="wrap"><div class="sheet">
+<div class="top"><span class="no">5~13강</span><h1>사회복지조사의 과정 한눈에 보기</h1><small>사회복지조사론 (2026)</small></div>
+<div class="body">
+
+<div class="row"><div class="l"><div class="num">1</div><div class="nm">연구문제</div><span class="chip">5강</span><div class="note" style="margin-top:3px">사회복지조사의 과정과 연구문제</div></div>
+<div class="r"><div class="cell">연구의 필요성, 연구목적</div></div></div>
+
+<div class="row"><div class="l"><div class="num">2</div><div class="nm">연구질문</div><span class="chip">5강</span><div class="note" style="margin-top:3px">사회복지조사의 과정과 연구문제</div></div>
+<div class="r"><div class="cols c2" style="grid-template-columns:2fr 1fr">
+<div class="cell">질문의 구체화 과정이 중요함<br>연구문제의 적절성 · 검증가능성 · 조사연구의 현실적 여건 · 효율성</div>
+<div class="cell h">문헌고찰(미리 알려져 있는 유사한 연구의 유무 확인), 구글학술검색(구글 스칼라)</div></div></div></div>
+
+<div class="row"><div class="l"><div class="num">3</div><div class="nm">가설</div><span class="chip">5강</span><div class="note" style="margin-top:3px">사회복지조사의 과정과 연구문제</div></div>
+<div class="r"><div class="cols c2">
+<div class="cell"><div class="t">대립가설</div>연구가설 - 연구자 주장이 담긴 이론으로부터 도출된 가설</div>
+<div class="cell"><div class="t">영가설</div>귀무가설 - 대립가설을 기각하기 위해 설정하는 가설</div></div>
+<div class="cell h">귀무가설이 기각되면 연구가설을 지지할 수 있음. 연구가설의 타당성과 신빙성을 높이기 위해 귀무가설을 활용하는 것임.</div></div></div>
+
+<div class="row"><div class="l"><div class="num">4</div><div class="nm">조사설계</div><span class="chip">5강</span> <span class="chip">6강</span><div class="note" style="margin-top:3px">조사설계<br>(인과관계 · 내적타당도 · 외적타당도 · 신뢰도)</div></div>
+<div class="r">
+<div class="cols c3" style="grid-template-columns:1fr 1.15fr 2.2fr">
+ <div class="blk"><div class="hd">연구시점과 기간에 따른 분류<span class="chip s">5강</span></div>횡단적 · 종단적 연구
+  <ul><li><span class="k">횡단적 연구</span> - 한 시점 자료수집</li><li><span class="k">종단적 연구</span> - 시계열분석(패널조사)</li></ul></div>
+ <div class="blk"><div class="hd">연구자료의 특성에 따른 분류<span class="chip s">5강</span></div>양적 · 질적 · 복합 연구
+  <ul><li><span class="k">양적연구</span>(많은 모집단) - 설문조사에서 참여자의 성별이나 상태에 따른 X결과</li><li><span class="k">질적연구</span>(소수의 사례) - 소수사례 심층면접</li><li><span class="k">복합연구</span> - 양적+질적</li></ul></div>
+ <div class="blk"><div class="hd">연구방법에 따른 분류<span class="chip s">6강</span></div>
+  <div><span class="k">실험설계</span>(실험집단과 통제집단을 나눠서 실험), <span class="k">비실험설계</span>(실험집단과 통제집단을 나눌 수 없을 때 하는 실험)</div></div>
+</div>
+
+<div class="blk"><div class="hd">집단수준 조사설계 <span class="chip s">6강</span></div>
+ <div class="cols c3">
+  <div class="cell"><div class="t">순수실험설계</div>통제집단 O · 무작위할당 O<div class="note">인과관계를 확인 가능한 가장 이상적인 방법</div></div>
+  <div class="cell"><div class="t">유사실험설계</div>통제집단 O · 무작위할당 X<div class="note">비동일 통제집단 설계, 시계열 설계</div></div>
+  <div class="cell"><div class="t">전실험설계</div>통제집단 X · 무작위할당 X<div class="note">인과관계를 밝히기에는 가장 부족한 방법</div></div>
+ </div></div>
+
+<div class="blk"><div class="hd">단일사례 조사설계 <span class="chip s">6강</span></div>
+ <div class="cols c4">
+  <div class="cell"><div class="t">AB</div>가장 기본적 유형<br>기초선 → 개입</div>
+  <div class="cell"><div class="t">ABAB</div>기초선 → 개입 → 기초선 → 개입</div>
+  <div class="cell"><div class="t">ABCD</div>기초선 → 개입 → 다른 개입 → 또 다른 개입</div>
+  <div class="cell"><div class="t">다중기초선</div>개입시기를 다르게 해서 조사함</div>
+ </div></div>
+
+<div class="blk"><div class="hd">측정척도 <span class="chip s">8강</span> <span class="note" style="font-weight:400">척도와 측정도구 개발</span></div>
+ <div class="cols" style="grid-template-columns:1fr 1.7fr 1fr 1fr">
+  <div class="cell"><div class="t">명목척도</div>대상을 서로 다른 범주로 구분하기 위한 가장 기본적인 방식. 포괄성과 상호배타성을 바탕으로 측정</div>
+  <div class="cell"><div class="t">서열척도</div>
+    <div class="cols c2" style="gap:6px">
+     <div class="cell h"><div class="t">리커트척도</div>여러 문항의 응답점수를 합산하여 응답자의 태도나 인식수준을 하나의 점수로 나타냄</div>
+     <div class="cell h"><div class="t">거트만척도</div>질문을 약한 수준에서 강한 수준으로 순서대로 배열하여, 응답자가 어느 수준까지 동의하는지 측정</div></div></div>
+  <div class="cell"><div class="t">의미분화척도</div>사물이나 개념의 의미를 측정함. 양극단에 서로 상반되는 형용사를 배치하여 그 속성에 대해 평가함</div>
+  <div class="cell"><div class="t">나눔 척도</div>8강 척도 개발 과정에서 다룬 사례(교수가 직접 개발한 척도)</div>
+ </div></div>
+</div></div>
+
+<div class="row"><div class="l"><div class="num">5</div><div class="nm">자료수집</div><span class="chip">10강</span><div class="note" style="margin-top:3px">자료수집</div></div>
+<div class="r"><div class="cols" style="grid-template-columns:3fr 1fr">
+ <div class="blk"><div class="hd">1차적 자료수집</div>
+  <div class="cols c3">
+   <div class="cell"><div class="t">설문조사</div>우편설문, 전화설문, 대면설문, 전자(온라인)설문</div>
+   <div class="cell"><div class="t">면접</div>표준화면접, 반표준화면접, 비표준화면접</div>
+   <div class="cell"><div class="t">관찰</div>구조적관찰, 비구조적관찰, 참여관찰, 비참여관찰</div></div></div>
+ <div class="blk"><div class="hd">2차적 자료수집</div><div class="cell">기존 데이터를 활용<div class="note">(정부기관 통계자료, 선행연구 자료, 통합자료 등)</div></div></div>
+</div></div></div>
+
+<div class="row"><div class="l"><div class="num">6</div><div class="nm">자료분석</div><span class="chip">11강</span> <span class="chip">12강</span> <span class="chip">13강</span><div class="note" style="margin-top:3px">자료분석 · 욕구조사 · 질적 연구방법</div></div>
+<div class="r"><div class="cols c3">
+ <div class="blk"><div class="hd">욕구조사 <span class="chip s">12강</span></div>
+  <ul><li>기존자료 활용</li><li>초점집단면접(FGI)</li><li>델파이기법</li><li>명목집단 기법</li><li>정보제공자의 자문</li><li>당사자 및 당사자 조직의 의견</li><li>공청회 및 지역사회 포럼 개최</li><li>설문조사</li></ul></div>
+ <div class="blk"><div class="hd">양적자료분석 <span class="chip s">11강</span></div>
+  <ul><li>통계프로그램(SPSS, SAS, Stata)</li><li>통계기법(기술통계, 빈도분석, 차이분석, 관계분석)</li></ul></div>
+ <div class="blk"><div class="hd">질적자료분석 <span class="chip s">13강</span></div>
+  <ul><li>사례연구</li><li>근거이론연구</li><li>현상학적연구</li><li>내러티브연구</li><li>문화기술지연구</li></ul></div>
+</div></div></div>
+
+</div></div></div>
+</body></html>

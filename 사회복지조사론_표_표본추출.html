@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>9강 표본추출 표 · 사회복지조사론</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap">
+<style>
+:root{--bg:#e6dfcf;--card:#fffefb;--ink:#2f2a23;--sub:#6b6457;--line:#c9bfa8;--g:#f3f6fa;--cell:#fff;
+--h1:#1f3864;--h1bg:#dbe3ef;--p:#2f6f4f;--pbg:#e1f1e8;--n:#9a4a1b;--nbg:#fbe9dc;--chip:#1f3864;--qa:#d9f99d;--bar:#f8f3e6}
+@media (prefers-color-scheme:dark){:root{--bg:#111418;--card:#1a1f25;--ink:#e6e9ed;--sub:#9ba5b1;--line:#2c343d;--g:#20262d;--cell:#171c22;
+--h1:#9db8f0;--h1bg:#1f2a40;--p:#6fd3a4;--pbg:#16302a;--n:#f0a07c;--nbg:#3a2219;--chip:#2c4a85;--qa:#3f6212;--bar:#1a1f25;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--bar);border-bottom:1px solid var(--line)}
+.bar a{text-decoration:none;font-weight:700;color:var(--ink)}
+.bar span{color:var(--sub);font-size:13px}
+.wrap{padding:16px}
+.sheet{max-width:1180px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.top{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--chip);color:#fff;flex-wrap:wrap}
+.top .no{background:#fff;color:#1f3864;font-weight:900;border-radius:6px;padding:2px 10px;font-size:15px}
+.top h1{margin:0;font-size:20px;font-family:"Noto Serif KR",serif}
+.top small{margin-left:auto;opacity:.8}
+.body{padding:16px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 16px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{text-align:center;font-weight:700}
+.grp{font-size:16px;font-weight:900;text-align:center;padding:8px}
+.grp.p{background:var(--pbg);color:var(--p)}.grp.n{background:var(--nbg);color:var(--n)}
+.desc{background:var(--g);font-size:13px}
+thead th.m{background:var(--h1bg);color:var(--h1)}
+td.lab{background:var(--g);font-weight:700;text-align:center;color:var(--h1);width:64px}
+td.lab.pro{color:var(--p)}td.lab.con{color:var(--n)}
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.sub div{border:1px solid var(--line);background:var(--g);padding:6px 8px;font-size:13px}
+.sub b{display:block;color:var(--h1)}
+.ex{color:var(--sub)}
+.row{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);margin-bottom:10px}
+.row>.l{background:var(--h1bg);padding:10px 8px;text-align:center}
+.row>.l .num{font-size:22px;font-weight:900;color:var(--h1);line-height:1}
+.row>.l .nm{font-weight:900;color:var(--h1);margin:2px 0 8px}
+.chip{display:inline-block;background:var(--chip);color:#fff;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700;line-height:1.5}
+.chip.s{background:transparent;color:var(--h1);border:1px solid var(--h1)}
+.row>.r{padding:10px;display:grid;gap:8px;align-content:start}
+.cell{align-self:start;border:1px solid var(--line);background:var(--cell);padding:7px 10px}
+.cell.h{background:var(--g)}
+.cell>.t{font-weight:900;color:var(--h1);margin-bottom:3px}
+.cols{display:grid;gap:8px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.cols>.cell{align-self:stretch}
+.blk{border:1px solid var(--line);background:var(--g);padding:8px 10px}
+.blk>.hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;font-weight:900;color:var(--h1)}
+.note{font-size:13px;color:var(--sub)}
+ul{margin:2px 0 0;padding-left:18px}li{margin:1px 0}
+.k{font-weight:700}
+h2.sec{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:17px;margin:18px 0 8px;color:var(--h1)}
+.qa{background:var(--qa);border-radius:3px;padding:0 2px}
+.legend{font-size:12.5px;color:var(--sub);margin:0 0 12px}
+
+.gh{font-size:16px;font-weight:900;text-align:center;padding:8px;border:1px solid var(--line);border-bottom:0}
+.gh.p{background:var(--pbg);color:var(--p)}.gh.n{background:var(--nbg);color:var(--n)}
+.gd{background:var(--g);font-size:13px;border:1px solid var(--line);padding:8px 10px}
+.gd+table.samp{margin-top:-1px}
+.mcards{display:none}
+.mc{border:1px solid var(--line);background:var(--cell)}
+.mc h4{margin:0;padding:8px 10px;font-size:15px;color:var(--h1);background:var(--h1bg)}
+.mr{padding:8px 10px;border-top:1px solid var(--line)}
+.ml{display:inline-block;font-weight:900;font-size:12px;border-radius:999px;padding:0 9px;margin-bottom:3px;background:var(--g);border:1px solid var(--line);color:var(--h1)}
+.ml.pro{color:var(--p)}.ml.con{color:var(--n)}
+.mc .sub{grid-template-columns:1fr}
+@media (max-width:760px){table.samp{display:none}.mcards{display:grid;gap:10px;margin:10px 0 16px}.gd{margin-bottom:0}}
+@media (max-width:760px){.wrap{padding:8px}.row{grid-template-columns:1fr}.c2,.c3,.c4,.sub{grid-template-columns:1fr}.cols[style]{grid-template-columns:1fr!important}table{table-layout:auto}.tbl-scroll{overflow-x:auto}}
+</style>
+</head><body>
+<div class="bar"><a href="./">← 공부방</a><span>9강 표본추출 표 · 사회복지조사론</span></div>
+<div class="wrap"><div class="sheet">
+<div class="top"><span class="no">9강</span><h1>표본추출</h1><small>사회복지조사론 (2026)</small></div>
+<div class="body"><div class="gh p">확률표본추출</div><div class="gd">모집단의 각 구성원이 표본으로 선택될 확률을 알 수 있도록 확률적 방법을 사용함(연구자가 임의로 결정하지 않음)</div><table class="samp">
+<colgroup><col style="width:64px"><col><col><col><col></colgroup>
+<thead>
+
+<tr><th></th><th class="m">단순무작위표본추출</th><th class="m">체계적표본추출</th><th class="m">층화표본추출</th><th class="m">집락표본추출</th></tr>
+</thead>
+<tbody>
+<tr>
+<td class="lab">정의</td>
+<td>표본틀을 구성하는 각 요소에 일련번호를 부여한 후 무작위로 번호를 뽑아, 뽑힌 번호에 해당하는 요소들을 표본으로 삼는 방법<br><span class="ex">ex) 제비뽑기, 로또, 주사위 던지기</span></td>
+<td>일정한 순서에 따라 전체 목록에서 매 K번째 사례를 표본으로 추출함<br>첫 사례는 무작위로 추출하며 이후의 사례는 표집간격(K)만큼 더하면서 추출함</td>
+<td>모집단을 공통된 특성을 가진 하위집단으로 나눈 후 각 층별로 무작위로 표본을 추출하는 방법<br>계층 간에는 이질적, 계층 내부는 동질적인 특성을 가짐
+ <div class="sub"><div><b>비례층화</b>각 소집단의 크기가 모집단에서 차지하는 비율을 정확하게(일정하게) 반영하여 표본을 추출함</div>
+ <div><b>비비례층화</b>각 소집단의 특성에 맞춰 차등비율로 표본을 추출함. 모집단 내 소규모 하위집단이 표본에 적절한 크기로 포함될 수 있도록 하는 데 유리함</div></div></td>
+<td>군집표집<br>모집단을 다수의 집락으로 나누고, 표본을 추출할 집락을 무작위로 추출한 후 그 안에서 개별요소를 추출하는 방법<br>집락 간에는 동질적이어야 하고 집락 내에서는 이질적 특성을 갖춰야 함</td>
+</tr>
+<tr>
+<td class="lab pro">장점</td>
+<td>가장 손쉽게 표집이 가능하고 간편함</td>
+<td>표집이 용이함</td>
+<td>각 층에서 골고루 표본을 추출하기 때문에 단순무작위표본추출보다 높은 표본의 대표성을 가질 수 있음. 중요한 집단이 제외되는 것을 방지하므로 표본추출의 정확성을 높임</td>
+<td>전체 명부가 아니라 집락 명부만 작성하면 되므로 시간과 비용 절약 가능. 넓은 지역, 특히 전국적 규모로 조사를 시행하는 경우처럼 모집단의 명부를 확보하기 현실적으로 어려운 경우 유용함</td>
+</tr>
+<tr>
+<td class="lab con">단점</td>
+<td>모집단의 수가 클 경우 각 요소마다 일련번호를 부여하기 힘듦</td>
+<td>주기성이나 순환성을 가지고 있는 모집단의 경우 일정한 번호에 해당하는 표본만 뽑을 가능성이 있음</td>
+<td>모집단 사전지식이 필요함. 무엇에 초점을 두고 층화하는가에 대한 문제가 제기될 수 있음</td>
+<td>단순무작위표본추출보다 집단의 특성을 과대·과소 평가할 가능성이 높음. 집락 간 동질, 집락 내 이질의 성격을 갖춘 집락을 구성하기 어려움</td>
+</tr>
+</tbody></table><div class="mcards"><div class="mc p"><h4>단순무작위표본추출</h4><div class="mr"><span class="ml ">정의</span><div>표본틀을 구성하는 각 요소에 일련번호를 부여한 후 무작위로 번호를 뽑아, 뽑힌 번호에 해당하는 요소들을 표본으로 삼는 방법<br><span class="ex">ex) 제비뽑기, 로또, 주사위 던지기</span></div></div><div class="mr"><span class="ml pro">장점</span><div>가장 손쉽게 표집이 가능하고 간편함</div></div><div class="mr"><span class="ml con">단점</span><div>모집단의 수가 클 경우 각 요소마다 일련번호를 부여하기 힘듦</div></div></div><div class="mc p"><h4>체계적표본추출</h4><div class="mr"><span class="ml ">정의</span><div>일정한 순서에 따라 전체 목록에서 매 K번째 사례를 표본으로 추출함<br>첫 사례는 무작위로 추출하며 이후의 사례는 표집간격(K)만큼 더하면서 추출함</div></div><div class="mr"><span class="ml pro">장점</span><div>표집이 용이함</div></div><div class="mr"><span class="ml con">단점</span><div>주기성이나 순환성을 가지고 있는 모집단의 경우 일정한 번호에 해당하는 표본만 뽑을 가능성이 있음</div></div></div><div class="mc p"><h4>층화표본추출</h4><div class="mr"><span class="ml ">정의</span><div>모집단을 공통된 특성을 가진 하위집단으로 나눈 후 각 층별로 무작위로 표본을 추출하는 방법<br>계층 간에는 이질적, 계층 내부는 동질적인 특성을 가짐
+ <div class="sub"><div><b>비례층화</b>각 소집단의 크기가 모집단에서 차지하는 비율을 정확하게(일정하게) 반영하여 표본을 추출함</div>
+ <div><b>비비례층화</b>각 소집단의 특성에 맞춰 차등비율로 표본을 추출함. 모집단 내 소규모 하위집단이 표본에 적절한 크기로 포함될 수 있도록 하는 데 유리함</div></div></div></div><div class="mr"><span class="ml pro">장점</span><div>각 층에서 골고루 표본을 추출하기 때문에 단순무작위표본추출보다 높은 표본의 대표성을 가질 수 있음. 중요한 집단이 제외되는 것을 방지하므로 표본추출의 정확성을 높임</div></div><div class="mr"><span class="ml con">단점</span><div>모집단 사전지식이 필요함. 무엇에 초점을 두고 층화하는가에 대한 문제가 제기될 수 있음</div></div></div><div class="mc p"><h4>집락표본추출</h4><div class="mr"><span class="ml ">정의</span><div>군집표집<br>모집단을 다수의 집락으로 나누고, 표본을 추출할 집락을 무작위로 추출한 후 그 안에서 개별요소를 추출하는 방법<br>집락 간에는 동질적이어야 하고 집락 내에서는 이질적 특성을 갖춰야 함</div></div><div class="mr"><span class="ml pro">장점</span><div>전체 명부가 아니라 집락 명부만 작성하면 되므로 시간과 비용 절약 가능. 넓은 지역, 특히 전국적 규모로 조사를 시행하는 경우처럼 모집단의 명부를 확보하기 현실적으로 어려운 경우 유용함</div></div><div class="mr"><span class="ml con">단점</span><div>단순무작위표본추출보다 집단의 특성을 과대·과소 평가할 가능성이 높음. 집락 간 동질, 집락 내 이질의 성격을 갖춘 집락을 구성하기 어려움</div></div></div></div><div class="gh n">비확률표본추출</div><div class="gd">표본명부를 확보할 수 없거나 모집단의 소재가 불분명한 경우 사용함(ex. 성폭력 피해자 연구). 표본의 대표성을 담보하기 어렵고, 표본 선정과정에서 연구자의 편견이 개입될 가능성이 있음. 신속하게 조사를 시행하고자 하는 경우, 조사목적이 개인·집단의 사회적 과정과 의미의 구조를 이해하는 것인 경우 사용함.</div><table class="samp">
+<colgroup><col style="width:64px"><col><col><col><col></colgroup>
+<thead>
+
+<tr><th></th><th class="m">편의표본추출</th><th class="m">의도적표본추출</th><th class="m">할당표본추출</th><th class="m">눈덩이표본추출</th></tr>
+</thead>
+<tbody>
+<tr>
+<td class="lab">정의</td>
+<td>우발적·임의표집<br>연구자가 쉽게 접근할 수 있고 이용 가능한 대상들을 표본으로 선정하는 방법</td>
+<td>유의표집<br>조사자가 모집단에 대한 사전 지식을 바탕으로 주관적으로 조사 목적에 맞는 대상을 구성하는 방법</td>
+<td>모집단의 특성을 고려하여 집단별 조사 인원을 미리 정하고, 그 숫자에 맞춰 사람을 선정하는 방법(무작위는 아님)</td>
+<td>최초의 소수 표본에서 시작하여 조사를 실시한 다음, 이를 통해 그 다음의 표본을 제공받는 방법<br>질적연구에서 주로 사용함<br><span class="ex">ex) 노숙인 연구 등</span></td>
+</tr>
+<tr>
+<td class="lab pro">장점</td>
+<td>시간과 비용을 절약하는 가장 편리한 방법으로, 쉽게 연구대상을 모집할 수 있음</td>
+<td>표본추출과정에서 연구자의 지식 활용이 가능함. 표본추출이 편리하고 시간과 비용이 절약됨</td>
+<td>특정 특성의 모집단 구성비를 반영할 수 있음</td>
+<td>모집단에 대한 사전 정보가 거의 없어 특정 모집단의 구성원을 찾기 어려울 때, 표본을 구하기 어려운 경우 유용하게 사용 가능함</td>
+</tr>
+<tr>
+<td class="lab con">단점</td>
+<td>표본의 대표성이 없고 조사결과를 일반화하는 데 무리가 있음</td>
+<td>연구자의 의도에 따라 표본추출이 진행되므로 대표성이 낮음. 표본추출의 정확성은 연구자의 주관적인 판단에 따라 타당성이 달라짐. 표집 모집단 추정이 어렵고 일반화 가능성이 낮음</td>
+<td>모집단에 대한 구체적인 사전지식이 필요함. 할당비율을 모집단과 유사하게 예측하는 과정이 까다로움. 할당에 맞춰 표본을 선정하는 과정에서 편의가 개입될 수 있음</td>
+<td>모집단의 정확한 규모를 파악할 수 없음. 표본추출과정에서 편견이 개입될 가능성이 높음. 표본이 모집단을 대표한다고 보기 어려움</td>
+</tr>
+</tbody></table><div class="mcards"><div class="mc n"><h4>편의표본추출</h4><div class="mr"><span class="ml ">정의</span><div>우발적·임의표집<br>연구자가 쉽게 접근할 수 있고 이용 가능한 대상들을 표본으로 선정하는 방법</div></div><div class="mr"><span class="ml pro">장점</span><div>시간과 비용을 절약하는 가장 편리한 방법으로, 쉽게 연구대상을 모집할 수 있음</div></div><div class="mr"><span class="ml con">단점</span><div>표본의 대표성이 없고 조사결과를 일반화하는 데 무리가 있음</div></div></div><div class="mc n"><h4>의도적표본추출</h4><div class="mr"><span class="ml ">정의</span><div>유의표집<br>조사자가 모집단에 대한 사전 지식을 바탕으로 주관적으로 조사 목적에 맞는 대상을 구성하는 방법</div></div><div class="mr"><span class="ml pro">장점</span><div>표본추출과정에서 연구자의 지식 활용이 가능함. 표본추출이 편리하고 시간과 비용이 절약됨</div></div><div class="mr"><span class="ml con">단점</span><div>연구자의 의도에 따라 표본추출이 진행되므로 대표성이 낮음. 표본추출의 정확성은 연구자의 주관적인 판단에 따라 타당성이 달라짐. 표집 모집단 추정이 어렵고 일반화 가능성이 낮음</div></div></div><div class="mc n"><h4>할당표본추출</h4><div class="mr"><span class="ml ">정의</span><div>모집단의 특성을 고려하여 집단별 조사 인원을 미리 정하고, 그 숫자에 맞춰 사람을 선정하는 방법(무작위는 아님)</div></div><div class="mr"><span class="ml pro">장점</span><div>특정 특성의 모집단 구성비를 반영할 수 있음</div></div><div class="mr"><span class="ml con">단점</span><div>모집단에 대한 구체적인 사전지식이 필요함. 할당비율을 모집단과 유사하게 예측하는 과정이 까다로움. 할당에 맞춰 표본을 선정하는 과정에서 편의가 개입될 수 있음</div></div></div><div class="mc n"><h4>눈덩이표본추출</h4><div class="mr"><span class="ml ">정의</span><div>최초의 소수 표본에서 시작하여 조사를 실시한 다음, 이를 통해 그 다음의 표본을 제공받는 방법<br>질적연구에서 주로 사용함<br><span class="ex">ex) 노숙인 연구 등</span></div></div><div class="mr"><span class="ml pro">장점</span><div>모집단에 대한 사전 정보가 거의 없어 특정 모집단의 구성원을 찾기 어려울 때, 표본을 구하기 어려운 경우 유용하게 사용 가능함</div></div><div class="mr"><span class="ml con">단점</span><div>모집단의 정확한 규모를 파악할 수 없음. 표본추출과정에서 편견이 개입될 가능성이 높음. 표본이 모집단을 대표한다고 보기 어려움</div></div></div></div></div></div></div>
+</body></html>
