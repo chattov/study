@@ -46,10 +46,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .bar-in{max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-block:8px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .bar label{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:6px}
-.bar select{max-width:min(250px,52vw);border:1px solid var(--hair);background:var(--paper);border-radius:6px;padding:4px 8px;font-size:14px}
+.bar select{max-width:min(190px,52vw);border:1px solid var(--hair);background:var(--paper);border-radius:6px;padding:4px 8px;font-size:14px}
 .count{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .count small{font-weight:500;color:var(--sub)}
-.prog{flex:1 1 120px;min-width:80px;height:5px;background:var(--hair);border-radius:9px;overflow:hidden}
+.prog{flex:1 1 56px;min-width:48px;height:5px;background:var(--hair);border-radius:9px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
 .sp{display:flex;gap:6px;margin-left:auto}
 .b{border:1px solid var(--rule);background:var(--paper);border-radius:6px;padding:5px 12px;font-size:14px;font-weight:700;white-space:nowrap}
@@ -222,7 +222,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </div>
       <button class="b ghost" id="omrBtn" aria-controls="omr" aria-expanded="false">OMR 답안지</button>
       <button class="b ghost" id="themeBtn" title="화면 밝기 전환">다크</button>
-      <button class="b ghost" id="y6Btn" title="후기에서 나온 부분을 표시한 빨간 6 깃발을 숨기거나 다시 보입니다">출제표시 숨기기</button>
+      <button class="b ghost" id="y6Btn" title="출제표시(빨간 6 깃발) 숨기기" aria-label="출제표시 숨기기" style="padding-left:9px;padding-right:9px">🚩</button>
       <button class="b ghost" id="resetBtn" title="표기한 답을 모두 지움">초기화</button>
       <button class="b" id="retryBtn" hidden>오답만 다시</button>
       <button class="b ghost" id="ungradeBtn" hidden title="표기한 답은 그대로 두고 채점 전 상태로 돌아갑니다">채점 전으로</button>
@@ -684,7 +684,7 @@ render();syncNow();
 <script>
 (function(){
   var K='y6hide',b=document.getElementById('y6Btn'),h=document.documentElement;
-  function on(v){h.classList.toggle('hide-y6',v);if(b){b.textContent=v?'출제표시 보이기':'출제표시 숨기기';b.setAttribute('aria-pressed',v?'true':'false');}}
+  function on(v){h.classList.toggle('hide-y6',v);if(b){b.textContent=v?'🏳️':'🚩';b.title=v?'출제표시(빨간 6 깃발) 다시 보이기':'출제표시(빨간 6 깃발) 숨기기';b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',v?'true':'false');}}
   var v=false;try{v=localStorage.getItem(K)==='1'}catch(e){}
   on(v);
   if(b)b.onclick=function(){v=!v;on(v);try{localStorage.setItem(K,v?'1':'0')}catch(e){}};
