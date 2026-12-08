@@ -82,6 +82,13 @@ h2.sec{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:17px;mar
 .ml{display:inline-block;font-weight:900;font-size:12px;border-radius:999px;padding:0 9px;margin-bottom:3px;background:var(--g);border:1px solid var(--line);color:var(--h1)}
 .ml.pro{color:var(--p)}.ml.con{color:var(--n)}
 .mc .sub{grid-template-columns:1fr}
+:root{--eg:#8a5a00;--egbg:#fbf1d6}
+:root[data-theme="dark"]{--eg:#e8c875;--egbg:#33291a}
+.egx{margin-top:6px;padding:4px 8px;border-left:3px solid var(--eg);background:var(--egbg);color:var(--ink);font-size:13px;line-height:1.55;font-weight:400}
+.egx b{color:var(--eg);margin-right:3px}
+td.lab.egl,.ml.egl{color:var(--eg)}
+td.egc{background:var(--egbg)}
+li>.egx{margin-bottom:4px}
 @media (max-width:760px){table.samp{display:none}.mcards{display:grid;gap:10px;margin:10px 0 16px}.gd{margin-bottom:0}}
 @media (max-width:760px){table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:auto}table.stk colgroup,table.stk thead{display:none}
 table.stk tr{border:1px solid var(--line);margin-bottom:10px;background:var(--cell)}table.stk td{border:0;border-top:1px solid var(--line)}table.stk td:first-child{border-top:0;background:var(--h1bg);text-align:left}
@@ -96,24 +103,24 @@ table.stk td[data-label]:not(:first-child){display:block}table.stk td[data-label
 <div class="body"><p class="legend">📕 연습문제 · 📗 2021 하계계절 연습문제에 출제된 부분 · 파란 <b>5</b>·보라 <b>4</b>·빨강 <b>6</b>은 2025·2024·2026 기말시험 후기에 나온 부분이에요.</p>
 
 <div class="row"><div class="l"><div class="num">1</div><div class="nm">연구문제</div><span class="chip">5강</span><div class="note" style="margin-top:3px">사회복지조사의 과정과 연구문제</div></div>
-<div class="r"><div class="cell"><span class="mk ms" title="2021 하계계절 연습문제 9번에 출제된 부분">📗</span>연구의 필요성, 연구목적(기술·탐색·설명·평가·척도개발)</div></div></div>
+<div class="r"><div class="cell"><span class="mk ms" title="2021 하계계절 연습문제 9번에 출제된 부분">📗</span>연구의 필요성, 연구목적(기술·탐색·설명·평가·척도개발)<div class="egx"><b>예</b>문제 제기: 왜 일을 하는데도 계속 빈곤한가?<br>기술: 우리 지역 독거노인의 사회적 고립은 어느 정도인가?<br>탐색: 독거노인은 어떤 상황에서 외로움을 경험하는가?<br>설명: 사회활동 참여가 적으면 사회적 고립이 증가하는가?<br>평가: 노인복지관 친구만들기 프로그램은 고립감을 감소시켰는가?<br>척도개발: 노인의 사회적 고립을 측정하는 척도를 개발할 수 있는가?</div></div></div></div>
 
 <div class="row"><div class="l"><div class="num">2</div><div class="nm">연구질문</div><span class="chip">5강</span><div class="note" style="margin-top:3px">사회복지조사의 과정과 연구문제</div></div>
 <div class="r"><div class="cols c2" style="grid-template-columns:2fr 1fr">
-<div class="cell"><span class="mk ms" title="2021 하계계절 연습문제 10번에 출제된 부분">📗</span>질문의 구체화 과정이 중요함<br>연구문제의 적절성: 연구 범위의 적절성 · <span class="mk mw" title="연습문제 28번에 출제된 부분">📕</span>조사연구의 현실적 여건 · 검증 가능성 · 효용성</div>
+<div class="cell"><span class="mk ms" title="2021 하계계절 연습문제 10번에 출제된 부분">📗</span>질문의 구체화 과정이 중요함<br>연구문제의 적절성: 연구 범위의 적절성 · <span class="mk mw" title="연습문제 28번에 출제된 부분">📕</span>조사연구의 현실적 여건 · 검증 가능성 · 효용성<div class="egx"><b>질문 구체화</b>① '노인 문제는 심각한가?'(범위가 너무 넓음) ② '독거노인은 외로운가?'(외로움의 측정 문제) ③ '독거노인의 사회적 관계망은 사회적 고립에 어떤 영향을 미치는가?'(변수 간 관계가 드러남) ④ '독거노인의 사회적 고립은 개인적 특성보다 지역사회의 사회적 관계망과 복지서비스 접근성에 의해 더 크게 설명되는가?'(구조적 문제를 보는 아주 좋은 질문)<br>적절성: '우리나라 노인은 행복한가?'는 전수조사가 어렵고 행복의 의미도 모호해 적절하지 않음 / '서울 지역 65세 이상 노인의 사회활동 참여 정도는 생활만족도와 관계가 있는가?'는 적절함</div></div>
 <div class="cell h"><span class="mk mw" title="연습문제 30번에 출제된 부분">📕</span><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span>문헌고찰 - 연구주제에 대해 미리 알려진 것을 확인하는 필수 과정<br>문헌 검색처: 구글 학술검색(구글 스칼라) 등</div></div></div></div>
 
 <div class="row"><div class="l"><div class="num">3</div><div class="nm"><span class="mk mw" title="연습문제 26번에 출제된 부분">📕</span>가설</div><span class="chip">5강</span><div class="note" style="margin-top:3px">사회복지조사의 과정과 연구문제</div></div>
 <div class="r"><div class="cols c2">
-<div class="cell"><div class="t"><span class="mk mw" title="연습문제 29번에 출제된 부분">📕</span>대립가설(연구가설)</div>연구자의 주장이 담긴, 이론으로부터 도출된 가설</div>
-<div class="cell"><div class="t"><span class="mk mw" title="연습문제 29번에 출제된 부분">📕</span>영가설(귀무가설)</div>대립가설 기각을 위해 설정하는 가설</div></div>
+<div class="cell"><div class="t"><span class="mk mw" title="연습문제 29번에 출제된 부분">📕</span>대립가설(연구가설)</div>연구자의 주장이 담긴, 이론으로부터 도출된 가설<div class="egx"><b>예</b>사회활동 참여가 많을수록 노인의 우울수준은 낮을 것이다.</div></div>
+<div class="cell"><div class="t"><span class="mk mw" title="연습문제 29번에 출제된 부분">📕</span>영가설(귀무가설)</div>대립가설 기각을 위해 설정하는 가설<div class="egx"><b>예</b>사회활동 참여와 우울수준에는 관계가 없다.</div></div></div>
 <div class="cell h">귀무가설을 기각하면 연구가설을 지지하는 근거를 확보함. '관계가 없다'는 가설을 기각하여 연구 결과를 더 탄탄하게 지지받기 위함임.</div></div></div>
 
 <div class="row"><div class="l"><div class="num">4</div><div class="nm">조사설계</div><span class="chip">5강</span> <span class="chip">6강</span><div class="note" style="margin-top:3px">조사설계<br>(인과관계 · 내적타당도 · 외적타당도 · 신뢰도)</div></div>
 <div class="r">
 <div class="cols c3" style="grid-template-columns:1fr 1.15fr 2.2fr">
  <div class="blk"><div class="hd">연구시점과 기간에 따른 분류<span class="chip s">5강</span></div>횡단적 · 종단적 연구
-  <ul><li><span class="k">횡단적 연구</span> - 한 시점에 자료를 수집함</li><li><span class="k">종단적 연구</span> - 시간에 따라 반복해 조사함(시계열 분석, 패널조사 등)</li></ul></div>
+  <ul><li><span class="k">횡단적 연구</span> - 한 시점에 자료를 수집함(예: 현재 독거노인의 고립감 수준)</li><li><span class="k">종단적 연구</span> - 시간에 따라 반복해 조사함(시계열 분석, 패널조사 등)</li></ul></div>
  <div class="blk"><div class="hd">연구자료의 특성에 따른 분류<span class="chip s">5강</span></div>양적 · 질적 · 복합 연구
   <ul><li><span class="k">양적연구</span> - 모집단이 큰 경우 많은 인원을 대상으로 설문조사 등을 하여 비율 등으로 결과를 제시함</li><li><span class="k">질적연구</span> - 보통 5~6명 정도를 심층면접하여 경험과 이유를 깊이 파악함</li><li><span class="k">복합연구</span> - 양적연구와 질적연구를 함께 수행함</li></ul></div>
  <div class="blk"><div class="hd"><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span>연구방법에 따른 분류<span class="chip s">6강</span></div>
@@ -123,26 +130,26 @@ table.stk td[data-label]:not(:first-child){display:block}table.stk td[data-label
 <div class="blk"><div class="hd"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>집단수준 조사설계 <span class="chip s">6강</span></div>
  <div class="cols c3">
   <div class="cell"><div class="t"><span class="mk ms" title="2021 하계계절 연습문제 31번에 출제된 부분 / 2021 하계계절 연습문제 34번에 출제된 부분">📗</span>순수실험설계</div>통제집단 O · 무작위할당 O<div class="note">인과관계를 확인할 수 있는 가장 이상적인 방법</div></div>
-  <div class="cell"><div class="t"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>유사실험설계</div>통제집단 O · 무작위할당 X<div class="note">비동일 통제집단 설계, 시계열 설계</div></div>
-  <div class="cell"><div class="t"><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span>전실험설계</div>통제집단 X · 무작위할당 X<div class="note">인과관계를 강하게 주장하기에는 부족한 설계</div></div>
+  <div class="cell"><div class="t"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>유사실험설계</div>통제집단 O · 무작위할당 X<div class="note">비동일 통제집단 설계, 시계열 설계</div><div class="egx"><b>예</b>비동일 통제집단: A복지관과 B복지관 이용자는 무작위로 나눌 수 없으므로 A복지관에만 프로그램(X)을 개입하고 차이를 비교함<br>시계열: 저상버스 확대 전후 장애인의 월별 외출 빈도를 측정함(3, 4, 3, 5회 → 7, 8, 7, 9회)</div></div>
+  <div class="cell"><div class="t"><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span>전실험설계</div>통제집단 X · 무작위할당 X<div class="note">인과관계를 강하게 주장하기에는 부족한 설계</div><div class="egx"><b>예</b>단일집단 사전-사후: 선배시민 교육 프로그램 참여자를 3개월 교육 전후로 동일한 설문지로 조사함<br>단일집단 사후: 조사론을 수강한 학생의 조사에 대한 인식·태도를 10점 만점에 8점으로 측정해도 높고 낮음을 판단할 기준이 없음</div></div>
  </div></div>
 
-<div class="blk"><div class="hd"><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>단일사례 조사설계 <span class="chip s">6강</span></div>
+<div class="blk"><div class="hd"><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>단일사례 조사설계 <span class="chip s">6강</span> <span class="note" style="font-weight:400">예시: 휠체어 이용 장애인 노동자 김 씨의 월 지각 횟수</span></div>
  <div class="cols c4">
-  <div class="cell"><div class="t"><span class="mk ms" title="2021 하계계절 연습문제 27번에 출제된 부분">📗</span>AB</div>A(기초선 단계) → B(개입 단계)<br>가장 기본적인 유형임</div>
-  <div class="cell"><div class="t"><span class="mk mw" title="연습문제 35번에 출제된 부분">📕</span>ABAB</div>A → B → A → B</div>
-  <div class="cell"><div class="t">ABCD</div>A(기초선) → B → C → D(서로 다른 개입)</div>
-  <div class="cell"><div class="t"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>다중기초선</div>여러 사례에 개입 시작 시점을 달리 적용함</div>
+  <div class="cell"><div class="t"><span class="mk ms" title="2021 하계계절 연습문제 27번에 출제된 부분">📗</span>AB</div>A(기초선 단계) → B(개입 단계)<br>가장 기본적인 유형임<div class="egx"><b>예</b>출퇴근 유연근무제 적용 후 지각 횟수가 확실히 줄어듦</div></div>
+  <div class="cell"><div class="t"><span class="mk mw" title="연습문제 35번에 출제된 부분">📕</span>ABAB</div>A → B → A → B<div class="egx"><b>예</b>유연근무제를 폐지하면 지각이 다시 늘고 재개하면 다시 줄어드는지 봄</div></div>
+  <div class="cell"><div class="t">ABCD</div>A(기초선) → B → C → D(서로 다른 개입)<div class="egx"><b>예</b>B 유연근무제, C 보조공학기기(높낮이 조절 테이블) 지원, D 직무 재설계·재배치</div></div>
+  <div class="cell"><div class="t"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>다중기초선</div>여러 사례에 개입 시작 시점을 달리 적용함<div class="egx"><b>예</b>김 씨, 박 씨, 강 씨에 개입 시작 시점을 달리 적용함</div></div>
  </div></div>
 
 <div class="blk"><div class="hd">측정척도 <span class="chip s">8강</span> <span class="note" style="font-weight:400">척도와 측정도구 개발</span></div>
- <div class="cols" style="grid-template-columns:1fr 1.7fr 1fr 1fr">
-  <div class="cell"><div class="t"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="연습문제 45번에 출제된 부분">📕</span>명목척도</div>대상을 서로 다른 범주로 구분하기 위한 가장 기본적인 측정 방식이며 '포괄성'과 '상호배타성'을 바탕으로 함</div>
+ <div class="cols" style="grid-template-columns:1fr 2.6fr 1.1fr 0.9fr">
+  <div class="cell"><div class="t"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="연습문제 45번에 출제된 부분">📕</span>명목척도</div>대상을 서로 다른 범주로 구분하기 위한 가장 기본적인 측정 방식이며 '포괄성'과 '상호배타성'을 바탕으로 함<div class="egx"><b>예</b>귀하의 주거형태는 어떻게 되십니까? ① 자가 ② 월세 ③ 전세 ④ 자취 및 하숙 ⑤ 기타</div></div>
   <div class="cell"><div class="t"><span class="mk ms" title="2021 하계계절 연습문제 13번에 출제된 부분">📗</span><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>서열척도</div>
     <div class="cols c2" style="gap:6px">
-     <div class="cell h"><div class="t"><span class="mk ms" title="2021 하계계절 연습문제 15번에 출제된 부분">📗</span><span class="mk mw" title="연습문제 46번에 출제된 부분">📕</span>리커트척도</div>여러 문항의 응답점수를 합산해 응답자의 태도나 인식 수준을 하나의 점수로 나타내는 척도</div>
-     <div class="cell h"><div class="t"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>거트만척도</div>질문을 약한 수준에서 강한 수준으로 순서대로 배열해 응답자가 어느 수준까지 동의하는지 측정하는 척도</div></div></div>
-  <div class="cell"><div class="t"><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>의미분화척도</div>사물이나 개념의 의미를 측정하기 위한 척도로, 양극단에 서로 상반되는 형용사를 배치해 그 속성에 대한 평가를 하게 함</div>
+     <div class="cell h"><div class="t"><span class="mk ms" title="2021 하계계절 연습문제 15번에 출제된 부분">📗</span><span class="mk mw" title="연습문제 46번에 출제된 부분">📕</span>리커트척도</div>여러 문항의 응답점수를 합산해 응답자의 태도나 인식 수준을 하나의 점수로 나타내는 척도<div class="egx"><b>예</b>'복지의식' 측정: 국가는 모든 국민에게 최소한의 생활을 보장해야 한다 등의 문항에 ① 전혀 그렇지 않다 ~ ⑤ 매우 그렇다</div></div>
+     <div class="cell h"><div class="t"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>거트만척도</div>질문을 약한 수준에서 강한 수준으로 순서대로 배열해 응답자가 어느 수준까지 동의하는지 측정하는 척도<div class="egx"><b>예</b>외국인 노동자에 대한 인식: ① 우리나라에 사는 것 ② 우리 지역에 사는 것 ③ 우리 옆집에 사는 것 ④ 같은 집에 사는 것 ⑤ 결혼을 전제로 사귀는 것에 대해 '예/아니요'로 응답</div></div></div></div>
+  <div class="cell"><div class="t"><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>의미분화척도</div>사물이나 개념의 의미를 측정하기 위한 척도로, 양극단에 서로 상반되는 형용사를 배치해 그 속성에 대한 평가를 하게 함<div class="egx"><b>예</b>'알코올 중독자'에 대한 느낌: 비도덕적 ~ 도덕적, 아픈 ~ 건강한, 위험한 ~ 안전한, 의존적인 ~ 독립적인 사이에서 1~7 중 가까운 곳에 체크함</div></div>
   <div class="cell"><div class="t">나눔 척도</div>교수가 직접 개발한 척도(8강 척도 개발 과정의 사례)</div>
  </div></div>
 </div></div>
@@ -151,20 +158,20 @@ table.stk td[data-label]:not(:first-child){display:block}table.stk td[data-label
 <div class="r"><div class="cols" style="grid-template-columns:3fr 1fr">
  <div class="blk"><div class="hd">1차적 자료수집</div>
   <div class="cols c3">
-   <div class="cell"><div class="t"><span class="mk mw" title="연습문제 55번에 출제된 부분">📕</span><span class="mk ms" title="2021 하계계절 연습문제 24번에 출제된 부분">📗</span>설문조사</div>우편 설문조사, 전화 설문조사, 대면 설문조사, 전자(온라인) 설문조사</div>
-   <div class="cell"><div class="t"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk mw" title="연습문제 57번에 출제된 부분">📕</span><span class="mk ms" title="2021 하계계절 연습문제 26번에 출제된 부분">📗</span>면접</div>표준화 면접, 반(半)표준화 면접, 비표준화 면접</div>
-   <div class="cell"><div class="t"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="연습문제 58번에 출제된 부분">📕</span><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span>관찰</div>구조화 관찰, 비구조화 관찰, 참여 관찰, 비참여 관찰</div></div></div>
- <div class="blk"><div class="hd"><span class="mk mw" title="연습문제 59번에 출제된 부분">📕</span><span class="mk ms" title="2021 하계계절 연습문제 25번에 출제된 부분">📗</span>2차적 자료수집</div><div class="cell">기존 데이터를 활용<div class="note">(정부기관 통계자료, 선행연구 자료 등)</div></div></div>
+   <div class="cell"><div class="t"><span class="mk mw" title="연습문제 55번에 출제된 부분">📕</span><span class="mk ms" title="2021 하계계절 연습문제 24번에 출제된 부분">📗</span>설문조사</div>우편 설문조사, 전화 설문조사, 대면 설문조사, 전자(온라인) 설문조사<div class="egx"><b>예</b>대면 설문조사: 학교를 찾아가 학생들에게 설명하고 그 자리에서 조사함</div></div>
+   <div class="cell"><div class="t"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk mw" title="연습문제 57번에 출제된 부분">📕</span><span class="mk ms" title="2021 하계계절 연습문제 26번에 출제된 부분">📗</span>면접</div>표준화 면접, 반(半)표준화 면접, 비표준화 면접<div class="egx"><b>예</b>표준화: 현재의 주거생활에 만족하십니까?<br>반표준화: 시설에서 나와 지역사회에 정착하는 과정이 어떠셨습니까?<br>비표준화: 시설에서 나온 이후의 삶에 대해 자유롭게 이야기해 주시겠습니까?</div></div>
+   <div class="cell"><div class="t"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="연습문제 58번에 출제된 부분">📕</span><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span>관찰</div>구조화 관찰, 비구조화 관찰, 참여 관찰, 비참여 관찰<div class="egx"><b>예</b>동네 경로당에 가서 노인들이 서로 어떻게 관계를 형성하는지 관찰함</div></div></div></div>
+ <div class="blk"><div class="hd"><span class="mk mw" title="연습문제 59번에 출제된 부분">📕</span><span class="mk ms" title="2021 하계계절 연습문제 25번에 출제된 부분">📗</span>2차적 자료수집</div><div class="cell">기존 데이터를 활용<div class="note">(정부기관 통계자료, 선행연구 자료 등)</div><div class="egx"><b>예</b>한국복지패널, 장애인고용패널 등 패널데이터</div></div></div>
 </div></div></div>
 
 <div class="row"><div class="l"><div class="num">6</div><div class="nm">자료분석</div><span class="chip">11강</span> <span class="chip">12강</span> <span class="chip">13강</span><div class="note" style="margin-top:3px">자료분석 · 욕구조사 · 질적 연구방법</div></div>
 <div class="r"><div class="cols c3">
  <div class="blk"><div class="hd"><span class="mk mw" title="연습문제 67번에 출제된 부분">📕</span><span class="mk ms" title="2021 하계계절 연습문제 36번에 출제된 부분">📗</span>욕구조사 <span class="chip s">12강</span></div>
-  <ul><li>기존자료 활용</li><li>초점집단 면접(FGI)</li><li>델파이 기법</li><li>명목집단기법</li><li><span class="mk mw" title="연습문제 71번에 출제된 부분">📕</span>주요정보제공자</li><li>당사자와 당사자 조직</li><li>공청회와 지역사회 포럼</li><li>설문조사</li></ul></div>
+  <ul><li>기존자료 활용</li><li>초점집단 면접(FGI)</li><li>델파이 기법</li><li>명목집단기법<div class="egx"><b>예</b>5명이 지역사회 문제의 우선순위를 정함: 쓰레기 불법 투기, 빈곤 가구 증가, 미세먼지 증가, 주택 부족, 노숙자 증가 → 순위의 평균 점수를 내어 빈곤 가구 증가가 1순위</div></li><li><span class="mk mw" title="연습문제 71번에 출제된 부분">📕</span>주요정보제공자</li><li>당사자와 당사자 조직</li><li>공청회와 지역사회 포럼</li><li>설문조사</li></ul></div>
  <div class="blk"><div class="hd">양적자료분석 <span class="chip s">11강</span></div>
-  <ul><li>통계 패키지(SPSS, SAS, 스타타(Stata))</li><li><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="연습문제 64번에 출제된 부분 / 연습문제 65번에 출제된 부분">📕</span><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span>통계기법(현황 파악: 기술통계, 빈도분석 · 집단 간 차이: 차이분석 · 변수 간 관계: 관계분석)</li></ul></div>
- <div class="blk"><div class="hd">질적자료분석 <span class="chip s">13강</span></div>
-  <ul><li><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk ms" title="2021 하계계절 연습문제 42번에 출제된 부분">📗</span>사례연구</li><li><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk mw" title="연습문제 76번에 출제된 부분">📕</span>근거이론연구</li><li><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span><span class="mk mw" title="연습문제 77번에 출제된 부분">📕</span>현상학적 연구</li><li><span class="mk mw" title="연습문제 78번에 출제된 부분">📕</span>내러티브 연구</li><li>문화기술지 연구</li></ul></div>
+  <ul><li>통계 패키지(SPSS, SAS, 스타타(Stata))</li><li><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="연습문제 64번에 출제된 부분 / 연습문제 65번에 출제된 부분">📕</span><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span>통계기법(현황 파악: 기술통계, 빈도분석 · 집단 간 차이: 차이분석 · 변수 간 관계: 관계분석)<div class="egx"><b>예</b>복지서비스 이용 만족도 조사 — 기술통계: 전체 만족도 평균 4.3 / 빈도분석: 남성 60명, 여성 40명 / 차이분석: 장애 유형이나 성별에 따라 서비스 이용 여부가 다른가 / 관계분석: 서비스 이용 횟수와 만족도가 관계가 있는가(상관분석), 소득·연령 등이 만족도에 영향을 미치는가(회귀분석)</div></li></ul></div>
+ <div class="blk"><div class="hd">질적자료분석 <span class="chip s">13강</span> <span class="note" style="font-weight:400">예시: 홈리스 연구 질문</span></div>
+  <ul><li><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk ms" title="2021 하계계절 연습문제 42번에 출제된 부분">📗</span>사례연구<div class="egx"><b>예</b>A지역 홈리스 야학은 어떻게 운영되고 어떤 의미를 갖는가?</div></li><li><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk mw" title="연습문제 76번에 출제된 부분">📕</span>근거이론연구<div class="egx"><b>예</b>홈리스 당사자가 활동가가 되어 가는 과정은 어떻게 이루어지는가?</div></li><li><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span><span class="mk mw" title="연습문제 77번에 출제된 부분">📕</span>현상학적 연구<div class="egx"><b>예</b>거리에서 살아간다는 경험은 당사자에게 어떤 의미인가?</div></li><li><span class="mk mw" title="연습문제 78번에 출제된 부분">📕</span>내러티브 연구<div class="egx"><b>예</b>한 홈리스 당사자의 거리생활과 시민활동의 삶은 어떻게 이어져 왔는가?</div></li><li>문화기술지 연구<div class="egx"><b>예</b>거리 홈리스 공동체에는 어떤 관계·규칙·문화가 형성되어 있는가?</div></li></ul></div>
 </div></div></div>
 
 </div></div></div>

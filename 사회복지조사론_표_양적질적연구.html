@@ -82,6 +82,13 @@ h2.sec{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:17px;mar
 .ml{display:inline-block;font-weight:900;font-size:12px;border-radius:999px;padding:0 9px;margin-bottom:3px;background:var(--g);border:1px solid var(--line);color:var(--h1)}
 .ml.pro{color:var(--p)}.ml.con{color:var(--n)}
 .mc .sub{grid-template-columns:1fr}
+:root{--eg:#8a5a00;--egbg:#fbf1d6}
+:root[data-theme="dark"]{--eg:#e8c875;--egbg:#33291a}
+.egx{margin-top:6px;padding:4px 8px;border-left:3px solid var(--eg);background:var(--egbg);color:var(--ink);font-size:13px;line-height:1.55;font-weight:400}
+.egx b{color:var(--eg);margin-right:3px}
+td.lab.egl,.ml.egl{color:var(--eg)}
+td.egc{background:var(--egbg)}
+li>.egx{margin-bottom:4px}
 @media (max-width:760px){table.samp{display:none}.mcards{display:grid;gap:10px;margin:10px 0 16px}.gd{margin-bottom:0}}
 @media (max-width:760px){table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:auto}table.stk colgroup,table.stk thead{display:none}
 table.stk tr{border:1px solid var(--line);margin-bottom:10px;background:var(--cell)}table.stk td{border:0;border-top:1px solid var(--line)}table.stk td:first-child{border-top:0;background:var(--h1bg);text-align:left}
@@ -99,8 +106,8 @@ table.stk td[data-label]:not(:first-child){display:block}table.stk td[data-label
 <div class="cell"><div class="t">횡단적 연구</div>한 시점에 자료를 수집함(예: 현재 독거노인의 고립감 수준)</div>
 <div class="cell"><div class="t">종단적 연구</div>시간에 따라 반복해 조사함(시계열 분석, 패널조사 등)</div></div></div>
 <div class="blk" style="margin-top:10px"><div class="hd">연구자료의 특성</div><div class="cols c3">
-<div class="cell"><div class="t">양적연구</div>모집단이 큰 경우 많은 인원을 대상으로 설문조사 등을 하여 비율 등으로 결과를 제시함</div>
-<div class="cell"><div class="t">질적연구</div>보통 5~6명 정도를 심층면접하여 경험과 이유를 깊이 파악함</div>
+<div class="cell"><div class="t">양적연구</div>모집단이 큰 경우 많은 인원을 대상으로 설문조사 등을 하여 비율 등으로 결과를 제시함<div class="egx"><b>연구 질문 예</b>독거노인의 사회적 고립 수준은 어느 정도인가, 사회적 고립과 우울은 관계가 있는가, 고립에 영향을 미치는 요인은 무엇인가</div></div>
+<div class="cell"><div class="t">질적연구</div>보통 5~6명 정도를 심층면접하여 경험과 이유를 깊이 파악함<div class="egx"><b>연구 질문 예</b>독거노인이 경험하는 '혼자 산다는 것'은 어떤 의미인가, 사회적으로 고립되어 가는 과정에서 어떤 경험을 하는가</div></div>
 <div class="cell"><div class="t">복합연구</div>양적연구와 질적연구를 함께 수행함(양적연구는 개별 경험을 알기 어렵고, 질적연구는 일반화가 어려운 한계를 보완)</div></div></div>
 <div class="blk" style="margin-top:10px"><div class="hd">연구방법</div><div class="cols c2">
 <div class="cell"><div class="t">실험설계</div>실험집단과 통제집단을 두어 효과를 비교함</div>
@@ -124,32 +131,32 @@ table.stk td[data-label]:not(:first-child){display:block}table.stk td[data-label
 <div class="blk" style="margin-top:10px"><div class="hd"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>유사실험설계 <span class="note" style="font-weight:400">무작위 할당 미사용 · 통제집단 또는 다중측정 있음</span></div>
 <div class="cols c2">
 <div class="cell"><div class="t"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk mw" title="연습문제 34번에 출제된 부분">📕</span>비동일 통제집단 설계</div><pre class="dg">실험집단  Q1  X  Q2
-비교집단  Q3      Q4</pre><div class="note">사회복지실천현장에서 가장 많이 활용하는 조사설계</div></div>
-<div class="cell"><div class="t"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk ms" title="2021 하계계절 연습문제 35번에 출제된 부분">📗</span>시계열 설계</div><pre class="dg">Q1 Q2 Q3 Q4  X  Q5 Q6 Q7 Q8</pre><div class="note">하나의 집단을 개입 전후 여러 번 반복 측정함</div></div>
+비교집단  Q3      Q4</pre><div class="note">사회복지실천현장에서 가장 많이 활용하는 조사설계</div><div class="egx"><b>예</b>A복지관과 B복지관 이용자는 무작위로 나눌 수 없으므로 A복지관에만 프로그램(X)을 개입하고 차이를 비교함</div></div>
+<div class="cell"><div class="t"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk ms" title="2021 하계계절 연습문제 35번에 출제된 부분">📗</span>시계열 설계</div><pre class="dg">Q1 Q2 Q3 Q4  X  Q5 Q6 Q7 Q8</pre><div class="note">하나의 집단을 개입 전후 여러 번 반복 측정함</div><div class="egx"><b>예</b>저상버스 확대 전후 장애인의 월별 외출 빈도를 측정함(3, 4, 3, 5회 → 7, 8, 7, 9회)</div></div>
 </div></div>
 
 <div class="blk" style="margin-top:10px"><div class="hd"><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span>전실험설계(비실험설계) <span class="note" style="font-weight:400">무작위 할당 미사용 · 통제집단 또는 다중측정 없음 · 인과관계를 강하게 주장하기에는 부족한 설계</span></div>
 <div class="cols c2">
-<div class="cell"><div class="t">단일집단 사전-사후검사 설계</div><pre class="dg">한 집단  Q1  X  Q2</pre><div class="note">통제집단이 없는 단일집단이며 개입 전후를 비교함</div></div>
-<div class="cell"><div class="t">단일집단 사후검사 설계</div><pre class="dg">한 집단  X  Q</pre><div class="note">사전검사도 없이 개입 후 조사만 함</div></div>
+<div class="cell"><div class="t">단일집단 사전-사후검사 설계</div><pre class="dg">한 집단  Q1  X  Q2</pre><div class="note">통제집단이 없는 단일집단이며 개입 전후를 비교함</div><div class="egx"><b>예</b>선배시민 교육 프로그램 참여자를 3개월 교육 전후로 동일한 설문지로 조사함</div></div>
+<div class="cell"><div class="t">단일집단 사후검사 설계</div><pre class="dg">한 집단  X  Q</pre><div class="note">사전검사도 없이 개입 후 조사만 함</div><div class="egx"><b>예</b>조사론을 수강한 학생의 조사에 대한 인식·태도를 10점 만점에 8점으로 측정해도 높고 낮음을 판단할 기준이 없어 수강이 태도를 변화시켰다고 말하기 어려움</div></div>
 </div></div>
 
-<h2 class="sec"><span class="chip">6강</span><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk ms" title="2021 하계계절 연습문제 29번에 출제된 부분">📗</span>양적 연구의 유형 · 단일사례 조사설계</h2>
+<h2 class="sec"><span class="chip">6강</span><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span><span class="mk ms" title="2021 하계계절 연습문제 29번에 출제된 부분">📗</span>양적 연구의 유형 · 단일사례 조사설계 <span class="note" style="font-weight:400">예시: 휠체어 이용 장애인 노동자 김 씨의 월 지각 횟수</span></h2>
 <div class="cols c4">
-<div class="cell"><div class="t"><span class="mk ms" title="2021 하계계절 연습문제 27번에 출제된 부분">📗</span>AB 설계</div>A(기초선 단계) → B(개입 단계)<div class="note">가장 기본적인 유형</div></div>
-<div class="cell"><div class="t"><span class="mk mw" title="연습문제 35번에 출제된 부분">📕</span>ABAB 설계</div>A → B → A → B<div class="note">개입 효과를 더 명확히 확인함. 개입을 중단하는 과정에서 윤리성 문제가 있음</div></div>
-<div class="cell"><div class="t">ABCD 설계</div>A(기초선) → B → C → D(서로 다른 개입)<div class="note">개입의 종류를 바꿔가며 효과를 비교함</div></div>
-<div class="cell"><div class="t"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>다중기초선 설계</div>여러 사례에 개입 시작 시점을 달리 적용<div class="note">개입 시점이 달라도 개입 후 모두 변화하면 효과를 더 명확히 확인할 수 있음</div></div>
+<div class="cell"><div class="t"><span class="mk ms" title="2021 하계계절 연습문제 27번에 출제된 부분">📗</span>AB 설계</div>A(기초선 단계) → B(개입 단계)<div class="note">가장 기본적인 유형</div><div class="egx"><b>예</b>출퇴근 유연근무제 적용 후 지각 횟수가 확실히 줄어듦</div></div>
+<div class="cell"><div class="t"><span class="mk mw" title="연습문제 35번에 출제된 부분">📕</span>ABAB 설계</div>A → B → A → B<div class="note">개입 효과를 더 명확히 확인함. 개입을 중단하는 과정에서 윤리성 문제가 있음</div><div class="egx"><b>예</b>유연근무제를 폐지하면 지각이 다시 늘고 재개하면 다시 줄어드는지 봄</div></div>
+<div class="cell"><div class="t">ABCD 설계</div>A(기초선) → B → C → D(서로 다른 개입)<div class="note">개입의 종류를 바꿔가며 효과를 비교함</div><div class="egx"><b>예</b>B 유연근무제, C 보조공학기기(높낮이 조절 테이블) 지원, D 직무 재설계·재배치</div></div>
+<div class="cell"><div class="t"><span class="mk m4" title="2024 기말시험 후기에 나온 부분">4️⃣</span>다중기초선 설계</div>여러 사례에 개입 시작 시점을 달리 적용<div class="note">개입 시점이 달라도 개입 후 모두 변화하면 효과를 더 명확히 확인할 수 있음</div><div class="egx"><b>예</b>김 씨, 박 씨, 강 씨에 개입 시작 시점을 달리 적용함</div></div>
 </div>
 
 <h2 class="sec"><span class="chip">13강</span><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span>질적 연구의 유형(다섯 가지)</h2>
-<table class="stk"><colgroup><col style="width:30%"><col style="width:34%"><col style="width:36%"></colgroup>
-<thead><tr><th class="m">유형</th><th class="m">핵심 질문</th><th class="m">선택하는 경우</th></tr></thead><tbody>
-<tr><td class="lab" style="width:auto" data-label="유형"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk ms" title="2021 하계계절 연습문제 42번에 출제된 부분">📗</span>사례연구<br>(case study)</td><td data-label="핵심 질문">이 사례에서는 무슨 일이 일어나고 있는가, 그 일의 의미는 무엇인가</td><td data-label="선택하는 경우">단일 사례나 여러 사례에 대해 깊은 이해를 제공하려 할 때</td></tr>
-<tr><td class="lab" style="width:auto" data-label="유형"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk mw" title="연습문제 76번에 출제된 부분">📕</span>근거이론연구<br>(grounded theory study)</td><td data-label="핵심 질문">이 현상은 어떤 과정을 거쳐 일어나는가</td><td data-label="선택하는 경우">연구 참여자의 관점에서 현장 자료를 근거로 이론을 개발하려 할 때</td></tr>
-<tr><td class="lab" style="width:auto" data-label="유형"><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span><span class="mk mw" title="연습문제 77번에 출제된 부분">📕</span>현상학적 연구<br>(phenomenology study)</td><td data-label="핵심 질문">이 경험의 본질과 의미는 무엇인가</td><td data-label="선택하는 경우">체험한 현상의 본질을 기술하려 할 때</td></tr>
-<tr><td class="lab" style="width:auto" data-label="유형"><span class="mk mw" title="연습문제 78번에 출제된 부분">📕</span>내러티브 연구<br>(narrative study)</td><td data-label="핵심 질문">한 사람의 삶은 어떤 이야기로 구성되어 있는가</td><td data-label="선택하는 경우">개인적 경험에 대한 이야기, 개인의 인생을 탐색할 때</td></tr>
-<tr><td class="lab" style="width:auto" data-label="유형">문화기술지 연구<br>(민속지학 연구, ethnography study)</td><td data-label="핵심 질문">이 집단은 어떤 문화와 규칙을 공유하고 있는가</td><td data-label="선택하는 경우">공유된 문화의 패턴을 기술하고 해석하려 할 때</td></tr>
+<table class="stk"><colgroup><col style="width:22%"><col style="width:26%"><col style="width:24%"><col style="width:28%"></colgroup>
+<thead><tr><th class="m">유형</th><th class="m">핵심 질문</th><th class="m">선택하는 경우</th><th class="m">연구 예시(홈리스)</th></tr></thead><tbody>
+<tr><td class="lab" style="width:auto" data-label="유형"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk ms" title="2021 하계계절 연습문제 42번에 출제된 부분">📗</span>사례연구<br>(case study)</td><td data-label="핵심 질문">이 사례에서는 무슨 일이 일어나고 있는가, 그 일의 의미는 무엇인가</td><td data-label="선택하는 경우">단일 사례나 여러 사례에 대해 깊은 이해를 제공하려 할 때</td><td class="egc" data-label="연구 예시(홈리스)">A지역 홈리스 야학은 어떻게 운영되고 어떤 의미를 갖는가?</td></tr>
+<tr><td class="lab" style="width:auto" data-label="유형"><span class="mk m5" title="2025 기말시험 후기에 나온 부분">5️⃣</span><span class="mk mw" title="연습문제 76번에 출제된 부분">📕</span>근거이론연구<br>(grounded theory study)</td><td data-label="핵심 질문">이 현상은 어떤 과정을 거쳐 일어나는가</td><td data-label="선택하는 경우">연구 참여자의 관점에서 현장 자료를 근거로 이론을 개발하려 할 때</td><td class="egc" data-label="연구 예시(홈리스)">홈리스 당사자가 활동가가 되어 가는 과정은 어떻게 이루어지는가?</td></tr>
+<tr><td class="lab" style="width:auto" data-label="유형"><span class="mk y6" title="2026 기말시험 후기에 나온 부분"></span><span class="mk mw" title="연습문제 77번에 출제된 부분">📕</span>현상학적 연구<br>(phenomenology study)</td><td data-label="핵심 질문">이 경험의 본질과 의미는 무엇인가</td><td data-label="선택하는 경우">체험한 현상의 본질을 기술하려 할 때</td><td class="egc" data-label="연구 예시(홈리스)">거리에서 살아간다는 경험은 당사자에게 어떤 의미인가?</td></tr>
+<tr><td class="lab" style="width:auto" data-label="유형"><span class="mk mw" title="연습문제 78번에 출제된 부분">📕</span>내러티브 연구<br>(narrative study)</td><td data-label="핵심 질문">한 사람의 삶은 어떤 이야기로 구성되어 있는가</td><td data-label="선택하는 경우">개인적 경험에 대한 이야기, 개인의 인생을 탐색할 때</td><td class="egc" data-label="연구 예시(홈리스)">한 홈리스 당사자의 거리생활과 시민활동의 삶은 어떻게 이어져 왔는가?</td></tr>
+<tr><td class="lab" style="width:auto" data-label="유형">문화기술지 연구<br>(민속지학 연구, ethnography study)</td><td data-label="핵심 질문">이 집단은 어떤 문화와 규칙을 공유하고 있는가</td><td data-label="선택하는 경우">공유된 문화의 패턴을 기술하고 해석하려 할 때</td><td class="egc" data-label="연구 예시(홈리스)">거리 홈리스 공동체에는 어떤 관계·규칙·문화가 형성되어 있는가?</td></tr>
 </tbody></table>
 </div></div></div>
 <script>
