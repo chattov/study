@@ -221,6 +221,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:560px){.sp{flex-wrap:wrap}}
 .title h1{word-break:keep-all}
 .hide-y6 .y6b{display:none}
+.bmk{float:right;margin:-3px 0 0 8px;text-indent:0;border:0;background:none;padding:2px 4px;font-size:22px;line-height:1;color:var(--sub,#9a9a9a);cursor:pointer}
+.bmk.on{color:#f59e0b}
+.q.bmd{box-shadow:-4px 0 0 #f59e0b}
+#omrBody .orow.bmd .n::after{content:"★";color:#f59e0b;font-size:.75em;margin-left:2px}
+#bmBtn.b.main{background:#f59e0b;border-color:#f59e0b;color:#fff}
+.bm-only .q:not(.bmd),.bm-only .lh,.bm-only .ai:not(.bmd){display:none}
 .y6b{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:auto;height:auto;padding:0 10px 0 5px;background:#dc2626;color:#fff;font:700 11px/1.55 -apple-system,"Segoe UI",sans-serif;border-radius:3px 0 0 3px;clip-path:polygon(0 0,100% 0,76% 50%,100% 100%,0 100%);vertical-align:middle;margin:0 4px 0 2px;text-indent:0}
 </style>
 
@@ -245,6 +251,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <button class="b ghost" id="omrBtn" aria-controls="omr" aria-expanded="false">OMR 답안지</button>
       <button class="b ghost" id="themeBtn" title="화면 밝기 전환">다크</button>
       <button class="b ghost" id="y6Btn" title="출제표시(빨간 6 깃발) 숨기기" aria-label="출제표시 숨기기" style="padding-left:9px;padding-right:9px">📑</button>
+      <button class="b ghost" id="bmBtn" title="북마크한 문제만 보기" aria-label="북마크한 문제만 보기" aria-pressed="false" style="padding-left:9px;padding-right:9px">🔖</button>
       <button class="b ghost" id="resetBtn" title="표기한 답을 모두 지움">초기화</button>
       <button class="b" id="retryBtn" hidden>오답만 다시</button>
       <button class="b ghost" id="ungradeBtn" hidden title="표기한 답은 그대로 두고 채점 전 상태로 돌아갑니다">채점 전으로</button>
@@ -308,7 +315,7 @@ const keyText = q => q.sa ? q.sa.map(a => a[0]).join(', ') : CIRC[q.ans];
 
 // 상태: ans는 객관식이면 번호(0~3), 단답이면 칸별 글자 배열. ov는 '정답으로 인정'한 문항
 let S = {ans:{}, ov:{}, graded:false, sid:'', name:''};
-try{ const o = JSON.parse(store.get(KEY) || '{}') || {}; S.ans = o.ans || {}; S.ov = o.ov || {}; S.graded = !!o.graded; S.sid = o.sid || ''; S.name = o.name || ''; S.pos = o.pos || null; }catch(e){}
+try{ const o = JSON.parse(store.get(KEY) || '{}') || {}; S.ans = o.ans || {}; S.ov = o.ov || {}; S.graded = !!o.graded; S.sid = o.sid || ''; S.name = o.name || ''; S.pos = o.pos || null; S.bm = o.bm || {}; }catch(e){}
 const save = () => store.set(KEY, JSON.stringify(S));
 
 const answered = q => q.sa ? (Array.isArray(S.ans[q.no]) && S.ans[q.no].some(v => String(v).trim())) : S.ans[q.no] !== undefined;
@@ -362,7 +369,7 @@ function build(){
           `<input data-no="${q.no}" data-k="${k}" autocomplete="off" aria-label="${q.no}번 ${q.sa.length > 1 ? (k+1) + '번째 빈칸' : '답'}"><span class="rk"></span></li>`).join('') + `</ul>`
       : `<ul class="ops">` + q.opts.map((o,i) => `<li><button class="op" data-no="${q.no}" data-i="${i}"><span class="c">${i+1}</span><span class="tx">${esc(o)}</span></button></li>`).join('') + `</ul>`;
     html += `<div class="q" id="q${q.no}">` +
-      `<p class="qt"><span class="no">${q.no}.</span>${Y6.has(q.no)?'<span class="y6b" title="2026 기말시험 후기에 나온 부분">6</span>':''}${esc(q.text)}</p>` + box + body +
+      `<p class="qt"><span class="no">${q.no}.</span><button type="button" class="bmk" data-bm="${q.no}" aria-pressed="false" aria-label="${q.no}번 북마크" title="북마크">☆</button>${Y6.has(q.no)?'<span class="y6b" title="2026 기말시험 후기에 나온 부분">6</span>':''}${esc(q.text)}</p>` + box + body +
       (q.note ? `<p class="qnote">※ ${esc(q.note)}</p>` : '') +
       (q.sa ? `<button class="okbtn" data-ok="${q.no}" hidden>정답으로 인정</button>` : '') +
       `<br><a class="tolink" href="#a${q.no}">${q.no}번 정답 ↓</a>` + (q.nl ? `<a class="tolink nlink" href="노인복지론_강의노트.html${q.nl}" target="knou-note">강의노트 보기 ↗</a>` : '') +
@@ -771,6 +778,35 @@ render();syncNow();
   var v=false;try{v=localStorage.getItem(K)==='1'}catch(e){}
   on(v);
   if(b)b.onclick=function(){v=!v;on(v);try{localStorage.setItem(K,v?'1':'0')}catch(e){}};
+})();
+</script>
+<script>
+(function(){
+  var FK='bmonly-'+location.pathname,only=false;
+  try{only=localStorage.getItem(FK)==='1'}catch(e){}
+  function bm(){if(!S.bm||typeof S.bm!=='object')S.bm={};return S.bm}
+  function paintBm(){
+    var b=bm(),n=Object.keys(b).length;
+    document.querySelectorAll('.q').forEach(function(q){var on=!!b[q.id.slice(1)];q.classList.toggle('bmd',on);var k=q.querySelector('.bmk');if(k){k.textContent=on?'\u2605':'\u2606';k.classList.toggle('on',on);k.setAttribute('aria-pressed',on?'true':'false');}});
+    document.querySelectorAll('#omrBody .orow').forEach(function(r){r.classList.toggle('bmd',!!b[r.id.slice(1)])});
+    document.querySelectorAll('.ai').forEach(function(r){r.classList.toggle('bmd',!!b[r.id.slice(1)])});
+    if(only&&!n){only=false;try{localStorage.setItem(FK,'0')}catch(e){}}
+    document.body.classList.toggle('bm-only',only);
+    var t=document.getElementById('bmBtn');
+    if(t){t.textContent='\uD83D\uDD16'+(n||'');t.classList.toggle('main',only);t.setAttribute('aria-pressed',only?'true':'false');t.title=only?'전체 문제 보기':'북마크한 문제만 보기 (현재 '+n+'개)';}
+  }
+  document.addEventListener('click',function(e){
+    var k=e.target.closest&&e.target.closest('.bmk');
+    if(k){var no=k.getAttribute('data-bm'),b=bm();if(b[no])delete b[no];else b[no]=1;if(typeof save==='function')save();paintBm();return;}
+    var t=e.target.closest&&e.target.closest('#bmBtn');
+    if(t){
+      if(!only&&!Object.keys(bm()).length){if(typeof toast==='function')toast('북마크한 문제가 없습니다. 문제 번호 오른쪽 ☆를 눌러 표시하세요');return;}
+      only=!only;try{localStorage.setItem(FK,only?'1':'0')}catch(x){}
+      paintBm();window.scrollTo({top:0});
+    }
+  });
+  if(typeof paint==='function'){var _p=paint;paint=function(){_p.apply(this,arguments);paintBm();};}
+  paintBm();
 })();
 </script>
 </body>
