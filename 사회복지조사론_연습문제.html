@@ -198,6 +198,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 }
 .tolink.nlink{margin-left:12px;color:var(--blue)}
 .back.nlink{margin-left:10px}
+.hide-y6 .y6b{display:none}
 .y6b{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:auto;height:auto;padding:0 10px 0 5px;background:#dc2626;color:#fff;font:700 11px/1.55 -apple-system,"Segoe UI",sans-serif;border-radius:3px 0 0 3px;clip-path:polygon(0 0,100% 0,76% 50%,100% 100%,0 100%);vertical-align:middle;margin:0 4px 0 2px;text-indent:0}
 </style>
 
@@ -220,6 +221,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </div>
       <button class="b ghost" id="omrBtn" aria-controls="omr" aria-expanded="false">OMR 답안지</button>
       <button class="b ghost" id="themeBtn" title="화면 밝기 전환">다크</button>
+      <button class="b ghost" id="y6Btn" title="후기에서 나온 부분을 표시한 빨간 6 깃발을 숨기거나 다시 보입니다">출제표시 숨기기</button>
       <button class="b ghost" id="resetBtn" title="표기한 답을 모두 지움">초기화</button>
       <button class="b" id="retryBtn" hidden>오답만 다시</button>
       <button class="b ghost" id="ungradeBtn" hidden title="표기한 답은 그대로 두고 채점 전 상태로 돌아갑니다">채점 전으로</button>
@@ -676,6 +678,15 @@ async function syncNow(){if(!ls.get(TOK))return;if(busy){again=true;return;}busy
 let pt;function queuePush(){if(!ls.get(TOK))return;clearTimeout(pt);pt=setTimeout(syncNow,1500);}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow();});
 render();syncNow();
+})();
+</script>
+<script>
+(function(){
+  var K='y6hide',b=document.getElementById('y6Btn'),h=document.documentElement;
+  function on(v){h.classList.toggle('hide-y6',v);if(b){b.textContent=v?'출제표시 보이기':'출제표시 숨기기';b.setAttribute('aria-pressed',v?'true':'false');}}
+  var v=false;try{v=localStorage.getItem(K)==='1'}catch(e){}
+  on(v);
+  if(b)b.onclick=function(){v=!v;on(v);try{localStorage.setItem(K,v?'1':'0')}catch(e){}};
 })();
 </script>
 </body>
