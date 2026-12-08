@@ -201,8 +201,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hide-y6 .y6b{display:none}
 .bmk{float:right;margin:-3px 0 0 8px;text-indent:0;border:0;background:none;padding:2px 4px;font-size:22px;line-height:1;color:var(--sub,#9a9a9a);cursor:pointer}
 .bmk.on{color:#f59e0b}
+.bmk svg{display:block;width:20px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.bmk.on svg{fill:currentColor}
 .q.bmd{box-shadow:-4px 0 0 #f59e0b}
-#omrBody .orow.bmd .n::after{content:"★";color:#f59e0b;font-size:.75em;margin-left:2px}
+#omrBody .orow.bmd .n::after{content:"🔖";font-size:.7em;margin-left:2px}
 #bmBtn.b.main{background:#f59e0b;border-color:#f59e0b;color:#fff}
 .bm-only .q:not(.bmd),.bm-only .lh,.bm-only .ai:not(.bmd){display:none}
 .y6b{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:auto;height:auto;padding:0 10px 0 5px;background:#dc2626;color:#fff;font:700 11px/1.55 -apple-system,"Segoe UI",sans-serif;border-radius:3px 0 0 3px;clip-path:polygon(0 0,100% 0,76% 50%,100% 100%,0 100%);vertical-align:middle;margin:0 4px 0 2px;text-indent:0}
@@ -323,7 +325,7 @@ function build(){
       last = q.lec;
     }
     html += `<div class="q" id="q${q.no}">` +
-      `<p class="qt"><span class="no">${q.no}.</span><button type="button" class="bmk" data-bm="${q.no}" aria-pressed="false" aria-label="${q.no}번 북마크" title="북마크">☆</button>${Y6.has(q.no)?'<span class="y6b" title="2026 기말시험 후기에 나온 부분">6</span>':''}${esc(q.text)}</p>` +
+      `<p class="qt"><span class="no">${q.no}.</span><button type="button" class="bmk" data-bm="${q.no}" aria-pressed="false" aria-label="${q.no}번 북마크" title="북마크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>${Y6.has(q.no)?'<span class="y6b" title="2026 기말시험 후기에 나온 부분">6</span>':''}${esc(q.text)}</p>` +
       (q.passage ? `<div class="box"><span class="lb">&lt;${q.plabel === '보기' ? '보 기' : q.plabel === '사례' ? '사 례' : '자 료'}&gt;</span>${esc(q.passage)}</div>` : '') +
       `<ul class="ops">` + q.opts.map((o,i) => `<li><button class="op" data-no="${q.no}" data-i="${i}"><span class="c">${i+1}</span><span class="tx">${esc(o)}</span></button></li>`).join('') + `</ul>` +
       `<a class="tolink" href="#a${q.no}">${q.no}번 정답·해설 ↓</a>` + (q.note ? `<a class="tolink nlink" href="사회복지조사론_강의노트.html${q.note}" target="knou-note">강의노트 보기 ↗</a>` : '') +
@@ -703,7 +705,7 @@ render();syncNow();
   function bm(){if(!S.bm||typeof S.bm!=='object')S.bm={};return S.bm}
   function paintBm(){
     var b=bm(),n=Object.keys(b).length;
-    document.querySelectorAll('.q').forEach(function(q){var on=!!b[q.id.slice(1)];q.classList.toggle('bmd',on);var k=q.querySelector('.bmk');if(k){k.textContent=on?'\u2605':'\u2606';k.classList.toggle('on',on);k.setAttribute('aria-pressed',on?'true':'false');}});
+    document.querySelectorAll('.q').forEach(function(q){var on=!!b[q.id.slice(1)];q.classList.toggle('bmd',on);var k=q.querySelector('.bmk');if(k){k.classList.toggle('on',on);k.setAttribute('aria-pressed',on?'true':'false');}});
     document.querySelectorAll('#omrBody .orow').forEach(function(r){r.classList.toggle('bmd',!!b[r.id.slice(1)])});
     document.querySelectorAll('.ai').forEach(function(r){r.classList.toggle('bmd',!!b[r.id.slice(1)])});
     if(only&&!n){only=false;try{localStorage.setItem(FK,'0')}catch(e){}}
