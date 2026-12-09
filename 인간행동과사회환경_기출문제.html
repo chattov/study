@@ -224,8 +224,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes wflash{0%,65%{outline:3px solid var(--red);outline-offset:6px;background:rgba(200,30,30,.08)}100%{outline:3px solid transparent;outline-offset:6px;background:transparent}}
 
 /* 용어 바꿔보기 / 강의에 없는 문제 */
-mark.tm{background:#ffe27a;color:#2f2a23;border-radius:3px;padding:0 2px;cursor:help;font-weight:inherit}
-:root[data-theme="dark"] mark.tm{background:#6b5a14;color:#ffeeb0}
+mark.tm{background:rgba(120,120,120,.18);color:inherit;border-radius:3px;padding:0 2px;cursor:help;font-weight:inherit}
+:root[data-theme="dark"] mark.tm{background:rgba(200,200,200,.2);color:inherit}
 #termBtn[aria-pressed="true"]{background:var(--ink);color:var(--mark-ink)}
 .q.nl .qt,.q.nl .ops,.q.nl .tolink{opacity:.42}
 .q.nl .nlnote{display:inline-block;margin:0 0 6px 2.1em;padding:1px 9px;border:1px dashed var(--sub);border-radius:999px;font:500 12px/1.6 var(--f-ui);color:var(--sub)}
@@ -844,7 +844,7 @@ render();syncNow();
   var b=document.getElementById('termBtn');
   if(b)b.onclick=function(){
     on=!on;
-    if(on){apply();b.textContent='원래 용어로';if(typeof toast==='function')toast('강의노트 용어로 바꿔 보여 줍니다 ('+n+'곳, 노란 표시)')}
+    if(on){apply();b.textContent='원래 용어로';if(typeof toast==='function')toast('강의노트 용어로 바꿔 보여 줍니다 ('+n+'곳, 회색 표시)')}
     else{revert();b.textContent='용어 바꿔보기'}
     b.setAttribute('aria-pressed',on?'true':'false');
   };
