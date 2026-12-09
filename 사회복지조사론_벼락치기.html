@@ -137,75 +137,141 @@ table.nom{margin-left:0}
 table.nom th{background:var(--am);color:#fff}
 table.nom td{background:var(--egbg)}
 table.nom td:first-child{text-align:left}
-@media (max-width:760px){.two{grid-template-columns:1fr}.tbl-scroll table{table-layout:fixed}}
+
+:root{--lnb:#b3a88f}
+:root[data-theme="dark"]{--lnb:#3d4955}
+.hue1{--hc:#2b5fc7;--hb:#e6eefc;--on:#fff}
+.hue2{--hc:#1f7a52;--hb:#e0f3e9;--on:#fff}
+.hue3{--hc:#b4531a;--hb:#fde9db;--on:#fff}
+.hue4{--hc:#7a3fb0;--hb:#f0e5f9;--on:#fff}
+.hue5{--hc:#0f7f8c;--hb:#dcf2f5;--on:#fff}
+.hue6{--hc:#b0305a;--hb:#fce3eb;--on:#fff}
+:root[data-theme="dark"] .hue1{--hc:#8ab0ff;--hb:#1b2840;--on:#0e1013}
+:root[data-theme="dark"] .hue2{--hc:#6fd3a4;--hb:#15302a;--on:#0e1013}
+:root[data-theme="dark"] .hue3{--hc:#f0a07c;--hb:#3a2219;--on:#0e1013}
+:root[data-theme="dark"] .hue4{--hc:#c9a0f0;--hb:#2d2040;--on:#0e1013}
+:root[data-theme="dark"] .hue5{--hc:#6fd0dc;--hb:#112f33;--on:#0e1013}
+:root[data-theme="dark"] .hue6{--hc:#f08aaa;--hb:#3a1a26;--on:#0e1013}
+.sx{border:1px solid var(--lnb);border-left:7px solid var(--hc);border-radius:10px;background:var(--cell);padding:10px 14px 4px;margin:0 0 18px}
+.sx>h2.sec:first-child{margin:2px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--hc);color:var(--hc)}
+.sx h2.sec .chip{background:var(--hc);color:var(--on)}
+.sx>.ttl:first-child{margin:2px 0 10px;background:var(--hc);color:var(--on)}
+.sx>.dkh:first-child{margin:2px 0 10px;background:var(--hc);color:var(--on);border-radius:6px}
+.sx table.bp{margin-bottom:12px}
+table.bp th,table.bp td{border-color:var(--lnb)}
+table.bp .h{background:color-mix(in srgb,var(--hc) 20%,var(--cell));color:var(--hc)}
+table.bp .g{background:var(--hb)}
+table.bp .tt{background:var(--hc);color:var(--on)}
+table.bp .lb{background:var(--hc);color:var(--on);font-weight:900}
+table.bp td.b{color:var(--hc)}
+table.me th{background:var(--hc);color:var(--on)}
+.pt{background:var(--hb)}
+.pt::before{background:var(--hc);color:var(--on)}
+.pt.hl{background:none}
+.inf h3{color:var(--hc)}
+.sx .ttl small{color:inherit}
+.tm{font-weight:900;color:var(--hc)}
+.flow{display:flex;flex-wrap:wrap;gap:6px 5px;align-items:center;margin:6px 0 10px}
+.flow span{background:var(--hb);border:1px solid var(--hc);color:var(--ink);border-radius:8px;padding:3px 10px;font-weight:700;font-size:14px}
+.flow i{font-style:normal;color:var(--hc);font-weight:900}
+.flow b.fl{color:var(--hc);margin-right:4px}
+.subg{border-left:5px solid var(--hc);padding:2px 0 2px 10px;margin:10px 0 14px}
+.subg>.shd{background:var(--hc);color:var(--on);font-weight:900;font-size:16px;padding:4px 12px;border-radius:6px;margin:0 0 6px}
+.subg .inf{margin:0 0 8px}
+.bl{display:flex;gap:8px;align-items:baseline;margin:4px 0}
+.bl::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--hc);transform:translateY(-1px)}
+.badge i{border-color:var(--hc)}
+.badge span{background:var(--hc);color:var(--on)}
+.badge{margin:10px 0 6px}
+@media (max-width:760px){.two{grid-template-columns:1fr}.tbl-scroll table{table-layout:fixed}.sx{padding:8px 9px 2px;border-left-width:6px}}
 </style>
 </head><body>
 <div class="bar"><a href="./">← 공부방</a><span>사회복지조사론 벼락치기</span><button id="themeBtn" type="button">다크</button></div>
 <div class="wrap"><div class="sheet">
 <div class="top"><span class="no">벼락치기</span><h1>2026 사회복지조사론 벼락치기 — 이거라도 알아야 살아남는다</h1><small>사회복지조사론 (2026)</small></div>
-<div class="body"><h2 class="sec"><span class="chip">▣</span>인식론</h2><p class="pp">지식의 본질, 기능성, 근거와 정당성을 탐구하는 철학의 한 분야</p><p class="pp ind">※ 지식 : 무엇인가에 대해 아는 상태, 어떤 현상이나 설명을 사실이라고 ‘믿는’것</p>
-<h2 class="sec"><span class="chip">▣</span>인식론 구성요소</h2><p class="pp">인식주체, 인식대상, 인식내용 ➤ 패러다임(인식의 체계, 이론적인 틀)</p>
-<h2 class="sec"><span class="chip">▣</span>인식론적 접근방법</h2>
+<div class="body"><section class="sx hue1"><h2 class="sec"><span class="chip">▣</span>인식론</h2><p class="pp">지식의 본질, 기능성, 근거와 정당성을 탐구하는 철학의 한 분야</p><p class="pp ind"><span class="tm">※ 지식</span> : 무엇인가에 대해 아는 상태, 어떤 현상이나 설명을 사실이라고 ‘믿는’것</p>
+</section>
+<section class="sx hue1"><h2 class="sec"><span class="chip">▣</span>인식론 구성요소</h2><div class="flow"><span>인식주체</span><span>인식대상</span><span>인식내용</span><i>➤</i><span>패러다임(인식의 체계, 이론적인 틀)</span></div>
+</section>
+<section class="sx hue1"><h2 class="sec"><span class="chip">▣</span>인식론적 접근방법</h2>
 <table class="bp"><colgroup><col style="width:16%"><col style="width:28%"><col style="width:28%"><col style="width:28%"></colgroup><tr><td colspan="4" class="tt">인식론적 접근방법</td></tr><tr><td class="g"></td><td class="h">실증주의</td><td class="h">해석주의</td><td class="h">비판주의</td></tr><tr><td class="h">핵심<br>질문</td><td>원인과 결과는 무엇인가</td><td>당사자는 어떻게<br>경험하고 해석하는가</td><td>어떤 권력과 구조가<br>작동하는가</td></tr><tr><td class="h">연구<br>초점</td><td>측정, 설명, 예측</td><td>의미, 경험, 맥락</td><td>불평등, 억압, 변화</td></tr></table>
 <table class="bp"><colgroup><col style="width:50%"><col style="width:50%"></colgroup><tr><td colspan="2" class="tt">연역적 VS 귀납적</td></tr><tr><td class="h">연역적 (경험주의)</td><td class="h">귀납적 (해석주의) : 사례관찰→보편적 이론</td></tr><tr><td>이론▷가설▷개념측정▷자료수집▷가설검증</td><td>사례관찰▷공통유형발견▷개념 및 잠정적 이론 형성</td></tr><tr><td>기존 이론 활용</td><td>이론적 배경 없이 실시 가능</td></tr><tr><td>설명적 성격 (보수적)</td><td>탐색적 성격</td></tr><tr><td>연구결과를 <b>일반화</b>하는데 목적이 있음</td><td><b>특정집단 또는 주제</b>에 대해 구체적이고 상세한 내용을 밝히는 데 목적이 있음</td></tr></table>
-<div class="ttl">증거기반실천<small>(EBP:evidence-based practice)</small></div>
+</section>
+<section class="sx hue5"><div class="ttl">증거기반실천<small>(EBP:evidence-based practice)</small></div>
 <p class="pp">증거기반실천(EBP)이란 체계적이고 과학적인 증거를 기반으로 해서 최선의 연구 증거를 기반으로 문제해결을 발견하는 과정이고 방법이다. 증거기반의학에서 시작. 실천가가 이용 가능한 최선의 연구증거에 비추어 실천에 관한 결정을 내리는 과정. 사회복지사는 과학적인 근거를 수집하고 활용.</p>
-<h2 class="sec"><span class="chip">▣</span>증거기반실천 3요소</h2><p class="pp">실천가의 전문성, 최선의 연구증거, 클라이언트의 특성</p>
-<p class="pp"><b>증거기반실천 과정</b> : ①질문만들기→②증거찾기→③발견한 증거와 관련연구 검토→④증거기반개입결정→⑤증거기반실천적용→⑥평가 및 피드백</p>
+</section>
+<section class="sx hue5"><h2 class="sec"><span class="chip">▣</span>증거기반실천 3요소</h2><div class="flow"><span>실천가의 전문성</span><span>최선의 연구증거</span><span>클라이언트의 특성</span></div>
+<div class="flow"><b class="fl">증거기반실천 과정 :</b><span>①질문만들기</span><i>→</i><span>②증거찾기</span><i>→</i><span>③발견한 증거와 관련연구 검토</span><i>→</i><span>④증거기반개입결정</span><i>→</i><span>⑤증거기반실천적용</span><i>→</i><span>⑥평가 및 피드백</span></div>
 <table class="bp"><colgroup><col style="width:50%"><col style="width:50%"></colgroup><tr><td colspan="2" class="tt">증거 찾기</td></tr><tr><td class="h">상향식 전략</td><td class="h">하향식 전략</td></tr><tr><td>질문관련 증거 제공하는<br>거의 모든 출처 찾는 방법</td><td>다른 사람이 이미 수행한<br>증거기반 조사연구결과에 의존</td></tr></table>
-<h2 class="sec"><span class="chip">▣</span>윤리적 쟁점</h2>
-<p class="pp">①연구참여자의 시간과 에너지 ②자발적참여 ③연구문제은폐 ④연구참여자에 대한 위해 방지<br>⑤익명성과 비밀보장 ⑥연구자의 신분 숨기기 ⑦ 분석과 보고</p>
-<p class="pp ind">※ 뉘른베르크 강령 : 세계최초윤리강령. 실험대상이 되는 사람의 자발적인 동의는 절대 필수적이다.</p>
-<p class="pp ind">※ 벨몬트보고서 : 인간존중의 원칙, 선행의 원칙, 정의의 원칙</p>
-<p class="pp ind">※ IRB : 기관생명윤리위원회</p>
-<p class="pp ind">리머의 윤리적 의사결정, 메티슨의 윤리적 의사결정모델</p>
-<h2 class="sec"><span class="chip">▣</span>사회복지조사의 과정</h2>
-<p class="pp">연구문제(문제제기)➤조사설계➤자료수집➤자료분석➤보고서작성</p>
-<div class="tbl-scroll"><table class="bp wide" style="--mw:920px"><colgroup><col style="width:6.12%"><col style="width:5.10%"><col style="width:6.12%"><col style="width:7.14%"><col style="width:7.14%"><col style="width:6.12%"><col style="width:6.12%"><col style="width:6.12%"><col style="width:9.18%"><col style="width:6.12%"><col style="width:6.12%"><col style="width:6.12%"><col style="width:6.12%"><col style="width:9.18%"><col style="width:7.14%"></colgroup><tr><td class="hp">연구<br>문제</td><td colspan="3" class="g">질문이나 착상 ➤</td><td colspan="4" class="g">조사연구문제로의 전환 ➤</td><td colspan="4" class="g">문헌고찰 ➤<br>이미 알려져 있는 연구주제 및 내용을 확인</td><td colspan="3" class="g">연구문제의 적절성</td></tr><tr><td rowspan="2" class="hp">가설</td><td colspan="7" class="h">대립가설 = 연구가설</td><td colspan="7" class="h">영가설 = 귀무가설</td></tr><tr><td colspan="7">연구자 주장이 담긴 이론으로부터 도출된 가설</td><td colspan="7">대립가설을 기각하기 위해 설정하는 가설</td></tr><tr><td rowspan="5" class="hp">조사<br>설계</td><td rowspan="5" class="g">횡단<br>/<br>종단</td><td rowspan="5" class="g">양적·질적<br>/<br>복합</td><td colspan="6" class="h">실험설계<br>(인과관계증명, 기관프로그램에 사용)</td><td colspan="6" class="h">비실험설계</td></tr><tr><td colspan="6" class="g">집단수준 조사설계</td><td colspan="6" class="g">단일사례 조사설계</td></tr><tr><td colspan="2" class="h">순수실험</td><td colspan="3" class="h">유사실험</td><td class="h">전실험</td><td colspan="2" class="h">AB</td><td colspan="2" class="h">ABAB</td><td class="h">ABCD</td><td class="h">다중<br>기초선</td></tr><tr><td colspan="2" rowspan="2">통제집단 <b>O</b><br>무작위할당 <b>O</b><br>통제집단의 사전/사후<br>솔로몬4집단<br><b>인과관계를 확인가능한 가장 이상적</b></td><td colspan="3">통제집단 <b>O</b><br>무작위할당 <b>X</b></td><td rowspan="2">통제집단 <b>X</b><br>무작위할당 <b>X</b><br>단일집단의 사전/사후<br><b>인과관계를 말하기에는 가장 부족</b></td><td colspan="2" rowspan="2">가장 기본유형<br>많이사용<br>기초선A→개입B</td><td colspan="2" rowspan="2">기초선A→개입B<br>→기초선A→개입B</td><td rowspan="2">기초선A→개입B<br>→다른 개입C<br>→또다른개입D</td><td rowspan="2">개입시기<br>다르게 해서 조사함</td></tr><tr><td colspan="2">비동일통제<br>집단설계</td><td>시계열설계</td></tr><tr><td rowspan="2" class="hp">자료<br>수집</td><td colspan="7" class="h">1차적 자료수집</td><td colspan="7" class="h">2차적 자료수집</td></tr><tr><td colspan="7">설문지, 관찰, 면접</td><td colspan="7">기존 데이터 활용 (통계자료, 선행연구자료 등)</td></tr><tr><td rowspan="2" class="hp">자료<br>분석</td><td colspan="5" class="h">욕구분석</td><td colspan="4" class="h">양적 자료 분석</td><td colspan="5" class="h">질적 자료 분석</td></tr><tr><td colspan="5">초점집단면접(FGI)→6~8명대화토론<br>델파이기법→전문가들 합의<br>명목집단기법, 기존자료활용<br>설문조사(익명성보장)</td><td colspan="4">통계프로그램 SPSS(크론바흐알파), SAS, Stata<br>빈도분석→변수에 대한 기초정보제공<br>교차분석, 분산분석, 카이제곱→집단간차이<br>회귀분석, 관계분석→변수간 관계성<br>기술통계→평균</td><td colspan="5">사례연구,<br>근거이론연구(코딩),<br>현상학적연구(여러사람),<br>내러티브연구(한사람),<br>문화기술지연구, 녹취 자료</td></tr></table></div>
-<h2 class="sec"><span class="chip">▣</span>인과관계</h2>
+</section>
+<section class="sx hue4"><h2 class="sec"><span class="chip">▣</span>윤리적 쟁점</h2>
+<div class="flow"><span>①연구참여자의 시간과 에너지</span><span>②자발적참여</span><span>③연구문제은폐</span><span>④연구참여자에 대한 위해 방지</span><span>⑤익명성과 비밀보장</span><span>⑥연구자의 신분 숨기기</span><span>⑦ 분석과 보고</span></div>
+<p class="pp ind"><span class="tm">※ 뉘른베르크 강령</span> : 세계최초윤리강령. 실험대상이 되는 사람의 자발적인 동의는 절대 필수적이다.</p>
+<p class="pp ind"><span class="tm">※ 벨몬트보고서</span> : 인간존중의 원칙, 선행의 원칙, 정의의 원칙</p>
+<p class="pp ind"><span class="tm">※ IRB</span> : 기관생명윤리위원회</p>
+<div class="bl"><span>리머의 윤리적 의사결정, 메티슨의 윤리적 의사결정모델</span></div>
+</section>
+<section class="sx hue3"><h2 class="sec"><span class="chip">▣</span>사회복지조사의 과정</h2>
+<div class="flow"><span>연구문제(문제제기)</span><i>➤</i><span>조사설계</span><i>➤</i><span>자료수집</span><i>➤</i><span>자료분석</span><i>➤</i><span>보고서작성</span></div>
+<div class="tbl-scroll"><table class="bp wide" style="--mw:870px"><colgroup><col style="width:6.12%"><col style="width:5.10%"><col style="width:6.12%"><col style="width:7.14%"><col style="width:7.14%"><col style="width:6.12%"><col style="width:6.12%"><col style="width:6.12%"><col style="width:9.18%"><col style="width:6.12%"><col style="width:6.12%"><col style="width:6.12%"><col style="width:6.12%"><col style="width:9.18%"><col style="width:7.14%"></colgroup><tr><td class="lb">연구<br>문제</td><td colspan="3" class="g">질문이나 착상 ➤</td><td colspan="4" class="g">조사연구문제로의 전환 ➤</td><td colspan="4" class="g">문헌고찰 ➤<br>이미 알려져 있는 연구주제 및 내용을 확인</td><td colspan="3" class="g">연구문제의 적절성</td></tr><tr><td rowspan="2" class="lb">가설</td><td colspan="7" class="h">대립가설 = 연구가설</td><td colspan="7" class="h">영가설 = 귀무가설</td></tr><tr><td colspan="7">연구자 주장이 담긴 이론으로부터 도출된 가설</td><td colspan="7">대립가설을 기각하기 위해 설정하는 가설</td></tr><tr><td rowspan="5" class="lb">조사<br>설계</td><td rowspan="5" class="g">횡단<br>/<br>종단</td><td rowspan="5" class="g">양적·질적<br>/<br>복합</td><td colspan="6" class="h">실험설계<br>(인과관계증명, 기관프로그램에 사용)</td><td colspan="6" class="h">비실험설계</td></tr><tr><td colspan="6" class="g">집단수준 조사설계</td><td colspan="6" class="g">단일사례 조사설계</td></tr><tr><td colspan="2" class="h">순수실험</td><td colspan="3" class="h">유사실험</td><td class="h">전실험</td><td colspan="2" class="h">AB</td><td colspan="2" class="h">ABAB</td><td class="h">ABCD</td><td class="h">다중<br>기초선</td></tr><tr><td colspan="2" rowspan="2">통제집단 <b>O</b><br>무작위할당 <b>O</b><br>통제집단의 사전/사후<br>솔로몬4집단<br><b>인과관계를 확인가능한 가장 이상적</b></td><td colspan="3">통제집단 <b>O</b><br>무작위할당 <b>X</b></td><td rowspan="2">통제집단 <b>X</b><br>무작위할당 <b>X</b><br>단일집단의 사전/사후<br><b>인과관계를 말하기에는 가장 부족</b></td><td colspan="2" rowspan="2">가장 기본유형<br>많이사용<br>기초선A→개입B</td><td colspan="2" rowspan="2">기초선A→개입B<br>→기초선A→개입B</td><td rowspan="2">기초선A→개입B<br>→다른 개입C<br>→또다른개입D</td><td rowspan="2">개입시기<br>다르게 해서 조사함</td></tr><tr><td colspan="2">비동일통제<br>집단설계</td><td>시계열설계</td></tr><tr><td rowspan="2" class="lb">자료<br>수집</td><td colspan="7" class="h">1차적 자료수집</td><td colspan="7" class="h">2차적 자료수집</td></tr><tr><td colspan="7">설문지, 관찰, 면접</td><td colspan="7">기존 데이터 활용 (통계자료, 선행연구자료 등)</td></tr><tr><td rowspan="2" class="lb">자료<br>분석</td><td colspan="5" class="h">욕구분석</td><td colspan="4" class="h">양적 자료 분석</td><td colspan="5" class="h">질적 자료 분석</td></tr><tr><td colspan="5">초점집단면접(FGI)→6~8명대화토론<br>델파이기법→전문가들 합의<br>명목집단기법, 기존자료활용<br>설문조사(익명성보장)</td><td colspan="4">통계프로그램 SPSS(크론바흐알파), SAS, Stata<br>빈도분석→변수에 대한 기초정보제공<br>교차분석, 분산분석, 카이제곱→집단간차이<br>회귀분석, 관계분석→변수간 관계성<br>기술통계→평균</td><td colspan="5">사례연구,<br>근거이론연구(코딩),<br>현상학적연구(여러사람),<br>내러티브연구(한사람),<br>문화기술지연구, 녹취 자료</td></tr></table></div>
+</section>
+<section class="sx hue2"><h2 class="sec"><span class="chip">▣</span>인과관계</h2>
 <p class="pp">어떤 변수(독립변수)가 원인이 되어 다른 변수(종속변수)의 변화에 영향을 미치는 관계</p>
 <p class="pp">내적타당도는 종속변수의 변화가 독립변수에 의해 일어난것인가를 확신하는 정도이다</p>
-<h2 class="sec"><span class="chip">▣</span>인과관계 성립 3요건</h2><p class="pp">공변성, 시간의 우선성, 외부설명의 통제</p>
+</section>
+<section class="sx hue2"><h2 class="sec"><span class="chip">▣</span>인과관계 성립 3요건</h2><div class="flow"><span>공변성</span><span>시간의 우선성</span><span>외부설명의 통제</span></div>
 <table class="bp"><colgroup><col style="width:50%"><col style="width:50%"></colgroup><tr><td class="h">내적타당도 ➤ 인과성 확인</td><td class="h">외적타당도<br>➤ 일반화와 관련</td></tr><tr><td>인과성을 확인하는 정도</td><td rowspan="2">외적 타당도를 높이는 법 → <b>반복 측정</b>이 가장 효과적</td></tr><tr><td>내적타당도가 높으면 인과관계를 확신하는 연구임</td></tr></table>
-<h2 class="sec"><span class="chip">▣</span>신뢰도와 타당도와의 관계</h2>
-<p class="pp ind">· 신뢰도는 측정을 반복했을 때 결과가 동일한 정도임</p>
-<p class="pp ind">· 신뢰도가 높으면 예측가능성이 높아짐</p>
-<p class="pp ind">· 신뢰도와 타당도가 항상 정적 관계를 갖는 것은 아님</p>
-<p class="pp ind">· 신뢰도가 높아도 타당도는 낮을 수 있음</p>
-<p class="pp ind">· 타당도가 높다면 어느정도 신뢰도가 있다고 볼 수 있음</p>
-<p class="pp ind">· 타당도와 신뢰도는 비대칭관계</p>
-<h2 class="sec">신뢰도 – 측정의 일관성</h2>
+</section>
+<section class="sx hue4"><h2 class="sec"><span class="chip">▣</span>신뢰도와 타당도와의 관계</h2>
+<div class="bl"><span>신뢰도는 측정을 반복했을 때 결과가 동일한 정도임</span></div>
+<div class="bl"><span>신뢰도가 높으면 예측가능성이 높아짐</span></div>
+<div class="bl"><span>신뢰도와 타당도가 항상 정적 관계를 갖는 것은 아님</span></div>
+<div class="bl"><span>신뢰도가 높아도 타당도는 낮을 수 있음</span></div>
+<div class="bl"><span>타당도가 높다면 어느정도 신뢰도가 있다고 볼 수 있음</span></div>
+<div class="bl"><span>타당도와 신뢰도는 비대칭관계</span></div>
+<div class="subg hue1"><div class="shd">신뢰도 – 측정의 일관성</div>
 <div class="inf"><h3>1) 검사-재검사 신뢰도</h3><div class="pt">시간적 일관성 측정</div><div class="pt">동일한 측정도구 사용하여 동일한 대상을 측정을 시점 달리하여 두 번 측정한 다음, 측정 결과를 비교하는 방법</div><div class="pt">측정시점 사이 간격 고려(일반적으로 2주)</div></div>
 <div class="inf"><h3>2) 유사양식 신뢰도</h3><div class="pt">유사한 측정도구 두 개를 사용하여 측정</div><div class="pt">유사한 측정도구 개발이 쉽지 않음</div></div>
 <div class="inf"><h3>3) 관찰자간 신뢰도</h3><div class="pt">두 명 이상의 관찰자가 동일한 내용을 측정하고, 그 결과가 동일하거나 유사한 경우 신뢰도가 확보되었다고 판단</div></div>
 <div class="inf"><h3>4) 내적 일관성 신뢰도</h3><div class="pt">가장 일반적으로 사용되는 신뢰도</div><div class="pt">척도 내 문항들의 상관관계 분석</div><div class="pt hl">SPSS등 통계프로그램 통해 분석(크론바흐알파, α)</div></div>
-<h2 class="sec">타당도 – 측정의 정확성</h2>
+</div><div class="subg hue2"><div class="shd">타당도 – 측정의 정확성</div>
 <div class="inf"><h3>1) 액면타당도</h3><div class="pt">개념 측정 지표가 표면적으로 그 개념을 측정하고 있는가에 중점</div><div class="pt">손쉬운 방법이긴 하나 가장 낮은 수준의 타당도 검증방법</div></div>
 <div class="inf"><h3>2) 내용타당도</h3><div class="pt">측정도구가 측정하고자 하는 내용을 충실히 담고 있는지를 파악</div><div class="pt">개발 중인 척도 문항에 대해 전문가의 판단을 구하는 것이 일반적 방법</div></div>
 <div class="inf"><h3>3) 기준타당도</h3><div class="pt">경험적으로 타당도 검증(이미 믿을 만한 기준과 비교)</div><div class="two"><div><b>① 동시타당도</b>평가 대상인 척도와 기준이 되는 측정도구를 동일 조사대상자에게 동시 적용한 다음 둘 사이 상관관계 분석</div><div><b>② 예측타당도</b>현재 상태로부터 미래의 상태 변화를 예측해 내는 측정도구의 능력이 어느 정도인가를 진단</div></div></div>
 <div class="inf"><h3>4) 구성타당도</h3><div class="pt">측정되는 개념이 전반적인 이론적 틀 속에서 다른 개념과 실제적·논리적으로 관련성을 가지고 있는 정도를 검증</div><div class="pt hl">통계학적으로 ‘요인분석’ 통해 검증</div></div>
-<h2 class="sec"><span class="chip">▣</span>척도</h2>
+</div>
+</section>
+<section class="sx hue6"><h2 class="sec"><span class="chip">▣</span>척도</h2>
 <div class="tbl-scroll"><table class="bp wide" style="--mw:720px"><colgroup><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup><tr><td colspan="2" class="h">명목수준</td><td colspan="2" class="h">서열수준</td><td class="h">등간수준</td></tr><tr><td colspan="2" class="g">다른가?</td><td colspan="2" class="g">누가 더 높은가?</td><td class="g">얼마나 차이가 나는가?</td></tr><tr><td colspan="2" class="b">명목척도</td><td colspan="2" class="b">서열척도</td><td class="b">의미분화척도</td></tr><tr><td colspan="2">대상을 서로 다른 범주로 구분하기 위한 가장 기본적인 측정방식</td><td class="g"><b>리커트</b></td><td class="g"><b>거트만</b></td><td>사물이나 개념의<br>의미를 측정</td></tr><tr><td><b>포괄성</b><br>(기타문항)</td><td><b>상호배타성</b><br>(OO세~OO세미만)</td><td>순위척도<br>응답점수 합산<br>사회조사에서<br>많이사용</td><td>약한수준에서<br>강한수준으로<br>순서배열<br>응답의 일관성중요</td><td>양극단에 서로 상반되는<br>형용사배치</td></tr></table></div>
-<h2 class="sec"><span class="chip">▣</span>척도 개발과정</h2>
-<p class="pp">①개념정의→②하위영역구성→③문항개발→④질문 전문가검토, 예비조사, 최종적도구성→⑤실제조사→⑥좋은 척도인지 검증</p>
-<div class="dkh">측정오류의 확인</div><div class="pt">측정결과가 어느 정도 정확하게 측정 대상을 반영하고 있는지를 나타내는 것 : 신뢰도, 타당도</div><table class="bp me"><colgroup><col style="width:30%"><col style="width:40%"><col style="width:30%"></colgroup><tr><th>오류</th><th>설명</th><th>주로 영향 받는 것</th></tr><tr><td class="b">무작위오류</td><td>측정값이 일정치 않음</td><td>신뢰도</td></tr><tr><td class="b">체계적오류</td><td>계속 한쪽으로 치우침</td><td>타당도</td></tr></table>
+</section>
+<section class="sx hue6"><h2 class="sec"><span class="chip">▣</span>척도 개발과정</h2>
+<div class="flow"><span>①개념정의</span><i>→</i><span>②하위영역구성</span><i>→</i><span>③문항개발</span><i>→</i><span>④질문 전문가검토, 예비조사, 최종적도구성</span><i>→</i><span>⑤실제조사</span><i>→</i><span>⑥좋은 척도인지 검증</span></div>
+</section>
+<section class="sx hue1"><div class="dkh">측정오류의 확인</div><div class="pt">측정결과가 어느 정도 정확하게 측정 대상을 반영하고 있는지를 나타내는 것 : 신뢰도, 타당도</div><table class="bp me"><colgroup><col style="width:30%"><col style="width:40%"><col style="width:30%"></colgroup><tr><th>오류</th><th>설명</th><th>주로 영향 받는 것</th></tr><tr><td class="b">무작위오류</td><td>측정값이 일정치 않음</td><td>신뢰도</td></tr><tr><td class="b">체계적오류</td><td>계속 한쪽으로 치우침</td><td>타당도</td></tr></table>
 <div class="tbl-scroll"><table class="bp wide" style="--mw:860px"><colgroup><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"></colgroup><tr><td colspan="2" class="h">측정오류</td><td colspan="4" class="hp">신뢰도</td><td colspan="4" class="hn">타당도</td></tr><tr><td class="g">체계적<br>오류</td><td class="g">무작위<br>오류</td><td class="g">검사-재검사</td><td class="g">유사양식</td><td class="g">관찰자간</td><td class="g">내적일관성</td><td class="g">액면타당도</td><td class="g">내용타당도</td><td class="g">기준타당도</td><td class="g">구성타당도</td></tr><tr><td>측정값 한쪽으로 치우침 (<b>타당도</b>)</td><td>측정값이 일정하지 않음 (<b>신뢰도</b>)</td><td>동일한 측정도구, 시간적 일관성 측정</td><td>개발 어려움</td><td>두명이상관찰자</td><td>가장일반적<br>SPSS,크론바흐알파</td><td>손쉬운 방법<br>가장 낮은수준</td><td>전문가의 판단요구</td><td>경험적검증(동시타당도,예측타당도)</td><td>통계학적 요인분석</td></tr></table></div>
-<h2 class="sec"><span class="chip">▣</span>표본</h2>
+</section>
+<section class="sx hue2"><h2 class="sec"><span class="chip">▣</span>표본</h2>
 <div class="tbl-scroll"><table class="bp wide" style="--mw:860px"><colgroup><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"></colgroup><tr><td colspan="5" class="hp">확률표본(객관적확률로추출)</td><td colspan="4" class="hn">비확률표본(표본명부 비확보, 모집단 소재불분명)</td></tr><tr><td class="g">단순무작위<br>표본추출</td><td class="g">체계적<br>표본추출</td><td colspan="2" class="g">층화<br>(집단층을나눔)<br>표본추출</td><td class="g">집락<br>표본추출</td><td class="g">편의<br>표본추출</td><td class="g">의도적<br>표본추출</td><td class="g">할당<br>표본추출</td><td class="g">눈덩이<br>표본추출</td></tr><tr><td>가장 손쉬움</td><td>일정한 순서에 따라<br>매K만큼 더함</td><td colspan="2">계층간이질적<br>계층내동질적<br>표본추출정확성<br>집단을 나눔<br>모집단에 대한 사전지식 필요</td><td>집락간동질적<br>집락내이질적<br>시간비용절약<br>넓은지역, 전국규모</td><td>연구대상을 쉽게 모집</td><td>모집단에 대한 사전지식.<br>주관적조사의도에 맞는 대상</td><td>특정 특성의 모집단 구성비를 반영<br>사전지식</td><td>최초의 표본에서<br>소개받는 방법</td></tr><tr><td>제비뽑기, 로또, 주사위</td><td>표집이 용이함</td><td><b>비례층화</b></td><td><b>비비례층화</b></td><td>표집과정상의 편의</td><td>일반화 무리있음</td><td>연구자지식활용,<br>표본대표성낮음</td><td>예측과정이어려움</td><td>현상학적<br>질적연구<br>노숙인<br>불법도박</td></tr></table></div>
-<h2 class="sec"><span class="chip">▣</span>자료수집 (설문조사, 면접조사, 관찰조사, 2차적자료수집)</h2>
-<div class="tbl-scroll"><table class="bp wide" style="--mw:900px"><colgroup><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"></colgroup><tr><td class="h">설문조사</td><td colspan="3" class="h">면접조사</td><td colspan="4" class="h">관찰조사</td><td colspan="3" class="h">2차적자료수집</td></tr><tr><td rowspan="2">우편, 전화,<br>대면,<br>온라인</td><td class="g">표준화<br>면접</td><td class="g">반표준화면접</td><td class="g">비표준화면접</td><td class="g">구조화<br>관찰</td><td class="g">비구조화<br>관찰</td><td class="g">참여<br>관찰</td><td class="g">비참여<br>관찰</td><td class="g">문헌<br>연구</td><td class="g">내용<br>분석</td><td class="g">2차<br>자료</td></tr><tr><td>질문내용질문순서<br>정해짐</td><td>핵심질문<br>표준화<br>그 외<br>추가질문</td><td>상황에 따라 융통성<br>오픈질문<br>면접자의<br>전문성요구</td><td>관찰항목<br>미리정함</td><td>현장<br>관찰</td><td>관찰자가<br>일시적<br>관찰대상이됨</td><td>관찰자가 제3의입장에서 대상관찰</td><td>과거<br>사건<br>현상<br>조사</td><td>문헌연구에서자료도출과정을체계화</td><td></td></tr></table></div>
+</section>
+<section class="sx hue5"><h2 class="sec"><span class="chip">▣</span>자료수집 (설문조사, 면접조사, 관찰조사, 2차적자료수집)</h2>
+<div class="tbl-scroll"><table class="bp wide" style="--mw:860px"><colgroup><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"></colgroup><tr><td class="h">설문조사</td><td colspan="3" class="h">면접조사</td><td colspan="4" class="h">관찰조사</td><td colspan="3" class="h">2차적자료수집</td></tr><tr><td rowspan="2">우편, 전화,<br>대면,<br>온라인</td><td class="g">표준화<br>면접</td><td class="g">반표준화면접</td><td class="g">비표준화면접</td><td class="g">구조화<br>관찰</td><td class="g">비구조화<br>관찰</td><td class="g">참여<br>관찰</td><td class="g">비참여<br>관찰</td><td class="g">문헌<br>연구</td><td class="g">내용<br>분석</td><td class="g">2차<br>자료</td></tr><tr><td>질문내용질문순서<br>정해짐</td><td>핵심질문<br>표준화<br>그 외<br>추가질문</td><td>상황에 따라 융통성<br>오픈질문<br>면접자의<br>전문성요구</td><td>관찰항목<br>미리정함</td><td>현장<br>관찰</td><td>관찰자가<br>일시적<br>관찰대상이됨</td><td>관찰자가 제3의입장에서 대상관찰</td><td>과거<br>사건<br>현상<br>조사</td><td>문헌연구에서자료도출과정을체계화</td><td></td></tr></table></div>
 <div class="badge"><i>가</i><span>델파이 기법</span></div><div class="pt">전문가들로 패널을 구성하여 설문지 배부한 후 결과를 1차적으로 분석</div><div class="pt">도출된 내용을 다시 전문가들에게 송부</div><div class="pt">만족스러운 결과를 얻을 때까지 지속적으로 의견을 물어보는 방법으로 이루어짐</div>
 <div class="badge"><i>나</i><span>명목집단 기법</span></div><div class="pt">소수의 집단이 공동의 문제나 질문에 각자 제안, 해결책 제시하고 추후 그들의 제안을 공유하는 기법</div><div class="oval">지역사회 문제와 참여자가 설정한 우선순위 예</div><div class="tbl-scroll"><table class="bp nom wide" style="--mw:560px"><colgroup><col style="width:28%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:14%"><col style="width:13%"></colgroup><tr><th>구분</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>평균점수</th><th>최종 순위</th></tr><tr><td>쓰레기 불법투기</td><td>4</td><td>1</td><td>3</td><td>5</td><td>3</td><td>3.2</td><td>3</td></tr><tr><td>빈곤가구의 증가</td><td>1</td><td>3</td><td>2</td><td>2</td><td>1</td><td>1.8</td><td>1</td></tr><tr><td>미세먼지의 증가</td><td>3</td><td>2</td><td>1</td><td>4</td><td>5</td><td>3.0</td><td>2</td></tr><tr><td>주택부족 문제</td><td>2</td><td>4</td><td>4</td><td>3</td><td>4</td><td>3.6</td><td>5</td></tr><tr><td>노숙자의 증가</td><td>5</td><td>5</td><td>5</td><td>1</td><td>2</td><td>3.4</td><td>4</td></tr></table></div>
-<h2 class="sec"><span class="chip">▣</span>자료분석과정</h2>
-<p class="pp">자료정리➤자료입력(코딩-자료를 부호화)➤자료를 컴퓨터프로그램에 입력➤통계기법실행➤산출해석</p>
-<h2 class="sec"><span class="chip">▣</span>질적연구방법</h2>
+</section>
+<section class="sx hue3"><h2 class="sec"><span class="chip">▣</span>자료분석과정</h2>
+<div class="flow"><span>자료정리</span><i>➤</i><span>자료입력(코딩-자료를 부호화)</span><i>➤</i><span>자료를 컴퓨터프로그램에 입력</span><i>➤</i><span>통계기법실행</span><i>➤</i><span>산출해석</span></div>
+</section>
+<section class="sx hue1"><h2 class="sec"><span class="chip">▣</span>질적연구방법</h2>
 <table class="bp"><colgroup><col style="width:50%"><col style="width:50%"></colgroup><tr><td class="hp">질적연구<br>(문화인류학에서 출발)</td><td class="hn">양적연구</td></tr><tr><td>경험, 과정, 의미를 이해</td><td>점수, 빈도, 관계 측정</td></tr><tr><td>특정현상에 대한 이해</td><td>일반적 원리와 법칙발견, 인과관계 또는 상관관계파악</td></tr><tr><td>적은 수의 표본</td><td>대표성 있는 많은 수의 표본</td></tr><tr><td>비구조화된 질적자료수집</td><td>구조화된 양적자료수집</td></tr><tr><td>일반화 어려움, 맥락적 이해 중시</td><td>일반화 제한적 기능</td></tr></table>
-<h2 class="sec"><span class="chip">▣</span>질적연구과정</h2>
-<p class="pp">①연구문제형성→②연구설계→③표본→④자료수집→⑤자료분류 및 코드화→⑥분석과 설명</p>
-<h2 class="sec"><span class="chip">▣</span>질적연구방법 주요 유형</h2>
+</section>
+<section class="sx hue2"><h2 class="sec"><span class="chip">▣</span>질적연구과정</h2>
+<div class="flow"><span>①연구문제형성</span><i>→</i><span>②연구설계</span><i>→</i><span>③표본</span><i>→</i><span>④자료수집</span><i>→</i><span>⑤자료분류 및 코드화</span><i>→</i><span>⑥분석과 설명</span></div>
+</section>
+<section class="sx hue2"><h2 class="sec"><span class="chip">▣</span>질적연구방법 주요 유형</h2>
 <div class="tbl-scroll"><table class="bp wide" style="--mw:760px"><colgroup><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup><tr><td colspan="5" class="tt">질적연구방법 주요 유형</td></tr><tr><td class="h">사례연구</td><td class="h">근거이론</td><td class="h">현상학</td><td class="h">내러티브</td><td class="h">문화기술지</td></tr><tr><td>사회복지조사에서 가장 많이 활용되는 질적연구방법</td><td>자료를 바탕으로 어떤일이 어떻게 진행되는지 설명하는 이론을 만들어감<br>현장에서 나온 자료를 근거로 이론을 개발</td><td><b>여러사람</b>이 같은 현상을 경험하면서 공통적으로 느끼고 의미화 하는 것이 무엇인지 찾아감<br>경험의 본질 이해</td><td><b>한 사람</b>의 경험이 시간흐름 속에서 어떤 이야기로 구성되는지를 현장으로 들어가서 탐구(개인인생탐구)</td><td>그 집단 안으로 들어가 함께 지내면서 그들만의 규칙과 문화를 이해<br>공유된 문화의 패턴을 기술, 해석</td></tr><tr><td>사례를 깊이있게 조사</td><td>코딩<br>개념들을 통합적으로 분석</td><td>연구참여자 경험의 핵심적 의미정리서술</td><td>생애사, 구술사</td><td>참여관찰, 심층면접, 조사, 촬영 등 자료수집</td></tr></table></div>
-<h2 class="sec"><span class="chip">▣</span>질적연구의 고려 사항</h2>
-<table class="bp"><colgroup><col style="width:22%"><col style="width:78%"></colgroup><tr><td class="h">윤리적 고려</td><td class="t">참여자 안전, 사전설명, 자발적 참여와 철회, 참여자 존중, 개인정보 비밀보장</td></tr><tr><td class="h">연구의 엄격함</td><td class="t">연구결과 신뢰에 대한 다원화(한명의 연구참여자를 여러명의 연구자가 관찰)<br>전문가 점검, 연구참여자재확인</td></tr><tr><td class="h">연구자 자기성찰</td><td class="t">자신의 관점이 연구에 미치는 영향을 계속 성찰<br>(연구참여자에 대한 편견과 선입견을 성찰)</td></tr></table></div></div></div>
+</section>
+<section class="sx hue4"><h2 class="sec"><span class="chip">▣</span>질적연구의 고려 사항</h2>
+<table class="bp"><colgroup><col style="width:22%"><col style="width:78%"></colgroup><tr><td class="h">윤리적 고려</td><td class="t">참여자 안전, 사전설명, 자발적 참여와 철회, 참여자 존중, 개인정보 비밀보장</td></tr><tr><td class="h">연구의 엄격함</td><td class="t">연구결과 신뢰에 대한 다원화(한명의 연구참여자를 여러명의 연구자가 관찰)<br>전문가 점검, 연구참여자재확인</td></tr><tr><td class="h">연구자 자기성찰</td><td class="t">자신의 관점이 연구에 미치는 영향을 계속 성찰<br>(연구참여자에 대한 편견과 선입견을 성찰)</td></tr></table></section></div></div></div>
 <script>
 (function(){var b=document.getElementById("themeBtn"),r=document.documentElement;
 function paint(){b.textContent=r.getAttribute("data-theme")==="dark"?"라이트":"다크"}
