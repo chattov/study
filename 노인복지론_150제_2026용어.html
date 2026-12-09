@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<script>document.documentElement.setAttribute("data-theme","light")</script>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="keep-scroll.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>노인복지론 핵심요약 150제 (2026 용어)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 회색 책상 위에 놓인 A4 시험지 한 장. 머리말 표 → 2단 문항 → 끝. 상단에는 얇은 감독 바, 오른쪽에는 OMR 답안지 서랍 */
+:root{
+  --desk:#e6dfcf; --paper:#f8f3e6; --ink:#2f2a23; --sub:#6b6457; --rule:#3a3329; --hair:#d6cbb4;
+  --soft:#efe7d5; --mark:#2f2a23; --mark-ink:#f8f3e6;
+  --red:#d0221b; --red-soft:#fdecea; --blue:#1d4fa3; --blue-soft:#e9eff9;
+  --bar:#f3ecdc;
+  --f-q:"Noto Serif KR","Batang","AppleMyungjo",serif;
+  --f-ui:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --desk:#101216; --paper:#1b1e23; --ink:#e8e9ec; --sub:#a2a7b0; --rule:#cfd2d8; --hair:#3a3f47;
+  --soft:#242830; --mark:#e8e9ec; --mark-ink:#16181c;
+  --red:#ff6b62; --red-soft:#3a1f1e; --blue:#8fb3f5; --blue-soft:#1f2a3d; --bar:#16181c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#101216; --paper:#1b1e23; --ink:#e8e9ec; --sub:#a2a7b0; --rule:#cfd2d8; --hair:#3a3f47;
+  --soft:#242830; --mark:#e8e9ec; --mark-ink:#16181c;
+  --red:#ff6b62; --red-soft:#3a1f1e; --blue:#8fb3f5; --blue-soft:#1f2a3d; --bar:#16181c; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* 감독 바 */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--bar)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bar);border-bottom:1px solid var(--hair)}
+.bar-in{max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-block:8px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar label{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.bar select{max-width:min(190px,52vw);border:1px solid var(--hair);background:var(--paper);border-radius:6px;padding:4px 8px;font-size:14px}
+.count{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.count small{font-weight:500;color:var(--sub)}
+.prog{flex:1 1 56px;min-width:48px;height:5px;background:var(--hair);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
+.sp{display:flex;gap:6px;margin-left:auto}
+.b{border:1px solid var(--rule);background:var(--paper);border-radius:6px;padding:5px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.b:hover{background:var(--soft)}
+.b.main{background:var(--ink);color:var(--paper)}
+.b.main:hover{opacity:.88}
+.b.warn{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+.b.ghost{border-color:var(--hair);font-weight:500}
+.fs{display:inline-flex;align-items:center;border:1px solid var(--hair);border-radius:6px;overflow:hidden;background:var(--paper)}
+.fs button{border:0;background:transparent;padding:4px 9px;white-space:nowrap;font-size:14px;font-weight:700;line-height:1.4}
+.fs button:hover:not(:disabled){background:var(--soft)}
+.fs button:disabled{opacity:.35;cursor:default}
+.fs output{min-width:3.2em;text-align:center;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;border-inline:1px solid var(--hair);padding:5px 2px;line-height:1.4}
+.sheet{zoom:var(--zoom,1)}
+
+/* 시험지 */
+.desk{padding-block:20px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet{max-width:1000px;margin:0 auto;background:var(--paper);border:1px solid var(--hair);box-shadow:0 2px 0 var(--hair),0 10px 30px rgba(0,0,0,.06);padding:34px 40px 48px}
+.ht{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--sub);border-bottom:1px solid var(--rule);padding-bottom:6px}
+.title{text-align:center;margin:18px 0 6px}
+.title .t1{font-family:var(--f-q);font-size:15px;font-weight:600;letter-spacing:.06em}
+.title h1{font-family:var(--f-q);font-weight:900;font-size:34px;letter-spacing:.18em;margin:2px 0 0;text-wrap:balance}
+.title .t2{font-size:13px;color:var(--sub);margin-top:2px}
+.info{width:100%;border-collapse:collapse;margin:16px 0 8px;font-size:14px;table-layout:fixed}
+.info th,.info td{border:1px solid var(--rule);padding:6px 8px;text-align:center}
+.info th{background:var(--soft);font-weight:700;width:12%}
+.info input{width:100%;border:0;background:transparent;text-align:center;padding:2px;min-width:0}
+.info td.num{font-variant-numeric:tabular-nums;font-weight:700}
+.notice{font-size:13px;color:var(--sub);border:1px solid var(--hair);padding:8px 12px;margin:0 0 6px;line-height:1.55}
+.notice b{color:var(--ink)}
+
+/* 성적표 */
+.report{border:2px solid var(--red);margin:14px 0 4px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:14px 20px;align-items:center}
+.score{font-family:var(--f-q);color:var(--red);text-align:center;line-height:1.1;min-width:120px}
+.score .v{font-size:52px;font-weight:900;font-variant-numeric:tabular-nums}
+.score .u{font-size:16px;font-weight:700}
+.score .s{display:block;font-family:var(--f-ui);font-size:13px;color:var(--sub);margin-top:4px}
+.rep-r{min-width:0}
+.lecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px;margin-bottom:10px}
+.lecs a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--hair);padding:3px 4px;text-align:center;font-size:12px;line-height:1.35;font-variant-numeric:tabular-nums}
+.lecs a b{display:block;font-size:13px}
+.lecs a.bad b{color:var(--red)}
+.rep-btns{display:flex;flex-wrap:wrap;gap:6px}
+
+/* 문항 2단 */
+.qs{column-count:2;column-gap:36px;column-rule:1px solid var(--rule);margin-top:18px}
+.lh{column-span:all;font-family:var(--f-q);font-weight:700;font-size:16px;border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:5px 2px;margin:20px 0 14px;display:flex;justify-content:space-between;gap:10px}
+.lh:first-child{margin-top:0}
+.lh span{font-family:var(--f-ui);font-size:12px;font-weight:500;color:var(--sub);white-space:nowrap;align-self:center}
+.q{break-inside:avoid;margin:0 0 22px;position:relative;font-family:var(--f-q);font-size:15.5px;line-height:1.7}
+.qt{margin:0 0 8px;font-weight:600;padding-left:2.1em;text-indent:-2.1em}
+.qt .no{font-weight:900;display:inline-block;min-width:2.1em;text-indent:0}
+.box{border:1px solid var(--rule);padding:14px 12px 8px;margin:4px 0 10px 1.2em;position:relative;white-space:pre-line;font-size:14.5px}
+.box .lb{position:absolute;top:-.8em;left:50%;transform:translateX(-50%);background:var(--paper);padding:0 8px;font-size:13px;font-weight:700;white-space:nowrap}
+.ops{list-style:none;margin:0;padding:0 0 0 1.2em;display:grid;gap:2px}
+.op{width:100%;display:flex;gap:6px;align-items:flex-start;text-align:left;border:0;background:transparent;padding:3px 6px;border-radius:4px;font-family:var(--f-q);font-size:15px;line-height:1.6}
+.op:hover:not(:disabled){background:var(--soft)}
+.op .c{flex:none;width:1.5em;height:1.5em;border:1.5px solid var(--ink);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--f-ui);font-size:12px;font-weight:700;margin-top:.25em;transition:background .12s,color .12s}
+.op .tx{min-width:0}
+.op.on .c{background:var(--mark);color:var(--mark-ink);border-color:var(--mark)}
+.op.on .tx{font-weight:600}
+.op:disabled{cursor:default}
+/* 채점 표시 */
+.graded .op.key .c{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--red)}
+.graded .op.key .tx{color:var(--red);font-weight:700}
+.graded .op.on.wrong .tx{text-decoration:line-through;text-decoration-color:var(--red)}
+.qt .no{position:relative}
+.res-o .qt .no::after,.res-x .qt .no::after{content:"";position:absolute;left:-.35em;top:50%;width:1.9em;height:1.9em;transform:translateY(-50%);pointer-events:none}
+.res-o .qt .no::after{border:2.5px solid var(--red);border-radius:50%;opacity:.85}
+.res-x .qt .no::after{background:linear-gradient(to top right,transparent calc(50% - 1.5px),var(--red) calc(50% - 1.5px),var(--red) calc(50% + 1.5px),transparent calc(50% + 1.5px));opacity:.85;height:2.2em}
+.nores{display:inline-block;text-indent:0;font-family:var(--f-ui);font-size:11px;font-weight:700;color:var(--mute,#888);border:1px solid currentColor;border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:2px;line-height:1.5}
+.exp{margin:8px 0 0 1.2em;border-left:3px solid var(--red);background:var(--red-soft);padding:7px 10px;font-family:var(--f-ui);font-size:13.5px;line-height:1.6}
+.exp b{color:var(--red);margin-right:4px}
+.tolink{display:inline-block;margin:6px 0 0 1.2em;font-family:var(--f-ui);font-size:12px;color:var(--sub);text-decoration:none;border-bottom:1px dotted currentColor;line-height:1.3}
+.tolink:hover{color:var(--red)}
+.graded .tolink{color:var(--red);border-bottom-style:solid}
+.answers{margin-top:48px;border-top:3px double var(--rule);padding-top:22px}
+.ch-h{text-align:center;margin-bottom:16px}
+.ch-t{display:block;font-family:var(--f-q);font-weight:900;font-size:26px;letter-spacing:.2em}
+.ch-s{font-size:13px;color:var(--sub)}
+.keyw{overflow-x:auto;margin-bottom:20px}
+.keyt{border-collapse:collapse;width:100%;min-width:420px;table-layout:fixed;font-variant-numeric:tabular-nums}
+.keyt th,.keyt td{border:1px solid var(--rule);text-align:center;padding:3px 2px;font-size:13px}
+.keyt th{background:var(--soft);font-weight:700;font-size:12px}
+.keyt th a{color:inherit;text-decoration:none;display:block}
+.keyt td{font-family:var(--f-q);font-weight:700;font-size:15px}
+.keyt td.ng{color:var(--red);background:var(--red-soft)}
+.alist{column-count:2;column-gap:36px;column-rule:1px solid var(--rule)}
+.ai{break-inside:avoid;margin:0 0 14px;font-size:14px;line-height:1.65}
+.ah{margin:0 0 3px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-family:var(--f-q)}
+.ah b{font-weight:900}
+.ah .key{font-weight:900;color:var(--red)}
+.ah .mine{font-family:var(--f-ui);font-size:12px;font-weight:700;color:var(--sub)}
+.ai.ok .mine{color:var(--blue)}
+.ai.ng .mine{color:var(--red)}
+.ah .back{margin-left:auto;font-family:var(--f-ui);font-size:12px;color:var(--sub);text-decoration:none}
+.ah .back:hover{color:var(--ink);text-decoration:underline}
+.ax{margin:0;padding-left:1.4em;color:var(--ink)}
+.ai.ng{border-left:3px solid var(--red);padding-left:8px;margin-left:-11px}
+.end{text-align:center;font-family:var(--f-q);font-weight:700;letter-spacing:.3em;margin-top:26px;border-top:1px solid var(--rule);padding-top:12px}
+.empty{text-align:center;color:var(--sub);padding:40px 0;font-size:15px}
+
+/* OMR 답안지 */
+.omr{position:fixed;top:0;right:0;bottom:0;width:min(330px,92vw);background:var(--paper);border-left:2px solid var(--blue);z-index:40;
+  transform:translateX(102%);transition:transform .22s;display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.omr.open{transform:none;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
+.omr-h{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--blue);color:#fff}
+.omr-h strong{font-size:15px;letter-spacing:.08em}
+.omr-h button{border:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:5px;padding:2px 10px;font-size:13px}
+:root[data-theme="dark"] .omr-h,:root[data-theme="dark"] .omr-h button{color:#0f1420;border-color:#0f1420}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .omr-h,:root:not([data-theme="light"]) .omr-h button{color:#0f1420;border-color:#0f1420}}
+.omr-b{overflow:auto;padding:10px 12px 20px}
+.orow{display:grid;grid-template-columns:2.6em repeat(4,1fr);align-items:center;gap:4px;padding:2px 0;border-bottom:1px dashed var(--hair);font-variant-numeric:tabular-nums}
+.orow:nth-child(5n){border-bottom:1px solid var(--blue)}
+.orow .n{font-size:12px;font-weight:700;color:var(--blue);text-align:right;padding-right:6px;background:none;border:0}
+.bub{width:22px;height:28px;justify-self:center;border:1.5px solid var(--blue);border-radius:11px;background:transparent;font-size:11px;color:var(--blue);padding:0;font-weight:700}
+.bub.on{background:var(--mark);border-color:var(--mark);color:transparent}
+.orow.ok .n{color:var(--blue)}
+.lecs a.skip{opacity:.5}
+.orow.ng .n{color:var(--red);text-decoration:underline}
+.orow .bub.key{box-shadow:0 0 0 2px var(--red)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:39;display:none}
+.scrim.on{display:block}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);
+  padding:8px 16px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.toast.show{opacity:.95}
+
+@media (max-width:820px){
+  .qs,.alist{column-count:1;column-rule:none}
+  .sheet{padding:22px 16px 36px}
+  .title h1{font-size:26px;letter-spacing:.1em}
+  .info th{width:auto}
+}
+@media (max-width:560px){
+  .info{font-size:13px}
+  .info tr{display:grid;grid-template-columns:auto 1fr auto 1fr}
+  .info th,.info td{display:block;padding:5px 6px;margin:-1px 0 0 -1px}
+  .info th{white-space:nowrap}
+  .report{grid-template-columns:1fr}
+  .prog{order:5;flex-basis:100%}
+  .sp{margin-left:0}
+}
+.tolink.nlink{margin-left:12px;color:var(--blue)}
+.back.nlink{margin-left:10px}
+.hide-y6 .y6b{display:none}
+.bmk{float:right;margin:-3px 0 0 8px;text-indent:0;border:0;background:none;padding:2px 4px;font-size:22px;line-height:1;color:var(--sub,#9a9a9a);cursor:pointer}
+.bmk.on{color:#f59e0b}
+.bmk svg{display:block;width:20px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.bmk.on svg{fill:currentColor}
+#omrBody .orow.bmd .n::after{content:"🔖";font-size:.7em;margin-left:2px}
+#bmBtn.b.main{background:#f59e0b;border-color:#f59e0b;color:#fff}
+.bm-only .q:not(.bmd),.bm-only .lh,.bm-only .ai:not(.bmd){display:none}
+.y6b{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:auto;height:auto;padding:0 10px 0 5px;background:#dc2626;color:#fff;font:700 11px/1.55 -apple-system,"Segoe UI",sans-serif;border-radius:3px 0 0 3px;clip-path:polygon(0 0,100% 0,76% 50%,100% 100%,0 100%);vertical-align:middle;margin:0 4px 0 2px;text-indent:0}
+
+/* 오답 탐색 */
+.wchips{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 10px}
+.wchips>b{font-size:12px;color:var(--red);margin-right:4px}
+.wchips .wc{font:inherit;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;min-width:30px;padding:2px 6px;border:1px solid var(--red);color:var(--red);background:none;cursor:pointer;border-radius:3px;line-height:1.4}
+.wchips .wc:hover{background:var(--red);color:var(--paper)}
+.wnav{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:35;display:none;align-items:center;gap:2px;background:var(--paper);color:var(--ink);border:2px solid var(--red);border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.22);padding:2px;font-family:var(--f-ui)}
+.wnav.show{display:flex}
+.wnav button{font:inherit;font-size:22px;line-height:1;width:40px;height:36px;border:0;border-radius:999px;background:none;color:var(--red);cursor:pointer;font-weight:700}
+.wnav button:hover{background:var(--red);color:var(--paper)}
+.wnav .wl{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;padding:0 4px;min-width:84px;text-align:center;color:var(--red)}
+.q.wflash{animation:wflash 2.2s ease-out}
+@keyframes wflash{0%,65%{outline:3px solid var(--red);outline-offset:6px;background:rgba(200,30,30,.08)}100%{outline:3px solid transparent;outline-offset:6px;background:transparent}}
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffd166">
+</head>
+<body>
+<div class="bar" role="region" aria-label="시험 진행">
+  <div class="bar-in">
+    <label for="scope">바로가기
+      <select id="scope"></select>
+    </label>
+    <span class="count">답안 <span id="cnt">0/0</span> <small id="cntPct"></small></span>
+    <div class="prog" aria-hidden="true"><i id="progI"></i></div>
+    <div class="sp">
+      <div class="fs" role="group" aria-label="글자 크기">
+        <button id="fsDown" title="글자 작게" aria-label="글자 작게">가<small>−</small></button>
+        <output id="fsVal">100%</output>
+        <button id="fsUp" title="글자 크게" aria-label="글자 크게">가<small>+</small></button>
+      </div>
+      <button class="b ghost" id="omrBtn" aria-controls="omr" aria-expanded="false">OMR 답안지</button>
+      <button class="b ghost" id="themeBtn" title="화면 밝기 전환">다크</button>
+      <button class="b ghost" id="y6Btn" title="출제표시(빨간 6 깃발) 숨기기" aria-label="출제표시 숨기기" style="padding-left:9px;padding-right:9px">📑</button>
+      <button class="b ghost" id="bmBtn" title="북마크한 문제만 보기" aria-label="북마크한 문제만 보기" aria-pressed="false" style="padding-left:9px;padding-right:9px">🔖</button>
+      <button class="b ghost" id="resetBtn" title="표기한 답을 모두 지움">초기화</button>
+      <button class="b" id="retryBtn" hidden>오답만 다시</button>
+      <button class="b ghost" id="ungradeBtn" hidden title="표기한 답은 그대로 두고 채점 전 상태로 돌아갑니다">채점 전으로</button>
+      <button class="b main" id="submitBtn">제출·채점</button>
+    </div>
+  </div>
+</div>
+
+<main class="desk">
+  <article class="sheet">
+    <div class="ht"><span>2026학년도 2학기 기말시험 대비</span><span>사회복지학과 3학년</span></div>
+    <header class="title">
+      <div class="t1">핵 심 요 약 1 5 0 제 · 2026 용어</div>
+      <h1>노인복지론</h1>
+      <div class="t2" id="scopeLabel">출제범위 1~15강</div>
+    </header>
+    <table class="info">
+      <tr>
+        <th scope="row">문항 수</th><td class="num" id="iTotal">0</td>
+        <th scope="row">배점</th><td class="num">100점</td>
+        <th scope="row">학번</th><td><input id="sid" aria-label="학번" autocomplete="off"></td>
+        <th scope="row">성명</th><td><input id="sname" aria-label="성명" autocomplete="off"></td>
+      </tr>
+    </table>
+    <p class="notice">※ 각 문항에서 답을 하나 골라 번호를 누르세요. 오른쪽 위 <b>OMR 답안지</b>에서도 표기할 수 있습니다.
+      다 풀었으면 <b>제출·채점</b>을 누르세요. 채점 결과는 문항 번호에 ○, ╱로 표시되고, 정답과 해설은 시험지 맨 뒤 <b>정답 및 해설</b>에 모여 있습니다. 위쪽 <b>바로가기</b>에서 강의를 고르면 그 문항으로 이동합니다. 표기한 답은 이 기기의 브라우저에 저장됩니다.</p>
+    <p class="notice">※ 2026 강의노트 용어로 바꾼 판입니다: 연령분리→연령분절, 상황모델→부양 스트레스 이론, 심리병리학적 이론→정신패턴/상해 모델, 보상을 수반한 선택적 최적화→선택적 최적화 보상, 은퇴이론(유리이론)→은퇴유리이론, 퀴블러·쿼블러→큐블러. 원본은 그대로 두었습니다.</p>
+    <section id="report" class="report" hidden aria-live="polite"></section>
+    <div class="qs" id="qs"></div>
+    <div class="end">― 문제 끝 ―</div>
+    <section class="answers" id="answers" aria-label="정답 및 해설"></section>
+  </article>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="omr" id="omr" aria-label="OMR 답안지">
+  <div class="omr-h"><strong>답 안 지</strong><button id="omrClose">닫기</button></div>
+  <div class="omr-b" id="omrBody"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const Y6=new Set([77, 131, 132, 133, 134, 135, 138, 140, 141]);
+const DATA = [{"n": 1, "t": "노인에 대한 이해", "qs": [{"text": "노화의 5대 특성과 노화에 관한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["보편성 — 모든 인간에게 일어나며 예외가 없다.", "특수성 — 누구나 노화하는 것은 아니며 일부만 노화한다.", "고유성 — 노화의 속도는 유전·환경에 따라 개체마다 다르다.", "유해성 — 노화과정의 결과로 기능저하 및 발병으로 인해 사망에 이른다."], "ans": 1, "exp": "[2019 기출] 노화의 5대 특성은 보편성·고유성·점진성·유해성·불가역성입니다. '특수성(누구나 노화하는 것은 아니다)'은 틀린 설명입니다.", "no": 1, "note": "#n=l1~1~%EB%B3%B4%ED%8E%B8%EC%84%B1%EB%88%84%EA%B5%AC%EB%82%98%EB%85%B8%ED%99%94%ED%95%9C%EB%8B%A4"}, {"text": "노인에 대한 정의와 법·통계적 기준에 관한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["「노인복지법」 제2조 기본이념은 노인을 후손의 양육과 국가 및 사회발전에 기여하여 온 자로 규정한다.", "부양비는 생산가능인구(15~64세) 대비 유년인구(0~14세)와 노년인구(65세 이상)의 비율이다.", "2020년 노인실태조사에서 노인 스스로 생각하는 노인 연령 기준은 60~64세가 과반수를 차지하였다.", "학술적으로는 65~74세를 전기 노인, 75~84세를 중기 노인, 85세 이상을 후기 노인으로 구분하기도 한다."], "ans": 2, "exp": "2020년 노인실태조사에서 노인이 생각하는 노인 연령 기준은 70~74세라는 응답이 과반수를 차지했습니다.", "no": 2, "note": "#n=l1~1~%EB%85%B8%EC%9D%B8%EC%8B%A4%ED%83%9C%EC%A1%B0%EC%82%AC%2865%EC%84%B8%EC%9D%B4%EC%83%81%EC%9D%91%EB%8B%B5"}, {"text": "노인의 4가지 연령 구분 중 개인이 사회에서 수행하는 역할, 지위, 규범적 기대와 가장 밀접한 것은?", "passage": "", "plabel": "", "opts": ["생활연령(Chronological Age)", "생물학적 연령(Biological Age)", "심리적 연령(Psychological Age)", "사회적 연령(Social Age)"], "ans": 3, "exp": "사회적 연령은 특정 사회의 규범·역할·지위 기대에 따른 연령을 의미합니다.", "no": 3, "note": "#n=l1~1~%EC%82%AC%ED%9A%8C%EC%A0%81%EC%97%B0%EB%A0%B9%28socialag"}, {"text": "노년기의 신체적·생리적 변화에 대한 설명으로 가장 거리가 먼 것은?", "passage": "", "plabel": "", "opts": ["피부 탄력이 감소하고 주름이 증가한다.", "척추 간격 축소 등으로 인해 신장이 다소 감소한다.", "흉선 등 면역기관의 기능이 강화되어 감염병 저항력이 높아진다.", "감각기능(시력·청력·미각·후각 등)이 전반적으로 감퇴한다."], "ans": 2, "exp": "노년기에는 면역기관의 기능이 저하되어 질병 및 감염에 취약해집니다(유해성).", "no": 4, "note": "#n=l1~1~1%29%EC%8B%A0%EC%B2%B4%EC%A0%81%2C%EC%83%9D%EB%A6%AC%EC%A0%81%EB%B3%80%ED%99%94"}, {"text": "노년기의 지능과 기억, 학습 능력에 관한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["경험과 축적된 지식에 기반한 결정성 지능은 급격히 쇠퇴한다.", "새로운 문제 해결이나 정보처리 속도와 관련된 유동성 지능은 노년기에 오히려 증가한다.", "의미적 점화, 암묵기억, 미래기억 등은 노년기에도 비교적 잘 유지되는 편이다.", "노인은 학습 능력이 완전히 소멸하므로 충분한 시간이나 동기를 부여해도 학습이 불가능하다."], "ans": 2, "exp": "유동성 지능은 쇠퇴하는 반면 결정성 지능은 유지·증가하며, 의미적 점화·암묵기억·미래기억은 비교적 유지됩니다. 또한 동기와 충분한 시간이 주어지면 학습이 가능합니다.", "no": 5, "note": "#n=l1~1~%EC%9C%A0%EC%A7%80%EC%9D%98%EB%AF%B8%EC%A0%81%EC%A0%90%ED%99%94%2C%EC%82%AC%EC%A7%84%EC%9E%AC%EC%9D%B8%2C%EC%95%94"}, {"text": "노년기 성격 특성의 변화에 대한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["내양성, 수동성, 경직성, 조심성, 보수성이 증가하는 경향이 있다.", "친숙한 사물이나 환경에 대한 애착이 증가한다.", "성역할에 있어 남녀 모두 양성성(융의 아니마·아니무스 발현) 경향이 나타난다.", "생애 전반에 걸쳐 성격이 매 시기 완전히 단절·재구성된다는 단절성 모델이 학계의 정설이다."], "ans": 3, "exp": "노년기 성격 연구에서는 기본적 성격 특성이 생애 전반에 걸쳐 비교적 일관되게 유지된다는 전반적 안정성 모델이 우세합니다.", "no": 6, "note": "#n=l1~1~%EC%8B%A4%EC%A0%9C%EC%9E%A5%EA%B8%B0%EC%A2%85%EB%8B%A8%EC%97%B0%EA%B5%AC%EC%97%90%EC%84%9C%EB%8A%94%EC%95%88%EC%A0%95%EC%84%B1"}, {"text": "큐블러-로스(Kübler-Ross)의 죽음 수용 5단계 이론에 대한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["부정 → 분노 → 협상 → 우울 → 수용의 5단계로 구성된다.", "불치병 환자 약 200명을 대상으로 한 심층면접을 토대로 정립하였다.", "표준화된 질문지 조사를 통해 모든 환자가 반드시 1단계부터 5단계까지 순서대로 거침을 증명하였다.", "각 단계는 고정된 순서로만 나타나지 않으며, 두 가지 이상이 혼재하거나 반복될 수 있다."], "ans": 2, "exp": "큐블러-로스는 질문지 조사가 아니라 불치병 환자 200명과의 심층면접을 통해 5단계를 도출했으며, 단계가 반드시 순서대로 고정 진행되는 것은 아닙니다.", "no": 7, "note": "#n=l1~1~%EC%A3%BD%EC%9D%8C%EC%97%90%EB%8C%80%ED%95%9C%EB%B0%98%EC%9D%91%EB%8B%A8%EA%B3%84%28K%C3%BCbl"}, {"text": "교육·노동·여가가 특정 연령대에 배타적으로 할당된 '연령분절사회'와 대비되는 개념으로, 전 생애에 걸쳐 교육·일·여가가 유연하게 결합되는 사회 모델은?", "passage": "", "plabel": "", "opts": ["연령계층화 사회", "연령통합사회", "세대단절사회", "잔여적 복지사회"], "ans": 1, "exp": "연령통합사회는 생애 주기별로 역할을 분리하지 않고 모든 연령대가 교육·노동·여가에 유연하게 참여할 수 있는 사회를 뜻합니다.", "no": 8, "note": "#n=l1~1~%EA%B5%AC%EB%B6%84%EC%97%B0%EB%A0%B9%EB%B6%84%EC%A0%88%EC%82%AC%ED%9A%8C%EC%97%B0%EB%A0%B9%ED%86%B5%ED%95%A9%EC%82%AC%ED%9A%8C"}, {"text": "큐블러-로스(Kübler-Ross)의 죽음 수용 5단계 중 '초기의 불안한 상황에 대처하는 데 비교적 건강한 방법'에 해당하며 첫 번째로 나타나는 반응은?", "passage": "", "plabel": "", "opts": ["부정(Denial)", "분노(Anger)", "우울(Depression)", "타협(Bargaining)"], "ans": 0, "exp": "[2018 기출] 큐블러-로스의 5단계는 부정→분노→타협→우울→수용이며, 초기 충격·불안에 대처하는 비교적 건강한 방어 반응은 '부정'입니다.", "no": 9, "note": "#n=l1~1~1.%EB%B6%80%EC%A0%95%28denial%29%EC%9E%90%EC%8B%A0"}, {"text": "노화에 대한 부담감을 마케팅 전략으로 부각시킨 용어와, '노화는 다양한 과정이며 양면성이 있다'고 본 학자의 연결이 옳은 것은?", "passage": "", "plabel": "", "opts": ["안티에이징(Anti-aging) — 애칠리(Atchley)", "프로에이징(Pro-aging) — 베버(Weber)", "디스에이징(Dis-aging) — 막스(Marx)", "언에이징(Un-aging) — 페고라로"], "ans": 0, "exp": "[2018·2019 기출] 노화 부담감을 마케팅 전략으로 부각한 용어는 안티에이징이며, 노화의 다양성과 양면성을 주장한 학자는 애칠리(Atchley)입니다.", "no": 10, "note": ""}]}, {"n": 2, "t": "노화 관련 이론", "qs": [{"text": "발테스와 발테스(Baltes & Baltes)가 제시한 '선택적 최적화 보상(SOC) 모델'에 대한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["질병과 장애가 전혀 없는 상태만을 성공적 노화의 유일한 조건으로 본다.", "경제학적 관점을 차용하여 상실을 최소화하고 긍정적 결과를 최대화하는 적응 과정을 강조한다.", "피아니스트 루빈스타인이 노년기에 모든 레퍼토리를 늘려 연주한 사례를 근거로 한다.", "개인과 사회가 상호 분리될수록 성공적 노화가 달성된다고 본다."], "ans": 1, "exp": "SOC 모델은 선택(Select)·최적화(Optimize)·보상(Compensation)을 통해 상실을 줄이고 긍정적 결과를 극대화하는 전략입니다. 루빈스타인은 연주 곡 수를 줄이고(선택), 집중 연습하며(최적화), 빠른 곡 앞의 느린 부분을 더 느리게 연주해 대비 효과를 주는(보상) 전략을 썼습니다.", "no": 11, "note": "#n=l2~1~%EC%84%A0%ED%83%9D%EC%A0%81%EC%B5%9C%EC%A0%81%ED%99%94%EB%B3%B4%EC%83%81%EB%AA%A8%EB%8D%B8%28SOC"}, {"text": "로웨와 칸(Rowe & Kahn)의 '성공적 노화 모델'의 3가지 핵심 요소에 해당하지 않는 것은?", "passage": "", "plabel": "", "opts": ["질병 및 장애의 부재", "높은 수준의 인지적·신체적 기능 유지", "적극적인 인생 참여와 사회활동", "사회로부터의 자발적 은퇴와 완전한 역할 이탈"], "ans": 3, "exp": "로웨와 칸의 모델은 활동이론에 입각하여 ① 질병/장애 부재, ② 높은 인지·신체 기능, ③ 적극적 사회참여를 핵심 요소로 봅니다. 개인주의적이며 문화적 차이를 반영하지 못했다는 비판을 받습니다.", "no": 12, "note": "#n=l2~1~%EC%84%B1%EA%B3%B5%EC%A0%81%EB%85%B8%ED%99%943%EC%9A%94%EC%9D%B8%EB%AA%A8%EB%8D%B8%28Row"}, {"text": "커밍과 헨리(Cumming & Henry)가 제시한 것으로, 노인과 사회가 상호 이익을 위해 점진적으로 역할과 관계를 철수·분리하는 것이 자연스럽다고 보는 이론은?", "passage": "", "plabel": "", "opts": ["활동이론", "은퇴유리이론", "연속이론", "사회적 와해이론"], "ans": 1, "exp": "은퇴이론(유리이론, Disengagement Theory)은 노화와 함께 개인과 사회가 서로 거리를 두며 이탈하는 과정이 자연스럽고 기능적이라고 봅니다.", "no": 13, "note": "#n=l2~1~%EC%9D%80%ED%87%B4%EC%9C%A0%EB%A6%AC%EC%9D%B4%EB%A1%A0%28Disenga"}, {"text": "다음 중 노인을 '무능하고 의존적인 존재'로 바라보는 사회의 부정적 낙인이 노인의 자아개념을 약화시키고 실제 의존성을 심화시키는 악순환을 설명하는 이론은?", "passage": "", "plabel": "", "opts": ["사회적 와해이론(Social Breakdown Theory)", "사회구성주의", "교환이론", "연속이론"], "ans": 0, "exp": "사회적 와해이론은 낙인이론의 연장으로, 사회의 부정적 환류(feedback)가 자기낙인과 능력 저하로 이어지는 과정을 설명합니다.", "no": 14, "note": "#n=l2~1~%EC%82%AC%ED%9A%8C%EC%A0%81%EC%99%80%ED%95%B4%EC%9D%B4%EB%A1%A0%28Social"}, {"text": "피터 래슬렛(Peter Laslett)의 '제3기 인생론'에 관한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["인생을 제1기(의존·사회화), 제2기(독립·노동·양육), 제3기(자기성취), 제4기(최종 의존·쇠퇴)로 구분한다.", "제3기 인생은 은퇴 후 건강을 유지하며 자아실현과 사회참여를 추구하는 시기이다.", "제3기를 최대한 연장하고 제4기(의존기)를 가능한 한 단축하는 것이 이상적이다.", "제4기 인생은 경제활동과 생산성이 가장 왕성한 시기를 의미한다."], "ans": 3, "exp": "제4기 인생은 신체적 쇠퇴와 타인에 대한 의존이 커지는 최종 시기를 뜻합니다.", "no": 15, "note": "#n=l2~1~%EC%A0%9C3%EA%B8%B0%EC%9D%B8%EC%83%9D%EB%A1%A0%28ThirdAg"}, {"text": "노인을 공리주의적 관점에서 분석하여, 노년기에 교환 자원이 감소함에 따라 비용보다 보상이 줄어들어 사회적 지위와 권력이 약화된다고 설명하는 미시적 이론은?", "passage": "", "plabel": "", "opts": ["활동이론", "교환이론(Exchange Theory)", "사회구성주의", "연령계층이론"], "ans": 1, "exp": "교환이론은 인간관계를 보상과 비용의 계산으로 보며, 노인의 경제적·신체적 자원 감소가 의존성 증가 및 지위 하락으로 이어진다고 분석합니다.", "no": 16, "note": "#n=l2~1~%EA%B5%90%ED%99%98%EC%9D%B4%EB%A1%A0%28Exchange%29"}, {"text": "현대화이론(Modernization Theory)에 대한 설명 및 비판으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["산업화·도시화·교육 수준 향상 등이 노인의 지위를 하락시켰다고 본다.", "노인 집단을 동질적인 단일 범주로 취급하여 계층·젠더 차이를 간과했다는 비판을 받는다.", "일부 학자는 근대화 초기에는 노인 지위가 하락하지만 이후 다시 상승하는 역U자형(팬이론 등) 반론을 제기하였다.", "미시적 수준에서 개인의 성격 연속성만을 분석하는 대표적 미시이론이다."], "ans": 3, "exp": "현대화이론은 산업화와 사회변동이 노인의 지위에 미친 영향을 다루는 대표적인 거시적 노화이론입니다.", "no": 17, "note": "#n=l2~1~%ED%98%84%EB%8C%80%ED%99%94%EC%9D%B4%EB%A1%A0%28Moderniz"}, {"text": "다음 중 거시적 노화이론에 해당하는 것끼리 바르게 짝지어진 것은?", "passage": "", "plabel": "", "opts": ["활동이론, 연속이론, 교환이론", "현대화이론, 연령계층이론, 생애과정이론", "사회적 와해이론, 제3기 인생론, 사회구성주의", "은퇴이론, 선택적 최적화 보상 모델, 활동이론"], "ans": 1, "exp": "거시적 노화이론은 현대화이론, 연령계층이론, 생애과정이론, 비판이론, 여성주의이론 등 5가지로 분류됩니다.", "no": 18, "note": "#n=l2~1~5.%EA%B1%B0%EC%8B%9C%EC%A0%81%EB%85%B8%ED%99%94%EC%9D%B4%EB%A1%A0%28Macr"}, {"text": "노화 관련 개념 중 '한국 사회에서 잘 늙어간다는 것은 개인의 안녕과 행복을 넘어서 가족과 젊은 세대에 대한 배려가 있어야 한다'는 설명에 해당하는 것은?", "passage": "", "plabel": "", "opts": ["성숙한 노화", "부정적 노화", "희망적 노화", "은퇴유리 노화"], "ans": 0, "exp": "[2019 기출] 개인적 성공을 넘어 가족과 후배 세대에 대한 배려·연대를 포함하는 한국적 노화 개념은 '성숙한 노화'입니다.", "no": 19, "note": "#n=l2~1~%EC%84%B1%EC%88%99%ED%95%9C%EB%85%B8%ED%99%94%28MatureAg"}, {"text": "노화이론에 대한 설명 중 바르게 짝지어진 것은?", "passage": "", "plabel": "", "opts": ["권리이론은 마샬(T. H. Marshall)의 시민 3권을 강조하며 선배시민론의 기초가 된다.", "분리이론(은퇴유리이론)은 개인의 삶에서 활동과 역할의 지속성을 강조한다.", "사회적 와해이론은 공리주의 경제학 이론에 근거한 이론이다.", "현대화 이론은 개인의 심리적 적응만 다루는 미시적 노화이론이다."], "ans": 0, "exp": "[2018·2019 기출] 권리이론은 마샬의 시민권(공민·정치·사회권)에 기초해 선배시민론으로 이어지며, 현대화이론은 거시적 노화이론입니다.", "no": 20, "note": ""}]}, {"n": 3, "t": "노인과 가족", "qs": [{"text": "노년기 부부관계의 특성에 대한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["부부결혼만족도는 신혼기 높았다가 자녀 양육기 하락 후 노년기에 다시 높아지는 U자형 곡선을 그린다.", "일반적으로 노년기 부부관계 만족도는 남성이 여성보다 높은 경향을 보인다.", "부부의 건강 상태가 양호하고 경제적 수준이 안정적일수록 만족도가 높다.", "노년기에 이르면 부부 간 상호돌봄이 완전히 사라지고 오직 성인자녀의 돌봄만 존재한다."], "ans": 3, "exp": "노년기에는 배우자가 가장 중요한 1차적 돌봄 제공자 역할을 수행하며, 부부돌봄에서 점차 자기돌봄으로 전환되는 양상을 보입니다.", "no": 21, "note": "#n=l3~1~%EB%8F%8C%EB%B4%84%EA%B5%AC%EC%A1%B0%EC%9D%98%EC%A0%84%ED%99%98%E2%80%94%EA%B3%BC%EA%B1%B0%EC%9E%90%EB%85%80%EC%9D%98%EB%B6%80"}, {"text": "결혼지속년수 20년 이상 부부의 '황혼이혼' 증가 배경으로 보기 어려운 것은?", "passage": "", "plabel": "", "opts": ["가부장적 권위주의에 대한 여성의 거부감 증가와 가치관 변화", "배우자의 외도, 실업, 경제적 무능력 및 갈등 누적", "가정폭력특별법 제정 등 법·제도적 보호 장치 확대", "1999년 도입된 분할연금제도 폐지로 인한 이혼 여성의 연금권 박탈"], "ans": 3, "exp": "1999년 국민연금 분할연금제도(혼인기간 5년 이상, 60세 이상 등 요건 충족 시 이혼 배우자의 노령연금 분할 수급) 도입은 황혼이혼 시 경제적 기반을 확보해 주는 제도적 요인으로 작용했습니다.", "no": 22, "note": "#n=l3~1~1999%EB%85%84%EB%B6%84%ED%95%A0%EC%97%B0%EA%B8%88%EC%A0%9C%EB%8F%84%E2%80%94%ED%98%BC%EC%9D%B8"}, {"text": "홈즈와 라헤(Holmes & Rahe)의 사회재적응 평가척도(스트레스 척도)에서 가장 높은 점수(100점)를 차지하는 생애 사건은?", "passage": "", "plabel": "", "opts": ["자녀의 결혼(50점)", "은퇴", "배우자의 사망(사별)", "주거지 이전"], "ans": 2, "exp": "홈즈와 라헤의 스트레스 척도에서 배우자 사별은 100점으로 가장 극심한 스트레스를 유발하는 사건입니다.", "no": 23, "note": "#n=l3~1~%ED%99%88%EC%8A%A4%26%EB%9D%BC%EC%97%90%EC%82%AC%ED%9A%8C%EC%9E%AC%EC%A0%81%EC%9D%91%ED%8F%89%EA%B0%80%EC%B2%99%EB%8F%84"}, {"text": "페미니스트 철학자 에바 키테이(Eva Kittay)가 제시한 개념으로, 의존적인 사람을 돌보는 돌봄 제공자 역시 사회로부터 돌봄과 지원을 받아야 한다는 공공윤리 원칙은?", "passage": "", "plabel": "", "opts": ["둘리아(Doulia)", "호모 헌드레드(Homo Hundred)", "데모그란트(Demogrant)", "에이징 인 플레이스(Aging in Place)"], "ans": 0, "exp": "둘리아(Doulia)는 '돌보는 사람도 돌봄을 받아야 한다'는 공적 지원의 원칙으로, 가족(특히 여성)에게 전가된 사적 돌봄 부담의 사회화를 강조합니다.", "no": 24, "note": "#n=l3~1~%EB%91%98%EB%A6%AC%EC%95%84%28Doulia%29%EC%B2%B4%EA%B3%84%E2%80%94"}, {"text": "노인 부양의 두 가지 유형 중 '생활유지적 부양'에 대한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["자신의 생활을 유지하고 남는 여력의 범위 내에서 부차적으로 지원하는 부양이다.", "생계를 같이하지 않는 성인자녀와 노부모, 형제자매 간의 관계가 대표적이다.", "부양자와 피부양자를 하나의 생활공동체로 보아 동일 수준의 생활을 보장하는 일차적 부양이다.", "법적 의무 없이 오로지 도덕적·자발적 선의에만 의존하는 부양이다."], "ans": 2, "exp": "생활유지적 부양은 부부와 미성년 자녀 간의 일차적·동일체적 부양이며, 성인자녀의 노부모 부양은 본래 생활부조적 부양에 해당합니다.", "no": 25, "note": "#n=l3~1~%EC%83%9D%ED%99%9C%EC%9C%A0%EC%A7%80%EC%A0%81%EB%B6%80%EC%96%91%E2%80%94%EB%8F%99%EA%B1%B0%EB%B6%80%EB%B6%80%EB%B0%8F%EB%AF%B8"}, {"text": "한국의 '제도적 가족주의'와 국민기초생활보장제도 부양의무자 기준에 관한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["「국민기초생활보장법」 제3조는 급여에 앞서 부양의무자의 부양이 우선함을 명시하여 가족 책임을 제도화해 왔다.", "공적이전 소득 비중이 낮고 사적이전과 근로소득 비중이 높아 OECD 최고 수준의 노인빈곤율이 나타나는 구조적 배경이 된다.", "2021년 생계급여에서 부양의무자 기준이 폐지되었으나, 고소득(연 1.3억 원 초과) 또는 고재산(12억 원 초과) 가구는 예외로 남았다.", "한국은 국가가 노인 부양을 전적으로 책임지는 탈가족화 모델이 1960년대부터 완성되어 사적이전이 전혀 없다."], "ans": 3, "exp": "한국은 가족이 1차적 부양 책임을 지는 제도적 가족주의 성격이 강해 공적이전이 취약하고 사적이전·근로소득 의존도가 높은 편입니다.", "no": 26, "note": "#n=l3~1~%EA%B5%AD%EB%AF%BC%EA%B8%B0%EC%B4%88%EC%83%9D%ED%99%9C%EB%B3%B4%EC%9E%A5%EB%B2%95%EC%A0%9C3%EC%A1%B0%E2%80%94%EB%B6%80"}, {"text": "노년기 성(Sexuality)에 대한 설명으로 가장 적절한 것은?", "passage": "", "plabel": "", "opts": ["노년기 성생활은 생식 기능이 끝남과 동시에 완전히 무의미해진다.", "노년기 성은 단순한 생식 행위가 아니라 친밀감, 애정, 정서적 유대의 표현으로서 중요하다.", "우리 사회는 남성 노인보다 여성 노인의 성적 욕구를 훨씬 관대하게 수용한다.", "유교적 문화 전통은 노년기 성생활의 개방적 논의를 적극 장려해 왔다."], "ans": 1, "exp": "노년기의 성은 친밀감과 정서적 교류가 핵심이나, 유교 문화와 성별 이중잣대 등으로 인해 억압되거나 금기시되는 경향이 있습니다.", "no": 27, "note": "#n=l3~1~%EB%85%B8%EB%85%84%EA%B8%B0%EC%84%B1%EC%9D%98%EC%9E%AC%EC%9D%B8%EC%8B%9D%E2%80%94%EB%85%B8%EC%9D%B8%EC%9D%84%EB%AC%B4%EC%84%B1"}, {"text": "독거노인의 특성과 심리적 건강에 관한 연구 결과로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["여성의 기대수명이 길어 여성 독거노인의 비율이 남성보다 높다.", "독거노인은 다인 가구 노인에 비해 주관적 건강 상태가 낮고 우울 수준이 높은 편이다.", "독거노인의 삶의 질과 자살생각 사이에서 우울은 아무런 매개 역할을 하지 않는다.", "농촌 지역의 공동체 생활 프로그램 등은 독거노인의 고립감 완화와 삶의 질 향상에 기여할 수 있다."], "ans": 2, "exp": "연구에 따르면 독거노인의 열악한 건강·생활 여건과 자살생각 간의 관계에서 우울이 완전 매개 역할을 하는 것으로 나타났습니다.", "no": 28, "note": "#n=l3~1~%EC%99%84%EC%A0%84%EB%A7%A4%EA%B0%9C%EA%B2%BD%EB%A1%9C%E2%80%94%EB%8F%85%EA%B1%B0%EB%85%B8%EC%9D%B8%EC%9D%98%EB%82%AE%EC%9D%80"}, {"text": "돌봄과 장애·노화를 개인의 문제가 아닌 공동체 환경의 문제로 바라보는 '돌봄의 사회화' 개념과 관련하여 강의 및 기출에서 제시된 대표 사례는?", "passage": "", "plabel": "", "opts": ["마서스 비니어드 섬(Martha's Vineyard)", "마가렛 대처의 민영화 정책", "돌봄의 전면적 상품화", "시장임금 중심의 가족부양"], "ans": 0, "exp": "[2018 기출] 마서스 비니어드 섬 사례는 공동체 전체가 함께 소통하고 환경을 맞춤으로써 개인의 취약성이 배제로 이어지지 않게 한 돌봄의 사회화 사례입니다.", "no": 29, "note": ""}, {"text": "다음 중 프랑스의 'PACS(시민연대계약)'와 같이 법률혼 외의 새로운 노년기 파트너십 및 동거 형태가 주목받는 이유로 가장 적절한 것은?", "passage": "", "plabel": "", "opts": ["혼인신고 시 발생할 수 있는 재산·상속·자녀 갈등과 부양 부담을 줄이면서도 동반자 관계를 유지할 수 있기 때문이다.", "법적으로 노인의 재혼이 전면 금지되어 있기 때문이다.", "동거를 선택하면 국민연금 수급액이 두 배로 인상되기 때문이다.", "모든 국가가 65세 이상 노인의 법적 혼인을 무효화하고 있기 때문이다."], "ans": 0, "exp": "노년기 재혼은 자녀의 반대, 상속 문제, 돌봄 부담 등의 장벽이 있어, 법적 혼인의 부담을 덜고 친밀한 동반자 관계를 유지하는 동거·계약결혼 형태가 대안으로 논의됩니다.", "no": 30, "note": "#n=l3~1~%ED%94%84%EB%9E%91%EC%8A%A4%ED%8C%8D%EC%8A%A4%28PACS%29%EB%B0%8F50"}]}, {"n": 4, "t": "노인문제", "qs": [{"text": "치매의 유형과 특성에 관한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["알츠하이머성 치매는 전체 치매의 약 55~70%를 차지하며 서서히 점진적으로 악화된다.", "뇌혈관성 치매는 뇌경색이나 뇌출혈 등으로 발생하며 상태가 계단식으로 악화되는 특징을 보인다.", "우울증으로 인한 가성치매는 원인 치료를 통해 회복이 가능한 가역성 치매에 해당한다.", "경도인지장애는 이미 일상생활이 전혀 불가능한 말기 치매 단계를 의미한다."], "ans": 3, "exp": "경도인지장애는 동일 연령대에 비해 인지기능(특히 기억력)은 저하되어 있으나 일상생활 수행능력은 보존되어 있는 치매 전 단계입니다.", "no": 31, "note": "#n=l4~1~%EC%B9%98%EB%A7%A4%EB%B0%8F%EA%B2%BD%EB%8F%84%EC%9D%B8%EC%A7%80%EC%9E%A5%EC%95%A0%EC%9C%A0%EB%B3%91%EB%A5%A0%E2%80%942"}, {"text": "치매 노인을 돌보는 가족의 돌봄 원칙으로 가장 적절하지 않은 것은?", "passage": "", "plabel": "", "opts": ["환자의 잘못이나 기억 오류를 매번 논리적으로 지적하여 즉시 교정하려 한다.", "환자와 다투거나 논쟁하는 상황을 피한다.", "규칙적인 일상생활 리듬을 유지하도록 돕는다.", "말을 걸 때는 한 번에 한 가지씩 간략하고 명확하게 전달한다."], "ans": 0, "exp": "치매 노인에게 잘못을 지적하거나 논쟁하면 불안과 공격성이 커지므로, 다툼을 피하고 감정을 수용하며 한 번에 한 가지씩 간단히 소통해야 합니다.", "no": 32, "note": "#n=l4~1~%EC%B9%98%EB%A7%A4%EB%85%B8%EC%9D%B8%EB%8F%8C%EB%B4%84%EB%B0%8F%EC%9D%98%EC%82%AC%EC%86%8C%ED%86%B5%EC%A7%80%EC%B9%A8%E2%80%94"}, {"text": "「노인복지법」 제1조의2에서 정의하는 노인학대의 유형 및 실태에 관한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["신체적·정신적·정서적·성적 폭력 및 경제적 착취 또는 가혹행위와 유기·방임을 포함한다.", "노인 스스로 의식주 제공이나 의료 처치를 거부·포기하는 자기방임도 학대 범주에 포함된다.", "학대 가해자는 낯선 타인이 가장 많으며 배우자나 자녀 등 친족 비율은 극히 낮다.", "가정 내에서는 정서적·신체적 학대가 많고, 생활시설 내에서는 방임의 비중이 높게 나타난다."], "ans": 2, "exp": "노인학대 가해자는 배우자(1위)와 아들·딸 등 친족이 대다수를 차지하며, 피해자는 여성 노인의 비중이 높습니다.", "no": 33, "note": "#n=l4~1~%EC%8B%A0%EA%B3%A0%EC%A0%91%EC%88%98%EC%8B%A4%ED%83%9C%EB%B0%8F%EA%B0%80%ED%95%B4%EC%9E%90%EC%88%9C%EC%9C%84%EC%9D%98%EB%B3%80"}, {"text": "노인학대 발생 원인을 '가정 내 폭력이 다음 세대로 학습·전이된다'는 관점에서 설명하는 이론과 대표 학자가 바르게 연결된 것은?", "passage": "", "plabel": "", "opts": ["사회학습이론 — 반두라(Bandura) · 스타인메츠(Steinmetz)", "정신패턴/상해 모델 — 피터 래슬렛(Peter Laslett)", "생태체계이론 — 커밍과 헨리(Cumming & Henry)", "교환이론 — 큐블러-로스(Kübler-Ross)"], "ans": 0, "exp": "사회학습이론(반두라, 스타인메츠)은 아동기에 경험하거나 관찰한 폭력이 학습되어 성인기 노인학대로 전이된다고 설명합니다.", "no": 34, "note": "#n=l4~1~%EC%82%AC%ED%9A%8C%ED%95%99%EC%8A%B5%EC%9D%B4%EB%A1%A0%28%ED%8F%AD%EB%A0%A5%EC%9D%98%EC%84%B8%EB%8C%80%EA%B0%84%EC%A0%84"}, {"text": "브론펜브레너(Bronfenbrenner)의 관점을 적용하여 노인학대를 미시체계·중간체계·외체계·거시체계·시간체계의 다층적 상호작용으로 설명하는 이론은?", "passage": "", "plabel": "", "opts": ["부양 스트레스 이론", "생태체계이론", "정신패턴/상해 모델", "상징적 상호작용론"], "ans": 1, "exp": "생태체계이론은 개인과 환경의 다층적 체계(미시·중간·외·거시·시간) 간 상호작용을 통해 노인학대를 통합적으로 이해합니다.", "no": 35, "note": "#n=l4~1~%EC%83%9D%ED%83%9C%EC%B2%B4%EA%B3%84%EC%9D%B4%EB%A1%A0%E2%80%94%EC%83%9D%ED%83%9C%EC%B2%B4%EA%B3%84%EC%9D%B4%EB%A1%A0%28"}, {"text": "다음 설명에 해당하는 노인학대 유형이 순서대로 바르게 짝지어진 것은? [① 노인을 제한된 공간에 강제로 가두거나 거주지 출입을 제한한다. / ② 가족이나 보호자 가운데 누구와도 연락이 되지 않는다.]", "passage": "", "plabel": "", "opts": ["① 신체적 학대 — ② 유기", "① 정서적 학대 — ② 방임", "① 경제적 학대 — ② 유기", "① 성적 학대 — ② 방임"], "ans": 0, "exp": "[2018·2019 기출] 거주지 출입 제한·감금은 신체적 학대이며, 가족·보호자와 연락이 두절된 상태는 유기(방임과 구분)에 해당합니다.", "no": 36, "note": "#n=l4~1~%EC%8B%A0%EC%B2%B4%EC%A0%81%ED%95%99%EB%8C%80%EC%8B%A0%EC%B2%B4%EC%A0%81%ED%8F%AD%ED%96%89%2C%EA%B0%90%EA%B8%88%2C"}, {"text": "노인학대 설명 이론 중 '알코올이나 약물중독 등 병리적 특성을 가진 가해자가 노부모를 부양하는 상황에서 부양기술이나 자원이 부족해 학대가 발생한다'고 보는 관점은?", "passage": "", "plabel": "", "opts": ["정신패턴/상해 모델", "사회학습이론", "상징적 상호작용론", "교환이론"], "ans": 0, "exp": "[2019 기출] 알코올·약물중독·정신질환 등 가해자의 개인적 병리 요인에 주목하는 것은 정신패턴/상해 모델입니다(부양 스트레스 이론은 부양 스트레스·자원 부족 자체에 초점).", "no": 37, "note": "#n=l4~1~%EC%A0%95%EC%8B%A0%ED%8C%A8%ED%84%B4/%EC%83%81%ED%95%B4%EB%AA%A8%EB%8D%B8%28%EA%B0%80%ED%95%B4%EC%9E%90/"}, {"text": "치매 노인 가족이 가장 우선적으로 필요로 하는 공적 지원 영역과 장기요양등급 체계에 관한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["지역사회 및 시설 관리비용 부담이 커 경제적 지원에 대한 욕구가 가장 높게 나타난다.", "장기요양보험은 치매 환자를 전면 배제하고 신체 장애만 인정한다.", "인지지원등급은 1등급보다 중증인 최중증 와상 환자에게만 부여된다.", "치매 국가책임제는 100% 민간 자선단체 모금으로만 운영된다."], "ans": 0, "exp": "치매 돌봄 가족은 연 1,700만~3,100만 원에 달하는 관리비용 때문에 경제적 지원을 최우선으로 요구하며, 장기요양보험에는 치매 환자를 위한 5등급 및 인지지원등급이 마련되어 있습니다.", "no": 38, "note": "#n=l4~1~%EA%B0%80%EC%A1%B1%EC%88%98%EB%B0%9C%EC%8B%A4%ED%83%9C%EB%B0%8F%EA%B2%BD%EC%A0%9C%EC%A0%81%EB%B6%80%EB%8B%B4%E2%80%94%EC%B9%98"}, {"text": "노인학대 예방과 개입을 위해 「노인복지법」 등에 근거하여 학대 신고 접수, 현장 조사, 피해 노인 보호 및 사례관리를 전담하는 핵심 기관은?", "passage": "", "plabel": "", "opts": ["노인보호전문기관", "고령친화산업지원센터", "국민연금공단 노후준비지원센터", "노인교실"], "ans": 0, "exp": "노인보호전문기관(1577-1389)은 노인학대 신고 접수, 현장 출동, 응급 보호, 사후관리 등을 담당하는 법정 전문기관입니다.", "no": 39, "note": "#n=l4~1~%EC%8B%A0%EA%B3%A0%EC%A0%91%EC%88%98%EC%8B%A4%ED%83%9C%EB%B0%8F%EA%B0%80%ED%95%B4%EC%9E%90%EC%88%9C%EC%9C%84%EC%9D%98%EB%B3%80"}, {"text": "정상적 노화에 따른 건망증과 치매로 인한 기억력 저하의 차이로 옳은 것은?", "passage": "", "plabel": "", "opts": ["정상적 노화는 경험의 세부사항을 잊더라도 힌트를 주면 기억해 내지만, 치매는 사건 자체를 잊는다.", "정상적 노화는 날짜·시간·장소 등 지남력이 완전히 상실된다.", "치매는 기억력만 일시적으로 떨어질 뿐 판단력이나 언어능력에는 전혀 영향이 없다.", "정상적 노화는 힌트를 주어도 방금 있었던 일 자체를 전혀 기억하지 못한다."], "ans": 0, "exp": "정상적 노화에서는 단서(힌트)를 주면 기억이 회복되지만, 치매에서는 경험한 사건 전체를 기억하지 못하고 지남력·판단력 등 전반적 인지기능이 함께 저하됩니다.", "no": 40, "note": "#n=l4~1~%EC%A0%95%EC%83%81%EB%85%B8%ED%99%94%EC%99%80%EC%B9%98%EB%A7%A4%EC%9D%98%EC%B0%A8%EC%9D%B4%EC%A0%90%E2%80%94%EC%A0%95%EC%83%81"}]}, {"n": 5, "t": "노년기 여가활동과 노인교육", "qs": [{"text": "노인의 여가활동 및 관련 법제에 관한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["여가의 어원인 라틴어 licere는 '구속받지 않고 자유로움', 그리스어 schole는 '일로부터의 해방'을 뜻한다.", "2005년 제정된 「저출산·고령사회기본법」은 노인의 여가·문화활동 및 평생교육에 대한 국가와 지자체의 책임을 명시한다.", "한국 노인의 여가시간 비율은 남녀가 동일하며, 의무시간 중 가사노동 시간도 남성이 여성보다 훨씬 길다.", "카플란(Kaplan) 등은 여가가 개인의 욕구 충족과 자아실현에 기여함을 강조하였다."], "ans": 2, "exp": "노년기 의무시간(약 5시간) 중 여성 노인이 남성 노인보다 가사노동에 하루 2시간 이상 더 많은 시간을 할애하는 성별 격차가 나타납니다.", "no": 41, "note": "#n=l5~1~%EA%B0%80%EC%82%AC%EB%85%B8%EB%8F%99%EB%B0%8F%EB%8F%8C%EB%B4%84%EC%9D%98%EC%A0%A0%EB%8D%94%EB%B6%88%EA%B7%A0%ED%98%95%E2%80%94"}, {"text": "한국 노인의 여가활동 실태 및 정보화 여건에 관한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["여가활동 참여율은 약 81.3%로 높으나 주로 TV 시청, 휴식, 산책 등 소극적·소비적 여가가 중심이다.", "여가활동에 참여하지 않는 주요 이유 중 하나는 '어떻게, 무엇을 해야 할지 몰라서'이다.", "노인의 스마트폰 보유율은 70% 이상으로 높지만 정보화 적응에 어려움을 느끼는 비율도 약 67.2%에 달한다.", "노인들은 디지털 기기를 전혀 보유하지 못하므로 정보화 교육이나 맞춤형 앱 개발은 불필요하다."], "ans": 3, "exp": "스마트폰 보유율(76.6%)은 높으나 활용·적응의 어려움(67.2%)이 크기 때문에 노인 친화적 앱 개발과 디지털 정보화 교육이 매우 중요합니다.", "no": 42, "note": "#n=l5~1~%EC%8A%A4%EB%A7%88%ED%8A%B8%ED%8F%B0%EB%B0%8F%EC%A0%95%EB%B3%B4%ED%99%94%EC%8B%A4%ED%83%9C%EC%99%80%EC%9A%94%EA%B5%AC%EB%8F%84"}, {"text": "노인 자원봉사활동의 개인적·사회적 의의 및 한국 현황에 관한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["개인적으로는 삶의 만족감과 유능감을 높이고 소외감을 완화한다.", "사회적으로는 세대 간 네트워크를 형성하고 사회통합과 생산성 향상에 기여한다.", "한국 노인의 자원봉사 참여율은 매우 저조하며 주로 단순 노력봉사 위주에 머물러 있다.", "앞으로는 노인의 전문성과 경력을 배제하고 오직 단순 청소 봉사만 확대해야 한다."], "ans": 3, "exp": "노인 자원봉사 활성화를 위해서는 기존의 단순 노력봉사에서 벗어나 노인의 경력과 지식을 살리는 전문·준전문 봉사 영역을 개발해야 합니다.", "no": 43, "note": "#n=l5~1~%EB%A7%9E%EC%B6%A4%ED%98%95%EC%A0%84%EB%AC%B8%EB%B4%89%EC%82%AC%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8%EA%B0%9C%EB%B0%9C%E2%80%94"}, {"text": "한국 노인의 자원봉사 참여율이 저조한 사회문화적·제도적 원인으로 가장 거리가 먼 것은?", "passage": "", "plabel": "", "opts": ["권위주의적 문화와 가족 중심적 가치관(가족주의)", "노인을 도움의 수혜자로만 보는 사회적 인식 부족", "자원봉사 참여를 뒷받침할 체계적 교육·관리 지원 부족", "노인의 자원봉사 참여를 법적으로 엄격히 금지하는 형사 처벌 조항"], "ans": 3, "exp": "법적 금지가 아니라 권위주의·가족주의 문화, 사회적 인식 부족, 기관 및 프로그램 지원 미비가 저조한 참여율의 주요 원인입니다.", "no": 44, "note": "#n=l5~1~%EC%B0%B8%EC%97%AC%EC%9C%A8%EB%B0%8F%EB%B6%84%EC%95%BC60%EC%84%B8%EC%9D%B4%EC%83%81%EC%B0%B8%EC%97%AC%EC%9C%A8"}, {"text": "노인의 여가활동 유형 중 '휴식, 미디어 시청, 놀이, 대화와 같이 수동적인 여가'와 '지역사회봉사·동창회·향우회 같은 관계적 형태의 여가'가 바르게 연결된 것은?", "passage": "", "plabel": "", "opts": ["소비적 여가 — 사회참여활동", "생산적 여가 — 긴장해소 활동", "자기개발적 여가 — 창의적 활동", "참여적 여가 — 단순 수면 활동"], "ans": 0, "exp": "[2018·2019 기출] 휴식·미디어 시청 등은 소비적 여가이며, 동창회·향우회·지역사회봉사 등 관계적 형태의 여가는 사회참여활동입니다.", "no": 45, "note": ""}, {"text": "노인 자원봉사활동의 정의('자유의사에 의해 자발적으로 하는 실천행위이며 복지사회를 만드는 데 적극적으로 참여하는 의도적·계획적 일상활동')에 비추어 볼 때, '노인 자원봉사 활성화 사업'의 목적에 해당하지 않는 것은?", "passage": "", "plabel": "", "opts": ["임금 노동을 통한 직접적 고용증진 기회 제공", "노인에게 적합한 새로운 봉사활동 개발로 사회참여 기회 확대", "노인의 지식·경험·기술을 지역 내 사회복지 자원으로 유도", "노인 스스로 자립하고 존경받으며 공헌하는 지혜로운 노년상 제시"], "ans": 0, "exp": "[2018·2019 기출] 자원봉사는 무보수 자발적 공익 실천이므로 '고용증진을 위한 기회'는 자원봉사 활성화 사업의 목적에 해당하지 않습니다.", "no": 46, "note": "#n=l5~1~%EB%85%B8%EB%85%84%EA%B8%B0%EC%9E%90%EC%9B%90%EB%B4%89%EC%82%AC%ED%99%9C%EB%8F%99%EC%9D%98%EA%B0%9C%EB%85%90%EB%B0%8F%EC%9D%98"}, {"text": "노인교육의 활성화 방안으로 제시된 내용에 해당하지 않는 것은?", "passage": "", "plabel": "", "opts": ["연령·학력·욕구 등을 고려한 교육 대상 세분화 및 맞춤형 프로그램 제공", "단순 취미·오락을 넘어 역량강화 및 시민참여 프로그램 다양화", "고등교육기관인 대학의 자원과 인력을 적극 활용한 평생교육 확대", "노인교육 기관의 접근성을 축소하고 도심 외곽 대형 시설로만 일원화"], "ans": 3, "exp": "노인교육 활성화를 위해서는 생활권 내 교육 기관의 접근성을 확대하고 대학 등 다양한 자원을 연계해야 합니다.", "no": 47, "note": "#n=l5~1~%EB%85%B8%EC%9D%B8%EA%B5%90%EC%9C%A1%ED%99%9C%EC%84%B1%ED%99%94%EB%A5%BC%EC%9C%84%ED%95%9C%ED%95%B5%EC%8B%AC%EA%B3%BC%EC%A0%9C"}, {"text": "은퇴 후 삶의 만족도와 관련해 '은퇴 전 행복한 사람이 은퇴 후에도 행복하며, 다양한 역할을 축적할수록 노년기 적응에 유리하다'고 설명하는 이론적 관점은?", "passage": "", "plabel": "", "opts": ["역할 축적 이론(Role Accumulation Theory)", "은퇴유리이론", "사회적 와해이론", "현대화이론"], "ans": 0, "exp": "성미애 교수 강의에서 소개된 바와 같이, 은퇴 이전의 행복감과 다양한 역할 축적(역할 축적 이론)이 은퇴 이후의 삶의 질로 이어집니다.", "no": 48, "note": "#n=l5~1~%EC%97%AD%ED%95%A0%EC%B6%95%EC%A0%81%EC%9D%B4%EB%A1%A0%28RoleAcc"}, {"text": "노인의 여가유형을 분류할 때 친목 모임이나 친구와의 교류를 중심으로 여가를 보내는 유형에 해당하는 것은?", "passage": "", "plabel": "", "opts": ["단독충실형", "우인교류형", "가족충실형", "사회단절형"], "ans": 1, "exp": "노인의 여가유형은 단독충실형(혼자 취미·휴식), 우인교류형(친구·동료와 교류), 가족충실형(가족과 시간), 사회참여형(봉사·학습·단체활동) 등으로 구분됩니다.", "no": 49, "note": ""}, {"text": "노인교육 분야에서 다양한 분야의 전문가와 노인 리더를 육성해야 하는 이유로 가장 적절한 것은?", "passage": "", "plabel": "", "opts": ["노인이 수동적 수강생에 머무르지 않고 동료 교육자이자 지역사회 주체로 활동하도록 지원하기 위해서이다.", "노인교육에서 전문 강사의 참여를 완전히 배제하기 위해서이다.", "노인들의 모든 여가시간을 유급 노동시간으로 강제 전환하기 위해서이다.", "연령분절 사회를 더욱 공고히 유지하기 위해서이다."], "ans": 0, "exp": "노인교육 전문가 및 노인 리더 육성은 노인의 역량을 강화하고 시민적 참여와 동료 교육 활동을 활성화하기 위한 핵심 과제입니다.", "no": 50, "note": "#n=l5~1~%EC%A0%84%EB%8B%AC%EA%B8%B0%EA%B4%80%EB%B0%8F%EC%A0%84%EB%AC%B8%EC%9D%B8%EB%A0%A5%EB%8B%A4%EC%96%91%ED%99%94%E2%80%94%EB%85%B8"}]}, {"n": 6, "t": "노인복지정책의 이해", "qs": [{"text": "길버트와 테렐(Gilbert & Terrell)의 정책 분석 틀과 에스핑 앤더슨(Esping-Andersen)의 복지국가 유형론에 관한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["길버트와 테렐은 사회복지의 '관점'에 따라 대상(할당), 급여형태, 전달체계, 재원이 달라진다고 보았다.", "에스핑 앤더슨은 세력관계에 따라 복지국가 유형이 달라지면 '탈상품화' 수준도 달라진다고 보았다.", "에스핑 앤더슨의 복지국가 유형 중 탈상품화와 탈가족화가 모두 높은 유형은 '사민주의 복지유형'이다.", "자유주의 복지유형은 직접세 중심의 보편적 사회권 보장과 높은 탈상품화를 특징으로 한다."], "ans": 3, "exp": "[2018·2019 기출] 탈상품화와 탈가족화가 모두 높은 유형은 스웨덴 등 사민주의 복지유형이며, 자유주의 복지유형은 탈상품화 수준이 낮습니다.", "no": 51, "note": "#n=l6~1~%ED%83%88%EC%83%81%ED%92%88%ED%99%94%28%EC%97%90%EC%8A%A4%ED%95%91%EC%95%88%EB%8D%B0%EB%A5%B4%EC%84%BC%29%E2%80%94"}, {"text": "노인을 시혜의 '대상(선별주의)'으로 보는 관점과 권리의 주체인 '선배시민(보편주의)'으로 보는 관점을 비교한 것으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["선별주의는 잔여적 복지로서 자산조사와 낙인효과가 수반되며 개인·가족의 책임을 우선시한다.", "보편주의는 제도주의적 복지와 사회권을 중시하며 사회구조적 책임을 강조한다.", "보편주의는 에스핑 앤더슨의 탈상품화 수준이 높고 직접세 중심 조세를 선호한다.", "보편주의는 누진적인 직접세보다 역진적인 간접세 중심의 재정 운영과 자유시장 원리를 선호한다."], "ans": 3, "exp": "보편주의(시민 관점)는 소득재분배 기능이 강한 직접세와 높은 탈상품화를 지향하며, 간접세·자유시장·신자유주의는 선별주의(잔여주의) 측 특징입니다.", "no": 52, "note": "#n=l6~1~%EB%B3%B4%ED%8E%B8%EC%A3%BC%EC%9D%98%EC%9D%98%ED%8A%B9%EC%A7%95%E2%80%94%EB%85%B8%EC%9D%B8%EC%9D%84%EB%8F%8C%EB%B4%84%EC%9D%98"}, {"text": "1991년 UN 노인을 위한 5대 원칙 중 ① '노인들을 위한 사회운동과 단체를 형성할 수 있다'와 ② '착취와 육체적·정신적 학대로부터 자유로워야 한다'에 해당하는 원칙의 연결은?", "passage": "", "plabel": "", "opts": ["① 참여 — ② 존엄", "① 자립 — ② 돌봄", "① 자아실현 — ② 참여", "① 존엄 — ② 자립"], "ans": 0, "exp": "[2018·2019 기출] 사회운동·단체 형성은 '참여', 착취와 육체적·정신적 학대로부터의 자유는 '존엄' 원칙에 해당합니다.", "no": 53, "note": "#n=l6~1~%EB%85%B8%EC%9D%B8%EC%9D%84%EC%9C%84%ED%95%9CUN%EC%9B%90%EC%B9%99%281991"}, {"text": "베버리지 보고서가 제시한 사회악 '5대 거인(Five Giants)'과 그에 대한 국가적 대응 정책의 연결이 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["결핍 — 소득보장", "무지 — 의무교육", "질병 — 보건의료", "불결 — 민간 사유주택 매각"], "ans": 3, "exp": "베버리지 5대 거인과 대응은 결핍(소득보장), 무지(의무교육), 질병(보건의료), 불결(공공주택), 무위(완전고용)입니다.", "no": 54, "note": "#n=l6~1~%EB%B2%A0%EB%B2%84%EB%A6%AC%EC%A7%80%EC%9D%985%EB%8C%80%EA%B1%B0%EC%9D%B8%EA%B3%BC%EA%B5%AD%EA%B0%80%EC%9D%98%EB%8C%80"}, {"text": "한국의 노인복지정책 행정 및 전달체계에 관한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["보건복지부 내 노인정책 전반은 인구사회서비스정책실 노인정책관이 총괄한다.", "기초지자체에서는 시·군·구 노인복지과 등이 현장 행정 업무를 수행한다.", "국민연금공단은 국민연금뿐만 아니라 노인장기요양보험의 보험자 역할도 전담한다.", "국민건강보험공단은 국민건강보험과 노인장기요양보험 제도를 관리·운영한다."], "ans": 2, "exp": "노인장기요양보험은 국민건강보험공단이 운영하며, 국민연금공단은 국민연금과 기초연금 업무를 담당합니다.", "no": 55, "note": "#n=l6~1~2015%EB%85%84%EC%9D%B4%ED%9B%84%EC%9D%B8%EA%B5%AC%EC%82%AC%ED%9A%8C%EC%84%9C%EB%B9%84%EC%8A%A4"}, {"text": "노인복지정책의 재원 중 '공공재원'과 '민간재원'에 대한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["공공재원에는 국세, 지방세, 사회보험료가 포함되며 재정 안정성과 소득재분배에 유리하다.", "이용자 부담금과 자발적 기여금은 대표적인 공공재원이다.", "민간재원은 국가가 강제로 징수하므로 모든 국민에게 보편적 권리를 보장하기 가장 쉽다.", "기업복지와 비공식 가족 지원은 공공재원으로 분류된다."], "ans": 0, "exp": "공공재원(국세·지방세·사회보험료)은 안정적 확보에 유리하며, 자발적 기여금·이용자 부담금·기업복지·비공식 지원은 민간재원입니다.", "no": 56, "note": "#n=l6~1~%EC%82%AC%ED%9A%8C%EB%B3%B4%ED%97%98%EB%A3%8C%EC%82%AC%ED%9A%8C%EB%B3%B4%EC%9E%A5%EC%9D%84%EC%9C%84%ED%95%B4%EC%82%AC%EC%9A%A9"}, {"text": "한국 노인복지정책의 역사적 변천 과정과 주요 사건의 연결이 옳은 것은?", "passage": "", "plabel": "", "opts": ["도입기(1980년대): 1981년 노인복지법 제정 및 보사부 가정복지과 노인복지계 신설", "구호사업기(1945~50년대): 노인장기요양보험 전면 시행", "태동기(1960~70년대): 국가치매책임제 도입", "확대기(2000년대 이후): 노인복지법 최초 제정"], "ans": 0, "exp": "1945~50년대 구호사업기 → 60~70년대 태동기 → 1981년 노인복지법 제정(도입기) → 2000년대 이후 장기요양·기초연금·2017 국가치매책임제·맞춤돌봄(확대기) 순입니다.", "no": 57, "note": "#n=l6~1~1980~1990%EB%85%84%EB%8C%80%EB%8F%84%EC%9E%85%EA%B8%B0"}, {"text": "노인복지 재원에서 사회보험료와 이용자 부담금(본인부담금)이 공통적으로 지니는 한계로 강의에서 지적된 것은?", "passage": "", "plabel": "", "opts": ["저소득층에게 상대적 부담 비중이 큰 소득역진적 측면이 있다.", "고소득층만 일방적으로 면제되는 누진세이다.", "국가 예산을 전혀 사용하지 않고도 무한정 증액된다.", "민간보험사가 강제로 징수하는 국세이다."], "ans": 0, "exp": "정률 또는 정액 성격의 사회보험료와 이용자 부담금은 저소득층의 가처분소득 대비 부담이 커지는 소득역진적 측면을 가집니다.", "no": 58, "note": "#n=l6~1~%EC%9D%B4%EC%9A%A9%EC%9E%90%EB%B6%80%EB%8B%B4%EA%B8%88%EC%82%AC%ED%9A%8C%EB%B3%B5%EC%A7%80%EC%84%9C%EB%B9%84%EC%8A%A4%EC%9D%B4"}, {"text": "UN 기준 고령화 단계 분류와 한국 노인복지 예산 비중에 관한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["65세 이상 인구 7% 이상 고령화사회, 14% 이상 고령사회, 20% 이상 초고령사회이며, 국가 전체 예산 중 노인복지 예산 비중은 약 3.9% 수준이다.", "65세 이상 10% 이상이 초고령사회이며, 노인복지 예산이 국가 예산의 50%를 넘는다.", "고령사회 기준은 30% 이상이다.", "한국은 아직 고령화사회에도 진입하지 않았다."], "ans": 0, "exp": "UN 기준은 7%·14%·20%이며, 강의에서 제시된 전체 국가 예산(약 656조 원) 대비 노인복지 예산(약 27조 원) 비중은 약 3.9%입니다.", "no": 59, "note": "#n=l6~1~%EA%B5%AC%EB%B6%84%EA%B3%A0%EB%A0%B9%ED%99%94%EC%82%AC%ED%9A%8C/%287%25%29%EA%B3%A0%EB%A0%B9"}, {"text": "2002년 채택되어 11개 서문 원칙을 담고 있으며 노인의 선호·적응 환경과 지역사회 계속 거주(AIP) 등 국제고령화 정책의 기준이 된 문서는?", "passage": "", "plabel": "", "opts": ["마드리드 국제고령화행동계획(MIPAA)", "스피남랜드법", "영국 구빈법(1601)", "자선조직협회 헌장"], "ans": 0, "exp": "마드리드 국제고령화행동계획(MIPAA)은 고령화를 개발·건강·지원환경과 연계한 대표적 국제 행동계획입니다.", "no": 60, "note": "#n=l6~1~%EB%A7%88%EB%93%9C%EB%A6%AC%EB%93%9C%EA%B5%AD%EC%A0%9C%EA%B3%A0%EB%A0%B9%ED%99%94%ED%96%89%EB%8F%99%EA%B3%84%ED%9A%8D%28"}]}, {"n": 7, "t": "노인소득보장정책", "qs": [{"text": "직접적인 노동 대가가 아닌 국가의 연금·수당 등을 통해 주어지는 소득으로, 독일·스웨덴 등 복지국가의 사회권 보장 수준을 가늠하는 척도가 되는 개념은?", "passage": "", "plabel": "", "opts": ["시장임금", "사회임금", "최저임금", "성과급"], "ans": 1, "exp": "사회임금은 노동시장 밖에서 사회보장제도를 통해 보장되는 소득을 의미하며, 사회권 실현과 탈상품화 수준을 보여줍니다.", "no": 61, "note": "#n=l7~1~%EC%82%AC%ED%9A%8C%EC%9E%84%EA%B8%88%E2%80%94%EC%82%AC%ED%9A%8C%EB%B3%B5%EC%A7%80%EC%88%98%EB%8B%B9%EC%9D%B4%EB%82%98%EC%97%B0"}, {"text": "빈곤 관련 제도와 보고서에 관한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["1601년 엘리자베스 구빈법은 빈민을 구빈원에 가두어 강제노동을 시키고 굴욕감과 수치심을 느끼게 하였으며, 1909년 소수파 보고서와 관점이 상이하다.", "1908년 로이드 조지 노령연금법은 70세 이상에게 일반조세를 재원으로 주당 5실링을 지급하였다.", "1942년 베버리지 보고서의 사회보험 원칙에는 정액급여·포괄성·급여의 적절성이 포함된다.", "1942년 베버리지 보고서는 소득에 비례해 보험료를 내는 '차등기여'를 핵심 원칙으로 삼았다."], "ans": 3, "exp": "[2018·2019 기출] 베버리지 보고서는 정액급여·정액기여·행정단일화·급여적절성·포괄성·대상별 분류를 원칙으로 삼았습니다(차등기여는 아님).", "no": 62, "note": "#n=l7~1~%EB%B2%A0%EB%B2%84%EB%A6%AC%EC%A7%80%EB%B3%B4%EA%B3%A0%EC%84%9C%281942%29%EC%99%80"}, {"text": "한국의 다층 노후소득보장체계의 각 층별 제도가 바르게 연결된 것은?", "passage": "", "plabel": "", "opts": ["1층(공공부조): 생계급여, 기초연금 — 2층(공적연금): 국민연금, 특수직역연금 — 3층(사적·준공적): 퇴직연금(DB·DC·IRP), 개인연금, 주택연금", "1층: 개인연금 — 2층: 기초연금 — 3층: 국민연금", "1층: 퇴직연금 — 2층: 생계급여 — 3층: 공무원연금", "1층: 노인장기요양보험 — 2층: 건강보험 — 3층: 기초연금"], "ans": 0, "exp": "1층 공공부조(생계급여·기초연금), 2층 공적연금(국민·직역연금), 3층 사적·준공적 연금(퇴직연금·개인연금·주택연금)으로 구성됩니다.", "no": 63, "note": "#n=l7~1~%EB%8B%A4%EC%B8%B5%EC%B2%B4%EA%B3%84%E2%80%94%ED%95%98%EB%82%98%EC%9D%98%EC%B2%B4%EA%B3%84%EA%B0%80%EC%95%84%EB%8B%88%EB%9D%BC"}, {"text": "국민연금의 급여 종류 중 혼인 기간이 5년 이상인 배우자가 이혼한 뒤 일정 요건을 충족할 때 전 배우자의 노령연금액 일부를 나누어 받는 급여는?", "passage": "", "plabel": "", "opts": ["분할연금", "반환일시금", "사망일시금", "유족연금"], "ans": 0, "exp": "국민연금 급여에는 노령연금, 장애연금, 유족연금, 반환일시금, 사망일시금 외에 이혼 시 연금수급권을 나누는 분할연금이 있습니다.", "no": 64, "note": "#n=l7~1~%EA%B8%89%EC%97%AC%EC%A2%85%EB%A5%98%E2%80%94%EB%85%B8%EB%A0%B9%EC%97%B0%EA%B8%88%2C%EC%9E%A5%EC%95%A0%EC%97%B0%EA%B8%88"}, {"text": "퇴직연금 제도의 유형(DB·DC·IRP) 및 주택연금(역모기지)에 관한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["퇴직연금은 사외 적립으로 기업 도산 시 체불을 방지하며, 주택연금은 보유 주택을 담보로 평생 연금을 수령하는 역모기지 방식이다.", "주택연금은 집을 국가에 무상으로 몰수당하는 제도이다.", "퇴직연금은 65세 이상 무주택자에게만 국가 세금으로 지급된다.", "IRP는 공무원연금 가입자만 의무 가입해야 하는 공적부조이다."], "ans": 0, "exp": "퇴직연금(확정급여형 DB·확정기여형 DC·개인형 IRP)은 체불 방지와 노후소득 보장을, 주택연금은 주택 담보 역모기지 방식을 통한 노후소득 확보를 지원합니다.", "no": 65, "note": "#n=l7~1~%ED%87%B4%EC%A7%81%EC%97%B0%EA%B8%88%E2%80%94%ED%87%B4%EC%A7%81%ED%95%A0%EB%95%8C%EB%B0%9B%EB%8D%98%ED%87%B4%EC%A7%81%EA%B8%88"}, {"text": "노인일자리 및 사회활동 지원사업 중 '노인의 경력과 활동역량을 활용하여 취약계층 돌봄·안전 등 사회적 도움이 필요한 영역에 서비스를 제공하는 일자리'는?", "passage": "", "plabel": "", "opts": ["사회서비스형", "공공형(공익활동)", "시장형 사업단", "자산조사형"], "ans": 0, "exp": "사회서비스형은 경력과 역량을 살려 돌봄·안전 등 사회적 수요 영역에서 서비스를 제공하며, 공공형은 자기만족·공익 증진 봉사, 시장형은 인건비 일부 지원+사업수익 모델입니다.", "no": 66, "note": "#n=l7~1~%EC%82%AC%ED%9A%8C%EC%84%9C%EB%B9%84%EC%8A%A4%ED%98%95%EB%85%B8%EC%9D%B8%EC%9D%98%EA%B2%BD%EB%A0%A5%EA%B3%BC%ED%99%9C%EB%8F%99"}, {"text": "노인일자리 유형 중 '지자체와 수행기관이 인건비 일부를 지원받고 추가 사업 수익으로 자립·운영하는 소규모 매장·제조 사업' 등에 해당하는 것은?", "passage": "", "plabel": "", "opts": ["시장형 사업단", "공공형(공익활동)", "사회수당형", "기초연금형"], "ans": 0, "exp": "시장형 사업단(실버카페, 공동작업장 등)은 인건비 일부 지원과 사업 수익을 결합해 운영합니다.", "no": 67, "note": "#n=l7~1~%EC%8B%9C%EC%9E%A5%ED%98%95%EC%8B%9C%EC%9E%A5%ED%98%95%EC%82%AC%EC%97%85%EB%8B%A8%2C%EC%B7%A8%EC%97%85%EC%95%8C%EC%84%A0"}, {"text": "한국 노인소득보장 현실에 관한 강의 내용 중 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["2023년 기준 노후 최소생활비(개인 136만 원) 대비 국민연금 노령연금 평균 급여액(월 약 62만 원)은 절반에도 못 미친다.", "한국 노인은 공적이전소득 비중이 낮고 생계를 위한 근로소득 비중이 OECD 최고 수준이다.", "2014년 기초연금 도입 이후 한국의 노인자살률은 하락하는 추세를 보였다.", "한국의 공적연금은 독일·스웨덴보다 평균 가입기간이 길어 사회임금만으로 적정생활비가 전원 충족된다."], "ans": 3, "exp": "독일(평균가입 36년·약 280만 원)·스웨덴(45년)과 달리 한국은 연금 성숙도가 낮아 노령연금 평균액이 최소생활비에 크게 못 미칩니다.", "no": 68, "note": "#n=l7~1~%EC%97%B0%EA%B8%88%EC%88%98%EC%A4%80%EC%9D%98%ED%95%9C%EA%B3%84%E2%80%94%EB%85%B8%EB%A0%B9%EC%97%B0%EA%B8%88%ED%8F%89%EA%B7%A0"}, {"text": "국민기초생활보장제도 생계급여에 관한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["신청주의를 원칙으로 하며 기준 중위소득 32%에서 가구 소득인정액을 뺀 차액을 지급한다.", "자산조사 없이 65세 이상 전 국민에게 동일 금액을 지급하는 데모그란트이다.", "부양의무자 기준이 2025년 기준 모든 소득·재산 구간에서 전면 강화되었다.", "국민건강보험공단이 직접 운영하는 2층 공적연금이다."], "ans": 0, "exp": "생계급여는 신청주의·자산조사형 공공부조로 기준 중위소득 32% 기준 차액을 지급하며, 부양의무자 기준은 단계적으로 완화·폐지(고소득·고액재산 예외)되었습니다.", "no": 69, "note": "#n=l7~1~%EC%83%9D%EA%B3%84%EA%B8%89%EC%97%AC%E2%80%94%EA%B8%B0%EC%A4%80%EC%A4%91%EC%9C%84%EC%86%8C%EB%93%9D%EC%9D%9832"}, {"text": "국민연금의 역사와 간접적 소득보장에 관한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["국민연금은 1973년 법 공포 후 유보되었다가 1988년 시행되었고 2006년 근로자 1인 이상 사업장 전체로 확대되었으며, 간접적 소득보장에는 현물급여·고용증진 서비스·세금감면 등이 포함된다.", "국민연금은 1973년 공포와 동시에 전국민을 대상으로 즉시 시행되었다.", "국내 거주 20세 이상 60세 미만 사업장 가입자만 가입 가능하다.", "특수직역연금에는 국민연금·사학연금·군인연금·공무원연금이 모두 포함된다."], "ans": 0, "exp": "[2018 기출] 국민연금은 2006년 근로자 1인 이상 사업장 전체로 확대(18~60세 미만, 지역가입자 포함)되었고, 국민연금은 일반 공적연금으로 특수직역연금이 아닙니다.", "no": 70, "note": "#n=l7~1~%EC%97%B0%ED%98%81%E2%80%941973%EB%85%84%EA%B5%AD%EB%AF%BC%EB%B3%B5%EC%A7%80%EC%97%B0%EA%B8%88"}]}, {"n": 8, "t": "노인의료보장정책", "qs": [{"text": "건강보장제도 유형과 대표 국가 및 특징의 연결이 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["NHI(단일보험자 사회보험) — 한국, 대만", "NHS(조세 기반 국영 무상의료) — 영국, 스웨덴", "PHI(민간보험 중심) — 미국(마이클 무어 영화 『식코』의 배경)", "SHI(다수보험자 사회보험) — 한국 국민건강보험공단"], "ans": 3, "exp": "한국과 대만은 단일보험자 NHI, 독일·프랑스는 다수보험자 SHI, 영국·스웨덴은 조세 방식 NHS, 미국은 민간보험 PHI입니다.", "no": 71, "note": "#n=l8~1~%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%28NHI%29%EC%82%AC%ED%9A%8C%EC%97%B0"}, {"text": "한국 국민건강보험의 법적 근거와 역사적 변천에 관한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["국민건강보험법 제1조는 질병·부상의 치료뿐만 아니라 예방·재활·건강증진까지 포괄한다.", "1963년 제정 후 1977년 500인 이상 사업장부터 시행되었고 1989년 전국민 건강보험이 달성되었다.", "1998년부터 2003년에 걸쳐 여러 조합을 단일보험자(국민건강보험공단)로 통합하였다.", "2019년부터 외국인의 건강보험 가입이 전면 금지되었다."], "ans": 3, "exp": "2019년부터는 국내 체류 외국인의 건강보험 지역가입 의무화가 시행되었습니다.", "no": 72, "note": "#n=l8~1~2019%EC%99%B8%EA%B5%AD%EC%9D%B8%EC%A7%80%EC%97%AD%EA%B0%80%EC%9E%85%EC%9E%90%EC%9D%98%EB%AC%B4"}, {"text": "국민건강보험의 3대 핵심 기능에 해당하지 않는 것은?", "passage": "", "plabel": "", "opts": ["의료보장 기능", "사회연대 기능", "소득재분배 기능", "직접적 일상생활 수발(돌봄) 전담 기능"], "ans": 3, "exp": "국민건강보험의 3대 기능은 의료보장·사회연대·소득재분배입니다. 일상생활 돌봄 수발은 노인장기요양보험 영역입니다.", "no": 73, "note": "#n=l8~1~%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EC%9D%983%EB%8C%80%EA%B8%B0%EB%8A%A5"}, {"text": "국민건강보험의 제도적 특징에 관한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["전 국민이 법적으로 의무 가입해야 하는 강제가입 원칙을 따른다(의료급여 수급자 등 제외).", "보험료는 소득·재산 등 부담 능력에 따라 차등 부과된다.", "보험 급여는 납부한 보험료 액수에 비례하여 차등 지급된다.", "질병·부상 등 단기적 위험에 대비하는 1년 단위의 단기보험이다."], "ans": 2, "exp": "국민건강보험은 능력에 따라 보험료를 차등 부과하되, 질병 시 필요에 따라 모든 가입자에게 균등하게 수혜를 제공합니다.", "no": 74, "note": "#n=l8~1~%EA%B8%89%EC%97%AC%EC%9D%98%EA%B7%A0%EB%93%B1%EC%84%B1%E2%80%94%EB%B3%B4%ED%97%98%EB%A3%8C%EB%B6%80%EB%8B%B4%EC%88%98%EC%A4%80"}, {"text": "국민건강보험 급여 중 '현물급여'와 '현금급여'의 분류가 바르게 짝지어진 것은?", "passage": "", "plabel": "", "opts": ["현물급여: 요양급여, 건강검진 / 현금급여: 요양비, 본인부담액 상한제, 장애인보장구 급여비", "현물급여: 요양비, 임신·출산 진료비 / 현금급여: 요양급여, 건강검진", "현물급여: 본인부담액 상한제 / 현금급여: 입원 치료", "현물급여: 기초연금 / 현금급여: 생계급여"], "ans": 0, "exp": "요양급여(진료 서비스)와 건강검진은 현물급여이며, 요양비·장애인보장구 급여비·본인부담액 상한제 환급금은 현금급여입니다.", "no": 75, "note": "#n=l8~1~%ED%98%84%EB%AC%BC%EA%B8%89%EC%97%AC%EC%9A%94%EC%96%91%EA%B8%89%EC%97%AC%EA%B0%80%EC%9E%85%EC%9E%90%EB%B0%8F%ED%94%BC%EB%B6%80"}, {"text": "공공부조 방식의 '의료급여 제도'에 관한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["1종 수급권자(근로무능력·희귀난치·중증 등)는 입원 본인부담금이 면제(무료)되고, 2종은 입원 시 10%를 부담한다.", "모든 국민이 소득과 무관하게 자동 가입되는 사회보험이다.", "의료급여는 1·2·3차 전달체계 구분 없이 상급종합병원만 이용 가능하다.", "재원은 전액 민간보험사의 기부금으로만 충당된다."], "ans": 0, "exp": "의료급여는 1종(입원 무료)과 2종(입원 10%)으로 나뉘며 국고·지자체 재원으로 운영됩니다.", "no": 76, "note": "#n=l8~1~1%EC%A2%85%EA%B5%AD%EB%AF%BC%EA%B8%B0%EC%B4%88%EC%83%9D%ED%99%9C%EB%B3%B4%EC%9E%A5%EC%88%98%EA%B8%89%EC%9E%90%EC%A4%91"}, {"text": "노인특화 건강지원 사업의 연령 기준과 지원 내용 연결이 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["노인건강진단: 65세 이상 일반 검진 및 66세 생애전환기 검진", "안질환·무릎관절증 수술비 지원: 60세 이상 저소득층", "치아 임플란트·틀니 건강보험 적용: 65세 이상", "치매 조기검진: 85세 이상에게만 평생 1회 한정 지원"], "ans": 3, "exp": "치매 검진은 만 60세 이상을 대상으로 2년 주기로 지원됩니다.", "no": 77, "note": "#n=l8~1~%EC%B9%98%EB%A7%A4%EA%B2%80%EC%A7%84%EC%A7%80%EC%9B%9060%EC%84%B8%EC%9D%B4%EC%83%81%EA%B1%B4%EA%B0%95%EB%B3%B4"}, {"text": "아서 프랭크(『아픈 몸을 살다』)와 조한진희(『아파도 미안하지 않습니다』)의 논의를 바탕으로 '질환(Disease)'과 '질병(Illness)' 및 '질병권'을 바르게 설명한 것은?", "passage": "", "plabel": "", "opts": ["질환은 의사 중심 진단·치료 대상인 '고쳐야 할 문제'인 반면, 질병은 환자 경험·성찰 기회로 보며 아픈 몸의 권리(질병권)를 인정한다.", "질환은 환자 중심의 주관적 경험이고, 질병은 의사의 객관적 수치만을 뜻한다.", "질병권은 건강한 몸만 정상으로 규정하고 아픈 사람은 사회에서 격리해야 한다는 권리이다.", "질환과 질병은 동일한 의학적 용어이다."], "ans": 0, "exp": "질환(disease)은 생의학적 병리·치료에 초점을 두고, 질병(illness)과 질병권은 환자의 주관적 경험과 아픈 몸의 공존 권리를 강조합니다.", "no": 78, "note": "#n=l8~1~%EC%A7%88%ED%99%98%28disease%29%EA%B3%BC%EC%A7%88%EB%B3%91"}, {"text": "의료를 기업의 상품개발 대상으로 볼 때 나타날 수 있는 문제점으로 가장 적절한 것은?", "passage": "", "plabel": "", "opts": ["사후치료 중심으로 의료행위가 이루어져 예방에 소홀할 수 있다.", "치료보다 예방에만 과도한 관심을 가지게 된다.", "의료가 보편적 시민 권리로 확고히 인식된다.", "의료를 통한 소득재분배 기능이 극대화된다."], "ans": 0, "exp": "[2019 기출] 의료가 이윤 추구 상품이 되면 수익성이 높은 사후치료·수술 중심으로 편중되어 예방과 공중보건에 소홀해질 수 있습니다.", "no": 79, "note": "#n=l8~1~%EC%A0%95%EC%B1%85%EC%B4%88%EC%A0%90%EC%82%AC%ED%9B%84%EC%B9%98%EB%A3%8C.%EB%B3%91%C2%B7%EC%9D%98%EC%9B%90%EC%9D%80"}, {"text": "한국 노인의료 현실에 관한 강의 내용 중 옳은 것은?", "passage": "", "plabel": "", "opts": ["소득 상·하위 20% 간 건강수명 격차가 약 11년에 달하며, 경제·건강 문제로 OECD 노인자살률 1위를 기록하고 있다.", "소득 수준과 건강수명 사이에는 어떤 격차도 존재하지 않는다.", "65세 이상 1인당 연간 진료비는 10만 원 미만이다.", "한국의 노인자살률은 OECD 국가 중 가장 낮다."], "ans": 0, "exp": "강의에서는 한국 사회의 건강 불평등(상·하위 20% 건강수명 11년 격차), 65세 이상 연 500만 원 이상 진료비, 높은 노인자살률(OECD 1위)을 핵심 과제로 짚습니다.", "no": 80, "note": "#n=l8~1~%EA%B1%B4%EA%B0%95%EC%88%98%EB%AA%85%EC%9D%98%EA%B2%A9%EC%B0%A8%E2%80%94%EC%86%8C%EB%93%9D%EC%83%81%EC%9C%8420"}]}, {"n": 9, "t": "노인장기요양보험제도", "qs": [{"text": "노인장기요양보험제도에 국가가 개입하게 된 직접적 배경으로 거리가 먼 것은?", "passage": "", "plabel": "", "opts": ["노인성 질환 증가와 2025년 초고령사회 진입 등 인구 고령화 심화", "핵가족화·여성 경제활동 증가 등에 따른 가족 부양 부담 가중", "노인 만성질환 증가로 인한 사회적 의료비 상승", "돌봄 분야의 민간 일자리가 이미 과잉 공급되어 이를 축소할 필요성"], "ans": 3, "exp": "국가 개입 배경은 노인성 질환·가족부양부담·의료비 증가이며, 일자리 창출은 제도 도입의 기대효과입니다.", "no": 81, "note": "#n=l9~1~%EA%B0%80%EC%A1%B1%EB%B6%80%EC%96%91%EB%B6%80%EB%8B%B4%EC%9D%98%EC%A6%9D%EA%B0%80%E2%80%94%EC%A0%84%ED%86%B5%EC%A0%81%EC%9C%BC"}, {"text": "노인장기요양보험의 재원 조달 방식과 해당 국가가 바르게 연결된 것은?", "passage": "", "plabel": "", "opts": ["조세 방식(무료 대인돌봄·간호서비스) — 스코틀랜드, 스웨덴", "민간보험 중심 — 한국, 일본", "사회보험 방식 — 미국", "조세 방식 — 독일"], "ans": 0, "exp": "스코틀랜드·스웨덴은 조세 방식, 독일·네덜란드·일본·한국은 사회보험 방식, 미국은 민간보험 중심입니다.", "no": 82, "note": "#n=l9~1~%EC%A1%B0%EC%84%B8%EC%95%88%EC%A0%84%EB%A7%9D%EB%B0%A9%EC%8B%9D.%EB%B9%88%EB%AF%BC%EC%9D%B4%EB%82%98%EB%AC%B4%EC%9D%98"}, {"text": "한국 노인장기요양보험의 재원 구성에 관한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["장기요양보험료(건강보험료 대비 12.95%), 국가지원(예상수입액의 20%), 본인일부부담금(시설 20%·재가 15%, 기초수급자 면제)으로 구성된다.", "재원의 100%를 본인일부부담금으로만 충당한다.", "기초생활수급자도 시설 이용 시 50%를 본인 부담해야 한다.", "건강보험료와는 완전히 무관한 별도 부가가치세로만 징수된다."], "ans": 0, "exp": "강의 기준 재원은 장기요양보험료(건보료 대비 12.95%) + 국가지원(예상수입 20%) + 본인부담(시설 20%, 재가 15%, 기초수급자 무상)입니다.", "no": 83, "note": "#n=l9~1~%EC%9E%A5%EA%B8%B0%EC%9A%94%EC%96%91%EB%B3%B4%ED%97%98%EB%A3%8C%282025%EB%85%84%29"}, {"text": "노인장기요양보험 등급 판정 절차와 '인지지원등급'에 관한 설명으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["신청 → 방문조사(장기요양인정조사표) → 의사소견서 → 등급판정위원회 순이며, 인지지원등급은 인정점수 45점 미만 경증 치매환자를 대상으로 한다.", "방문조사 없이 전화 통화만으로 1~5등급을 즉시 확정한다.", "인지지원등급은 신체 마비가 가장 심한 최중증 와상 노인 전용 등급이다.", "65세 미만 노인성 질환자는 어떤 경우에도 신청할 수 없다."], "ans": 0, "exp": "판정 절차는 신청→방문조사(신체·인지·행동변화·간호·재활 5개 영역)→의사소견서→등급판정위원회이며, 2018년 신설된 인지지원등급은 45점 미만 경증 치매환자가 대상입니다.", "no": 84, "note": "#n=l9~1~%EC%A0%88%EC%B0%A8%E2%80%94%EC%9E%A5%EA%B8%B0%EC%9A%94%EC%96%91%EC%9D%B8%EC%A0%95%EC%8B%A0%EC%B2%AD%E2%86%92%EB%B0%A9%EB%AC%B8"}, {"text": "한국의 노인장기요양보험 현장 운영을 영국·스웨덴과 비교한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["한국 재가급여는 하루 1회 장시간(약 4시간) 방문 중심인 반면, 스웨덴은 하루 다회 방문 맞춤형 돌봄을 제공한다.", "한국 시설급여는 다인실(약 93%) 위주인 반면, 스웨덴은 1인 1실 단독 주거형 중심이다.", "영국은 요양보호사 안전을 위해 2인 1조 방문 원칙이 적용되는 반면, 한국은 1인 방문으로 성추행·폭언 등 위험에 노출되기 쉽다.", "한국은 모든 재가·시설 급여가 1인 1실·2인 1조로 완벽히 운영되고 있다."], "ans": 3, "exp": "한국은 요양보호사 1인 방문, 1일 4시간 장시간 방문, 다인실 중심 시설로 인한 사생활·잔존능력 저하가 개선 과제로 지적됩니다.", "no": 85, "note": "#n=l9~1~%EC%9A%94%EC%96%91%EB%B3%B4%ED%98%B8%EC%82%AC%EC%9D%98%EC%9C%84%ED%97%98%EB%85%B8%EC%B6%9C%E2%80%94%EB%A9%B4%EB%8C%80%EB%A9%B4"}, {"text": "치매 돌봄 모델 중 마이크 올리버(Mike Oliver)의 장애학 논의에 기반해 개인의 손상이 아니라 사회의 물리적·제도적 장벽과 차별을 개선해야 한다고 보는 모델은?", "passage": "", "plabel": "", "opts": ["사회적 모델(Social Model)", "의료적 모델(Medical Model)", "은퇴유리 모델", "잔여적 시혜 모델"], "ans": 0, "exp": "사회적 모델(올리버)은 치매·장애로 인한 어려움을 사회적 장벽과 배제 문제로 보고 환경·제도 개선을 강조합니다.", "no": 86, "note": "#n=l9~1~%EC%82%AC%ED%9A%8C%EC%A0%81%EB%AA%A8%EB%8D%B8%28Oliver%2C1"}, {"text": "치매를 개인·가족 책임이 아니라 국가와 사회가 책임질 때(치매국가책임제 등) 나타나는 긍정적 현상으로 가장 적절한 것은?", "passage": "", "plabel": "", "opts": ["치매서비스가 시장의 구매력에 좌우되지 않고 탈상품화된다.", "치매 진단이 훨씬 늦은 시기에 이루어지게 된다.", "치매로 인한 동반자살과 간병살인이 급증한다.", "소비능력에 따라 서비스 접근성이 완전히 차단된다."], "ans": 0, "exp": "[2018 기출] 치매 돌봄을 국가와 사회가 책임지면 가족의 과도한 부양 부담과 경제적 능력에 따른 차별이 줄어들어 치매서비스가 탈상품화됩니다.", "no": 87, "note": "#n=l9~1~%EC%A0%95%EB%B6%80%EB%8C%80%EC%9D%91%E2%80%94%EC%B9%98%EB%A7%A4%EC%98%88%EB%B0%A9%C2%B7%EB%8F%8C%EB%B4%84%C2%B7%EC%B9%98"}, {"text": "영국의 가족수발수당 운동을 이끌었던 '케어러스(Carers)' 및 조기현의 『아빠의 아빠가 됐다』가 시사하는 핵심 쟁점은?", "passage": "", "plabel": "", "opts": ["가족 돌봄자와 청년 돌봄자(영케어러)를 단순 효자·효녀로 사적 방치하지 말고 시민의 돌봄권과 공적 지원 대상으로 보장해야 한다.", "가족 돌봄은 전적으로 사적 영역이므로 국가 수당을 전면 폐지해야 한다.", "영케어러는 오직 80세 이상 노인만을 의미한다.", "치매 돌봄은 가족 구성원이 직장을 그만두고 무급으로 전담해야만 한다."], "ans": 0, "exp": "조기현의 '나는 효자가 아니라 시민이다'와 영국 케어러스 사례는 가족 수발자 및 영케어러에 대한 사회적·제도적 지원 필요성을 보여줍니다.", "no": 88, "note": "#n=l9~1~%EC%98%81%EA%B5%AD%EC%BC%80%EC%96%B4%EB%9F%AC%EC%8A%A4%E2%80%94%EB%B6%80%EB%AA%A8%EB%A5%BC%EB%8F%8C%EB%B3%B4%EB%8D%98%EB%8F%85"}, {"text": "노인장기요양보험의 '특별현금급여(가족요양비)'가 지급되는 예외적 사유로 옳은 것은?", "passage": "", "plabel": "", "opts": ["도서·벽지 등 장기요양기관이 현저히 부족한 지역에 거주하거나 천재지변 등으로 기관 이용이 어려운 경우", "모든 1~5등급 수급자가 원하기만 하면 조건 없이 선택할 수 있는 기본 급여인 경우", "방문요양과 시설급여를 동시에 중복 이용하는 경우", "국민건강보험료를 한 번도 납부하지 않은 고소득 자산가인 경우"], "ans": 0, "exp": "한국 장기요양보험은 현물급여가 원칙이며, 가족요양비는 도서·벽지 거주 등 예외적 사유에만 지급됩니다.", "no": 89, "note": "#n=l9~1~%ED%8A%B9%EB%B3%84%ED%98%84%EA%B8%88%EA%B8%89%EC%97%AC%EB%8F%84%EC%84%9C%C2%B7%EB%B2%BD%EC%A7%80%EA%B1%B0%EC%A3%BC%2C"}, {"text": "노인장기요양보험 급여 유형 중 '재가급여'에 해당하지 않는 것은?", "passage": "", "plabel": "", "opts": ["방문요양 및 방문목욕", "방문간호 및 주야간보호", "단기보호 및 복지용구 지원", "노인요양시설 입소(시설급여) 및 가족요양비(특별현금급여)"], "ans": 3, "exp": "노인요양시설과 노인요양공동생활가정은 시설급여, 가족요양비는 특별현금급여에 속합니다.", "no": 90, "note": "#n=l9~1~%EC%9E%AC%EA%B0%80%EA%B8%89%EC%97%AC%EC%88%98%EA%B8%89%EC%9E%90%EC%9D%98%EA%B0%80%EC%A0%95%EC%9D%84%EB%B0%A9%EB%AC%B8%ED%95%98"}]}, {"n": 10, "t": "노인주거보장정책", "qs": [{"text": "스웨덴 노인연금자협회가 '엘리베이터는 자유다'라는 피켓을 들고 요구한 사례가 가장 잘 보여주는 노인주거보장의 핵심 이유는?", "passage": "", "plabel": "", "opts": ["신체기능이 저하된 노인에게 무장애(Barrier-free) 주거환경이 보장되지 않으면 외출과 사회적 관계 자체가 차단되기 때문이다.", "노인에게는 오직 고층 호화 아파트만 분양해야 하기 때문이다.", "엘리베이터는 의료보험 적용 대상이기 때문이다.", "노인은 공적 연금 대신 엘리베이터 이용권만 받기를 원하기 때문이다."], "ans": 0, "exp": "주거(Home)는 단순한 물리적 주택(House)을 넘어 노인의 이동권·자유·사회적 관계를 가능하게 하는 생활 기반임을 보여줍니다.", "no": 91, "note": "#n=l10~1~%EC%83%9D%ED%99%9C%EC%97%90%EB%B6%88%ED%8E%B8%EC%9D%84%EC%B4%88%EB%9E%98%ED%95%98%EB%8A%94%EC%A3%BC%EA%B1%B0%ED%99%98%EA%B2%BD"}, {"text": "2002년 UN 마드리드 국제고령화행동계획(MIPAA) 중 제5항과 제6항에서 강조하는 주거 관련 핵심 원칙은?", "passage": "", "plabel": "", "opts": ["노인의 선호에 따른 적응환경 조성 및 가정·지역사회에서 오래 살기(Aging in Place)", "전원 외곽 대형 요양시설 격리 수용", "노인 전용 주거시설의 전면 민영화", "주택연금 가입의 법적 금지"], "ans": 0, "exp": "MIPAA 제5항은 노인의 선호와 능력에 맞는 적응환경 조성을, 제6항은 가능한 한 오랫동안 자기 가정에서 살 수 있는 Aging in Place를 강조합니다.", "no": 92, "note": "#n=l10~1~UN%EB%A7%88%EB%93%9C%EB%A6%AC%EB%93%9C%EA%B5%AD%EC%A0%9C%EA%B3%A0%EB%A0%B9%ED%99%94%ED%96%89%EB%8F%99%EA%B3%84"}, {"text": "노인주거가 갖추어야 할 4대 원칙에 해당하지 않는 것은?", "passage": "", "plabel": "", "opts": ["연속성", "안정성", "건강성", "상업적 투기성"], "ans": 3, "exp": "노인주거의 4대 원칙은 연속성·안정성·건강성·요양 및 재활성입니다.", "no": 93, "note": "#n=l10~1~%EB%85%B8%EC%9D%B8%EC%9D%84%EC%9C%84%ED%95%9C%EC%A0%81%EC%A0%88%ED%95%9C%EC%A3%BC%EA%B1%B0%EA%B3%B5%EA%B0%84%EC%9D%984"}, {"text": "2012년 제정된 「장애인·고령자 등 주거약자 지원에 관한 법률」의 주요 의의와 한계로 옳은 것은?", "passage": "", "plabel": "", "opts": ["주거약자를 위한 법적 근거를 마련했으나, 구체적인 재원 조달 방안이 명시되지 않아 실효성에 한계가 있다.", "모든 노인에게 무료로 아파트를 1채씩 지급하도록 재원을 의무화하였다.", "양로시설과 경로당을 전면 폐지하였다.", "헌법재판소로부터 위헌 결정을 받아 즉시 폐기되었다."], "ans": 0, "exp": "2012년 주거약자 지원법은 무장애 설계·주거지원 근거를 마련했으나, 강제성 및 재원 명시가 미비하다는 점이 한계로 지적됩니다.", "no": 94, "note": "#n=l10~1~%EB%B9%84%ED%8C%90%E2%80%94%27%ED%95%A0%EC%88%98%EC%9E%88%EB%8B%A4%27%EB%8A%94%EC%8B%9D%EC%9D%98%ED%91%9C%ED%98%84"}, {"text": "「노인복지법」상 '일상생활에 지장이 없는 노인을 대상으로 급식과 그 밖의 일상생활에 필요한 편의를 제공하여 노후의 안정된 생활을 보장하고자 설립된 시설'의 총칭은?", "passage": "", "plabel": "", "opts": ["노인주거복지시설 (양로시설·노인공동생활가정·노인복지주택)", "노인의료복지시설 (노인요양시설)", "노인여가복지시설 (경로당·노인복지관)", "재가노인복지시설 (방문요양기관)"], "ans": 0, "exp": "[2018 기출] 일상생활에 지장이 없는 노인을 대상으로 급식·생활편의를 제공하는 시설은 노인주거복지시설(양로·공동생활가정·노인복지주택)입니다.", "no": 95, "note": "#n=l10~1~%EB%85%B8%EC%9D%B8%EC%A3%BC%EA%B1%B0%EC%9D%98%EC%9D%98%EB%AF%B8%EC%99%80%EB%85%B8%EC%9D%B8%EC%A3%BC%EA%B1%B0%EB%B3%B5%EC%A7%80"}, {"text": "한국의 노인복지주택(실버타운 등) 공급 구조에서 강의가 지적한 문제점과 개선 과제로 가장 적절한 것은?", "passage": "", "plabel": "", "opts": ["저소득층 대상 공공임대와 고소득층 대상 고급 유료 실버타운으로 양극화되어 있어, 중산층을 위한 공공형 모델 개발이 필요하다.", "중산층용 저렴한 노인복지주택만 과잉 공급되어 공실률이 90%에 달한다.", "모든 노인복지주택은 60세 이상 입소가 법적으로 금지되어 있다.", "노인복지주택에서는 단독 취사가 전면 금지된다."], "ans": 0, "exp": "무료·실비·유료·고급유료 구분 속에서 저소득 공공임대와 고가 실버타운 간 양극화가 커 중산층 대상 공공형 노인주거 모델이 필요합니다.", "no": 96, "note": "#n=l10~1~%EC%A4%91%EC%82%B0%EC%B8%B5%EA%B9%8C%EC%A7%80%ED%8F%AC%ED%95%A8%ED%95%98%EB%8A%94%EA%B3%B5%EA%B3%B5%ED%98%95%EB%AA%A8%EB%8D%B8"}, {"text": "국민기초생활보장제도상 '주거급여'의 지원 내용으로 바르게 짝지어진 것은?", "passage": "", "plabel": "", "opts": ["임차 가구에 대한 임차료 지원 및 자가 가구에 대한 수선유지비 지원", "치매 치료약 전액 및 요양병원 간병비 지원", "고령자 전용 공공실버주택 무료 분양권 지급", "노인일자리 참여자 인건비 전액 지원"], "ans": 0, "exp": "주거급여는 임차료와 자가 수선유지비를 지원하며, 주택개조·주거환경개선 등은 별도 현물/맞춤 지원으로 구분됩니다.", "no": 97, "note": ""}, {"text": "노인주거보장정책의 향후 방향성을 설명할 때 강의에서 대비한 '리빙(Living)'과 '바잉(Buying)'의 의미로 옳은 것은?", "passage": "", "plabel": "", "opts": ["집을 투자·매매 상품(Buying)이 아니라 삶의 터전이자 보편적 권리(Living, 탈상품화)로 전환해야 한다.", "모든 공공임대주택을 투기성 매매 상품(Buying)으로 전환해야 한다.", "노인은 임대주택에 살지 말고 반드시 자가 매입(Buying)만 해야 한다.", "리빙은 시설 격리, 바잉은 재가 돌봄을 뜻한다."], "ans": 0, "exp": "주거는 시장의 매매·투기 대상(Buying)이 아닌 존엄한 삶의 권리(Living, 탈상품화)로 보장되어야 한다는 방향성을 강조합니다.", "no": 98, "note": "#n=l10~1~Living%EA%B3%BCBuying%EC%9D%98"}, {"text": "홈리스행동 생애사기록팀의 『힐튼호텔 옆 쪽방촌 이야기』가 노인주거 강의에서 추천된 핵심 맥락은?", "passage": "", "plabel": "", "opts": ["도심 고층 빌딩 옆 열악한 쪽방촌 노인의 높은 평당 월세, 고독사 위험, 집주인과의 인식 격차 등 주거빈곤 현실을 성찰하기 위함이다.", "노인을 위한 고급 호텔 스위트룸 분양 전략을 소개하기 위함이다.", "쪽방촌을 전면 철거하고 노인을 타 지역으로 강제 이주시키자고 주장하기 위함이다.", "주거복지로드맵 2.0의 쪽방·노후고시원 정비 사업이 불필요함을 증명하기 위함이다."], "ans": 0, "exp": "도심 쪽방촌 노인의 열악한 주거권 침해와 높은 실질 주거비 부담, 고독사 위험 등 한국 노인주거의 그늘을 보여줍니다.", "no": 99, "note": "#n=l10~1~%E3%80%8E%ED%9E%90%ED%8A%BC%ED%98%B8%ED%85%94%EC%98%86%EC%AA%BD%EB%B0%A9%EC%B4%8C%EC%9D%B4%EC%95%BC%EA%B8%B0%E3%80%8F%28"}, {"text": "헌법상 노인의 주거권 근거 및 '에이징 인 플레이스(AIP)' 구현 조건으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["헌법 제34조 1항(인간다운 생활)과 제35조(쾌적한 환경권—인공환경 포함)에 근거하며, AIP는 무장애 주택(하드웨어)과 돌봄서비스(소프트웨어)의 결합이 필요하다.", "헌법 제35조의 환경권은 자연환경만 의미하므로 주거환경은 포함되지 않는다.", "AIP는 집 구조만 개조하면 돌봄 인력이나 지역사회 연계 없이도 저절로 완성된다.", "세계인권선언에는 주거권이나 사회권 관련 조항이 전혀 없다."], "ans": 0, "exp": "헌법재판소 판례는 환경권에 인공환경(주거)을 포함하며, AIP는 물리적 주거환경(하드웨어)과 지역 돌봄서비스(소프트웨어)가 함께 결합되어야 실현됩니다.", "no": 100, "note": "#n=l10~1~%ED%97%8C%EB%B2%95%EC%A0%9C35%EC%A1%B0%EC%A0%9C1%ED%95%AD%C2%B7%EC%A0%9C3%ED%95%AD%EA%B1%B4"}]}, {"n": 11, "t": "노인복지서비스", "qs": [{"text": "노인복지서비스의 일반적 분류 기준과 매슬로우 욕구 기반 분류에 관한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["제공 주체(공식적·비공식적), 제공 장소(재가·시설), 제공 기간(단기·중장기)으로 분류한다.", "생리·안전 욕구에 대응하는 서비스는 돌봄·보호 서비스이다.", "애정·존경·자아실현 욕구에 대응하는 서비스는 사회참여·평생교육·여가문화 서비스이다.", "제도적 관점의 노인복지서비스는 가족 책임과 시장화를 최우선으로 강화한다."], "ans": 3, "exp": "가족 책임·시장화·선별·시혜는 잔여적 관점이며, 제도적 관점은 보편·권리·탈가족화·사회화를 지향합니다.", "no": 101, "note": "#n=l11~1~%EC%9E%94%EC%97%AC%EC%A0%81%EB%85%B8%EC%9D%B8%EB%B3%B5%EC%A7%80%EC%84%9C%EB%B9%84%EC%8A%A4%EC%99%80%EC%A0%9C%EB%8F%84%EC%A0%81"}, {"text": "「노인복지법」상 '노인여가복지시설'과 법정 이용 연령 기준이 바르게 연결된 것은?", "passage": "", "plabel": "", "opts": ["노인복지관(60세 이상), 경로당(65세 이상), 노인교실(60세 이상)", "양로시설(60세 이상), 노인복지주택(65세 이상), 경로당(60세 이상)", "노인요양시설(65세 이상), 노인복지관(70세 이상), 단기보호시설(60세 이상)", "모든 노인여가복지시설 일괄 75세 이상"], "ans": 0, "exp": "노인여가복지시설은 노인복지관(60세+), 경로당(65세+), 노인교실(60세+) 3가지입니다.", "no": 102, "note": "#n=l11~1~%EB%85%B8%EC%9D%B8%EC%97%AC%EA%B0%80%EB%B3%B5%EC%A7%80%EC%8B%9C%EC%84%A4%EB%85%B8%EC%9D%B8%EB%B3%B5%EC%A7%80%EA%B4%80%2C"}, {"text": "시설 기반 노인복지서비스의 한계(단점)로 가장 적절한 것은?", "passage": "", "plabel": "", "opts": ["규격화된 집단생활로 인해 노인의 개성, 자율성, 사생활이 침해되기 쉽고 비용 부담이 크다.", "식사와 건강관리가 전혀 이루어지지 않는다.", "가족과의 물리적 분리 자체가 불가능하다.", "전문 인력이 전혀 배치될 수 없다."], "ans": 0, "exp": "시설서비스는 전문적·체계적 보호가 가능한 반면, 집단생활에 따른 사생활·개성 침해와 높은 비용이 단점입니다.", "no": 103, "note": ""}, {"text": "2020년 기존 6개 노인돌봄사업을 통합·개편하여 시행된 '노인맞춤돌봄서비스'에 관한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["노인돌봄기본·종합·단기가사·초기독거·사회관계활성화·지역사회자원연계 6개 사업을 통합하였다.", "만 65세 이상 기초생활수급자, 차상위계층, 기초연금 수급자 중 돌봄이 필요한 노인(유사 중복 제외)이 대상이다.", "일반돌봄군(월 16시간 미만), 중점돌봄군(월 20~40시간), 특화서비스, 사후관리로 구분된다.", "생활지원사의 처우가 이미 완벽히 개선되어 현장 인력·운영지침 통일 과제가 전혀 없다."], "ans": 3, "exp": "노인맞춤돌봄서비스는 6대 사업 통합 성과를 거두었으나, 생활지원사 처우 개선과 행정·운영지침 통일이 향후 과제로 남아 있습니다.", "no": 104, "note": "#n=l11~1~%EA%B8%B0%EC%A1%B4%EB%85%B8%EC%9D%B8%EB%8F%8C%EB%B4%84%EC%82%AC%EC%97%856%EA%B0%9C%28%EB%85%B8%EC%9D%B8%EB%8F%8C"}, {"text": "노인맞춤돌봄서비스에서 우울감이나 자살 위험이 높은 은둔형·독거노인에게 개별 사례관리와 집단프로그램을 제공하는 영역은?", "passage": "", "plabel": "", "opts": ["특화서비스", "일반돌봄군", "시장형 사업단", "국민건강검진"], "ans": 0, "exp": "특화서비스는 사회적 고립과 우울 위험이 높은 취약 노인을 대상으로 맞춤형 사례관리와 정서·관계 지원을 제공합니다.", "no": 105, "note": "#n=l11~1~%ED%8A%B9%ED%99%94%EC%84%9C%EB%B9%84%EC%8A%A4%EB%8C%80%EC%83%81%EC%82%AC%ED%9A%8C%EC%A0%81%EA%B3%A0%EB%A6%BD%C2%B7%EC%9A%B0"}, {"text": "성남 중원노인복지관이 베이비붐 세대 특성 등을 반영해 기존 복지관 6대 사업을 재구성한 '6대 권리형' 영역에 해당하지 않는 것은?", "passage": "", "plabel": "", "opts": ["정보접근권 및 돌봄권", "건강권 및 교육권", "연대협력권 및 사회참여권", "무조건적 가족부양 의무권"], "ans": 3, "exp": "중원노인복지관은 6대 사업을 정보접근권·돌봄권·건강권·교육권·연대협력권·사회참여권의 권리형으로 재구성했습니다.", "no": 106, "note": "#n=l11~1~%EC%A4%91%EC%9B%90%EB%85%B8%EC%9D%B8%EC%A2%85%ED%95%A9%EB%B3%B5%EC%A7%80%EA%B4%80%EC%82%AC%EB%A1%80%E2%80%94%EA%B8%B0%EC%A1%B4"}, {"text": "강의에서 노인복지관의 전환 방향을 설명하며 제시한 '케어센터에서 커뮤니티센터로'의 의미로 가장 적절한 것은?", "passage": "", "plabel": "", "opts": ["노인을 일방적으로 돌보는 수동적 보호 공간에서 벗어나, 선배시민들이 어울리고 시민문해교육과 정책을 상상하는 공동체 공간으로 거듭나는 것이다.", "복지관 내 모든 돌봄·식사 기능을 폐지하고 상업 카페만 운영하는 것이다.", "노인 출입을 제한하고 청년 전용 공간으로 바꾸는 것이다.", "시설 입소 정원을 1,000명 이상 대형화하는 것이다."], "ans": 0, "exp": "커뮤니티센터로의 전환은 '이상이 일상이 되게 상상하라'(이상=철학, 일상=정책, 상상=세력화)는 비전 아래 시민적 공동체를 구현하는 것입니다.", "no": 107, "note": "#n=l11~1~%EC%BC%80%EC%96%B4%EC%84%BC%ED%84%B0%EC%97%90%EC%84%9C%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0%EC%84%BC%ED%84%B0%EB%A1%9C"}, {"text": "강의에서 사회복지사의 정체성을 '마리아(의미/성찰)'와 '마르타(실천/행동)'를 결합해 부른 용어는?", "passage": "", "plabel": "", "opts": ["마리다(프락시스: 의미와 실천의 결합)", "게마인샤프트", "아노미", "우애방문원"], "ans": 0, "exp": "강사는 사색·의미를 추구하는 마리아와 현장을 섬기는 마르타를 합친 '마리다'를 통해 성찰과 실천이 결합된 프락시스(praxis)를 강조했습니다.", "no": 108, "note": "#n=l11~1~%EB%A7%88%EB%A6%AC%EB%8B%A4%E2%80%94%EB%A7%88%EB%A6%AC%EC%95%84%28%EC%9D%98%EB%AF%B8%EB%A5%BC%EC%95%84%EB%8A%94%EC%82%AC"}, {"text": "오쿠마 유키코의 『노인복지혁명』에서 강조하며 11강 노인복지서비스의 핵심 원리로 소개된 'Normalization(정상화)'의 뜻으로 가장 적절한 것은?", "passage": "", "plabel": "", "opts": ["장애나 노화가 있어도 보통사람과 같은 일상과 삶을 살 수 있도록 사회와 환경을 맞추는 것", "노인의 행동을 젊은이 기준으로 강제 교정하는 것", "모든 노인을 동일한 규격의 요양시설에 집단 수용하는 것", "가족 외의 모든 공식 돌봄서비스를 중단하는 것"], "ans": 0, "exp": "정상화(Normalization)는 노인을 특별한 격리 대상이 아니라 '나이 든 보통사람'으로 보고 보통의 삶을 누릴 수 있게 환경을 맞추는 원리입니다.", "no": 109, "note": "#n=l11~1~%EB%85%B8%EB%A9%80%EB%9D%BC%EC%9D%B4%EC%A0%9C%EC%9D%B4%EC%85%98%28normal"}, {"text": "노인복지서비스 중 ① '신체활동지원, 기능회복훈련 및 일상생활에 필요한 편의를 제공하는 서비스와 각 시설에 준하는 서비스(일시·단기 보호)'와 ② 과거 소외노인보호서비스로 통합 전 대표 사업이었던 것은?", "passage": "", "plabel": "", "opts": ["① 단기보호서비스 — ② 노인돌봄종합서비스", "① 방문간호서비스 — ② 경로당 운영사업", "① 노인교실 — ② 노인일자리사업", "① 양로시설 — ② 장기요양시설"], "ans": 0, "exp": "[2018·2019 기출] 일시·단기 보호와 기능회복훈련은 단기보호서비스이며, 소외노인보호서비스(노인돌봄종합·기본 등)는 2020년 노인맞춤돌봄서비스로 통합되었습니다.", "no": 110, "note": "#n=l11~1~%EB%8B%A8%EA%B8%B0%EB%B3%B4%ED%98%B8%EC%84%9C%EB%B9%84%EC%8A%A4%EC%9B%941%EC%9D%BC%EC%9D%B4%EC%83%8115"}]}, {"n": 12, "t": "노인복지실천", "qs": [{"text": "사회복지실천의 역사적 기원인 '자선조직협회(COS)'와 '인보관 운동(토인비홀)'에 관한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["자선조직협회는 우애방문원을 중심으로 자선의 중복방지, 구빈자의 판정, 자립을 주요 목적으로 삼았다.", "인보관 운동은 빈민 지역에 들어가 지역주민과 함께 사회구조적 문제를 해결하고자 하였다.", "잔여적 실천은 COS와, 제도적 실천은 인보관 운동과 역사적 맥락을 같이한다.", "자선조직협회의 주요 목적에는 빈곤자 교육과 문화적인 활동 향상이 최우선으로 포함되었다."], "ans": 3, "exp": "[2018·2019 기출] 빈곤자 교육과 문화적 활동 향상·지역사회 개혁은 인보관 운동의 목적이며, COS는 자선 중복방지·구빈자 판정·자립을 중시했습니다.", "no": 111, "note": "#n=l12~1~%EC%9E%90%EC%84%A0%EC%A1%B0%EC%A7%81%ED%98%91%ED%9A%8C%EB%8A%94%EC%9E%90%EC%84%A0%EC%9D%84%EC%96%B4%EB%96%BB%EA%B2%8C%ED%9A%A8"}, {"text": "잔여적 노인복지실천의 개입 수준 중 '문제 발생 이전 예방 단계에서 정보제공, 자문, 교사, 중개자, 옹호자 역할을 수행하는 수준'은?", "passage": "", "plabel": "", "opts": ["1차 개입 수준", "2차 개입 수준", "3차 개입 수준", "4차 사후 종결 수준"], "ans": 0, "exp": "1차 개입은 예방적 차원, 2차 개입은 초기 발견·조기 치료(발굴자·임상가·가능자), 3차 개입은 만성화 방지 및 재활(사례관리자·동원자)입니다.", "no": 112, "note": "#n=l12~1~%EC%82%AC%ED%9A%8C%EB%B3%B5%EC%A7%80%EC%82%AC%EC%97%AD%ED%95%A0%EC%9E%90%EB%AC%B8%EA%B0%80%2C%EA%B5%90%EC%82%AC%2C"}, {"text": "잔여적 개입의 2차 수준(조기 개입·초기 치료)에서 사회복지사가 주로 수행하는 역할 조합으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["발굴자(case finder), 임상가(clinician), 가능자(enabler)", "단순 경비원, 자산관리인", "법률 제정 국회의원, 예산 감사관", "의료보험료 징수원"], "ans": 0, "exp": "2차 개입 수준에서는 문제를 조기에 발견하는 발굴자, 임상가, 가능자 역할이 핵심입니다.", "no": 113, "note": "#n=l12~1~%EC%82%AC%ED%9A%8C%EB%B3%B5%EC%A7%80%EC%82%AC%EC%97%AD%ED%95%A0%EC%9E%90%EB%AC%B8%EA%B0%80%2C%EA%B5%90%EC%82%AC%2C"}, {"text": "노인복지실천에서 사례관리의 세부 6단계 진행 순서로 바르게 나열된 것은?", "passage": "", "plabel": "", "opts": ["초기접수(라포 형성) → 자료수집 → 사정 → 계획(계약) → 종결·평가 → 사후관리", "사후관리 → 초기접수 → 사정 → 계획 → 자료수집 → 종결", "계획 → 초기접수 → 평가 → 사정 → 자료수집 → 사후관리", "자료수집 → 종결 → 사후관리 → 초기접수 → 계획 → 사정"], "ans": 0, "exp": "사례관리는 초기접수(인테이크·라포) → 자료수집 → 사정 → 계획(계약) → 종결·평가(효과·효율·책임·책무성) → 사후관리(3·6·12개월) 순입니다.", "no": 114, "note": "#n=l12~1~%EC%A0%91%EC%88%98%E2%86%92%EC%9E%90%EB%A3%8C%EC%88%98%EC%A7%91%E2%86%92%EC%82%AC%EC%A0%95%E2%86%92%EA%B3%84%ED%9A%8D%C2%B7"}, {"text": "전통적인 '사례관리'가 노인을 수동적 클라이언트로 관리하는 한계를 보완하여 노인이 주체적 시민으로 정책·제도 개선에 참여하도록 돕는 개념은?", "passage": "", "plabel": "", "opts": ["사회관리", "잔여적 수용", "시설 격리관리", "단순 행정관리"], "ans": 0, "exp": "강의에서는 사례관리를 넘어 노인이 주체적 시민으로 구조 변화에 참여하는 '사회관리' 관점을 강조합니다.", "no": 115, "note": "#n=l12~1~%EC%9E%94%EC%97%AC%EC%A0%81%EC%8B%A4%EC%B2%9C%EC%9D%80%EC%82%AC%EB%A1%80%EA%B4%80%EB%A6%AC%EB%A1%9C%EB%81%9D%EB%82%98%EC%A7%80"}, {"text": "제도적 노인복지실천에서 제시된 '시민의 권리형 실천 3유형'과 그 활동 방식의 연결이 바른 것은?", "passage": "", "plabel": "", "opts": ["소크라테스 유형(학습·토론) — 헬렌 켈러 유형(조사·연구) — 로자 파크스 유형(참여·조직화)", "소크라테스 유형(버스 승차 거부) — 로자 파크스 유형(침묵 명상)", "헬렌 켈러 유형(단순 도시락 배달) — 소크라테스 유형(예산 삭감)", "모든 유형이 오직 개인 심리치료에만 집중한다."], "ans": 0, "exp": "권리형 실천 3유형은 소크라테스(질문·학습·토론), 헬렌 켈러(현장 조사·연구), 로자 파크스(시민참여·조직화)입니다.", "no": 116, "note": "#n=l12~1~%EA%B6%8C%EB%A6%AC%ED%98%95%EC%8B%A4%EC%B2%9C%EC%9C%A0%ED%98%95"}, {"text": "제도적 노인복지실천의 실제 현장 사례로 강의에서 소개된 연결이 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["제주도 김민석 사회복지사 — 휠체어·고령자도 즐기는 무장애 관광 프로젝트 '모두가 바라는 바다'", "성남 중원노인복지관 — 노인일자리 '힘내라 청춘' 및 세대통합 '소리통'의 권리형 전환", "초등학생 나눔샘 프로젝트 — 장애 인식 개선을 다룬 '우리 학교는 소리에게 친절한가'", "전원 비공개 시설 격리 프로젝트 — 지역사회와의 모든 접촉을 차단하는 운동"], "ans": 3, "exp": "소개된 현장 사례들은 모두 당사자의 시선으로 지역사회의 물리적·제도적 장벽을 발견하고 변화시키는 권리형 실천 사례입니다.", "no": 117, "note": "#n=l12~1~%EB%82%98%EB%88%94%EC%83%98%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%282021%29%E2%80%94"}, {"text": "잔여적 노인복지실천의 5대 원칙에 해당하지 않는 것은?", "passage": "", "plabel": "", "opts": ["노인의 존엄성 존중과 강점 중심 접근", "노인의 독립성 유지와 신체적 노화 특성 고려", "노인 학대 및 방임 징후에 대한 주의", "노인의 자기결정권을 배제하고 보호자 지시에 무조건 복종"], "ans": 3, "exp": "잔여적 실천의 5원칙은 존중, 강점, 독립성, 신체노화 고려, 학대·방임 주의입니다.", "no": 118, "note": ""}, {"text": "사회복지실천의 종결·평가 단계에서 점검하는 평가의 목적에 해당하지 않는 것은?", "passage": "", "plabel": "", "opts": ["사회복지기관의 재정이 얼마나 확충되었는지 평가할 필요성이 있다.", "모니터링을 통해서 클라이언트의 변화를 확인할 필요성이 있다.", "실천을 통해 기대했던 목적과 목표가 효과적으로 달성되었는지를 측정해야 한다.", "클라이언트에게 계약내용대로의 서비스를 제공할 책임을 잘 수행했는지 평가해야 한다."], "ans": 0, "exp": "[2019 출석대체 기출] 실천 평가는 클라이언트의 변화, 목표 달성의 효과성, 계약 이행의 책임성·책무성을 확인하는 것이지 기관의 재정 확충 규모를 평가하는 것이 아닙니다.", "no": 119, "note": "#n=l12~1~%ED%8F%89%EA%B0%80%EC%A2%85%EA%B2%B0%EB%8B%A8%EA%B3%84%EC%97%90%EC%84%9C%EC%84%9C%EB%B9%84%EC%8A%A4%EC%9D%98%EA%B3%BC%EC%A0%95"}, {"text": "강의에서 노년기의 내면적 감각과 변화를 이해하기 위해 추천한 김훈의 『연필로 쓰기』 속 구절과 가장 관련이 깊은 설명은?", "passage": "", "plabel": "", "opts": ["'늙기는 동사의 세계라기보다 형용사의 세계, 본다가 아니라 보인다의 세계'라며 노인의 고유한 시간과 시선을 성찰하게 한다.", "노인은 사회복지실천의 대상이 될 수 없음을 선언한다.", "자선조직협회의 자산조사 매뉴얼을 수록한 법전이다.", "노인상담 시 무조건 빠른 속도로 지시해야 함을 강조한다."], "ans": 0, "exp": "김훈의 『연필로 쓰기』는 노년기의 변화된 신체·감각과 존재 방식을 섬세하게 이해하도록 돕는 추천도서로 소개되었습니다.", "no": 120, "note": "#n=l13~1~%EB%8F%84%EC%84%9C%EC%86%8C%EA%B0%9C%E2%80%94%EA%B9%80%ED%9B%88%E3%80%8E%EC%97%B0%ED%95%84%EB%A1%9C%EC%93%B0%EA%B8%B0%E3%80%8F"}]}, {"n": 13, "t": "노인상담", "qs": [{"text": "노인상담의 중요성이 그동안 사회적으로 저평가되어 온 이유 3가지에 해당하지 않는 것은?", "passage": "", "plabel": "", "opts": ["경제적·신체적 문제 해결이 급선무라 심리·정서적 상담은 2차적 문제로 인식됨", "노인 세대가 자신의 감정이나 속마음을 타인에게 드러내기를 꺼리는 경향", "노년기 문제는 노화로 인한 것이어서 상담으로 쉽게 해결되기 어렵다는 편견", "노인은 법적으로 상담실 출입이 금지되어 있기 때문"], "ans": 3, "exp": "저평가 이유는 ① 2차적 문제 인식, ② 감정표현 꺼림, ③ 치료·해결이 어렵다는 인식 때문입니다.", "no": 121, "note": "#n=l13~1~%EB%85%B8%EC%9D%B8%EC%83%81%EB%8B%B4%EC%9D%98%EC%A4%91%EC%9A%94%EC%84%B1%EC%9D%B4%EC%9D%B8%EC%A0%95%EB%90%98%EC%A7%80%EC%95%8A"}, {"text": "노인상담과 일반상담을 비교한 차이점으로 올바르지 않은 것은?", "passage": "", "plabel": "", "opts": ["라포 형성의 중요성 (일반상담에서는 중요하지 않고 노인상담에서만 중요함)", "추상적 통찰보다 실생활 적용을 중시함", "노인의 체면 존중을 특히 중시함", "분리불안 등을 고려해 종결과정에 집중함"], "ans": 0, "exp": "[2019 기출] 라포 형성은 일반상담과 노인상담 모두에서 기본이 되므로 두 상담을 가르는 차이점이 아니며, 실생활 적용·체면 존중·종결과정 집중이 노인상담의 특징입니다.", "no": 122, "note": "#n=l13~1~%EB%85%B8%EC%9D%B8%EC%83%81%EB%8B%B4%EA%B3%BC%EC%9D%BC%EB%B0%98%EC%83%81%EB%8B%B4%EC%9D%98%EC%B0%A8%EC%9D%B4"}, {"text": "노인상담의 주요 8대 원칙 중 비에스텍(Biestek)의 전통적 7대 원칙에 더해 노년기 특성을 반영하여 추가되는 원칙은?", "passage": "", "plabel": "", "opts": ["죽음에 대한 대비(죽음 수용)", "가족 강제 동거", "자산 전면 공개", "비판적·훈계적 태도"], "ans": 0, "exp": "노인상담 8대 원칙은 바이스텍의 7대 원칙에 '죽음에 대한 대비'가 포함됩니다.", "no": 123, "note": "#n=l13~1~%EA%B0%95%EC%9D%98%EC%97%90%EC%84%9C%EB%8A%94%EB%85%B8%EC%9D%B8%EC%83%81%EB%8B%B4%EC%97%90%EC%84%9C%EC%A3%BD%EC%9D%8C%EC%97%90"}, {"text": "노인상담에서 효과적인 의사소통을 위해 제시된 '경청의 1-2-3 원칙'의 내용으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["1분 말하고, 2분 경청하며, 3분 동안 말의 의미를 숙고하는 것", "1시간 말하고, 2분 듣고, 3분 만에 종결하는 것", "상담자가 3분 동안 연속으로 훈계하고 1분만 질문받는 것", "초기 3회기 동안은 어떠한 질문도 하지 않고 침묵만 지키는 것"], "ans": 0, "exp": "1-2-3 경청 원칙은 상담자가 말하는 시간을 줄이고 충분히 들으며(2분) 내담자의 말 속 깊은 의미를 숙고(3분)하는 태도를 뜻합니다.", "no": 124, "note": "#n=l13~1~%EA%B2%BD%EC%B2%AD%EC%9D%981-2-3%EC%9B%90%EC%B9%99%E2%80%941%EB%B6%84%EA%B0%84"}, {"text": "노인이 지나온 생애를 회고하고 생애곡선 그리기 등을 통해 자아통합감을 높이도록 돕는 기법이자, 강의에서 최현숙의 『할배의 탄생』(양장점 사례)과 함께 소개된 기법은?", "passage": "", "plabel": "", "opts": ["회상요법(Reminiscence Therapy)", "혐오치료", "경제적 제재", "무조건적 침묵 요법"], "ans": 0, "exp": "회상요법은 과거 기억의 재구성을 통해 자존감과 자아통합감을 높이며, 구술 생애사·생애곡선 그리기 등이 활용됩니다.", "no": 125, "note": "#n=l13~1~%ED%9A%8C%EC%83%81%EC%9A%94%EB%B2%95"}, {"text": "생애 말기 노인을 대상으로 9가지 핵심 질문을 통해 삶의 이야기와 유산을 녹음·문서화·낭독하여 가족에게 전달함으로써 존엄성을 지키는 상담 기법은?", "passage": "", "plabel": "", "opts": ["존엄치료(Dignity Therapy, 초치노프)", "은퇴유리치료", "SOC 모델", "내파·홍수기법"], "ans": 0, "exp": "초치노프의 존엄치료는 9가지 질문에 답한 내용을 녹음·문서화·낭독해 사랑하는 이에게 전함으로써 생애 말기 존엄감을 회복하도록 돕습니다.", "no": 126, "note": "#n=l13~1~%EC%BA%90%EB%82%98%EB%8B%A4%EC%9D%98Chochinov%EB%B0%95"}, {"text": "노인상담의 주요 원칙 중 '상담자가 노인이 가족과 사회적 관계에서 가질 수 있는 부정적 감정을 표현하도록 하고 이를 긍정적 감정으로 전환시키는 역할'을 뜻하는 것은?", "passage": "", "plabel": "", "opts": ["의도적 감정표현", "비심판적 태도", "비밀보장", "자기결정"], "ans": 0, "exp": "[2019 기출] 내담자가 억눌린 부정적 감정을 안전하게 표출하고 정화·전환하도록 돕는 원칙이 '의도적 감정표현'입니다.", "no": 127, "note": "#n=l13~1~%EC%9D%98%EB%8F%84%EC%A0%81%EA%B0%90%EC%A0%95%ED%91%9C%ED%98%84%E2%80%94%EC%83%81%EB%8B%B4%EC%95%88%EC%97%90%EC%84%9C%EA%B0%90"}, {"text": "단기치료 질문기술과 인지행동수정기법에 관한 연결이 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["단기치료 질문기술: 초점 질문, 해결중심 질문, 순환 질문, 기적 질문, 대처 질문", "인지행동수정기법: 마호니(Mahoney)의 인지적 재구조화, 자기과시, 심상기법(내파·홍수기법)", "기적 질문: '자고 일어났더니 문제가 기적처럼 해결되었다면 무엇이 달라졌을까요?'와 같이 변화를 상상하게 함", "인지적 재구조화: 노인의 비합리적 신념을 강화하여 우울감을 심화시키는 기법"], "ans": 3, "exp": "마호니의 인지적 재구조화는 부정적·왜곡된 자동적 사고를 합리적이고 적응적인 사고로 수정하도록 돕는 기법입니다.", "no": 128, "note": "#n=l13~1~%EC%9D%B8%EC%A7%80%EC%A0%81%EC%9E%AC%EA%B5%AC%EC%A1%B0%ED%99%94Mahoney"}, {"text": "노인상담의 과정(사정→개입→종결) 중 '개입'과 '종결' 단계의 지침으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["개입 시에는 노인의 역량을 끌어올리기 위해 실제 능력보다 약간 높은 기대치를 설정하고 최소개입 원칙을 적용한다.", "사정 단계에서는 노인의 취약점뿐만 아니라 강점과 신체·심리·사회적 기능을 함께 파악한다.", "종결 단계에서는 종결 이유와 계획, 분리감정을 탐색하고 필요시 타 기관 의뢰 및 추후지도를 진행한다.", "종결 단계에서는 노인의 분리감정을 무시하고 예고 없이 상담을 일방 중단해야 한다."], "ans": 3, "exp": "노인상담은 일반상담보다 종결을 특히 중시하므로 분리감정을 충분히 다루고 추후지도·연계를 계획해야 합니다.", "no": 129, "note": "#n=l13~1~%EC%A2%85%EA%B2%B0%EB%8B%A8%EA%B3%84%EC%A2%85%EA%B2%B0%EC%9D%B4%EC%9C%A0%EB%A5%BC%EB%AA%85%ED%99%95%ED%9E%88%EB%B0%9D%ED%9E%88"}, {"text": "노인상담의 4대 주요 영역(정서·경제·건강·사회참여)과 활성화 과제의 연결이 옳은 것은?", "passage": "", "plabel": "", "opts": ["정서(고독·성격·성생활), 경제(은퇴·빈곤·유산), 건강(질병·시설·부양부담), 사회참여(종교·친구·정보)이며, 낙인·비용 장벽 해소가 과제이다.", "노인상담에서는 성생활이나 유산 문제는 금기시되어 다룰 수 없다.", "노인상담 활성화의 유일한 과제는 모든 상담 비용을 2배로 인상하는 것이다.", "전문기관과 전문 상담인력은 이미 과잉 상태이다."], "ans": 0, "exp": "노인상담 4영역은 정서·경제·건강·사회참여이며, 상담 다양화, 전문기관·인력 확충, 낙인 및 비용 장벽 해소가 핵심 과제입니다.", "no": 130, "note": "#n=l13~1~%EB%85%B8%EC%9D%B8%EC%83%81%EB%8B%B4%EC%9D%98%EC%98%81%EC%97%AD%EA%B3%BC%EB%82%B4%EC%9A%A9"}]}, {"n": 14, "t": "고령친화산업", "qs": [{"text": "과거 고령친화산업보다 먼저 사용된 용어로 노인의 부정적인 이미지를 없애기 위해 민간업체에서 제안한 이름과, 고령친화산업의 '연계형 산업' 특징이 바르게 연결된 것은?", "passage": "", "plabel": "", "opts": ["실버산업 — 보건·여가·복지가 함께 결합되어야 할 필요성", "노령산업 — 단일 품목 독점 생산", "중년산업 — 국가 예산 전액 무상 공급", "고령산업 — 자동화 무인 공정"], "ans": 0, "exp": "[2019 기출] 실버산업은 민간업체가 부정적 이미지를 줄이기 위해 제안한 용어이며, 연계형 산업은 보건·여가·복지 등이 결합되는 특징을 말합니다.", "no": 131, "note": "#n=l14~1~%EC%9A%B0%EB%A6%AC%EB%82%98%EB%9D%BC%E2%80%942006%EB%85%84%E3%80%8C%EA%B3%A0%EB%A0%B9%EC%B9%9C"}, {"text": "고령친화산업의 5대 특징에 해당하지 않는 것은?", "passage": "", "plabel": "", "opts": ["공공성과 수익성을 함께 추구하는 복지형 산업", "다품종 소량생산에 적합한 중소기업형 산업", "의료·주거·IT 등 타 분야와 결합하는 연계형 산업", "자동화 무인 공정만으로 운영되는 자본집약적 남성 전용 산업"], "ans": 3, "exp": "고령친화산업의 5대 특징은 복지형(공공성+수익성), 중소기업형, 연계형, 노동집약형, 여성중심형 산업입니다.", "no": 132, "note": "#n=l14~1~%EA%B3%A0%EB%A0%B9%EC%B9%9C%ED%99%94%EC%82%B0%EC%97%85%EC%9D%98%ED%8A%B9%EC%A7%95"}, {"text": "한국 고령친화산업 발전의 법적·제도적 토대가 된 3대 핵심 법률에 해당하지 않는 것은?", "passage": "", "plabel": "", "opts": ["「저출산·고령사회기본법」", "「고령친화산업진흥법」(제2조 8대 범주)", "「노인장기요양보험법」", "「기초노령연금법」"], "ans": 3, "exp": "고령친화산업의 핵심 법률은 저출산·고령사회기본법, 고령친화산업진흥법, 노인장기요양보험법입니다.", "no": 133, "note": "#n=l14~1~%EA%B3%A0%EB%A0%B9%EC%B9%9C%ED%99%94%EC%82%B0%EC%97%85%EA%B4%80%EB%A0%A8%EB%B2%95%EB%A5%A0"}, {"text": "고령친화산업 분야와 전략품목의 연결이 바르게 짝지어진 것은?", "passage": "", "plabel": "", "opts": ["요양 — 고령친화 휴양단지 (또는 여가·관광 분야 결합)", "식품 — 보청기·관절치료기", "의약품 — 정보제공 웹사이트", "여가 — 주사제·항생제"], "ans": 0, "exp": "[2018 기출] 고령친화산업 분야별 전략품목에서 요양은 고령친화 휴양단지·요양시설, 여가는 정보제공 웹사이트·관광, 의약품은 치료제·건강기능식품 등과 연결됩니다.", "no": 134, "note": ""}, {"text": "한국 고령친화산업 시장 현황과 부진 요인에 관한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["2012~2020년 연평균 13% 성장했으나, 고령인구 대비 실버산업 비중은 독일·일본(85.2%)보다 한국(50% 미만)이 낮다.", "요양·화장품 분야 비중이 확대되는 반면 전통적 복지용구 비중은 상대적으로 축소되는 추세이다.", "사회적 공감대 부족, 복지용구 편중 지원, 글로벌 대표 제품·기업 부재, 내수 안주가 한계로 지적된다.", "한국은 이미 고령인구 대비 실버산업 비중이 세계 1위로 95%를 초과했다."], "ans": 3, "exp": "한국은 성장률은 높으나 고령인구 대비 실버산업 비중은 독일·일본(85.2%)에 비해 아직 50% 미만으로 낮은 편입니다.", "no": 135, "note": "#n=l14~1~%EC%99%B8%EA%B5%AD%EA%B3%BC%EB%B9%84%EA%B5%90%E2%80%94%EA%B3%A0%EB%A0%B9%EC%9D%B8%EA%B5%AC%EB%8C%80%EB%B9%84%EC%8B%A4%EB%B2%84"}, {"text": "디지털 격차를 줄이고 노인의 디지털 포용과 생산적 노화를 동시에 실현하기 위해 강의에서 소개된 '디지털 에이징' 사례로 가장 적절한 것은?", "passage": "", "plabel": "", "opts": ["고령자가 천천히 주문할 수 있는 '슬로우 키오스크' 도입 및 디지털 선도사용자인 노인이 동료 노인을 가르치는 강사 활동", "65세 이상 노인의 스마트폰·인터넷 사용을 법적으로 금지하는 조치", "모든 공공민원 창구를 무인 고속 키오스크로만 일원화하고 안내 인력을 전면 철수하는 정책", "노인에게 AI 돌봄 로봇 대신 타자기만 보급하는 사업"], "ans": 0, "exp": "디지털 에이징은 슬로우 키오스크 등 디지털 포용 환경 조성과 선도사용자 노인 강사 양성(생산적 노화)을 포함합니다.", "no": 136, "note": "#n=l14~1~%EC%83%9D%EC%82%B0%EC%A0%81%EB%85%B8%ED%99%94%EC%9D%BC%EC%9E%90%EB%A6%AC%2C%EC%9E%90%EC%9B%90%EB%B4%89%EC%82%AC%EA%B8%B0"}, {"text": "ICT와 AI 기술을 활용한 '마을돌봄'에서 AI 돌봄 로봇이 수행하는 대표적 기능으로 옳은 것은?", "passage": "", "plabel": "", "opts": ["투약 시간 알림, 일정 관리, 두뇌체조 안내, 정서적 말벗 지원", "노인의 모든 재산을 자동 매각하여 투자하는 기능", "요양보호사의 자격을 박탈하고 모든 대면 돌봄을 영구 금지하는 기능", "병원 의사 면허를 대체해 직접 외과 수술을 집도하는 기능"], "ans": 0, "exp": "AI 돌봄 로봇은 투약·일정 알림, 인지 두뇌체조, 말벗 및 응급상황 감지 등 지역사회 돌봄의 보조 수단으로 활용됩니다.", "no": 137, "note": "#n=l14~1~AI%EB%A1%9C%EB%B4%87%ED%99%9C%EC%9A%A9%EB%8F%8C%EB%B4%84%EC%84%9C%EB%B9%84%EC%8A%A4%E2%80%94%ED%88%AC%EC%95%BD"}, {"text": "고령친화산업의 육성 정책으로 정부가 추진하는 방향에 해당하지 않는 것은?", "passage": "", "plabel": "", "opts": ["고령친화 우수제품 지정 확대 및 실사용 환경 기반 사용성 평가 강화", "전시체험관 운영, 해외시장 진출 지원 및 전주기 R&D 지원", "특성화 대학원 등 고령친화산업 전문인력 양성", "고령친화산업진흥법을 폐지하고 모든 제품 품질 인증을 철폐"], "ans": 3, "exp": "정부는 발전협의체 운영, 우수제품 활성화, 사용성 평가, 해외진출, 전문인력 양성 등을 통해 고령친화산업을 육성하고 있습니다.", "no": 138, "note": "#n=l14~1~%ED%95%9C%EA%B5%AD%EC%9D%98%EA%B3%A0%EB%A0%B9%EC%B9%9C%ED%99%94%EC%82%B0%EC%97%85%EC%9C%A1%EC%84%B1%EC%A0%95%EC%B1%85"}, {"text": "강의에서 추천한 『돌봄이 돌보는 세계』(나카무라 히사시·구마가야 신이치로)가 제시하는 '자립(Independence)'의 새로운 정의로 옳은 것은?", "passage": "", "plabel": "", "opts": ["자립이란 누구에게도 의존하지 않는 것이 아니라, 자신이 의존할 대상을 주체적으로 선택할 수 있는 상태이다.", "자립이란 타인의 도움을 받는 순간 인간으로서의 존엄을 상실하는 상태이다.", "자립이란 오직 경제적 억만장자만 달성할 수 있는 상태이다.", "자립이란 가족 외의 공적 복지서비스를 일절 거부하는 것이다."], "ans": 0, "exp": "추천도서 『돌봄이 돌보는 세계』는 '자립은 의존하지 않는 것이 아니라 의존할 것을 선택할 수 있는 상태'라는 통찰을 통해 돌봄과 기술·복지의 관계를 재정의합니다.", "no": 139, "note": "#n=l14~1~%EC%9D%98%EC%A1%B4%EA%B3%BC%EC%9E%90%EB%A6%BD%E2%80%94%EC%9D%BC%EB%B3%B8%EC%9D%98%EA%B2%BD%EC%A0%9C%ED%95%99%EC%9E%90%EB%82%98"}, {"text": "고령친화산업이 '여성중심형 산업'이자 '중소기업형 산업'의 성격을 띠는 이유로 가장 적절한 것은?", "passage": "", "plabel": "", "opts": ["기대수명이 긴 여성 노인이 주된 소비자이고 돌봄 종사자도 여성이 많으며, 노인 욕구가 다양해 다품종 소량생산이 적합하기 때문이다.", "법적으로 남성 노인과 대기업의 시장 참여를 전면 금지했기 때문이다.", "모든 고령친화제품이 단일 규격으로 대량생산되기 때문이다.", "여성 노인만 장기요양보험에 가입할 수 있기 때문이다."], "ans": 0, "exp": "소비자·종사자 모두 여성 비중이 높고(여성중심형), 다양한 욕구에 맞춘 다품종 소량생산이 필요해 중소기업형 특성이 강합니다.", "no": 140, "note": "#n=l14~1~%EC%97%AC%EC%84%B1%EC%A4%91%EC%8B%AC%ED%98%95%E2%80%94%EB%8F%8C%EB%B4%84%EB%93%B1%EB%A7%8E%EC%9D%80%EC%84%9C%EB%B9%84%EC%8A%A4"}]}, {"n": 15, "t": "베이비붐 세대와 새로운 대응", "qs": [{"text": "한국과 일본·미국의 베이비붐 세대 구분이 바르게 연결된 것은?", "passage": "", "plabel": "", "opts": ["한국 1차: 1955~1963년생 / 한국 2차: 1968~1974년생 / 한국 3차 에코세대: 1979~1992년생 / 일본 단카이 세대: 1947~1949년생", "한국 1차: 1945~1948년생 / 일본 단카이 세대: 1970~1975년생", "한국 에코세대: 1955~1963년생 / 미국 베이비붐: 1980~1990년생", "한국과 일본의 베이비붐 시기는 완전히 동일하다."], "ans": 0, "exp": "한국은 1차(1955~63)·2차(1968~74)·3차 에코(1979~92), 일본은 단카이(1947~49)·2차(1971~74), 미국은 1946~65년생입니다.", "no": 141, "note": "#n=l15~1~%EB%82%98%EB%9D%BC%EB%B3%84%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%B6%90%EC%84%B8%EB%8C%80"}, {"text": "한국 베이비부머 세대의 사회경제적 특성 및 '은퇴 크레바스(Retirement Crevasse)'에 관한 설명으로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["부모 부양과 자녀 지원을 동시에 책임지는 샌드위치 세대이며 자산이 부동산에 편중되어 유동성이 낮다.", "주된 일자리 퇴직(약 60세) 후 국민연금 수급 개시(65세)까지 발생하는 5년 이상의 소득 공백기를 은퇴 크레바스라 한다.", "중산층 자의식과 건강 관심은 높으나 국민연금 미성숙으로 생활비 부족을 가장 크게 걱정하며 재취업 희망이 높다.", "전원 충분한 현금 자산과 연금을 확보해 은퇴 후 소득 공백이 전혀 발생하지 않는다."], "ans": 3, "exp": "베이비부머는 부동산 편중과 국민연금 가입기간 부족, 정년과 연금 개시 사이의 은퇴 크레바스로 노후 소득 불안을 크게 겪습니다.", "no": 142, "note": "#n=l15~1~%E2%80%98%EC%9D%80%ED%87%B4%ED%81%AC%EB%A0%88%EB%B0%94%EC%8A%A4%E2%80%99%EB%AC%B8%EC%A0%9C%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88"}, {"text": "기존의 '액티브 시니어(성공적 노화)' 담론에 대해 선배시민 관점에서 제기하는 비판으로 가장 적절한 것은?", "passage": "", "plabel": "", "opts": ["신자유주의적 자기계발과 개인주의에 머물러 건강·경제력이 부족한 '실패한 노인'을 배제하고 노후 책임을 개인에게 전가한다.", "국가의 복지 지출을 지나치게 확대하여 개인의 노력을 금지한다.", "노인의 사회참여와 자원봉사를 전면적으로 불법화한다.", "모든 노인에게 동일한 기본소득을 강제 지급한다."], "ans": 0, "exp": "액티브 시니어 담론은 구조적 불평등을 외면하고 자기계발에 성공한 소수만 부각해 다수 노인을 배제하는 신자유주의적 한계를 지닙니다.", "no": 143, "note": "#n=l15~1~%ED%95%9C%EA%B3%84%C2%B7%EB%B9%84%ED%8C%90-%EC%84%B1%EA%B3%B5%ED%95%9C%EB%85%B8%EC%9D%B8%EC%9D%B4%EB%A7%8E%EC%9D%80"}, {"text": "'선배시민(Senior Citizen)'에 대한 설명과 역사적 롤모델로 옳지 않은 것은?", "passage": "", "plabel": "", "opts": ["선배시민은 'No人'으로 불리는 무기력한 존재이며, 아돌프 아이히만이 대표적 롤모델이다.", "선배시민은 'Know人'으로서 사람을 잘 아는 지혜로운 존재이며 공동체의 길을 낸다.", "선배시민은 후배시민과 공동체를 돌보며 더 나은 공동체를 함께 상상·실천한다.", "소크라테스, 파울로 프레이리, 미켈란젤로 부오나로티 등이 롤모델로 꼽힌다."], "ans": 0, "exp": "[2018·2019 기출] 선배시민은 무기력한 No人이 아닌 지혜로운 Know人이며, 사유 없이 순응한 아돌프 아이히만은 롤모델에 해당하지 않습니다.", "no": 144, "note": ""}, {"text": "한나 아렌트(Hannah Arendt)의 『인간의 조건』에서 '인간 실존의 비자연적인 것에 상응하는 활동으로, 인공적 세계의 사물을 제공하는 것'에 해당하는 개념은?", "passage": "", "plabel": "", "opts": ["작업(Work)", "노동(Labor)", "행위(Action)", "생산(Production)"], "ans": 0, "exp": "[2018 기출] 한나 아렌트는 인간 활동을 생물학적 생존인 '노동(Labor)', 인공 세계를 만드는 '작업(Work)', 공적·정치적 상호작용인 '행위(Action)'로 구분했습니다.", "no": 145, "note": ""}, {"text": "성남 중원노인복지관(신명희 관장)이 선배시민 패러다임을 현장에 안착시키기 위해 먼저 추진한 직원·조직 혁신 사례로 옳은 것은?", "passage": "", "plabel": "", "opts": ["직원 학습동아리 6개(너목들·상상상·마리다 등)를 운영하며 실적지향에서 과정·가치지향으로, 케어러에서 매개자·중재자로 역할을 전환하였다.", "노인들과의 협동이 비효율적이라며 모든 동아리를 해산하고 직원 단독 행정으로 회귀하였다.", "60대 베이비붐 세대의 복지관 회원가입을 전면 금지하였다.", "직원 교육을 폐지하고 단순 요양보호 서비스만 남겼다."], "ans": 0, "exp": "신명희 관장은 '직원이 먼저 변해야 한다'는 원칙 아래 학습동아리를 통해 직원의 정체성을 케어러에서 매개자·중재자로 전환했습니다.", "no": 146, "note": "#n=l15~1~%EC%A7%81%EC%9B%90%ED%95%99%EC%8A%B5%EB%8F%99%EC%95%84%EB%A6%AC%E2%80%946%EA%B0%9C%EA%B0%80%EC%9E%88%EC%9D%8C%28"}, {"text": "중원노인복지관의 세대연대 활동 중 '고교 사회봉사명령 학생들을 멘토링하고 수능 전날 응원 엽서 300여 장과 핫팩을 전달'한 프로그램은?", "passage": "", "plabel": "", "opts": ["그루터기", "중원농부", "디딤돌", "JWBC"], "ans": 0, "exp": "'그루터기'는 청소년 멘토링과 수능 응원 엽서('시험 잘 보라가 아니라 3년 고생 마음을 나누는 것')로 세대 간 돌봄을 실천한 사례입니다.", "no": 147, "note": "#n=l15~1~%EA%B7%B8%EB%A3%A8%ED%84%B0%EA%B8%B0%E2%80%94%EC%88%98%EB%8A%A5%EC%A0%84%EB%82%A0%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90%EB%A5%BC"}, {"text": "중원노인복지관에서 '사장님조는 국자, 사원조는 수저, 인턴조는 티스푼으로 뻥튀기를 담는 놀이'를 통해 사회보장과 돌봄의 원리를 토론한 프로그램은?", "passage": "", "plabel": "", "opts": ["호랑이마을 vs 너구리마을 (복지·돌봄 카드 체험 놀이)", "도전 골든벨 150문제", "단카이 세대 강연회", "슬로우 키오스크 체험"], "ans": 0, "exp": "'호랑이마을 vs 너구리마을'은 출발선 불평등과 세금·돌봄카드 분배를 체험 놀이로 풀어내며 복지와 돌봄을 토론한 대표 사례입니다.", "no": 148, "note": "#n=l15~1~%ED%98%B8%EB%9E%91%EC%9D%B4%EB%A7%88%EC%9D%84%EA%B3%BC%EB%84%88%EA%B5%AC%EB%A6%AC%EB%A7%88%EC%9D%84%E2%80%94%ED%95%99%EC%83%9D"}, {"text": "중원노인복지관의 리빙랩 활동 중 '담배꽁초 줄이기 캠페인으로 시 재떨이 설치를 이끌어내고 빗물받이에 고래 그림(바다의 시작)을 그린' 동아리는?", "passage": "", "plabel": "", "opts": ["디딤돌", "중원농부", "그루터기", "마리다"], "ans": 0, "exp": "'디딤돌'은 지역 환경 문제를 조사·실천해 지자체 정책 변화(재떨이 설치)와 시민 인식 개선('바다의 시작' 빗물받이 캠페인)을 이끌어낸 사례입니다.", "no": 149, "note": "#n=l15~1~%EB%94%94%EB%94%A4%EB%8F%8C%E2%80%94%EB%8B%B4%EB%B0%B0%EA%BD%81%EC%B4%88%EB%A5%BC%EC%A4%84%EC%9D%B4%EB%8A%94%ED%99%9C%EB%8F%99"}, {"text": "중원노인복지관의 '중원농부'와 'JWBC 기자단·방송반' 활동이 공통적으로 보여주는 선배시민의 핵심 가치는?", "passage": "", "plabel": "", "opts": ["중학생(중원농부)과 청년(JWBC) 등 후배 세대와 직접 만나 소통하며 공동체 문제(인성·저출산·주거)에 연대하는 것이다.", "노인들끼리만 모여 후배 세대를 비난하고 배제하는 것이다.", "청년들의 복지관 방문을 차단하고 폐쇄적 사교 모임만 유지하는 것이다.", "모든 프로그램을 영리 유료 학원으로 전환하는 것이다."], "ans": 0, "exp": "중원농부(중1과 다육이·꿈꾸는 마을 대화)와 JWBC(청년 초청 저출산·주거 공감)는 후배 세대와 연대하는 선배시민의 실천입니다.", "no": 150, "note": "#n=l15~1~JWBC%28%EA%B8%B0%EC%9E%90%EB%8B%A8%C2%B7%EB%B0%A9%EC%86%A1%EB%B0%98%29%E2%80%94"}]}];
+const CIRC = ['①','②','③','④'];
+const KEY = 'elder-150-2026term-v1', TKEY = 'elder-150-theme';
+const $ = s => document.querySelector(s);
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const all = []; const byNo = {};
+DATA.forEach(L => L.qs.forEach(q => { q.lec = L.n; all.push(q); byNo[q.no] = q; }));
+
+// 상태
+let S = {ans:{}, graded:false, sid:'', name:''};
+try{ const o = JSON.parse(store.get(KEY) || '{}') || {}; S.ans = o.ans || {}; S.graded = !!o.graded; S.sid = o.sid || ''; S.name = o.name || ''; S.pos = o.pos || null; S.bm = o.bm || {}; }catch(e){}
+const save = () => store.set(KEY, JSON.stringify(S));
+
+/* 테마 */
+function curTheme(){ return document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+function paintThemeBtn(){ $('#themeBtn').textContent = curTheme() === 'dark' ? '라이트' : '다크'; }
+(function(){ const t = store.get(TKEY); if(t) document.documentElement.setAttribute('data-theme', t); paintThemeBtn(); })();
+$('#themeBtn').onclick = () => { const n = curTheme() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); store.set(TKEY, n); paintThemeBtn(); };
+
+/* 바로가기 */
+const sel = $('#scope');
+sel.innerHTML = `<option value="">강의 선택</option>` +
+  DATA.map(L => `<option value="lec${L.n}">${L.n}강 · ${esc(L.t)} (${L.qs[0].no}~${L.qs[L.qs.length-1].no}번)</option>`).join('') +
+  `<option value="answers">정답 및 해설</option>`;
+sel.onchange = () => { const id = sel.value; if(id){ go(id); } sel.value = ''; };
+function go(id){
+  const el = document.getElementById(id); if(!el) return;
+  const y = el.getBoundingClientRect().top + window.scrollY - $('.bar').getBoundingClientRect().bottom - 10;
+  window.scrollTo({top: Math.max(0, y), behavior: 'auto'});
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if(!a) return;
+  const id = a.getAttribute('href').slice(1); if(!document.getElementById(id)) return;
+  e.preventDefault(); go(id);
+});
+
+/* 렌더링 (한 번) */
+function build(){
+  $('#iTotal').textContent = all.length;
+  let html = '', last = null;
+  all.forEach(q => {
+    if(q.lec !== last){
+      const L = DATA.find(x => x.n === q.lec);
+      html += `<div class="lh" id="lec${L.n}">【${L.n}강】 ${esc(L.t)}<span>${L.qs[0].no}~${L.qs[L.qs.length-1].no}번</span></div>`;
+      last = q.lec;
+    }
+    html += `<div class="q" id="q${q.no}">` +
+      `<p class="qt"><span class="no">${q.no}.</span><button type="button" class="bmk" data-bm="${q.no}" aria-pressed="false" aria-label="${q.no}번 북마크" title="북마크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>${Y6.has(q.no)?'<span class="y6b" title="2026 기말시험 후기에 나온 부분">6</span>':''}${esc(q.text)}</p>` +
+      (q.passage ? `<div class="box"><span class="lb">&lt;${q.plabel === '보기' ? '보 기' : q.plabel === '사례' ? '사 례' : '자 료'}&gt;</span>${esc(q.passage)}</div>` : '') +
+      `<ul class="ops">` + q.opts.map((o,i) => `<li><button class="op" data-no="${q.no}" data-i="${i}"><span class="c">${i+1}</span><span class="tx">${esc(o)}</span></button></li>`).join('') + `</ul>` +
+      `<a class="tolink" href="#a${q.no}">${q.no}번 정답·해설 ↓</a>` + (q.note ? `<a class="tolink nlink" href="노인복지론_강의노트.html${q.note}" target="knou-note">강의노트 보기 ↗</a>` : '') +
+      `</div>`;
+  });
+  $('#qs').innerHTML = html;
+
+  // 정답 및 해설 챕터
+  const rows = [];
+  for(let i = 0; i < all.length; i += 10) rows.push(all.slice(i, i + 10));
+  let a = `<div class="ch-h"><span class="ch-t">정답 및 해설</span><span class="ch-s">1~${all.length}번</span></div>` +
+    `<div class="keyw"><table class="keyt" id="keyt"><tbody>` +
+    rows.map(r => `<tr class="kn">${r.map(q => `<th><a href="#a${q.no}">${q.no}</a></th>`).join('')}</tr><tr class="kv">${r.map(q => `<td id="k${q.no}">${CIRC[q.ans]}</td>`).join('')}</tr>`).join('') +
+    `</tbody></table></div><div class="alist">`;
+  last = null;
+  all.forEach(q => {
+    if(q.lec !== last){
+      const L = DATA.find(x => x.n === q.lec);
+      a += `<div class="lh">【${L.n}강】 ${esc(L.t)}<span>${L.qs[0].no}~${L.qs[L.qs.length-1].no}번</span></div>`;
+      last = q.lec;
+    }
+    a += `<div class="ai" id="a${q.no}"><p class="ah"><b>${q.no}.</b> 정답 <span class="key">${CIRC[q.ans]}</span><span class="mine" id="m${q.no}"></span><a class="back" href="#q${q.no}">↑ 문제</a>${q.note ? `<a class="back nlink" href="노인복지론_강의노트.html${q.note}" target="knou-note">강의노트 ↗</a>` : ''}</p>` +
+      `<p class="ax">${esc(q.exp)}</p></div>`;
+  });
+  a += `</div>`;
+  $('#answers').innerHTML = a;
+
+  $('#omrBody').innerHTML = all.map(q => `<div class="orow" id="o${q.no}"><button class="n" data-jump="${q.no}" title="${q.no}번으로 이동">${q.no}</button>` +
+    [0,1,2,3].map(i => `<button class="bub" data-no="${q.no}" data-i="${i}" aria-label="${q.no}번 ${i+1}번 표기">${i+1}</button>`).join('') + `</div>`).join('');
+}
+
+function paint(){
+  const g = S.graded;
+  all.forEach(q => {
+    const a = S.ans[q.no], card = $('#q' + q.no), row = $('#o' + q.no);
+    card.classList.toggle('graded', g);
+    card.classList.remove('res-o','res-x');
+    card.querySelectorAll('.nores').forEach(e => e.remove());
+    card.querySelectorAll('.op').forEach(b => {
+      const i = +b.dataset.i;
+      b.classList.toggle('on', a === i);
+      b.classList.toggle('key', g && a !== undefined && i === q.ans);
+      b.classList.toggle('wrong', g && a === i && i !== q.ans);
+      b.disabled = g;
+      b.setAttribute('aria-pressed', String(a === i));
+    });
+    row.classList.remove('ok','ng');
+    row.querySelectorAll('.bub').forEach(b => {
+      const i = +b.dataset.i;
+      b.classList.toggle('on', a === i);
+      b.classList.toggle('key', g && a !== undefined && i === q.ans);
+      b.disabled = g;
+    });
+    const m = $('#m' + q.no), k = $('#k' + q.no), ai = $('#a' + q.no);
+    ai.classList.remove('ok','ng'); k.classList.remove('ng');
+    if(g){
+      if(a === undefined){ card.querySelector('.qt').insertAdjacentHTML('beforeend','<span class="nores">미응답 · 채점 제외</span>'); m.textContent = '내 답 없음 (채점 제외)'; }
+      else if(a === q.ans){ card.classList.add('res-o'); row.classList.add('ok'); m.textContent = `내 답 ${CIRC[a]} ○`; ai.classList.add('ok'); }
+      else { card.classList.add('res-x'); row.classList.add('ng'); m.textContent = `내 답 ${CIRC[a]} ✕`; ai.classList.add('ng'); k.classList.add('ng'); }
+    } else m.textContent = '';
+  });
+  const done = all.filter(q => S.ans[q.no] !== undefined).length;
+  $('#cnt').textContent = `${done}/${all.length}`;
+  $('#cntPct').textContent = Math.round(done / all.length * 100) + '%';
+  $('#progI').style.width = (done / all.length * 100) + '%';
+  disarm();
+  $('#submitBtn').textContent = g ? '채점 결과' : '제출·채점';
+  const wn = g ? wrongList().length : 0, rb = $('#retryBtn');
+  rb.hidden = !wn; rb.textContent = `오답만 다시 (${wn})`;
+  $('#ungradeBtn').hidden = !g;
+  resetDisarm();
+  $('#sid').value = S.sid || ''; $('#sname').value = S.name || '';
+  report();
+}
+
+function answered(){ return all.filter(q => S.ans[q.no] !== undefined); }
+function wrongList(){ return all.filter(q => S.ans[q.no] !== undefined && S.ans[q.no] !== q.ans); }
+
+function report(){
+  const r = $('#report');
+  if(!S.graded){ r.hidden = true; r.innerHTML = ''; return; }
+  const wrong = wrongList(), an = answered().length, skip = all.length - an;
+  const ok = an - wrong.length;
+  const sc = an ? Math.round(ok / an * 1000) / 10 : 0;
+  const lecs = DATA.map(L => {
+    const la = L.qs.filter(q => S.ans[q.no] !== undefined).length, lo = L.qs.filter(q => S.ans[q.no] === q.ans).length;
+    if(!la) return `<a href="#lec${L.n}" class="skip" title="푼 문항 없음">${L.n}강<b>–</b></a>`;
+    return `<a href="#lec${L.n}" class="${lo < la ? 'bad' : ''}">${L.n}강<b>${lo}/${la}</b></a>`;
+  }).join('');
+  r.innerHTML = `<div class="score"><span class="v">${sc}</span><span class="u">점</span><span class="s">${ok}/${an}문항 정답${skip ? ` · 미응답 ${skip}문항 제외` : ''}</span></div>` +
+    `<div class="rep-r"><div class="lecs">${lecs}</div>${wrong.length ? `<div class="wchips"><b>오답</b>${wrong.map(q => `<button type="button" class="wc" data-w="${q.no}">${q.no}</button>`).join('')}</div>` : ''}<div class="rep-btns">` +
+    (wrong.length ? `<button class="b main" id="retryWrong">틀린 ${wrong.length}문항 다시 풀기</button><button class="b" id="goWrong">첫 오답으로 이동</button>` : `<strong>푼 문항은 모두 맞혔습니다.</strong>`) +
+    (S.pos ? `<button class="b" id="goPos">풀던 곳으로 ↓ (${S.pos}번)</button>` : '') + `<button class="b" id="ungrade">채점 전으로 (답 유지)</button>` +
+    `<button class="b ghost" id="goAns">정답 및 해설 보기</button><button class="b ghost" id="again">처음부터 다시</button></div></div>`;
+  r.hidden = false;
+  const rw = $('#retryWrong');
+  if(rw) rw.onclick = retryWrong;
+  const gw = $('#goWrong'); if(gw) gw.onclick = () => go('q' + wrong[0].no);
+  $('#goAns').onclick = () => go('answers');
+  $('#again').onclick = restart;
+  $('#ungrade').onclick = ungrade;
+  const gp = $('#goPos'); if(gp) gp.onclick = () => go('q' + S.pos);
+}
+
+function curQ(){ const top = $('.bar').getBoundingClientRect().bottom + 10; let n = null; for(const el of document.querySelectorAll('.q[id^="q"]')){ if(el.getBoundingClientRect().bottom > top){ n = el.id.slice(1); break; } } return n; }
+function ungrade(){ if(!S.graded) return; S.graded = false; save(); paint(); if(S.pos) go('q' + S.pos); toast('채점 전 상태로 돌아왔습니다. 표기한 답은 그대로입니다'); }
+$('#ungradeBtn').onclick = ungrade;
+
+function retryWrong(){
+  const wrong = wrongList(); if(!S.graded || !wrong.length) return;
+  const first = wrong[0].no;
+  wrong.forEach(q => delete S.ans[q.no]); S.graded = false; save(); paint();
+  toast(`틀린 ${wrong.length}문항의 답만 지웠습니다. 맞힌 답은 그대로 둡니다`); go('q' + first);
+}
+$('#retryBtn').onclick = retryWrong;
+
+/* 초기화 (두 번 눌러 확인) */
+let rsT = null;
+function resetDisarm(){ clearTimeout(rsT); rsT = null; const b = $('#resetBtn'); b.classList.remove('warn'); b.textContent = '초기화'; }
+$('#resetBtn').onclick = () => {
+  const b = $('#resetBtn');
+  if(!Object.keys(S.ans).length && !S.graded){ toast('지울 답안이 없습니다'); return; }
+  if(!b.classList.contains('warn')){
+    b.classList.add('warn'); b.textContent = '한 번 더 누르면 모두 지움';
+    clearTimeout(rsT); rsT = setTimeout(resetDisarm, 4000);
+    return;
+  }
+  restart();
+};
+
+function restart(){ S.ans = {}; S.graded = false; S.pos = null; save(); paint(); window.scrollTo({top:0}); toast('답안을 모두 지웠습니다'); }
+
+/* 답 표기 */
+function mark(no, i){
+  if(S.graded) return;
+  no = +no; i = +i;
+  if(S.ans[no] === i) delete S.ans[no]; else S.ans[no] = i;
+  save(); paint();
+}
+$('#qs').addEventListener('click', e => { const b = e.target.closest('.op'); if(b && !b.disabled) mark(b.dataset.no, b.dataset.i); });
+$('#omrBody').addEventListener('click', e => {
+  const j = e.target.closest('[data-jump]');
+  if(j){ closeOmr(); go('q' + j.dataset.jump); return; }
+  const b = e.target.closest('.bub'); if(b && !b.disabled) mark(b.dataset.no, b.dataset.i);
+});
+
+/* 제출 */
+let armT = null;
+function disarm(){ clearTimeout(armT); armT = null; $('#submitBtn').classList.remove('warn'); }
+$('#submitBtn').onclick = () => {
+  const sb = $('#submitBtn');
+  if(S.graded){ go('report'); return; }
+  const left = all.filter(q => S.ans[q.no] === undefined).length;
+  if(left === all.length){ toast('표기한 답이 없습니다'); return; }
+  if(left && !sb.classList.contains('warn')){
+    sb.classList.add('warn'); sb.textContent = `미응답 ${left}문항은 빼고 채점 · 한 번 더 누르면 제출`;
+    clearTimeout(armT); armT = setTimeout(() => { sb.classList.remove('warn'); sb.textContent = '제출·채점'; }, 4000);
+    return;
+  }
+  if(!S.graded) S.pos = curQ(); disarm(); S.graded = true; save(); closeOmr(); paint(); go('report');
+};
+
+/* 학번·성명 */
+$('#sid').oninput = e => { S.sid = e.target.value; save(); };
+$('#sname').oninput = e => { S.name = e.target.value; save(); };
+
+/* OMR 서랍 */
+function openOmr(){ $('#omr').classList.add('open'); $('#scrim').classList.add('on'); $('#omrBtn').setAttribute('aria-expanded','true'); }
+function closeOmr(){ $('#omr').classList.remove('open'); $('#scrim').classList.remove('on'); $('#omrBtn').setAttribute('aria-expanded','false'); }
+$('#omrBtn').onclick = () => $('#omr').classList.contains('open') ? closeOmr() : openOmr();
+$('#omrClose').onclick = closeOmr; $('#scrim').onclick = closeOmr;
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeOmr(); });
+
+/* 글자 크기 */
+const ZKEY = 'casemgmt-wb-zoom', ZL = [0.85, 0.92, 1, 1.1, 1.2, 1.32, 1.45, 1.6];
+let zi = ZL.indexOf(parseFloat(store.get(ZKEY)));
+if(zi < 0) zi = 2;
+function setZoom(){
+  document.documentElement.style.setProperty('--zoom', ZL[zi]);
+  $('#fsVal').textContent = Math.round(ZL[zi] * 100) + '%';
+  $('#fsDown').disabled = zi === 0; $('#fsUp').disabled = zi === ZL.length - 1;
+  store.set(ZKEY, String(ZL[zi]));
+}
+$('#fsDown').onclick = () => { if(zi > 0){ zi--; setZoom(); } };
+$('#fsUp').onclick = () => { if(zi < ZL.length - 1){ zi++; setZoom(); } };
+setZoom();
+
+let tt; function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2200); }
+
+build(); paint();
+</script>
+
+<script>
+/* 문제 기록 동기화: 형광펜과 같은 GitHub Gist에 답·채점 상태를 저장 */
+(function(){
+  const TOK='study-gist-token', GID='study-gist-id', GDESC='study 공부방 형광펜 (자동 저장)';
+  const FILE='quiz-'+KEY+'.json', UKEY=KEY+'-sync-u', API='https://api.github.com';
+  const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+  const chip=document.createElement('button');chip.type='button';chip.id='qsyncChip';
+  chip.style.cssText='position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;font:12px/1.4 inherit;padding:4px 9px;border-radius:999px;border:1px solid rgba(127,127,127,.35);background:rgba(127,127,127,.12);color:inherit;opacity:.75;cursor:pointer;backdrop-filter:blur(4px)';
+  chip.title='문제 기록을 다른 기기와 맞춥니다 (누르면 바로 맞추기)';
+  document.body.appendChild(chip);
+  const st=(t)=>{chip.textContent='☁ '+t;let bg=getComputedStyle(document.body).backgroundColor;if(!bg||bg==='rgba(0, 0, 0, 0)')bg=getComputedStyle(document.documentElement).backgroundColor;chip.style.background=bg;chip.style.opacity='.92';};
+  const on=()=>!!ls.get(TOK);
+  function show(){chip.hidden=!on();}
+  async function gh(path,opt={}){
+    const r=await fetch(API+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+ls.get(TOK),'X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+    if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e;}
+    return r.status===204?null:r.json();
+  }
+  async function findGist(){
+    let id=ls.get(GID);
+    if(id){try{return await gh('/gists/'+id);}catch(e){if(e.status!==404)throw e;}}
+    for(let p=1;p<=10;p++){const list=await gh('/gists?per_page=100&page='+p);const g=list.find(g=>g.description===GDESC);if(g){ls.set(GID,g.id);return await gh('/gists/'+g.id);}if(list.length<100)break;}
+    const g=await gh('/gists',{method:'POST',body:JSON.stringify({description:GDESC,public:false,files:{'highlights.json':{content:'[]'}}})});
+    ls.set(GID,g.id);return g;
+  }
+  async function readRemote(g){
+    const f=g.files&&g.files[FILE];if(!f)return null;
+    let t=f.content;if(f.truncated)t=await (await fetch(f.raw_url)).text();
+    try{return JSON.parse(t)}catch(e){return null}
+  }
+  let applying=false;
+  function apply(sJson){
+    let o;try{o=JSON.parse(sJson)}catch(e){return}
+    if(!o||typeof o!=='object')return;
+    applying=true;
+    try{
+      Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,o);
+      store.set(KEY,JSON.stringify(S));
+      if(typeof paint==='function')paint();
+      else{if(typeof all!=='undefined'&&typeof paintQ==='function')all.forEach(paintQ);if(typeof update==='function')update();}
+    }finally{applying=false;}
+  }
+  const hhmm=()=>{const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');};
+  let busy=false,again=false,dirty=false,gidCache=null;
+  async function sync(){
+    if(!on())return;
+    if(busy){again=true;return;}busy=true;
+    try{
+      st('맞추는 중…');
+      const g=await findGist();gidCache=g.id;
+      const rem=await readRemote(g);
+      const lu=+(ls.get(UKEY)||0), cur=store.get(KEY)||'{}';
+      let push=dirty;
+      if(rem&&rem.s){
+        if(!lu){ // 이 기기에서 처음 맞출 때: 기록이 더 많은 쪽을 남김
+          if(rem.s.length>=cur.length){apply(rem.s);ls.set(UKEY,String(rem.u||Date.now()));push=false;}
+          else{ls.set(UKEY,String(Date.now()));push=true;}
+        }else if((rem.u||0)>lu&&!dirty){apply(rem.s);ls.set(UKEY,String(rem.u));push=false;}
+        else if((rem.u||0)<lu)push=true;
+      }else{if(!lu)ls.set(UKEY,String(Date.now()));push=true;}
+      if(push){
+        const u=+(ls.get(UKEY)||Date.now());
+        await gh('/gists/'+g.id,{method:'PATCH',body:JSON.stringify({files:{[FILE]:{content:JSON.stringify({u,s:store.get(KEY)||'{}'})}}})});
+        dirty=false;
+      }
+      st('기록 저장됨 '+hhmm());
+    }catch(e){
+      st(e.status===401||e.status===403?'연결 확인 필요':'오프라인 — 이 기기에 저장됨');
+    }finally{busy=false;if(again){again=false;sync();}}
+  }
+  let pt;
+  const _set=store.set;
+  store.set=function(k,v){_set.call(store,k,v);if(k===KEY&&!applying&&on()){ls.set(UKEY,String(Date.now()));dirty=true;st('저장 대기…');clearTimeout(pt);pt=setTimeout(sync,2500);}};
+  chip.onclick=()=>{clearTimeout(pt);sync();};
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible'){if(on())sync();}
+    else if(dirty&&gidCache&&on()){
+      clearTimeout(pt);
+      try{fetch(API+'/gists/'+gidCache,{method:'PATCH',keepalive:true,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+ls.get(TOK),'Content-Type':'application/json'},body:JSON.stringify({files:{[FILE]:{content:JSON.stringify({u:+ls.get(UKEY),s:store.get(KEY)||'{}'})}}})});dirty=false;}catch(e){}
+    }
+  });
+  show();if(on())sync();
+})();
+</script>
+<script>
+/* 문제지 형광펜(정답·해설 부분): 노트와 같은 Gist에 저장 */
+(function(){
+const PAGE='노인복지론_150제_2026용어';
+const KEY='qhl-'+PAGE, TOK='study-gist-token', GID='study-gist-id', GDESC='study 공부방 형광펜 (자동 저장)', FILE=PAGE+'-hl.json';
+const ROOTS='#answers .ai, .q .exp';
+const SKIP='.mine, .back, .nlink, .key + .mine';
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let H=[];try{H=JSON.parse(ls.get(KEY)||'[]')||[]}catch(e){H=[]}
+const live=()=>H.filter(h=>!h.d);
+const C=[['y','노랑'],['g','연두'],['p','분홍'],['b','하늘'],['o','주황'],['r','빨강'],['v','보라'],['t','민트'],['q','라임']];
+const st=document.createElement('style');
+st.textContent='mark.qhl{color:inherit;border-radius:2px;padding:0 1px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}'+
+'mark.qhl-y{background:#fde68a}mark.qhl-g{background:#bbf7d0}mark.qhl-p{background:#fbcfe8}mark.qhl-b{background:#bfdbfe}mark.qhl-o{background:#fed7aa}mark.qhl-r{background:#fecaca}mark.qhl-v{background:#ddd6fe}mark.qhl-t{background:#99f6e4}mark.qhl-q{background:#d9f99d}'+
+':root[data-theme="dark"] mark.qhl{filter:brightness(.55) saturate(1.3);color:#fff}'+
+'.qhlbar{position:fixed;z-index:80;display:flex;flex-wrap:wrap;max-width:calc(100vw - 20px);align-items:center;gap:6px;padding:6px 8px;background:var(--card,var(--paper,#fff));border:1px solid var(--line,var(--rule,#ddd));border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.18)}'+
+'.qhlbar[hidden]{display:none}.qhlbar button{all:unset;box-sizing:border-box;display:inline-block;margin:0;width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.12);padding:0;cursor:pointer}'+
+'.qhlbar button.qc-y{background:#fde68a}.qhlbar button.qc-g{background:#bbf7d0}.qhlbar button.qc-p{background:#fbcfe8}.qhlbar button.qc-b{background:#bfdbfe}.qhlbar button.qc-o{background:#fed7aa}.qhlbar button.qc-r{background:#fecaca}.qhlbar button.qc-v{background:#ddd6fe}.qhlbar button.qc-t{background:#99f6e4}.qhlbar button.qc-q{background:#d9f99d}'+
+'.qhlbar button.x{display:inline-flex;align-items:center;width:auto;border-radius:8px;padding:0 10px;background:#f3f4f6;color:#111;font:inherit;font-size:13px;border:1px solid #ddd}'+
+'@media (max-width:640px),(pointer:coarse){.qhlbar button{width:34px;height:34px}.qhlbar button.x{height:36px}}';
+document.head.appendChild(st);
+const bar=document.createElement('div');bar.className='qhlbar';bar.hidden=true;bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','형광펜');
+bar.innerHTML=C.map(([c,n])=>'<button class="qc-'+c+'" data-c="'+c+'" title="'+n+'" aria-label="'+n+' 형광펜"></button>').join('')+'<button class="x" hidden>지우기</button>';
+document.body.appendChild(bar);const del=bar.querySelector('.x');
+let curRange=null,curId=null;
+function texts(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest(SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const a=[];let n;while(n=w.nextNode())a.push(n);return a;}
+function offsetOf(root,node,off){let s=0;const ts=texts(root);for(const t of ts){if(t===node)return s+off;s+=t.length;}
+  if(node.nodeType===1){const r=document.createRange();r.setStart(node,off);let k=0;for(const t of ts){const q=document.createRange();q.selectNodeContents(t);if(r.compareBoundaryPoints(Range.START_TO_START,q)<=0)return k;k+=t.length;}return k;}return -1;}
+function wrap(root,start,end,c,id){let pos=0;for(const t of texts(root)){const a=pos,b=pos+t.length;pos=b;if(b<=start||a>=end)continue;let node=t;const s=Math.max(start,a)-a,e=Math.min(end,b)-a;if(!node.data.slice(s,e).trim())continue;if(e<node.length)node.splitText(e);if(s>0)node=node.splitText(s);const m=document.createElement('mark');m.className='qhl qhl-'+c;m.dataset.id=id;node.parentNode.insertBefore(m,node);m.appendChild(node);}}
+function unwrap(id){document.querySelectorAll('mark.qhl[data-id="'+id+'"]').forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize();});}
+let rendering=false;
+function render(){rendering=true;
+  document.querySelectorAll('mark.qhl').forEach(m=>unwrap(m.dataset.id));
+  live().forEach(h=>{const root=document.getElementById(h.k);if(!root||!root.matches(ROOTS))return;
+    const txt=texts(root).map(t=>t.data).join('');let s=h.s,e=h.e;
+    if(txt.slice(s,e)!==h.t){const i=txt.indexOf(h.t);if(i<0||!h.t)return;s=i;e=i+h.t.length;}
+    wrap(root,s,e,h.c,h.id);});
+  rendering=false;}
+function commit(){ls.set(KEY,JSON.stringify(H));queuePush();}
+function hide(){bar.hidden=true;curRange=null;curId=null;del.hidden=true;}
+function place(rect){bar.hidden=false;const w=bar.offsetWidth,h=bar.offsetHeight;const touch=matchMedia('(pointer:coarse)').matches||innerWidth<=640;
+  let x=rect.left+rect.width/2-w/2,y;if(touch){y=rect.bottom+34;if(y+h>innerHeight-8)y=rect.top-h-72;}else{y=rect.top-h-8;if(y<10)y=rect.bottom+8;}
+  x=Math.max(8,Math.min(x,innerWidth-w-8));y=Math.max(8,Math.min(y,innerHeight-h-8));bar.style.left=x+'px';bar.style.top=y+'px';}
+const elOf=n=>n.nodeType===1?n:n.parentElement;
+function check(){const sel=getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return;const r=sel.getRangeAt(0);
+  const a=elOf(r.startContainer).closest(ROOTS),b=elOf(r.endContainer).closest(ROOTS);
+  if(!a||a!==b||!a.id||!r.toString().trim()){if(!bar.contains(elOf(r.startContainer)))hide();return;}
+  curRange=r;curId=null;del.hidden=true;place(r.getBoundingClientRect());}
+let tm;document.addEventListener('selectionchange',()=>{clearTimeout(tm);tm=setTimeout(check,250);});
+document.addEventListener('mouseup',()=>setTimeout(check,10));
+document.addEventListener('click',e=>{if(bar.contains(e.target))return;const m=e.target.closest('mark.qhl');const sel=getSelection();
+  if(m&&(!sel||sel.isCollapsed)){curId=m.dataset.id;curRange=null;del.hidden=false;place(m.getClientRects()[0]||m.getBoundingClientRect());return;}
+  if(!sel||sel.isCollapsed)hide();});
+bar.addEventListener('mousedown',e=>e.preventDefault());
+bar.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;const now=Date.now();
+  if(btn===del){if(curId){unwrap(curId);const h=H.find(h=>h.id===curId);if(h){h.d=1;h.u=now;}commit();}hide();return;}
+  const c=btn.dataset.c;
+  if(curId){document.querySelectorAll('mark.qhl[data-id="'+curId+'"]').forEach(m=>m.className='qhl qhl-'+c);const h=H.find(h=>h.id===curId);if(h){h.c=c;h.u=now;}commit();hide();return;}
+  if(!curRange)return;const r=curRange;const root=elOf(r.startContainer).closest(ROOTS);if(!root)return;
+  const s=offsetOf(root,r.startContainer,r.startOffset),e2=offsetOf(root,r.endContainer,r.endOffset);if(s<0||e2<=s){hide();return;}
+  const txt=texts(root).map(t=>t.data).join('');
+  live().filter(h=>h.k===root.id&&h.s<e2&&h.e>s).forEach(h=>{unwrap(h.id);h.d=1;h.u=now;});
+  const id=now.toString(36)+Math.random().toString(36).slice(2,6);
+  wrap(root,s,e2,c,id);H.push({id,k:root.id,s,e:e2,c,t:txt.slice(s,e2),u:now});commit();getSelection().removeAllRanges();hide();});
+addEventListener('scroll',()=>{if(!bar.hidden&&!(matchMedia('(pointer:coarse)').matches||innerWidth<=640))hide();},{passive:true});
+/* 정답·해설이 다시 그려지면 형광펜도 다시 칠함 */
+const ans=document.getElementById('answers');
+const mo=new MutationObserver(()=>{if(!rendering)render();});
+if(ans)mo.observe(ans,{childList:true});
+document.querySelectorAll('section.lec').forEach(s=>mo.observe(s,{childList:true}));
+/* 동기화: 형광펜 연동 토큰이 있으면 자동 */
+const API='https://api.github.com';
+async function gh(path,opt={}){const r=await fetch(API+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+ls.get(TOK),'X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e;}return r.status===204?null:r.json();}
+function merge(remote){const m=new Map();[...remote,...H].forEach(h=>{const o=m.get(h.id);if(!o||(h.u||0)>=(o.u||0))m.set(h.id,h);});const month=30*864e5,now=Date.now();H=[...m.values()].filter(h=>!(h.d&&now-h.u>month));}
+async function findGist(){let id=ls.get(GID);if(id){try{return await gh('/gists/'+id);}catch(e){if(e.status!==404)throw e;}}
+  for(let page=1;page<=10;page++){const list=await gh('/gists?per_page=100&page='+page);const g=list.find(g=>g.description===GDESC);if(g){ls.set(GID,g.id);return await gh('/gists/'+g.id);}if(list.length<100)break;}
+  const g=await gh('/gists',{method:'POST',body:JSON.stringify({description:GDESC,public:false,files:{[FILE]:{content:'[]'}}})});ls.set(GID,g.id);return g;}
+async function readRemote(g){const f=g.files&&g.files[FILE];if(!f)return [];let txt=f.content;if(f.truncated)txt=await (await fetch(f.raw_url)).text();try{return JSON.parse(txt)||[]}catch(e){return []}}
+let busy=false,again=false;
+async function syncNow(){if(!ls.get(TOK))return;if(busy){again=true;return;}busy=true;
+  try{const g=await findGist();const before=JSON.stringify(H);merge(await readRemote(g));ls.set(KEY,JSON.stringify(H));if(JSON.stringify(H)!==before)render();
+    await gh('/gists/'+g.id,{method:'PATCH',body:JSON.stringify({files:{[FILE]:{content:JSON.stringify(H)}}})});}catch(e){}finally{busy=false;if(again){again=false;syncNow();}}}
+let pt;function queuePush(){if(!ls.get(TOK))return;clearTimeout(pt);pt=setTimeout(syncNow,1500);}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow();});
+render();syncNow();
+})();
+</script>
+<script>
+(function(){
+  var K='y6hide',b=document.getElementById('y6Btn'),h=document.documentElement;
+  function on(v){h.classList.toggle('hide-y6',v);if(b){b.textContent=v?'📄':'📑';b.title=v?'출제표시(빨간 6 깃발) 다시 보이기':'출제표시(빨간 6 깃발) 숨기기';b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',v?'true':'false');}}
+  var v=false;try{v=localStorage.getItem(K)==='1'}catch(e){}
+  on(v);
+  if(b)b.onclick=function(){v=!v;on(v);try{localStorage.setItem(K,v?'1':'0')}catch(e){}};
+})();
+</script>
+<script>
+(function(){
+  var FK='bmonly-'+location.pathname,only=false;
+  try{only=localStorage.getItem(FK)==='1'}catch(e){}
+  function bm(){if(!S.bm||typeof S.bm!=='object')S.bm={};return S.bm}
+  function paintBm(){
+    var b=bm(),n=Object.keys(b).length;
+    document.querySelectorAll('.q').forEach(function(q){var on=!!b[q.id.slice(1)];q.classList.toggle('bmd',on);var k=q.querySelector('.bmk');if(k){k.classList.toggle('on',on);k.setAttribute('aria-pressed',on?'true':'false');}});
+    document.querySelectorAll('#omrBody .orow').forEach(function(r){r.classList.toggle('bmd',!!b[r.id.slice(1)])});
+    document.querySelectorAll('.ai').forEach(function(r){r.classList.toggle('bmd',!!b[r.id.slice(1)])});
+    if(only&&!n){only=false;try{localStorage.setItem(FK,'0')}catch(e){}}
+    document.body.classList.toggle('bm-only',only);
+    var t=document.getElementById('bmBtn');
+    if(t){t.textContent='\uD83D\uDD16'+(n||'');t.classList.toggle('main',only);t.setAttribute('aria-pressed',only?'true':'false');t.title=only?'전체 문제 보기':'북마크한 문제만 보기 (현재 '+n+'개)';}
+  }
+  document.addEventListener('click',function(e){
+    var k=e.target.closest&&e.target.closest('.bmk');
+    if(k){var no=k.getAttribute('data-bm'),b=bm();if(b[no])delete b[no];else b[no]=1;if(typeof save==='function')save();paintBm();return;}
+    var t=e.target.closest&&e.target.closest('#bmBtn');
+    if(t){
+      if(!only&&!Object.keys(bm()).length){if(typeof toast==='function')toast('북마크한 문제가 없습니다. 문제 번호 오른쪽 ☆를 눌러 표시하세요');return;}
+      only=!only;try{localStorage.setItem(FK,only?'1':'0')}catch(x){}
+      paintBm();window.scrollTo({top:0});
+    }
+  });
+  if(typeof paint==='function'){var _p=paint;paint=function(){_p.apply(this,arguments);paintBm();};}
+  paintBm();
+})();
+</script>
+<script>
+/* 오답 탐색: 이전/다음 오답 버튼, 오답 번호 칩, 이동한 문항 깜빡임 */
+(function(){
+  var nav=document.createElement('div');nav.className='wnav';
+  nav.innerHTML='<button type="button" data-d="-1" aria-label="이전 오답" title="이전 오답">\u2039</button><span class="wl"></span><button type="button" data-d="1" aria-label="다음 오답" title="다음 오답">\u203A</button>';
+  document.body.appendChild(nav);
+  var last=null,wlab=nav.querySelector('.wl');
+  function wl(){return wrongList().map(function(q){return q.no})}
+  function pos(no){for(var i=0;i<all.length;i++)if(all[i].no==no)return i;return -1}
+  function vis(no){var e=document.getElementById('q'+no);if(!e)return false;var r=e.getBoundingClientRect(),t=document.querySelector('.bar').getBoundingClientRect().bottom;return r.bottom>t&&r.top<innerHeight-40}
+  function flash(no){var e=document.getElementById('q'+no);if(!e)return;e.classList.remove('wflash');void e.offsetWidth;e.classList.add('wflash');setTimeout(function(){e.classList.remove('wflash')},2400)}
+  function label(){
+    var w=wl();
+    if(!S.graded||!w.length){nav.classList.remove('show');return}
+    nav.classList.add('show');
+    var k=last==null?-1:w.indexOf(last);
+    if(k<0){last=null;wlab.textContent='\uc624\ub2f5 '+w.length+'\uac1c'}
+    else wlab.textContent='\uc624\ub2f5 '+(k+1)+'/'+w.length+' \u00b7 '+last+'\ubc88';
+  }
+  function jump(no){last=no;go('q'+no);flash(no);label()}
+  function step(d){
+    var w=wl();if(!w.length)return;
+    var rn=(last!=null&&vis(last))?last:(typeof curQ==='function'?curQ():null);
+    var rp=rn==null?-1:pos(rn),i,t=null;
+    if(d>0){for(i=0;i<w.length;i++)if(pos(w[i])>rp){t=w[i];break}if(t==null)t=w[0]}
+    else{for(i=w.length-1;i>=0;i--)if(pos(w[i])<rp){t=w[i];break}if(t==null)t=w[w.length-1]}
+    jump(t);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.wnav button');if(b){step(+b.dataset.d);return}
+    var c=e.target.closest&&e.target.closest('.wc');if(c){var qi=pos(c.dataset.w);if(qi>=0)jump(all[qi].no)}
+  });
+  var op=window.paint;
+  window.paint=function(){var r=op.apply(this,arguments);label();return r};
+  label();
+})();
+</script>
+</body>
+</html>
