@@ -222,6 +222,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wnav .wl{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;padding:0 4px;min-width:84px;text-align:center;color:var(--red)}
 .q.wflash{animation:wflash 2.2s ease-out}
 @keyframes wflash{0%,65%{outline:3px solid var(--red);outline-offset:6px;background:rgba(200,30,30,.08)}100%{outline:3px solid transparent;outline-offset:6px;background:transparent}}
+
+/* 용어 바꿔보기 / 강의에 없는 문제 */
+mark.tm{background:#ffe27a;color:#2f2a23;border-radius:3px;padding:0 2px;cursor:help;font-weight:inherit}
+:root[data-theme="dark"] mark.tm{background:#6b5a14;color:#ffeeb0}
+#termBtn[aria-pressed="true"]{background:var(--ink);color:var(--mark-ink)}
+.q.nl .qt,.q.nl .ops,.q.nl .tolink{opacity:.42}
+.q.nl .nlnote{display:inline-block;margin:0 0 6px 2.1em;padding:1px 9px;border:1px dashed var(--sub);border-radius:999px;font:500 12px/1.6 var(--f-ui);color:var(--sub)}
+.ai.nl .ax,.ai.nl .ah{opacity:.42}
+.orow.nl{opacity:.42}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -243,6 +252,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </div>
       <button class="b ghost" id="omrBtn" aria-controls="omr" aria-expanded="false">OMR 답안지</button>
       <button class="b ghost" id="themeBtn" title="화면 밝기 전환">다크</button>
+      <button class="b ghost" id="termBtn" title="옛 용어를 강의노트의 현재 용어로 바꿔 보기" aria-pressed="false">용어 바꿔보기</button>
       <button class="b ghost" id="y6Btn" title="출제표시(빨간 6 깃발) 숨기기" aria-label="출제표시 숨기기" style="padding-left:9px;padding-right:9px">📑</button>
       <button class="b ghost" id="bmBtn" title="북마크한 문제만 보기" aria-label="북마크한 문제만 보기" aria-pressed="false" style="padding-left:9px;padding-right:9px">🔖</button>
       <button class="b ghost" id="resetBtn" title="표기한 답을 모두 지움">초기화</button>
@@ -776,6 +786,75 @@ render();syncNow();
   var op=window.paint;
   window.paint=function(){var r=op.apply(this,arguments);label();return r};
   label();
+})();
+</script>
+<script>
+/* 용어 바꿔보기: 시험지의 옛 용어를 강의노트 용어로 화면에서만 바꿔 보여 줌(저장·별도 파일 없음) */
+(function(){
+  var NL=[18,19,21,54,64,146]; /* 강의노트에 없는 내용 */
+  var G=[ /* [옛 용어, 강의노트 용어] 전체 적용 */
+    ['자아통일감','자아통합감'],['자아통일','자아통합'],['자아완성 대 절망','자아통합감 대 절망'],
+    ['자주성','자율성'],['역할혼란','역할 혼미'],['자아정체성','정체성'],['자아정체감','정체성'],
+    ['자아개념','자기개념'],['자아실현','자기실현'],['자아존중의 욕구','자존의 욕구'],
+    ['소속감과 사랑에 대한 욕구','애정과 소속의 욕구'],['애정의 욕구','애정과 소속의 욕구'],
+    ['학습모델','모델'],['자연회복','자발적 회복'],['실현화 경향','실현경향성'],['실현화경향','실현경향성'],
+    ['완전히 기능하는','충분히 기능하는'],['거부(denials)','부정(denial)']
+  ];
+  var Q={ /* 문항별 */
+    65:[['거부','부정',1]], 12:[['자아완성','자아통합']], 15:[],
+    145:[['청년기','성인 초기']], 147:[['중년기','성인 중기']], 148:[['중년기','성인 중기']]
+  };
+  G.sort(function(a,b){return b[0].length-a[0].length});
+  function rules(no){var r=G.slice();(Q[no]||[]).forEach(function(x){r.unshift(x)});return r}
+  function noOf(el){var c=el.closest('.q,.ai');return c?+c.id.slice(1):0}
+  function esc(t){return t.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function conv(text,no){
+    var rs=rules(no),out=[],pos=0,hit=false;
+    while(pos<text.length){
+      var m=null;
+      for(var i=0;i<rs.length;i++){
+        var r=rs[i];
+        if(r[2]&&text.slice(pos).trim()!==r[0]&&text!==r[0])continue; /* 단독 문구만 */
+        if(text.substr(pos,r[0].length)===r[0]){m=r;break}
+      }
+      if(m){out.push('<mark class="tm" title="원래 표현: '+esc(m[0])+'">'+esc(m[1])+'</mark>');pos+=m[0].length;hit=true}
+      else{out.push(esc(text[pos]));pos++}
+    }
+    return hit?out.join(''):null;
+  }
+  var on=false,n=0;
+  function targets(){return document.querySelectorAll('.q .qt, .q .tx, .q .box, .ai .ax')}
+  function apply(){
+    n=0;
+    targets().forEach(function(el){
+      var no=noOf(el),w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),list=[],t;
+      while(t=w.nextNode()){
+        if(t.parentNode.closest('.no,.y6b,.bmk,.nores,.lb,.tn'))continue;
+        list.push(t);
+      }
+      list.forEach(function(t){
+        var h=conv(t.nodeValue,no);
+        if(h){var sp=document.createElement('span');sp.className='tn';sp.setAttribute('data-o',t.nodeValue);sp.innerHTML=h;t.parentNode.replaceChild(sp,t);n+=sp.querySelectorAll('mark').length}
+      });
+    });
+  }
+  function revert(){
+    document.querySelectorAll('span.tn').forEach(function(sp){sp.parentNode.replaceChild(document.createTextNode(sp.getAttribute('data-o')),sp)});
+  }
+  var b=document.getElementById('termBtn');
+  if(b)b.onclick=function(){
+    on=!on;
+    if(on){apply();b.textContent='원래 용어로';if(typeof toast==='function')toast('강의노트 용어로 바꿔 보여 줍니다 ('+n+'곳, 노란 표시)')}
+    else{revert();b.textContent='용어 바꿔보기'}
+    b.setAttribute('aria-pressed',on?'true':'false');
+  };
+  /* 강의에 없는 문제 흐리게 */
+  NL.forEach(function(no){
+    var q=document.getElementById('q'+no);
+    if(q){q.classList.add('nl');var ops=q.querySelector('.ops');if(ops)ops.insertAdjacentHTML('beforebegin','<div class="nlnote">강의노트에 없는 내용 · 참고만 하세요</div>');var l=q.querySelector('.nlink');if(l)l.remove()}
+    var a=document.getElementById('a'+no);if(a){a.classList.add('nl');var l2=a.querySelector('.nlink');if(l2)l2.remove()}
+    var o=document.getElementById('o'+no);if(o)o.classList.add('nl');
+  });
 })();
 </script>
 </body>
