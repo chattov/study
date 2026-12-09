@@ -220,6 +220,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wnav .wl{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;padding:0 4px;min-width:84px;text-align:center;color:var(--red)}
 .q.wflash{animation:wflash 2.2s ease-out}
 @keyframes wflash{0%,65%{outline:3px solid var(--red);outline-offset:6px;background:rgba(200,30,30,.08)}100%{outline:3px solid transparent;outline-offset:6px;background:transparent}}
+/* 용어 바꿔보기 / 강의에 없는 문제 */
+mark.tm{background:rgba(120,120,120,.18);color:inherit;border-radius:3px;padding:0 2px;cursor:help;font-weight:inherit}
+:root[data-theme="dark"] mark.tm{background:rgba(200,200,200,.2);color:inherit}
+#termBtn[aria-pressed="true"]{background:var(--ink);color:var(--mark-ink)}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -241,6 +245,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </div>
       <button class="b ghost" id="omrBtn" aria-controls="omr" aria-expanded="false">OMR 답안지</button>
       <button class="b ghost" id="themeBtn" title="화면 밝기 전환">다크</button>
+      <button class="b ghost" id="termBtn" title="옛 용어를 강의노트의 현재 용어로 바꿔 보기" aria-pressed="false">용어 바꿔보기</button>
       <button class="b ghost" id="y6Btn" title="출제표시(빨간 6 깃발) 숨기기" aria-label="출제표시 숨기기" style="padding-left:9px;padding-right:9px">📑</button>
       <button class="b ghost" id="bmBtn" title="북마크한 문제만 보기" aria-label="북마크한 문제만 보기" aria-pressed="false" style="padding-left:9px;padding-right:9px">🔖</button>
       <button class="b ghost" id="resetBtn" title="표기한 답을 모두 지움">초기화</button>
@@ -774,6 +779,63 @@ render();syncNow();
   var op=window.paint;
   window.paint=function(){var r=op.apply(this,arguments);label();return r};
   label();
+})();
+</script>
+<script>
+/* 용어 바꿔보기: 시험지의 옛 용어를 강의노트 용어로 화면에서만 바꿔 보여 줌(저장·별도 파일 없음) */
+(function(){
+  var G=[ /* [옛 용어, 강의노트 용어] 전체 적용 */
+    ['연령분리','연령분절'],['상황적 모델','부양 스트레스 이론'],['상황모델','부양 스트레스 이론'],
+    ['심리병리학적 이론','정신패턴/상해 모델'],['보상을 수반한 선택적 최적화','선택적 최적화 보상'],['비용을 수반한 선택적 최적화','선택적 최적화 비용'],
+    ['은퇴이론(유리이론)','은퇴유리이론'],['고령화친화산업','고령친화산업'],['노인양로시설','양로시설'],
+    ['노인재가복지시설','재가노인복지시설'],['노인요양복지시설','노인요양시설'],
+    ['퀴블러-로스','큐블러-로스'],['쿼블러-로스','큐블러-로스']
+  ];
+  var Q={};
+  G.sort(function(a,b){return b[0].length-a[0].length});
+  function rules(no){var r=G.slice();(Q[no]||[]).forEach(function(x){r.unshift(x)});return r}
+  function noOf(el){var c=el.closest('.q,.ai');return c?+c.id.slice(1):0}
+  function esc(t){return t.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function conv(text,no){
+    var rs=rules(no),out=[],pos=0,hit=false;
+    while(pos<text.length){
+      var m=null;
+      for(var i=0;i<rs.length;i++){
+        var r=rs[i];
+        if(r[2]&&text.slice(pos).trim()!==r[0]&&text!==r[0])continue; /* 단독 문구만 */
+        if(text.substr(pos,r[0].length)===r[0]){m=r;break}
+      }
+      if(m){out.push('<mark class="tm" title="원래 표현: '+esc(m[0])+'">'+esc(m[1])+'</mark>');pos+=m[0].length;hit=true}
+      else{out.push(esc(text[pos]));pos++}
+    }
+    return hit?out.join(''):null;
+  }
+  var on=false,n=0;
+  function targets(){return document.querySelectorAll('.q .qt, .q .tx, .q .box, .ai .ax')}
+  function apply(){
+    n=0;
+    targets().forEach(function(el){
+      var no=noOf(el),w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),list=[],t;
+      while(t=w.nextNode()){
+        if(t.parentNode.closest('.no,.y6b,.bmk,.nores,.lb,.tn'))continue;
+        list.push(t);
+      }
+      list.forEach(function(t){
+        var h=conv(t.nodeValue,no);
+        if(h){var sp=document.createElement('span');sp.className='tn';sp.setAttribute('data-o',t.nodeValue);sp.innerHTML=h;t.parentNode.replaceChild(sp,t);n+=sp.querySelectorAll('mark').length}
+      });
+    });
+  }
+  function revert(){
+    document.querySelectorAll('span.tn').forEach(function(sp){sp.parentNode.replaceChild(document.createTextNode(sp.getAttribute('data-o')),sp)});
+  }
+  var b=document.getElementById('termBtn');
+  if(b)b.onclick=function(){
+    on=!on;
+    if(on){apply();b.textContent='원래 용어로';if(typeof toast==='function')toast('강의노트 용어로 바꿔 보여 줍니다 ('+n+'곳, 회색 표시)')}
+    else{revert();b.textContent='용어 바꿔보기'}
+    b.setAttribute('aria-pressed',on?'true':'false');
+  };
 })();
 </script>
 </body>
