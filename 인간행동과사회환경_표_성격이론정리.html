@@ -168,6 +168,7 @@ mark.hl-q,.qa{background:#d9f99d}
 .hlsync [hidden]{display:none!important}
 .hltools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .hltools{margin:6px 0 0}.hlsync{margin:6px 0 0}
+mark.hl .qa,mark.hl.qa{background:transparent!important}
 </style>
 </head>
 <body>
@@ -652,11 +653,6 @@ function render(){
     let s=h.s,e=h.e;
     if(txt.slice(s,e)!==h.t){let best=-1,i=txt.indexOf(h.t);while(i>=0){if(best<0||Math.abs(i-h.s)<Math.abs(best-h.s))best=i;i=txt.indexOf(h.t,i+1);}if(best<0||!h.t)return;s=best;e=best+h.t.length;}
     wrap(root,s,e,h.c,h.id);});
-  // 출제 정답 문장(.qa)에 걸친 형광펜은 라임색으로 맞춤
-  let chg=false;const now=Date.now();
-  live().forEach(h=>{if(h.c==='q')return;const ms=document.querySelectorAll('mark.hl[data-id="'+h.id+'"]');
-    for(const m of ms){if(m.closest('.qa')||m.querySelector('.qa')){h.c='q';h.u=now;chg=true;ms.forEach(x=>x.className='hl hl-q');break;}}});
-  if(chg){try{commit();}catch(e){}}
   
   paint();
 }

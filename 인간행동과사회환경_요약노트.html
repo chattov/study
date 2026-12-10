@@ -279,6 +279,7 @@ main{min-width:0}
 .mk.m5::before{content:"5";background:#2563eb}.mk.m4::before{content:"4";background:#7c3aed}
 .mk.y6{display:inline-block;vertical-align:middle;line-height:0}.mk.y6::before{content:"6";display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:auto;height:auto;padding:0 10px 0 5px;background:#dc2626;color:#fff;font:700 11px/1.55 -apple-system,"Segoe UI",sans-serif;border-radius:3px 0 0 3px;clip-path:polygon(0 0,100% 0,76% 50%,100% 100%,0 100%);vertical-align:middle;margin-right:3px}
 /* lv2 */.ct ul.lv2{margin:3px 0 4px;padding-left:1.1em;list-style:square}.ct ul.lv2>li{margin:2px 0}.ct ul.lv2>li::marker{color:var(--accent);font-size:.8em}
+mark.hl .qa,mark.hl.qa{background:transparent!important}
 </style>
 <link href="manifest.webmanifest" rel="manifest"/>
 <meta content="#ffd166" name="theme-color"/>
@@ -3045,11 +3046,6 @@ function render(){
     let s=h.s,e=h.e;
     if(txt.slice(s,e)!==h.t){let best=-1,i=txt.indexOf(h.t);while(i>=0){if(best<0||Math.abs(i-h.s)<Math.abs(best-h.s))best=i;i=txt.indexOf(h.t,i+1);}if(best<0||!h.t)return;s=best;e=best+h.t.length;}
     wrap(root,s,e,h.c,h.id);});
-  // 출제 정답 문장(.qa)에 걸친 형광펜은 라임색으로 맞춤
-  let chg=false;const now=Date.now();
-  live().forEach(h=>{if(h.c==='q')return;const ms=document.querySelectorAll('mark.hl[data-id="'+h.id+'"]');
-    for(const m of ms){if(m.closest('.qa')||m.querySelector('.qa')){h.c='q';h.u=now;chg=true;ms.forEach(x=>x.className='hl hl-q');break;}}});
-  if(chg){try{commit();}catch(e){}}
   
   paint();
 }
